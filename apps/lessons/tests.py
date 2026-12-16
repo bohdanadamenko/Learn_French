@@ -60,12 +60,14 @@ class TopicModelTest(TestCase):
         self.assertEqual(noel.slug, "noel")
 
     def test_homepage_renders_hash_links_for_topics_and_lessons(self):
-        """Test that sidebar topics and lesson titles expose # anchor links."""
+        """Test that sidebar topics and lesson titles expose multilingual section and lesson links."""
         Lesson.objects.create(
             topic=self.topic1,
             title="🎄 Noël Lesson",
             title_uk="🎄 Урок Різдва",
             title_ru="🎄 Урок Рождества",
+            title_fr="🎄 Leçon de Noël",
+            title_en="🎄 Christmas Lesson",
             data_lesson_id="lesson-noel-test",
             content_html="<h3>Sub</h3>",
             order=1,
@@ -73,9 +75,29 @@ class TopicModelTest(TestCase):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 200)
         html = response.content.decode("utf-8")
-        self.assertIn('href="#basics"', html)
+        self.assertIn('href="/uk/sections/basics/"', html)
         self.assertIn('data-topic-slug="basics"', html)
-        self.assertIn('href="#lesson-noel-test"', html)
+        self.assertIn('href="/uk/lessons/lesson-noel-test/"', html)
+        self.assertIn('hreflang="fr"', html)
+
+        # Direct French section URL renders French title and og:locale=fr_BE
+        fr_resp = self.client.get("/fr/sections/basics/")
+        self.assertEqual(fr_resp.status_code, 200)
+        fr_html = fr_resp.content.decode("utf-8")
+        self.assertIn("Les bases — FrenchLessons", fr_html)
+        self.assertIn('content="fr_BE"', fr_html)
+        self.assertIn("Leçon de Noël", fr_html)
+
+        # Direct Russian section URL renders Russian title and sets language cookie
+        ru_resp = self.client.get("/ru/sections/basics/")
+        self.assertEqual(ru_resp.status_code, 200)
+        self.assertIn("Основы — FrenchLessons", ru_resp.content.decode("utf-8"))
+
+        # Auto-language /sections/basics/ respects Accept-Language for fresh visitor
+        auto_client = self.client_class()
+        auto_resp = auto_client.get("/sections/basics/", HTTP_ACCEPT_LANGUAGE="en-US,en;q=0.9")
+        self.assertEqual(auto_resp.status_code, 200)
+        self.assertIn("Basics — FrenchLessons", auto_resp.content.decode("utf-8"))
 
 
 class LessonModelTest(TestCase):

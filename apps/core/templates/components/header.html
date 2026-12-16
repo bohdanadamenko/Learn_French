@@ -88,7 +88,7 @@
                     <div class="settings-section">
                         <form action="{% url 'set_language' %}" method="post" class="settings-options lang-options">
                             {% csrf_token %}
-                            <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                            <input name="next" id="langSwitchNextInput" type="hidden" value="{{ lang_switch_next|default:request.get_full_path }}">
                             <button type="submit" name="language" value="uk" class="option-btn {% if LANGUAGE_CODE == 'uk' %}active{% endif %}" data-lang="uk" onclick="localStorage.setItem('preferredLang', 'uk')">🇺🇦</button>
                             <span class="option-divider"></span>
                             <button type="submit" name="language" value="fr" class="option-btn {% if LANGUAGE_CODE == 'fr' %}active{% endif %}" data-lang="fr" onclick="localStorage.setItem('preferredLang', 'fr')">🇫🇷</button>

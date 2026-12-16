@@ -1,13 +1,23 @@
 import re
 from xml.sax.saxutils import escape
+from django.conf import settings
 from django.http import Http404, HttpResponse
 from django.shortcuts import render
 from django.urls import reverse
+from django.utils import translation
 from django.utils.html import strip_tags
-from apps.lessons.models import Lesson
+from apps.lessons.models import Lesson, Topic
 from apps.lessons.selectors import get_lessons_list, get_topics_with_lessons
 from apps.lessons.templatetags.lesson_filters import localized
 from apps.users.models import UserLearningStats
+
+SUPPORTED_LANG_CODES = ('uk', 'ru', 'en', 'fr')
+OG_LOCALE_MAP = {
+    'uk': 'uk_UA',
+    'ru': 'ru_RU',
+    'en': 'en_US',
+    'fr': 'fr_BE',
+}
 
 
 def _extract_meta_description(html_content: str) -> str:
@@ -17,11 +27,64 @@ def _extract_meta_description(html_content: str) -> str:
     return text
 
 
-def index(request, lesson_slug=None):
-    lessons = get_lessons_list()
-    topics = get_topics_with_lessons()
+def _build_hreflang_links(request, topic_slug=None, lesson_slug=None):
+    links = []
+    for code in SUPPORTED_LANG_CODES:
+        if topic_slug:
+            path = reverse(
+                'core:section_detail_lang',
+                kwargs={'lang_code': code, 'topic_slug': topic_slug},
+            )
+        elif lesson_slug:
+            path = reverse(
+                'core:lesson_detail_lang',
+                kwargs={'lang_code': code, 'lesson_slug': lesson_slug},
+            )
+        else:
+            path = reverse('core:index_lang', kwargs={'lang_code': code})
+        links.append({'lang': code, 'url': request.build_absolute_uri(path)})
 
+    if topic_slug:
+        default_path = reverse('core:section_detail', kwargs={'topic_slug': topic_slug})
+    elif lesson_slug:
+        default_path = reverse('core:lesson_detail', kwargs={'lesson_slug': lesson_slug})
+    else:
+        default_path = reverse('core:index')
+    links.append({'lang': 'x-default', 'url': request.build_absolute_uri(default_path)})
+    return links, default_path
+
+
+def index(request, lang_code=None, topic_slug=None, lesson_slug=None):
+    if lang_code:
+        if lang_code not in SUPPORTED_LANG_CODES:
+            raise Http404("Unsupported language")
+        translation.activate(lang_code)
+        request.LANGUAGE_CODE = lang_code
+
+    active_lang = (getattr(request, 'LANGUAGE_CODE', None) or translation.get_language() or 'uk').split('-')[0]
+
+    lessons = get_lessons_list()
+    topics = list(get_topics_with_lessons())
+
+    selected_topic = None
     selected_lesson = None
+
+    if topic_slug:
+        normalized_slug = topic_slug.strip().lower()
+        selected_topic = next(
+            (t for t in topics if t.slug == normalized_slug or f"topic-{t.order}" == normalized_slug),
+            None,
+        )
+        if selected_topic is None:
+            raise Http404("Section not found")
+        topic_lessons = list(selected_topic.lessons.all())
+        if topic_lessons:
+            first_id = topic_lessons[0].data_lesson_id
+            selected_lesson = next(
+                (l for l in lessons if l.data_lesson_id == first_id),
+                topic_lessons[0],
+            )
+
     if lesson_slug:
         selected_lesson = next(
             (l for l in lessons if l.data_lesson_id == lesson_slug),
@@ -30,14 +93,34 @@ def index(request, lesson_slug=None):
         if selected_lesson is None:
             raise Http404("Lesson not found")
 
-    if selected_lesson:
+    if selected_topic:
+        topic_title = f"{selected_topic.emoji} {localized(selected_topic, 'title')}"
+        page_title = f"{topic_title} — FrenchLessons"
+        sample_titles = ", ".join(
+            localized(l, 'title') for l in list(selected_topic.lessons.all())[:4]
+        )
+        meta_description = _extract_meta_description(f"{topic_title}: {sample_titles}")
+        canonical_path = (
+            reverse(
+                'core:section_detail_lang',
+                kwargs={'lang_code': active_lang, 'topic_slug': selected_topic.slug},
+            )
+            if lang_code
+            else reverse('core:section_detail', kwargs={'topic_slug': selected_topic.slug})
+        )
+    elif selected_lesson:
         lesson_title = localized(selected_lesson, 'title')
         page_title = f"{lesson_title} — FrenchLessons"
         meta_description = _extract_meta_description(
             localized(selected_lesson, 'content_html')
         )
-        canonical_path = reverse(
-            'core:lesson_detail', kwargs={'lesson_slug': selected_lesson.data_lesson_id}
+        canonical_path = (
+            reverse(
+                'core:lesson_detail_lang',
+                kwargs={'lang_code': active_lang, 'lesson_slug': selected_lesson.data_lesson_id},
+            )
+            if lang_code
+            else reverse('core:lesson_detail', kwargs={'lesson_slug': selected_lesson.data_lesson_id})
         )
     else:
         page_title = "FrenchLessons"
@@ -45,7 +128,17 @@ def index(request, lesson_slug=None):
             "Interactive multilingual platform for learning French & Belgian French "
             "(A1–A2): structured lessons, flashcards, audio pronunciation, and quizzes."
         )
-        canonical_path = reverse('core:index')
+        canonical_path = (
+            reverse('core:index_lang', kwargs={'lang_code': active_lang})
+            if lang_code
+            else reverse('core:index')
+        )
+
+    hreflang_links, lang_neutral_path = _build_hreflang_links(
+        request,
+        topic_slug=selected_topic.slug if selected_topic else None,
+        lesson_slug=(selected_lesson.data_lesson_id if selected_lesson and not selected_topic else None),
+    )
 
     user_stats = None
     if getattr(request, 'user', None) and request.user.is_authenticated:
@@ -54,10 +147,14 @@ def index(request, lesson_slug=None):
     return render(request, 'core/index.html', {
         'lessons': lessons,
         'topics': topics,
+        'initial_topic_slug': selected_topic.slug if selected_topic else '',
         'initial_lesson_id': selected_lesson.data_lesson_id if selected_lesson else '',
         'page_title': page_title,
         'meta_description': meta_description,
         'canonical_url': request.build_absolute_uri(canonical_path),
+        'og_locale': OG_LOCALE_MAP.get(active_lang, 'uk_UA'),
+        'hreflang_links': hreflang_links,
+        'lang_switch_next': lang_neutral_path,
         'user_stats': user_stats,
     })
 
@@ -78,12 +175,46 @@ def sitemap_xml(request):
     urls = [
         (request.build_absolute_uri(reverse('core:index')), None, '1.0'),
     ]
+    for topic in Topic.objects.all().order_by('order'):
+        urls.append((
+            request.build_absolute_uri(
+                reverse('core:section_detail', kwargs={'topic_slug': topic.slug})
+            ),
+            None,
+            '0.9',
+        ))
+        for code in SUPPORTED_LANG_CODES:
+            urls.append((
+                request.build_absolute_uri(
+                    reverse(
+                        'core:section_detail_lang',
+                        kwargs={'lang_code': code, 'topic_slug': topic.slug},
+                    )
+                ),
+                None,
+                '0.9',
+            ))
+
     for lesson in Lesson.objects.only('data_lesson_id', 'date_added').order_by('order'):
-        loc = request.build_absolute_uri(
-            reverse('core:lesson_detail', kwargs={'lesson_slug': lesson.data_lesson_id})
-        )
         lastmod = lesson.date_added.strftime('%Y-%m-%d') if lesson.date_added else None
-        urls.append((loc, lastmod, '0.8'))
+        urls.append((
+            request.build_absolute_uri(
+                reverse('core:lesson_detail', kwargs={'lesson_slug': lesson.data_lesson_id})
+            ),
+            lastmod,
+            '0.8',
+        ))
+        for code in SUPPORTED_LANG_CODES:
+            urls.append((
+                request.build_absolute_uri(
+                    reverse(
+                        'core:lesson_detail_lang',
+                        kwargs={'lang_code': code, 'lesson_slug': lesson.data_lesson_id},
+                    )
+                ),
+                lastmod,
+                '0.8',
+            ))
 
     xml_items = []
     for loc, lastmod, priority in urls:

@@ -9,9 +9,13 @@
     <title>{{ page_title|default:"FrenchLessons" }}</title>
     <meta name="description" content="{{ meta_description|default:'Interactive platform for learning French and Belgian French (A1–A2).' }}">
     {% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}
+    {% for alt in hreflang_links %}
+    <link rel="alternate" hreflang="{{ alt.lang }}" href="{{ alt.url }}">
+    {% endfor %}
     <meta property="og:title" content="{{ page_title|default:'FrenchLessons' }}">
     <meta property="og:description" content="{{ meta_description|default:'Interactive platform for learning French and Belgian French (A1–A2).' }}">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="{{ og_locale|default:'uk_UA' }}">
     {% if canonical_url %}<meta property="og:url" content="{{ canonical_url }}">{% endif %}
     <meta property="og:site_name" content="FrenchLessons Belgique">
     <link rel="icon" type="image/png" href="{% static 'favicon.ico' %}">
@@ -19,14 +23,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'core/css/styles_unified.css' %}?v=29">
+    <link rel="stylesheet" href="{% static 'core/css/styles_unified.css' %}?v=30">
     <script>
         // Apply saved theme immediately to prevent flashing
         const savedTheme = localStorage.getItem('preferredTheme') || 'light';
         document.documentElement.setAttribute('data-theme', savedTheme);
     </script>
 </head>
-<body data-lang="{{ LANGUAGE_CODE }}" data-authenticated="{{ user.is_authenticated|yesno:'true,false' }}" data-initial-lesson="{{ initial_lesson_id|default:'' }}">
+<body data-lang="{{ LANGUAGE_CODE }}" data-authenticated="{{ user.is_authenticated|yesno:'true,false' }}" data-initial-topic="{{ initial_topic_slug|default:'' }}" data-initial-lesson="{{ initial_lesson_id|default:'' }}">
 
     <!-- Mesh Background (visible in dark theme) -->
     <div class="mesh-background" aria-hidden="true"></div>
@@ -53,6 +57,6 @@
 
     {% include "components/modals.html" %}
 
-    <script src="{% static 'core/js/script_unified.js' %}?v=25"></script>
+    <script src="{% static 'core/js/script_unified.js' %}?v=26"></script>
 </body>
 </html>

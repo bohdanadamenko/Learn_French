@@ -11,7 +11,7 @@
                         <h2 class="lesson-title">
                             <span class="lesson-title-emoji">{{ loc_title|get_emoji }}</span>
                             <span class="lesson-title-text">{{ loc_title|get_text_after_emoji }}</span>
-                            <a href="#{{ lesson.data_lesson_id }}" class="heading-hash-link" onclick="copyHashLink(event, '{{ lesson.data_lesson_id }}')" title="#{{ lesson.data_lesson_id }}" aria-label="Link to lesson">#</a>
+                            <a href="{% url 'core:lesson_detail_lang' lang_code=LANGUAGE_CODE lesson_slug=lesson.data_lesson_id %}" class="heading-hash-link" onclick="copyHashLink(event, '{{ lesson.data_lesson_id }}', 'lesson')" title="/{{ LANGUAGE_CODE }}/lessons/{{ lesson.data_lesson_id }}/" aria-label="Link to lesson">#</a>
                         </h2>
 
                         <!-- Localized Content -->

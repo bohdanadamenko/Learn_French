@@ -874,6 +874,113 @@ body {
     100% { background-color: transparent; }
 }
 
+/* Multilingual Share Toast */
+.multilang-share-toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 1200;
+    min-width: 290px;
+    max-width: calc(100vw - 32px);
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+    color: var(--text-primary);
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+[data-theme="dark"] .multilang-share-toast {
+    background: #111827;
+    border-color: rgba(96, 165, 250, 0.28);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+}
+
+.multilang-share-toast.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.share-toast-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.share-toast-title {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: #10B981;
+}
+
+.share-toast-close {
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.share-toast-close:hover {
+    background: rgba(120, 120, 128, 0.14);
+}
+
+.share-toast-url {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    margin-bottom: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.share-toast-langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.share-lang-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 9px;
+    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+    background: rgba(0, 0, 0, 0.03);
+    color: var(--text-primary);
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+[data-theme="dark"] .share-lang-pill {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.share-lang-pill:hover {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+.share-lang-pill.copied {
+    background: rgba(16, 185, 129, 0.15);
+    border-color: #10B981;
+    color: #10B981;
+}
+
 [data-theme="dark"] .topic-badge {
     background: rgba(96, 165, 250, 0.15);
     color: #60A5FA;

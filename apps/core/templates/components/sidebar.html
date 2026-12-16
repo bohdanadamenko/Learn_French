@@ -16,10 +16,10 @@
                         <div class="topic-header" onclick="toggleTopic(this)" role="button" tabindex="0" aria-expanded="true">
                             <span class="topic-emoji">{{ topic.emoji }}</span>
                             <span class="topic-title">{{ topic|localized:"title" }}</span>
-                            <a href="#{{ topic.slug }}"
+                            <a href="{% url 'core:section_detail_lang' lang_code=LANGUAGE_CODE topic_slug=topic.slug %}"
                                class="topic-hash-link"
                                onclick="navigateToTopicHash(event, '{{ topic.slug }}')"
-                               title="#{{ topic.slug }}"
+                               title="/{{ LANGUAGE_CODE }}/sections/{{ topic.slug }}/"
                                aria-label="Link to section {{ topic.slug }}">#</a>
                             <span class="topic-badge">{{ topic.lessons.all|length }}</span>
                             <svg class="topic-chevron" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">

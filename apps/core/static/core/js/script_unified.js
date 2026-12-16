@@ -124,11 +124,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 7. Attach # anchor links to lesson subheadings & resolve initial URL hash, server-selected lesson, or last lesson
+    // 7. Attach # anchor links to lesson subheadings & resolve initial URL hash, server-selected topic/lesson, or last lesson
     attachSubheadingAnchors();
+    const serverInitialTopic = document.body.getAttribute('data-initial-topic');
     const serverInitialLesson = document.body.getAttribute('data-initial-lesson');
     if (window.location.hash && handleHashRoute(window.location.hash, { pushHistory: false })) {
         // Handled by URL hash
+    } else if (serverInitialTopic) {
+        handleHashRoute(`#${serverInitialTopic}`, { pushHistory: false, keepPathname: true });
     } else if (serverInitialLesson && document.getElementById(serverInitialLesson)) {
         switchLesson(serverInitialLesson, null, { updateHash: false });
     } else {
@@ -136,6 +139,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     window.addEventListener('hashchange', () => {
         handleHashRoute(window.location.hash, { pushHistory: false });
+    });
+    window.addEventListener('popstate', () => {
+        handlePopStateRoute();
     });
 
     // 8. Update Nav Buttons
@@ -249,12 +255,26 @@ function switchLesson(lessonId, element, options = {}) {
         });
     }
 
-    // 4. Save current lesson & update URL hash
+    // 4. Save current lesson & update URL + language switch target
     saveLastLesson(lessonId);
+    const nextInput = document.getElementById('langSwitchNextInput');
+    if (nextInput && lessonId) {
+        nextInput.value = customHash && !customHash.includes('-s')
+            ? `/sections/${customHash}/`
+            : `/lessons/${lessonId}/`;
+    }
     if (updateHash && lessonId) {
-        const nextHash = '#' + (customHash || lessonId);
-        if (window.location.hash !== nextHash) {
-            history.pushState(null, '', nextHash);
+        const activeLang = getActiveLang();
+        let nextUrl;
+        if (customHash && customHash.includes('-s')) {
+            nextUrl = `/${activeLang}/lessons/${lessonId}/#${customHash}`;
+        } else if (customHash) {
+            nextUrl = `/${activeLang}/sections/${customHash}/`;
+        } else {
+            nextUrl = `/${activeLang}/lessons/${lessonId}/`;
+        }
+        if (`${window.location.pathname}${window.location.hash}` !== nextUrl) {
+            history.pushState(null, '', nextUrl);
         }
     }
 
@@ -652,10 +672,30 @@ function loadLastLesson() {
 }
 
 // ========================================
-// SECTION & LESSON HASH (#) ROUTING
+// MULTILINGUAL SECTION & LESSON LINK ROUTING + SHARE TOAST
 // ========================================
 
+function getActiveLang() {
+    return (document.body.getAttribute('data-lang') || 'uk').split('-')[0].toLowerCase();
+}
+
+function buildMultilangRelativeUrl(kind, slug, langCode) {
+    const clean = (slug || '').replace(/^#/, '');
+    if (kind === 'section') {
+        return langCode === 'auto' ? `/sections/${clean}/` : `/${langCode}/sections/${clean}/`;
+    }
+    if (kind === 'sub') {
+        const subMatch = clean.match(/^(.+)-s(\d+)$/i);
+        const lessonSlug = subMatch ? subMatch[1] : clean;
+        return langCode === 'auto'
+            ? `/lessons/${lessonSlug}/#${clean}`
+            : `/${langCode}/lessons/${lessonSlug}/#${clean}`;
+    }
+    return langCode === 'auto' ? `/lessons/${clean}/` : `/${langCode}/lessons/${clean}/`;
+}
+
 function attachSubheadingAnchors() {
+    const activeLang = getActiveLang();
     document.querySelectorAll('.lesson-view').forEach(lessonView => {
         const lessonId = lessonView.id;
         if (!lessonId) return;
@@ -667,12 +707,12 @@ function attachSubheadingAnchors() {
                 heading.setAttribute('data-section-hash', subHash);
 
                 const anchor = document.createElement('a');
-                anchor.href = `#${subHash}`;
+                anchor.href = `/${activeLang}/lessons/${lessonId}/#${subHash}`;
                 anchor.className = 'subheading-hash-link';
                 anchor.title = `#${subHash}`;
                 anchor.setAttribute('aria-label', `Link to section ${subHash}`);
                 anchor.textContent = '#';
-                anchor.addEventListener('click', (e) => copyHashLink(e, subHash));
+                anchor.addEventListener('click', (e) => copyHashLink(e, subHash, 'sub'));
                 heading.appendChild(anchor);
             });
         });
@@ -689,13 +729,98 @@ function flashCopiedAnchor(anchorEl) {
     }, 1200);
 }
 
-function copyUrlWithHash(hashValue, anchorEl) {
-    const clean = (hashValue || '').replace(/^#/, '');
-    const fullUrl = `${window.location.origin}${window.location.pathname}${window.location.search}#${clean}`;
+let shareToastTimer = null;
+
+function showMultilangShareToast(kind, slug, initialCopiedLang) {
+    let toast = document.getElementById('multilangShareToast');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'multilangShareToast';
+        toast.className = 'multilang-share-toast';
+        toast.setAttribute('role', 'status');
+        document.body.appendChild(toast);
+    }
+
+    const uiLang = getActiveLang();
+    const titles = {
+        uk: '🔗 Посилання скопійовано',
+        ru: '🔗 Ссылка скопирована',
+        en: '🔗 Link copied',
+        fr: '🔗 Lien copié',
+    };
+    const autoLabels = {
+        uk: '🌐 Авто',
+        ru: '🌐 Авто',
+        en: '🌐 Auto',
+        fr: '🌐 Auto',
+    };
+
+    const langOptions = [
+        { code: 'uk', label: '🇺🇦 UK' },
+        { code: 'fr', label: '🇫🇷 FR' },
+        { code: 'en', label: '🇬🇧 EN' },
+        { code: 'ru', label: '🏳️ RU' },
+        { code: 'auto', label: autoLabels[uiLang] || '🌐 Auto' },
+    ];
+
+    function renderToast(copiedLang) {
+        const relPath = buildMultilangRelativeUrl(kind, slug, copiedLang);
+        toast.innerHTML = `
+            <div class="share-toast-top">
+                <span class="share-toast-title">${titles[uiLang] || titles.uk}</span>
+                <button type="button" class="share-toast-close" aria-label="Close">×</button>
+            </div>
+            <div class="share-toast-url">${relPath}</div>
+            <div class="share-toast-langs">
+                ${langOptions.map(opt => `
+                    <button type="button"
+                            class="share-lang-pill ${opt.code === copiedLang ? 'copied' : ''}"
+                            data-share-lang="${opt.code}">
+                        ${opt.label}${opt.code === copiedLang ? ' ✓' : ''}
+                    </button>
+                `).join('')}
+            </div>
+        `;
+
+        toast.querySelector('.share-toast-close')?.addEventListener('click', () => {
+            toast.classList.remove('visible');
+        });
+
+        toast.querySelectorAll('.share-lang-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const chosen = btn.getAttribute('data-share-lang');
+                const chosenRel = buildMultilangRelativeUrl(kind, slug, chosen);
+                const fullUrl = `${window.location.origin}${chosenRel}`;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(fullUrl).catch(() => {});
+                }
+                renderToast(chosen);
+                resetDismissTimer();
+            });
+        });
+    }
+
+    function resetDismissTimer() {
+        if (shareToastTimer) clearTimeout(shareToastTimer);
+        shareToastTimer = setTimeout(() => {
+            toast.classList.remove('visible');
+        }, 6000);
+    }
+
+    renderToast(initialCopiedLang);
+    requestAnimationFrame(() => toast.classList.add('visible'));
+    resetDismissTimer();
+}
+
+function copyMultilangUrl(kind, slug, anchorEl) {
+    const activeLang = getActiveLang();
+    const relPath = buildMultilangRelativeUrl(kind, slug, activeLang);
+    const fullUrl = `${window.location.origin}${relPath}`;
     if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(fullUrl).catch(() => {});
     }
     flashCopiedAnchor(anchorEl);
+    showMultilangShareToast(kind, slug, activeLang);
 }
 
 function navigateToTopicHash(event, topicSlug) {
@@ -703,25 +828,48 @@ function navigateToTopicHash(event, topicSlug) {
         event.preventDefault();
         event.stopPropagation();
     }
-    const targetHash = `#${topicSlug}`;
-    if (window.location.hash !== targetHash) {
-        history.pushState(null, '', targetHash);
+    const activeLang = getActiveLang();
+    const nextUrl = buildMultilangRelativeUrl('section', topicSlug, activeLang);
+    if (window.location.pathname !== nextUrl) {
+        history.pushState(null, '', nextUrl);
     }
-    handleHashRoute(targetHash, { pushHistory: false });
-    copyUrlWithHash(topicSlug, event?.currentTarget);
+    const nextInput = document.getElementById('langSwitchNextInput');
+    if (nextInput) {
+        nextInput.value = `/sections/${topicSlug}/`;
+    }
+    handleHashRoute(`#${topicSlug}`, { pushHistory: false, keepPathname: true });
+    copyMultilangUrl('section', topicSlug, event?.currentTarget);
 }
 
-function copyHashLink(event, hashValue) {
+function copyHashLink(event, hashValue, kind = 'lesson') {
     if (event) {
         event.preventDefault();
         event.stopPropagation();
     }
-    const targetHash = `#${hashValue}`;
-    if (window.location.hash !== targetHash) {
-        history.pushState(null, '', targetHash);
+    const resolvedKind = kind === 'sub' || (hashValue || '').match(/^.+-s\d+$/i) ? 'sub' : 'lesson';
+    const activeLang = getActiveLang();
+    const nextUrl = buildMultilangRelativeUrl(resolvedKind, hashValue, activeLang);
+    if (`${window.location.pathname}${window.location.hash}` !== nextUrl) {
+        history.pushState(null, '', nextUrl);
     }
-    handleHashRoute(targetHash, { pushHistory: false });
-    copyUrlWithHash(hashValue, event?.currentTarget);
+    handleHashRoute(`#${hashValue}`, { pushHistory: false, keepPathname: true });
+    copyMultilangUrl(resolvedKind, hashValue, event?.currentTarget);
+}
+
+function handlePopStateRoute() {
+    if (window.location.hash && handleHashRoute(window.location.hash, { pushHistory: false, keepPathname: true })) {
+        return;
+    }
+    const path = window.location.pathname || '/';
+    const sectionMatch = path.match(/^(?:\/(?:uk|ru|en|fr))?\/sections\/([^/]+)\/?$/i);
+    if (sectionMatch) {
+        handleHashRoute(`#${sectionMatch[1]}`, { pushHistory: false, keepPathname: true });
+        return;
+    }
+    const lessonMatch = path.match(/^(?:\/(?:uk|ru|en|fr))?\/lessons\/([^/]+)\/?$/i);
+    if (lessonMatch) {
+        handleHashRoute(`#${lessonMatch[1]}`, { pushHistory: false, keepPathname: true });
+    }
 }
 
 function findTopicGroupByHash(cleanLower) {
@@ -741,7 +889,7 @@ function findTopicGroupByHash(cleanLower) {
 
 function handleHashRoute(rawHash, options = {}) {
     if (!rawHash || rawHash === '#') return false;
-    const { pushHistory = true } = options;
+    const { pushHistory = true, keepPathname = false } = options;
 
     let decoded = '';
     try {
@@ -760,6 +908,11 @@ function handleHashRoute(rawHash, options = {}) {
         topicGroup.querySelector('.topic-header')?.setAttribute('aria-expanded', 'true');
         topicGroup.querySelector('.topic-header')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
+        const nextInput = document.getElementById('langSwitchNextInput');
+        if (nextInput) {
+            nextInput.value = `/sections/${slug}/`;
+        }
+
         const firstNavItem = topicGroup.querySelector('.nav-item');
         if (firstNavItem) {
             const firstLessonId = firstNavItem.getAttribute('data-lesson-id');
@@ -767,7 +920,7 @@ function handleHashRoute(rawHash, options = {}) {
                 updateHash: pushHistory,
                 customHash: slug
             });
-            if (!pushHistory && window.location.hash.toLowerCase() !== `#${slug}`) {
+            if (!pushHistory && !keepPathname && window.location.hash.toLowerCase() !== `#${slug}`) {
                 history.replaceState(null, '', `#${slug}`);
             }
         }
@@ -807,10 +960,7 @@ function handleHashRoute(rawHash, options = {}) {
             setTimeout(() => {
                 const lessonEl = document.getElementById(lessonId);
                 if (!lessonEl) return;
-                const activeLang = document.body.getAttribute('data-lang') || 'uk';
-                const heading =
-                    lessonEl.querySelector(`.lesson-body.lang-${activeLang} [data-section-hash="${exactSubHash}"]`) ||
-                    lessonEl.querySelector(`[data-section-hash="${exactSubHash}"]`);
+                const heading = lessonEl.querySelector(`[data-section-hash="${exactSubHash}"]`);
                 if (heading) {
                     heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     heading.classList.remove('hash-target-flash');

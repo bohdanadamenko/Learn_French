@@ -280,16 +280,29 @@ class FrenchLessonsE2ETest(StaticLiveServerTestCase):
         expect(results_container.locator(".results-score")).to_have_text("1 / 1")
 
     def test_07_section_and_lesson_hash_links(self):
-        """Test navigating directly via #section and #lesson URL hashes and clicking # anchor."""
-        # Direct navigation to #grammar section opens first lesson of grammar topic (lesson3)
+        """Test multilingual /<lang>/sections/<slug>/ URLs, #hash links, and multilang share toast."""
+        # Legacy #grammar hash still works
         self.page.goto(f"{self.live_server_url}/#grammar")
         expect(self.page.locator("#lesson3")).to_have_class("lesson-view active")
 
-        # Clicking the # hash anchor on topic 1 (#basics) updates hash and switches to lesson1
+        # Direct French section URL opens grammar topic in French
+        self.page.goto(f"{self.live_server_url}/fr/sections/grammar/")
+        expect(self.page).to_have_title(re.compile(r"Grammaire de base — FrenchLessons"))
+        expect(self.page.locator("#lesson3")).to_have_class("lesson-view active")
+
+        # Clicking the # anchor on topic 1 (basics) updates URL to /fr/sections/basics/ and shows multilang share toast
         topic1_hash = self.page.locator('.topic-group[data-topic-slug="basics"] .topic-hash-link')
         topic1_hash.click()
         expect(self.page.locator("#lesson1")).to_have_class("lesson-view active")
-        self.assertTrue(self.page.url.endswith("#basics"))
+        self.assertTrue(self.page.url.endswith("/fr/sections/basics/"))
+
+        toast = self.page.locator("#multilangShareToast")
+        expect(toast).to_be_visible()
+        expect(toast.locator(".share-toast-url")).to_have_text("/fr/sections/basics/")
+
+        # Clicking Ukrainian pill inside toast switches copied link to /uk/sections/basics/
+        toast.locator('.share-lang-pill[data-share-lang="uk"]').click()
+        expect(toast.locator(".share-toast-url")).to_have_text("/uk/sections/basics/")
 
     def test_08_seo_route_gamification_header_snowfall_and_quiz_autocompletion(self):
         """Test /lessons/<slug>/ SEO route, snowfall canvas, header XP/Streak pills, and quiz auto-completion."""
