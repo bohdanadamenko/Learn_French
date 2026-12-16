@@ -394,11 +394,11 @@
     "title_en": "🎬 Video Materials",
     "title_fr": "🎬 Supports vidéo",
     "data_lesson_id": "lesson-video",
-    "content_html": "\n            <h2>Занурення в середовище</h2>\n            <p>Найкращий спосіб звикнути до мелодики мови.</p>\n            <div class=\"video-container\">\n                <iframe src=\"https://www.youtube.com/embed/KkH5N1vV8MI\" allowfullscreen></iframe>\n            </div>\n            <div class=\"example-box\">\n                <strong>Порада:</strong>\n                <p>У налаштуваннях відео увімкніть французькі субтитри (CC), щоб бачити написання слів.</p>\n            </div>\n        ",
-    "content_html_uk": "\n            <h2>Занурення в середовище</h2>\n            <p>Найкращий спосіб звикнути до мелодики мови.</p>\n            <div class=\"video-container\">\n                <iframe src=\"https://www.youtube.com/embed/KkH5N1vV8MI\" allowfullscreen></iframe>\n            </div>\n            <div class=\"example-box\">\n                <strong>Порада:</strong>\n                <p>У налаштуваннях відео увімкніть французькі субтитри (CC), щоб бачити написання слів.</p>\n            </div>\n        ",
-    "content_html_ru": "\n                    <h2>Погружение в среду</h2>\n                    <p>Лучший способ привыкнуть к мелодике языка.</p>\n                    <div class=\"video-container\">\n                        <iframe src=\"https://www.youtube.com/embed/KkH5N1vV8MI\" allowfullscreen></iframe>\n                    </div>\n                    <div class=\"example-box\">\n                        <strong>Совет:</strong>\n                        <p>В настройках видео включите французские субтитры (CC), чтобы видеть написание слов.</p>\n                    </div>\n                ",
-    "content_html_en": "\n            <h2>Immersion</h2>\n            <p>The best way to get used to the melody of the language.</p>\n            <div class=\"video-container\">\n                <iframe src=\"https://www.youtube.com/embed/KkH5N1vV8MI\" allowfullscreen></iframe>\n            </div>\n            <div class=\"example-box\">\n                <strong>Tip:</strong>\n                <p>In the video settings, turn on French subtitles (CC) to see how the words are spelled.</p>\n            </div>\n        ",
-    "content_html_fr": "\n            <h2>Immersion</h2>\n            <p>La meilleure façon de s'habituer à la mélodie de la langue.</p>\n            <div class=\"video-container\">\n                <iframe src=\"https://www.youtube.com/embed/KkH5N1vV8MI\" allowfullscreen></iframe>\n            </div>\n            <div class=\"example-box\">\n                <strong>Conseil :</strong>\n                <p>Dans les paramètres de la vidéo, activez les sous-titres français (CC) pour voir l'orthographe des mots.</p>\n            </div>\n        ",
+    "content_html": "\n            <h2>Занурення в середовище</h2>\n            <p>Найкращий спосіб звикнути до мелодики мови.</p>\n            <div class=\"video-container\">\n                <iframe src=\"https://www.youtube.com/embed/KkH5N1vV8MI\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n            </div>\n            <div class=\"example-box\">\n                <strong>Порада:</strong>\n                <p>У налаштуваннях відео увімкніть французькі субтитри (CC), щоб бачити написання слів.</p>\n            </div>\n        ",
+    "content_html_uk": "\n            <h2>Занурення в середовище</h2>\n            <p>Найкращий спосіб звикнути до мелодики мови.</p>\n            <div class=\"video-container\">\n                <iframe src=\"https://www.youtube.com/embed/KkH5N1vV8MI\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n            </div>\n            <div class=\"example-box\">\n                <strong>Порада:</strong>\n                <p>У налаштуваннях відео увімкніть французькі субтитри (CC), щоб бачити написання слів.</p>\n            </div>\n        ",
+    "content_html_ru": "\n                    <h2>Погружение в среду</h2>\n                    <p>Лучший способ привыкнуть к мелодике языка.</p>\n                    <div class=\"video-container\">\n                        <iframe src=\"https://www.youtube.com/embed/KkH5N1vV8MI\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n                    </div>\n                    <div class=\"example-box\">\n                        <strong>Совет:</strong>\n                        <p>В настройках видео включите французские субтитры (CC), чтобы видеть написание слов.</p>\n                    </div>\n                ",
+    "content_html_en": "\n            <h2>Immersion</h2>\n            <p>The best way to get used to the melody of the language.</p>\n            <div class=\"video-container\">\n                <iframe src=\"https://www.youtube.com/embed/KkH5N1vV8MI\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n            </div>\n            <div class=\"example-box\">\n                <strong>Tip:</strong>\n                <p>In the video settings, turn on French subtitles (CC) to see how the words are spelled.</p>\n            </div>\n        ",
+    "content_html_fr": "\n            <h2>Immersion</h2>\n            <p>La meilleure façon de s'habituer à la mélodie de la langue.</p>\n            <div class=\"video-container\">\n                <iframe src=\"https://www.youtube.com/embed/KkH5N1vV8MI\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n            </div>\n            <div class=\"example-box\">\n                <strong>Conseil :</strong>\n                <p>Dans les paramètres de la vidéo, activez les sous-titres français (CC) pour voir l'orthographe des mots.</p>\n            </div>\n        ",
     "order": 15,
     "date_added": "2025-11-28T06:58:01.727Z"
   }
@@ -1274,11 +1274,11 @@
     "title_en": "🎄 Christmas (Noël) & Holiday Decorations",
     "title_fr": "🎄 La fête de Noël et les décorations",
     "data_lesson_id": "lesson-noel-decorations",
-    "content_html": "\n            <h2>Різдво у Франції та Бельгії (La fête de Noël)</h2>\n            <p><strong>Noël</strong> — це християнське свято, яке вшановує народження Ісуса (<em>une fête chrétienne qui célèbre la naissance de Jésus</em>). У Франції та Бельгії Різдво завжди святкують <strong>25 грудня</strong> (<em>le 25 décembre</em>).</p>\n\n            <h3>🎬 Відеоурок (Niveau A1 — La prof Elisabeth)</h3>\n            <p>Перегляньте навчальне відео простою французькою мовою, а наприкінці ролика потренуйте словниковий запас за малюнками без підписів:</p>\n            <div class=\"video-container\">\n                <iframe src=\"https://www.youtube.com/embed/7gtjgnRS_Ts\" title=\"La fête de Noël en France. Explications et vocabulaire. Niveau A1 de FLE\" allowfullscreen></iframe>\n            </div>\n\n            <h3>1. 🌲 Як прикрашають ялинку та дім (Les décorations de Noël)</h3>\n            <div class=\"example-box\">\n                <p><strong>« À Noël, on décore un sapin avec des boules et des guirlandes. Sous le sapin, on met les cadeaux. »</strong><br>\n                <em>На Різдво прикрашають ялинку кульками та гірляндами. Під ялинку кладуть подарунки.</em></p>\n            </div>\n\n            <div class=\"conjugation-grid\">\n                <div><strong>🌲 Le sapin (de Noël)</strong><br><em>різдвяна ялинка</em></div>\n                <div><strong>🔴 Les boules (f.)</strong><br><em>ялинкові кульки</em></div>\n                <div><strong>✨ La guirlande</strong><br><em>гірлянда</em></div>\n                <div><strong>🌿 La couronne de gui / de houx</strong><br><em>вінок з омели / падуба (гостролисту)</em></div>\n                <div><strong>🧦 Les chaussettes de Noël</strong><br><em>різдвяні шкарпетки</em></div>\n                <div><strong>⭐ L'étoile (f.) & 🎁 Les cadeaux</strong><br><em>зірка та подарунки</em></div>\n            </div>\n\n            <div class=\"callout-box callout-tip\">\n                <div class=\"callout-title\">💡 Культурна замітка: Ельзас та Бельгія 🇧🇪</div>\n                <div class=\"callout-content\">\n                    <p>У Франції ілюмінацією цілих будинків особливо славиться <strong>Ельзас</strong> (<em>l'Alsace, dans l'est de la France</em>). А в Бельгії 🇧🇪 найвідоміші різдвяні ярмарки (<em>les marchés de Noël</em>) — це <strong>Plaisirs d'Hiver</strong> у Брюсселі та різдвяне містечко в Льєжі (<em>le Village de Noël de Liège</em>).</p>\n                </div>\n            </div>\n            \n    <h3>🃏 Картки для запам'ятовування: Прикраси</h3>\n    <p>Натисніть на картку, щоб перевернути її та перевірити переклад:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Різдвяна ялинка</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le sapin (de Noël)</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[льо сапен]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Ялинкові кульки</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les boules (de Noël)</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ле буль]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Гірлянда</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La guirlande</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ля гірлянд]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Вінок з омели / падуба</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La couronne de gui / de houx</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ля курон дьо гі / дьо у]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Різдвяні шкарпетки</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les chaussettes de Noël</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ле шосет дьо ноель]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Зірка та подарунки</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">L'étoile / Les cadeaux</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[летуаль / ле кадо]</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
-    "content_html_uk": "\n            <h2>Різдво у Франції та Бельгії (La fête de Noël)</h2>\n            <p><strong>Noël</strong> — це християнське свято, яке вшановує народження Ісуса (<em>une fête chrétienne qui célèbre la naissance de Jésus</em>). У Франції та Бельгії Різдво завжди святкують <strong>25 грудня</strong> (<em>le 25 décembre</em>).</p>\n\n            <h3>🎬 Відеоурок (Niveau A1 — La prof Elisabeth)</h3>\n            <p>Перегляньте навчальне відео простою французькою мовою, а наприкінці ролика потренуйте словниковий запас за малюнками без підписів:</p>\n            <div class=\"video-container\">\n                <iframe src=\"https://www.youtube.com/embed/7gtjgnRS_Ts\" title=\"La fête de Noël en France. Explications et vocabulaire. Niveau A1 de FLE\" allowfullscreen></iframe>\n            </div>\n\n            <h3>1. 🌲 Як прикрашають ялинку та дім (Les décorations de Noël)</h3>\n            <div class=\"example-box\">\n                <p><strong>« À Noël, on décore un sapin avec des boules et des guirlandes. Sous le sapin, on met les cadeaux. »</strong><br>\n                <em>На Різдво прикрашають ялинку кульками та гірляндами. Під ялинку кладуть подарунки.</em></p>\n            </div>\n\n            <div class=\"conjugation-grid\">\n                <div><strong>🌲 Le sapin (de Noël)</strong><br><em>різдвяна ялинка</em></div>\n                <div><strong>🔴 Les boules (f.)</strong><br><em>ялинкові кульки</em></div>\n                <div><strong>✨ La guirlande</strong><br><em>гірлянда</em></div>\n                <div><strong>🌿 La couronne de gui / de houx</strong><br><em>вінок з омели / падуба (гостролисту)</em></div>\n                <div><strong>🧦 Les chaussettes de Noël</strong><br><em>різдвяні шкарпетки</em></div>\n                <div><strong>⭐ L'étoile (f.) & 🎁 Les cadeaux</strong><br><em>зірка та подарунки</em></div>\n            </div>\n\n            <div class=\"callout-box callout-tip\">\n                <div class=\"callout-title\">💡 Культурна замітка: Ельзас та Бельгія 🇧🇪</div>\n                <div class=\"callout-content\">\n                    <p>У Франції ілюмінацією цілих будинків особливо славиться <strong>Ельзас</strong> (<em>l'Alsace, dans l'est de la France</em>). А в Бельгії 🇧🇪 найвідоміші різдвяні ярмарки (<em>les marchés de Noël</em>) — це <strong>Plaisirs d'Hiver</strong> у Брюсселі та різдвяне містечко в Льєжі (<em>le Village de Noël de Liège</em>).</p>\n                </div>\n            </div>\n            \n    <h3>🃏 Картки для запам'ятовування: Прикраси</h3>\n    <p>Натисніть на картку, щоб перевернути її та перевірити переклад:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Різдвяна ялинка</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le sapin (de Noël)</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[льо сапен]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Ялинкові кульки</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les boules (de Noël)</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ле буль]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Гірлянда</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La guirlande</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ля гірлянд]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Вінок з омели / падуба</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La couronne de gui / de houx</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ля курон дьо гі / дьо у]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Різдвяні шкарпетки</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les chaussettes de Noël</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ле шосет дьо ноель]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Зірка та подарунки</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">L'étoile / Les cadeaux</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[летуаль / ле кадо]</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
-    "content_html_ru": "\n            <h2>Рождество во Франции и Бельгии (La fête de Noël)</h2>\n            <p><strong>Noël</strong> — это христианский праздник, посвящённый рождению Иисуса (<em>une fête chrétienne qui célèbre la naissance de Jésus</em>). Во Франции и Бельгии Рождество всегда отмечают <strong>25 декабря</strong> (<em>le 25 décembre</em>).</p>\n\n            <h3>🎬 Видеоурок (Niveau A1 — La prof Elisabeth)</h3>\n            <p>Посмотрите короткое учебное видео на простом французском языке, а в конце ролика проверьте себя по картинкам без подписей:</p>\n            <div class=\"video-container\">\n                <iframe src=\"https://www.youtube.com/embed/7gtjgnRS_Ts\" title=\"La fête de Noël en France. Explications et vocabulaire. Niveau A1 de FLE\" allowfullscreen></iframe>\n            </div>\n\n            <h3>1. 🌲 Как украшают ёлку и дом (Les décorations de Noël)</h3>\n            <div class=\"example-box\">\n                <p><strong>« À Noël, on décore un sapin avec des boules et des guirlandes. Sous le sapin, on met les cadeaux. »</strong><br>\n                <em>На Рождество украшают ёлку шарами и гирляндами. Под ёлку кладут подарки.</em></p>\n            </div>\n\n            <div class=\"conjugation-grid\">\n                <div><strong>🌲 Le sapin (de Noël)</strong><br><em>рождественская ёлка</em></div>\n                <div><strong>🔴 Les boules (f.)</strong><br><em>ёлочные шары</em></div>\n                <div><strong>✨ La guirlande</strong><br><em>гирлянда</em></div>\n                <div><strong>🌿 La couronne de gui / de houx</strong><br><em>венок из омелы / остролиста (падуба)</em></div>\n                <div><strong>🧦 Les chaussettes de Noël</strong><br><em>рождественские носки</em></div>\n                <div><strong>⭐ L'étoile (f.) & 🎁 Les cadeaux</strong><br><em>звезда и подарки</em></div>\n            </div>\n\n            <div class=\"callout-box callout-tip\">\n                <div class=\"callout-title\">💡 Культурная заметка: Эльзас и Бельгия 🇧🇪</div>\n                <div class=\"callout-content\">\n                    <p>Во Франции особенно славится украшением целых домов регион <strong>Эльзас</strong> (<em>l'Alsace, dans l'est de la France</em> — Страсбург и Кольмар). А в Бельгии 🇧🇪 главные рождественские ярмарки (<em>les marchés de Noël</em>) проходят в Брюсселе (знаменитый фестиваль <strong>Plaisirs d'Hiver</strong> на Гран-Плас) и в Льеже (<em>le Village de Noël de Liège</em>).</p>\n                </div>\n            </div>\n            \n    <h3>🃏 Карточки для запоминания: Украшения</h3>\n    <p>Нажмите на карточку, чтобы перевернуть её и проверить французский перевод:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Рождественская ёлка</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le sapin (de Noël)</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[лё сапэн]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Ёлочные шары</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les boules (de Noël)</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ле буль]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Гирлянда</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La guirlande</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ля гирлянд]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Венок из омелы / падуба</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La couronne de gui / de houx</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ля курон дё ги / дё у]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Рождественские носки</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les chaussettes de Noël</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ле шосэт дё ноэль]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Звезда и подарки</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">L'étoile / Les cadeaux</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[летуаль / ле кадо]</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
-    "content_html_en": "\n            <h2>Christmas in France & Belgium (La fête de Noël)</h2>\n            <p><strong>Noël</strong> is a Christian holiday celebrating the birth of Jesus (<em>une fête chrétienne qui célèbre la naissance de Jésus</em>). In France and Belgium, Christmas is always celebrated on <strong>December 25th</strong> (<em>le 25 décembre</em>).</p>\n\n            <h3>🎬 Video Lesson (A1 Level — La prof Elisabeth)</h3>\n            <p>Watch this clear A1 French video lesson—at the end of the video, test yourself with the unlabeled vocabulary pictures:</p>\n            <div class=\"video-container\">\n                <iframe src=\"https://www.youtube.com/embed/7gtjgnRS_Ts\" title=\"La fête de Noël en France. Explications et vocabulaire. Niveau A1 de FLE\" allowfullscreen></iframe>\n            </div>\n\n            <h3>1. 🌲 Decorating the Tree & House (Les décorations de Noël)</h3>\n            <div class=\"example-box\">\n                <p><strong>« À Noël, on décore un sapin avec des boules et des guirlandes. Sous le sapin, on met les cadeaux. »</strong><br>\n                <em>At Christmas, we decorate a pine tree with baubles and garlands. Under the tree, we put the presents.</em></p>\n            </div>\n\n            <div class=\"conjugation-grid\">\n                <div><strong>🌲 Le sapin (de Noël)</strong><br><em>the Christmas pine tree</em></div>\n                <div><strong>🔴 Les boules (f.)</strong><br><em>Christmas balls / baubles</em></div>\n                <div><strong>✨ La guirlande</strong><br><em>garland / tinsel</em></div>\n                <div><strong>🌿 La couronne de gui / de houx</strong><br><em>mistletoe / holly wreath</em></div>\n                <div><strong>🧦 Les chaussettes de Noël</strong><br><em>Christmas stockings</em></div>\n                <div><strong>⭐ L'étoile (f.) & 🎁 Les cadeaux</strong><br><em>the star & the gifts</em></div>\n            </div>\n\n            <div class=\"callout-box callout-tip\">\n                <div class=\"callout-title\">💡 Cultural Note: Alsace & Belgium 🇧🇪</div>\n                <div class=\"callout-content\">\n                    <p>Sometimes the entire house is decorated, especially in <strong>Alsace</strong> (<em>dans l'est de la France</em>). In Belgium 🇧🇪, magical Christmas markets light up Brussels (<strong>Plaisirs d'Hiver / Winter Wonders</strong>) and Liège (<em>le Village de Noël</em>).</p>\n                </div>\n            </div>\n            \n    <h3>🃏 Flashcards: Christmas Decorations</h3>\n    <p>Click a card to flip it and check the French word:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Christmas pine tree</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le sapin (de Noël)</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[lə sapɛ̃]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Christmas baubles / balls</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les boules (de Noël)</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[le bul]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Garland / tinsel</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La guirlande</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[la ɡiʁlɑ̃d]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Mistletoe / holly wreath</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La couronne de gui / de houx</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[la kuʁɔn də ɡi / də u]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Christmas stockings</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les chaussettes de Noël</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[le ʃosɛt də nɔɛl]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">The star & presents</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">L'étoile / Les cadeaux</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[letwal / le kado]</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
-    "content_html_fr": "\n            <h2>La fête de Noël et les décorations</h2>\n            <p><strong>Noël</strong> est une fête chrétienne qui célèbre la naissance de Jésus. En France comme en Belgique, Noël est toujours célébré <strong>le 25 décembre</strong>.</p>\n\n            <h3>🎬 Vidéo d'apprentissage (Niveau A1 — La prof Elisabeth)</h3>\n            <p>Regardez la vidéo et entraînez-vous à la fin grâce aux images sans texte :</p>\n            <div class=\"video-container\">\n                <iframe src=\"https://www.youtube.com/embed/7gtjgnRS_Ts\" title=\"La fête de Noël en France. Explications et vocabulaire. Niveau A1 de FLE\" allowfullscreen></iframe>\n            </div>\n\n            <h3>1. 🌲 Vocabulaire des décorations</h3>\n            <div class=\"example-box\">\n                <p><strong>« À Noël, on décore un sapin avec des boules et des guirlandes. Sous le sapin, on met les cadeaux. »</strong></p>\n            </div>\n\n            <div class=\"conjugation-grid\">\n                <div><strong>🌲 Le sapin</strong><br><em>l'arbre de Noël</em></div>\n                <div><strong>🔴 Les boules</strong><br><em>décorations rondes</em></div>\n                <div><strong>✨ La guirlande</strong><br><em>lumineuse ou colorée</em></div>\n                <div><strong>🌿 La couronne de gui / de houx</strong><br><em>accrochée sur la porte</em></div>\n                <div><strong>🧦 Les chaussettes de Noël</strong><br><em>près de la cheminée</em></div>\n                <div><strong>⭐ L'étoile & 🎁 Les cadeaux</strong><br><em>en haut et sous le sapin</em></div>\n            </div>\n\n            <div class=\"callout-box callout-tip\">\n                <div class=\"callout-title\">💡 Tradition en Alsace et en Belgique 🇧🇪</div>\n                <div class=\"callout-content\">\n                    <p>Parfois, toute la maison est illuminée, surtout en <strong>Alsace</strong> (dans l'est de la France). En Belgique 🇧🇪, les marchés de Noël comme les <strong>Plaisirs d'Hiver</strong> à Bruxelles et le <em>Village de Noël</em> à Liège sont incontournables !</p>\n                </div>\n            </div>\n            \n    <h3>🃏 Cartes mémoire : Les décorations</h3>\n    <p>Cliquez sur une carte pour vérifier le vocabulaire :</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">🎄 L'arbre qu'on décore à Noël</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le sapin de Noël</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Un sapin vert décoré</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">🔴 Les décorations rondes</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les boules de Noël</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Accrochées aux branches</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">✨ Le ruban lumineux ou coloré</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La guirlande</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Autour du sapin</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">🌿 Décoration ronde sur la porte</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La couronne de gui / de houx</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Plantes d'hiver porte-bonheur</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">🧦 Accrochées près de la cheminée</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les chaussettes de Noël</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Pour les petits cadeaux</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">⭐ Tout en haut du sapin</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">L'étoile</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Féminin : une étoile</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html": "\n            <h2>Різдво у Франції та Бельгії (La fête de Noël)</h2>\n            <p><strong>Noël</strong> — це християнське свято, яке вшановує народження Ісуса (<em>une fête chrétienne qui célèbre la naissance de Jésus</em>). У Франції та Бельгії Різдво завжди святкують <strong>25 грудня</strong> (<em>le 25 décembre</em>).</p>\n\n            <h3>🎬 Відеоурок (Niveau A1 — La prof Elisabeth)</h3>\n            <p>Перегляньте навчальне відео простою французькою мовою, а наприкінці ролика потренуйте словниковий запас за малюнками без підписів:</p>\n            <div class=\"video-container\">\n                <iframe src=\"https://www.youtube.com/embed/7gtjgnRS_Ts\" title=\"La fête de Noël en France. Explications et vocabulaire. Niveau A1 de FLE\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n            </div>\n\n            <h3>1. 🌲 Як прикрашають ялинку та дім (Les décorations de Noël)</h3>\n            <div class=\"example-box\">\n                <p><strong>« À Noël, on décore un sapin avec des boules et des guirlandes. Sous le sapin, on met les cadeaux. »</strong><br>\n                <em>На Різдво прикрашають ялинку кульками та гірляндами. Під ялинку кладуть подарунки.</em></p>\n            </div>\n\n            <div class=\"conjugation-grid\">\n                <div><strong>🌲 Le sapin (de Noël)</strong><br><em>різдвяна ялинка</em></div>\n                <div><strong>🔴 Les boules (f.)</strong><br><em>ялинкові кульки</em></div>\n                <div><strong>✨ La guirlande</strong><br><em>гірлянда</em></div>\n                <div><strong>🌿 La couronne de gui / de houx</strong><br><em>вінок з омели / падуба (гостролисту)</em></div>\n                <div><strong>🧦 Les chaussettes de Noël</strong><br><em>різдвяні шкарпетки</em></div>\n                <div><strong>⭐ L'étoile (f.) & 🎁 Les cadeaux</strong><br><em>зірка та подарунки</em></div>\n            </div>\n\n            <div class=\"callout-box callout-tip\">\n                <div class=\"callout-title\">💡 Культурна замітка: Ельзас та Бельгія 🇧🇪</div>\n                <div class=\"callout-content\">\n                    <p>У Франції ілюмінацією цілих будинків особливо славиться <strong>Ельзас</strong> (<em>l'Alsace, dans l'est de la France</em>). А в Бельгії 🇧🇪 найвідоміші різдвяні ярмарки (<em>les marchés de Noël</em>) — це <strong>Plaisirs d'Hiver</strong> у Брюсселі та різдвяне містечко в Льєжі (<em>le Village de Noël de Liège</em>).</p>\n                </div>\n            </div>\n            \n    <h3>🃏 Картки для запам'ятовування: Прикраси</h3>\n    <p>Натисніть на картку, щоб перевернути її та перевірити переклад:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Різдвяна ялинка</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le sapin (de Noël)</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[льо сапен]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Ялинкові кульки</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les boules (de Noël)</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ле буль]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Гірлянда</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La guirlande</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ля гірлянд]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Вінок з омели / падуба</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La couronne de gui / de houx</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ля курон дьо гі / дьо у]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Різдвяні шкарпетки</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les chaussettes de Noël</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ле шосет дьо ноель]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Зірка та подарунки</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">L'étoile / Les cadeaux</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[летуаль / ле кадо]</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_uk": "\n            <h2>Різдво у Франції та Бельгії (La fête de Noël)</h2>\n            <p><strong>Noël</strong> — це християнське свято, яке вшановує народження Ісуса (<em>une fête chrétienne qui célèbre la naissance de Jésus</em>). У Франції та Бельгії Різдво завжди святкують <strong>25 грудня</strong> (<em>le 25 décembre</em>).</p>\n\n            <h3>🎬 Відеоурок (Niveau A1 — La prof Elisabeth)</h3>\n            <p>Перегляньте навчальне відео простою французькою мовою, а наприкінці ролика потренуйте словниковий запас за малюнками без підписів:</p>\n            <div class=\"video-container\">\n                <iframe src=\"https://www.youtube.com/embed/7gtjgnRS_Ts\" title=\"La fête de Noël en France. Explications et vocabulaire. Niveau A1 de FLE\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n            </div>\n\n            <h3>1. 🌲 Як прикрашають ялинку та дім (Les décorations de Noël)</h3>\n            <div class=\"example-box\">\n                <p><strong>« À Noël, on décore un sapin avec des boules et des guirlandes. Sous le sapin, on met les cadeaux. »</strong><br>\n                <em>На Різдво прикрашають ялинку кульками та гірляндами. Під ялинку кладуть подарунки.</em></p>\n            </div>\n\n            <div class=\"conjugation-grid\">\n                <div><strong>🌲 Le sapin (de Noël)</strong><br><em>різдвяна ялинка</em></div>\n                <div><strong>🔴 Les boules (f.)</strong><br><em>ялинкові кульки</em></div>\n                <div><strong>✨ La guirlande</strong><br><em>гірлянда</em></div>\n                <div><strong>🌿 La couronne de gui / de houx</strong><br><em>вінок з омели / падуба (гостролисту)</em></div>\n                <div><strong>🧦 Les chaussettes de Noël</strong><br><em>різдвяні шкарпетки</em></div>\n                <div><strong>⭐ L'étoile (f.) & 🎁 Les cadeaux</strong><br><em>зірка та подарунки</em></div>\n            </div>\n\n            <div class=\"callout-box callout-tip\">\n                <div class=\"callout-title\">💡 Культурна замітка: Ельзас та Бельгія 🇧🇪</div>\n                <div class=\"callout-content\">\n                    <p>У Франції ілюмінацією цілих будинків особливо славиться <strong>Ельзас</strong> (<em>l'Alsace, dans l'est de la France</em>). А в Бельгії 🇧🇪 найвідоміші різдвяні ярмарки (<em>les marchés de Noël</em>) — це <strong>Plaisirs d'Hiver</strong> у Брюсселі та різдвяне містечко в Льєжі (<em>le Village de Noël de Liège</em>).</p>\n                </div>\n            </div>\n            \n    <h3>🃏 Картки для запам'ятовування: Прикраси</h3>\n    <p>Натисніть на картку, щоб перевернути її та перевірити переклад:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Різдвяна ялинка</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le sapin (de Noël)</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[льо сапен]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Ялинкові кульки</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les boules (de Noël)</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ле буль]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Гірлянда</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La guirlande</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ля гірлянд]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Вінок з омели / падуба</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La couronne de gui / de houx</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ля курон дьо гі / дьо у]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Різдвяні шкарпетки</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les chaussettes de Noël</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ле шосет дьо ноель]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Зірка та подарунки</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">L'étoile / Les cadeaux</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[летуаль / ле кадо]</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_ru": "\n            <h2>Рождество во Франции и Бельгии (La fête de Noël)</h2>\n            <p><strong>Noël</strong> — это христианский праздник, посвящённый рождению Иисуса (<em>une fête chrétienne qui célèbre la naissance de Jésus</em>). Во Франции и Бельгии Рождество всегда отмечают <strong>25 декабря</strong> (<em>le 25 décembre</em>).</p>\n\n            <h3>🎬 Видеоурок (Niveau A1 — La prof Elisabeth)</h3>\n            <p>Посмотрите короткое учебное видео на простом французском языке, а в конце ролика проверьте себя по картинкам без подписей:</p>\n            <div class=\"video-container\">\n                <iframe src=\"https://www.youtube.com/embed/7gtjgnRS_Ts\" title=\"La fête de Noël en France. Explications et vocabulaire. Niveau A1 de FLE\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n            </div>\n\n            <h3>1. 🌲 Как украшают ёлку и дом (Les décorations de Noël)</h3>\n            <div class=\"example-box\">\n                <p><strong>« À Noël, on décore un sapin avec des boules et des guirlandes. Sous le sapin, on met les cadeaux. »</strong><br>\n                <em>На Рождество украшают ёлку шарами и гирляндами. Под ёлку кладут подарки.</em></p>\n            </div>\n\n            <div class=\"conjugation-grid\">\n                <div><strong>🌲 Le sapin (de Noël)</strong><br><em>рождественская ёлка</em></div>\n                <div><strong>🔴 Les boules (f.)</strong><br><em>ёлочные шары</em></div>\n                <div><strong>✨ La guirlande</strong><br><em>гирлянда</em></div>\n                <div><strong>🌿 La couronne de gui / de houx</strong><br><em>венок из омелы / остролиста (падуба)</em></div>\n                <div><strong>🧦 Les chaussettes de Noël</strong><br><em>рождественские носки</em></div>\n                <div><strong>⭐ L'étoile (f.) & 🎁 Les cadeaux</strong><br><em>звезда и подарки</em></div>\n            </div>\n\n            <div class=\"callout-box callout-tip\">\n                <div class=\"callout-title\">💡 Культурная заметка: Эльзас и Бельгия 🇧🇪</div>\n                <div class=\"callout-content\">\n                    <p>Во Франции особенно славится украшением целых домов регион <strong>Эльзас</strong> (<em>l'Alsace, dans l'est de la France</em> — Страсбург и Кольмар). А в Бельгии 🇧🇪 главные рождественские ярмарки (<em>les marchés de Noël</em>) проходят в Брюсселе (знаменитый фестиваль <strong>Plaisirs d'Hiver</strong> на Гран-Плас) и в Льеже (<em>le Village de Noël de Liège</em>).</p>\n                </div>\n            </div>\n            \n    <h3>🃏 Карточки для запоминания: Украшения</h3>\n    <p>Нажмите на карточку, чтобы перевернуть её и проверить французский перевод:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Рождественская ёлка</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le sapin (de Noël)</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[лё сапэн]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Ёлочные шары</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les boules (de Noël)</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ле буль]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Гирлянда</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La guirlande</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ля гирлянд]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Венок из омелы / падуба</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La couronne de gui / de houx</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ля курон дё ги / дё у]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Рождественские носки</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les chaussettes de Noël</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[ле шосэт дё ноэль]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Звезда и подарки</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">L'étoile / Les cadeaux</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[летуаль / ле кадо]</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_en": "\n            <h2>Christmas in France & Belgium (La fête de Noël)</h2>\n            <p><strong>Noël</strong> is a Christian holiday celebrating the birth of Jesus (<em>une fête chrétienne qui célèbre la naissance de Jésus</em>). In France and Belgium, Christmas is always celebrated on <strong>December 25th</strong> (<em>le 25 décembre</em>).</p>\n\n            <h3>🎬 Video Lesson (A1 Level — La prof Elisabeth)</h3>\n            <p>Watch this clear A1 French video lesson—at the end of the video, test yourself with the unlabeled vocabulary pictures:</p>\n            <div class=\"video-container\">\n                <iframe src=\"https://www.youtube.com/embed/7gtjgnRS_Ts\" title=\"La fête de Noël en France. Explications et vocabulaire. Niveau A1 de FLE\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n            </div>\n\n            <h3>1. 🌲 Decorating the Tree & House (Les décorations de Noël)</h3>\n            <div class=\"example-box\">\n                <p><strong>« À Noël, on décore un sapin avec des boules et des guirlandes. Sous le sapin, on met les cadeaux. »</strong><br>\n                <em>At Christmas, we decorate a pine tree with baubles and garlands. Under the tree, we put the presents.</em></p>\n            </div>\n\n            <div class=\"conjugation-grid\">\n                <div><strong>🌲 Le sapin (de Noël)</strong><br><em>the Christmas pine tree</em></div>\n                <div><strong>🔴 Les boules (f.)</strong><br><em>Christmas balls / baubles</em></div>\n                <div><strong>✨ La guirlande</strong><br><em>garland / tinsel</em></div>\n                <div><strong>🌿 La couronne de gui / de houx</strong><br><em>mistletoe / holly wreath</em></div>\n                <div><strong>🧦 Les chaussettes de Noël</strong><br><em>Christmas stockings</em></div>\n                <div><strong>⭐ L'étoile (f.) & 🎁 Les cadeaux</strong><br><em>the star & the gifts</em></div>\n            </div>\n\n            <div class=\"callout-box callout-tip\">\n                <div class=\"callout-title\">💡 Cultural Note: Alsace & Belgium 🇧🇪</div>\n                <div class=\"callout-content\">\n                    <p>Sometimes the entire house is decorated, especially in <strong>Alsace</strong> (<em>dans l'est de la France</em>). In Belgium 🇧🇪, magical Christmas markets light up Brussels (<strong>Plaisirs d'Hiver / Winter Wonders</strong>) and Liège (<em>le Village de Noël</em>).</p>\n                </div>\n            </div>\n            \n    <h3>🃏 Flashcards: Christmas Decorations</h3>\n    <p>Click a card to flip it and check the French word:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Christmas pine tree</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le sapin (de Noël)</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[lə sapɛ̃]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Christmas baubles / balls</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les boules (de Noël)</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[le bul]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Garland / tinsel</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La guirlande</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[la ɡiʁlɑ̃d]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Mistletoe / holly wreath</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La couronne de gui / de houx</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[la kuʁɔn də ɡi / də u]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">Christmas stockings</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les chaussettes de Noël</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[le ʃosɛt də nɔɛl]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">The star & presents</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">L'étoile / Les cadeaux</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[letwal / le kado]</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_fr": "\n            <h2>La fête de Noël et les décorations</h2>\n            <p><strong>Noël</strong> est une fête chrétienne qui célèbre la naissance de Jésus. En France comme en Belgique, Noël est toujours célébré <strong>le 25 décembre</strong>.</p>\n\n            <h3>🎬 Vidéo d'apprentissage (Niveau A1 — La prof Elisabeth)</h3>\n            <p>Regardez la vidéo et entraînez-vous à la fin grâce aux images sans texte :</p>\n            <div class=\"video-container\">\n                <iframe src=\"https://www.youtube.com/embed/7gtjgnRS_Ts\" title=\"La fête de Noël en France. Explications et vocabulaire. Niveau A1 de FLE\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n            </div>\n\n            <h3>1. 🌲 Vocabulaire des décorations</h3>\n            <div class=\"example-box\">\n                <p><strong>« À Noël, on décore un sapin avec des boules et des guirlandes. Sous le sapin, on met les cadeaux. »</strong></p>\n            </div>\n\n            <div class=\"conjugation-grid\">\n                <div><strong>🌲 Le sapin</strong><br><em>l'arbre de Noël</em></div>\n                <div><strong>🔴 Les boules</strong><br><em>décorations rondes</em></div>\n                <div><strong>✨ La guirlande</strong><br><em>lumineuse ou colorée</em></div>\n                <div><strong>🌿 La couronne de gui / de houx</strong><br><em>accrochée sur la porte</em></div>\n                <div><strong>🧦 Les chaussettes de Noël</strong><br><em>près de la cheminée</em></div>\n                <div><strong>⭐ L'étoile & 🎁 Les cadeaux</strong><br><em>en haut et sous le sapin</em></div>\n            </div>\n\n            <div class=\"callout-box callout-tip\">\n                <div class=\"callout-title\">💡 Tradition en Alsace et en Belgique 🇧🇪</div>\n                <div class=\"callout-content\">\n                    <p>Parfois, toute la maison est illuminée, surtout en <strong>Alsace</strong> (dans l'est de la France). En Belgique 🇧🇪, les marchés de Noël comme les <strong>Plaisirs d'Hiver</strong> à Bruxelles et le <em>Village de Noël</em> à Liège sont incontournables !</p>\n                </div>\n            </div>\n            \n    <h3>🃏 Cartes mémoire : Les décorations</h3>\n    <p>Cliquez sur une carte pour vérifier le vocabulaire :</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">🎄 L'arbre qu'on décore à Noël</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le sapin de Noël</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Un sapin vert décoré</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">🔴 Les décorations rondes</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les boules de Noël</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Accrochées aux branches</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">✨ Le ruban lumineux ou coloré</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La guirlande</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Autour du sapin</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">🌿 Décoration ronde sur la porte</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La couronne de gui / de houx</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Plantes d'hiver porte-bonheur</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">🧦 Accrochées près de la cheminée</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les chaussettes de Noël</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Pour les petits cadeaux</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.2rem; color:var(--accent-blue);\">⭐ Tout en haut du sapin</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">L'étoile</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Féminin : une étoile</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
     "order": 54,
     "date_added": "2026-12-16T16:52:06.516Z"
   }
@@ -2320,162 +2320,6 @@
 },
 {
   "model": "quizzes.question",
-  "pk": 101,
-  "fields": {
-    "lesson": 67,
-    "text": "Як французькою мовою називається різдвяна ялинка?",
-    "text_uk": "Як французькою мовою називається різдвяна ялинка?",
-    "text_ru": "Как по-французски называется рождественская ёлка?",
-    "text_en": "What is the French word for a Christmas tree?",
-    "text_fr": "Comment appelle-t-on l'arbre qu'on décore à Noël ?",
-    "order": 1
-  }
-},
-{
-  "model": "quizzes.question",
-  "pk": 102,
-  "fields": {
-    "lesson": 67,
-    "text": "Куди кладуть подарунки згідно з відео (« ... on met les cadeaux »)?",
-    "text_uk": "Куди кладуть подарунки згідно з відео (« ... on met les cadeaux »)?",
-    "text_ru": "Куда кладут подарки согласно видео (« ... on met les cadeaux »)?",
-    "text_en": "Where do we put the presents according to the video ('... on met les cadeaux')?",
-    "text_fr": "Où met-on les cadeaux de Noël ?",
-    "order": 2
-  }
-},
-{
-  "model": "quizzes.question",
-  "pk": 103,
-  "fields": {
-    "lesson": 67,
-    "text": "Який регіон на сході Франції особливо відомий різдвяним декором будинків?",
-    "text_uk": "Який регіон на сході Франції особливо відомий різдвяним декором будинків?",
-    "text_ru": "Какой регион на востоке Франции особенно известен рождественским украшением домов?",
-    "text_en": "Which region in eastern France is especially famous for decorating entire houses at Christmas?",
-    "text_fr": "Dans quelle région de l'est de la France décore-t-on souvent toute la maison ?",
-    "order": 3
-  }
-},
-{
-  "model": "quizzes.question",
-  "pk": 104,
-  "fields": {
-    "lesson": 68,
-    "text": "Як французькою називається святкова вечеря ввечері 24 грудня?",
-    "text_uk": "Як французькою називається святкова вечеря ввечері 24 грудня?",
-    "text_ru": "Как по-французски называется праздничный ужин вечером 24 декабря?",
-    "text_en": "What do French speakers call the festive meal on the evening of December 24th?",
-    "text_fr": "Comment s'appelle le repas de fête du 24 décembre au soir ?",
-    "order": 1
-  }
-},
-{
-  "model": "quizzes.question",
-  "pk": 105,
-  "fields": {
-    "lesson": 68,
-    "text": "Що таке « la bûche de Noël » на святковому столі?",
-    "text_uk": "Що таке « la bûche de Noël » на святковому столі?",
-    "text_ru": "Что такое « la bûche de Noël » на праздничном столе?",
-    "text_en": "What is 'la bûche de Noël' on the Christmas table?",
-    "text_fr": "Qu'est-ce que « la bûche de Noël » lors du repas ?",
-    "order": 2
-  }
-},
-{
-  "model": "quizzes.question",
-  "pk": 106,
-  "fields": {
-    "lesson": 68,
-    "text": "Який артикль правильно вживається зі словом « homard » (омар)?",
-    "text_uk": "Який артикль правильно вживається зі словом « homard » (омар)?",
-    "text_ru": "Какой артикль правильно используется со словом « homard » (омар)?",
-    "text_en": "Which definite article is correctly used with 'homard' (lobster)?",
-    "text_fr": "Quel article défini utilise-t-on devant « homard » ?",
-    "order": 3
-  }
-},
-{
-  "model": "quizzes.question",
-  "pk": 107,
-  "fields": {
-    "lesson": 69,
-    "text": "Через що традиційно заходить у дім Пер-Ноель вночі?",
-    "text_uk": "Через що традиційно заходить у дім Пер-Ноель вночі?",
-    "text_ru": "Через что традиционно входит в дом Пэр-Ноэль ночью?",
-    "text_en": "How does Père Noël traditionally enter the house at night?",
-    "text_fr": "Par où le Père Noël entre-t-il traditionnellement dans la maison ?",
-    "order": 1
-  }
-},
-{
-  "model": "quizzes.question",
-  "pk": 108,
-  "fields": {
-    "lesson": 69,
-    "text": "Що означає слово « la hotte » у різдвяному словнику?",
-    "text_uk": "Що означає слово « la hotte » у різдвяному словнику?",
-    "text_ru": "Что означает слово « la hotte » в рождественском словаре?",
-    "text_en": "What does 'la hotte' mean in Christmas vocabulary?",
-    "text_fr": "Qu'est-ce que « la hotte » du Père Noël ?",
-    "order": 2
-  }
-},
-{
-  "model": "quizzes.question",
-  "pk": 109,
-  "fields": {
-    "lesson": 69,
-    "text": "Як французькою називаються сани та північний олень Пер-Ноеля?",
-    "text_uk": "Як французькою називаються сани та північний олень Пер-Ноеля?",
-    "text_ru": "Как по-французски называются сани и северный олень Пэр-Ноэля?",
-    "text_en": "How do you say Santa's sleigh and reindeer in French?",
-    "text_fr": "Quels mots désignent le véhicule du Père Noël et l'animal qui le tire ?",
-    "order": 3
-  }
-},
-{
-  "model": "quizzes.question",
-  "pk": 110,
-  "fields": {
-    "lesson": 70,
-    "text": "Що означає вираз « Le 25 décembre est un jour férié »?",
-    "text_uk": "Що означає вираз « Le 25 décembre est un jour férié »?",
-    "text_ru": "Что означает выражение « Le 25 décembre est un jour férié »?",
-    "text_en": "What does 'Le 25 décembre est un jour férié' mean?",
-    "text_fr": "Que signifie « Le 25 décembre est un jour férié » ?",
-    "order": 1
-  }
-},
-{
-  "model": "quizzes.question",
-  "pk": 111,
-  "fields": {
-    "lesson": 70,
-    "text": "Як правильно сказати французькою «провідувати свою родину»?",
-    "text_uk": "Як правильно сказати французькою «провідувати свою родину»?",
-    "text_ru": "Как правильно сказать по-французски «навещать свою семью»?",
-    "text_en": "How do you correctly say 'to visit one's family' in French?",
-    "text_fr": "Quelle est l'expression correcte pour dire qu'on va voir sa famille ?",
-    "order": 2
-  }
-},
-{
-  "model": "quizzes.question",
-  "pk": 112,
-  "fields": {
-    "lesson": 70,
-    "text": "Як привітати друзів французькою: «Щасливого Різдва!»?",
-    "text_uk": "Як привітати друзів французькою: «Щасливого Різдва!»?",
-    "text_ru": "Как поздравить друзей по-французски: «Счастливого Рождества!»?",
-    "text_en": "How do you say 'Merry Christmas!' in French?",
-    "text_fr": "Que dit-on le 25 décembre pour souhaiter une bonne fête de Noël ?",
-    "order": 3
-  }
-},
-{
-  "model": "quizzes.question",
   "pk": 113,
   "fields": {
     "lesson": 23,
@@ -2563,6 +2407,162 @@
     "text_en": "What does 'VOSTFR' mean on a French or Belgian cinema listing?",
     "text_fr": "Que signifie l'abréviation « VOSTFR » au cinéma ?",
     "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 120,
+  "fields": {
+    "lesson": 67,
+    "text": "Як французькою мовою називається різдвяна ялинка?",
+    "text_uk": "Як французькою мовою називається різдвяна ялинка?",
+    "text_ru": "Как по-французски называется рождественская ёлка?",
+    "text_en": "What is the French word for a Christmas tree?",
+    "text_fr": "Comment appelle-t-on l'arbre qu'on décore à Noël ?",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 121,
+  "fields": {
+    "lesson": 67,
+    "text": "Куди кладуть подарунки згідно з відео (« ... on met les cadeaux »)?",
+    "text_uk": "Куди кладуть подарунки згідно з відео (« ... on met les cadeaux »)?",
+    "text_ru": "Куда кладут подарки согласно видео (« ... on met les cadeaux »)?",
+    "text_en": "Where do we put the presents according to the video ('... on met les cadeaux')?",
+    "text_fr": "Où met-on les cadeaux de Noël ?",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 122,
+  "fields": {
+    "lesson": 67,
+    "text": "Який регіон на сході Франції особливо відомий різдвяним декором будинків?",
+    "text_uk": "Який регіон на сході Франції особливо відомий різдвяним декором будинків?",
+    "text_ru": "Какой регион на востоке Франции особенно известен рождественским украшением домов?",
+    "text_en": "Which region in eastern France is especially famous for decorating entire houses at Christmas?",
+    "text_fr": "Dans quelle région de l'est de la France décore-t-on souvent toute la maison ?",
+    "order": 3
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 123,
+  "fields": {
+    "lesson": 68,
+    "text": "Як французькою називається святкова вечеря ввечері 24 грудня?",
+    "text_uk": "Як французькою називається святкова вечеря ввечері 24 грудня?",
+    "text_ru": "Как по-французски называется праздничный ужин вечером 24 декабря?",
+    "text_en": "What do French speakers call the festive meal on the evening of December 24th?",
+    "text_fr": "Comment s'appelle le repas de fête du 24 décembre au soir ?",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 124,
+  "fields": {
+    "lesson": 68,
+    "text": "Що таке « la bûche de Noël » на святковому столі?",
+    "text_uk": "Що таке « la bûche de Noël » на святковому столі?",
+    "text_ru": "Что такое « la bûche de Noël » на праздничном столе?",
+    "text_en": "What is 'la bûche de Noël' on the Christmas table?",
+    "text_fr": "Qu'est-ce que « la bûche de Noël » lors du repas ?",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 125,
+  "fields": {
+    "lesson": 68,
+    "text": "Який артикль правильно вживається зі словом « homard » (омар)?",
+    "text_uk": "Який артикль правильно вживається зі словом « homard » (омар)?",
+    "text_ru": "Какой артикль правильно используется со словом « homard » (омар)?",
+    "text_en": "Which definite article is correctly used with 'homard' (lobster)?",
+    "text_fr": "Quel article défini utilise-t-on devant « homard » ?",
+    "order": 3
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 126,
+  "fields": {
+    "lesson": 69,
+    "text": "Через що традиційно заходить у дім Пер-Ноель вночі?",
+    "text_uk": "Через що традиційно заходить у дім Пер-Ноель вночі?",
+    "text_ru": "Через что традиционно входит в дом Пэр-Ноэль ночью?",
+    "text_en": "How does Père Noël traditionally enter the house at night?",
+    "text_fr": "Par où le Père Noël entre-t-il traditionnellement dans la maison ?",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 127,
+  "fields": {
+    "lesson": 69,
+    "text": "Що означає слово « la hotte » у різдвяному словнику?",
+    "text_uk": "Що означає слово « la hotte » у різдвяному словнику?",
+    "text_ru": "Что означает слово « la hotte » в рождественском словаре?",
+    "text_en": "What does 'la hotte' mean in Christmas vocabulary?",
+    "text_fr": "Qu'est-ce que « la hotte » du Père Noël ?",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 128,
+  "fields": {
+    "lesson": 69,
+    "text": "Як французькою називаються сани та північний олень Пер-Ноеля?",
+    "text_uk": "Як французькою називаються сани та північний олень Пер-Ноеля?",
+    "text_ru": "Как по-французски называются сани и северный олень Пэр-Ноэля?",
+    "text_en": "How do you say Santa's sleigh and reindeer in French?",
+    "text_fr": "Quels mots désignent le véhicule du Père Noël et l'animal qui le tire ?",
+    "order": 3
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 129,
+  "fields": {
+    "lesson": 70,
+    "text": "Що означає вираз « Le 25 décembre est un jour férié »?",
+    "text_uk": "Що означає вираз « Le 25 décembre est un jour férié »?",
+    "text_ru": "Что означает выражение « Le 25 décembre est un jour férié »?",
+    "text_en": "What does 'Le 25 décembre est un jour férié' mean?",
+    "text_fr": "Que signifie « Le 25 décembre est un jour férié » ?",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 130,
+  "fields": {
+    "lesson": 70,
+    "text": "Як правильно сказати французькою «провідувати свою родину»?",
+    "text_uk": "Як правильно сказати французькою «провідувати свою родину»?",
+    "text_ru": "Как правильно сказать по-французски «навещать свою семью»?",
+    "text_en": "How do you correctly say 'to visit one's family' in French?",
+    "text_fr": "Quelle est l'expression correcte pour dire qu'on va voir sa famille ?",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 131,
+  "fields": {
+    "lesson": 70,
+    "text": "Як привітати друзів французькою: «Щасливого Різдва!»?",
+    "text_uk": "Як привітати друзів французькою: «Щасливого Різдва!»?",
+    "text_ru": "Как поздравить друзей по-французски: «Счастливого Рождества!»?",
+    "text_en": "How do you say 'Merry Christmas!' in French?",
+    "text_fr": "Que dit-on le 25 décembre pour souhaiter une bonne fête de Noël ?",
+    "order": 3
   }
 },
 {
@@ -5414,630 +5414,6 @@
 },
 {
   "model": "quizzes.choice",
-  "pk": 299,
-  "fields": {
-    "question": 101,
-    "text": "Le sapin",
-    "text_uk": "Le sapin",
-    "text_ru": "Le sapin",
-    "text_en": "Le sapin",
-    "text_fr": "Le sapin",
-    "is_correct": true
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 300,
-  "fields": {
-    "question": 101,
-    "text": "La bûche",
-    "text_uk": "La bûche",
-    "text_ru": "La bûche",
-    "text_en": "La bûche",
-    "text_fr": "La bûche",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 301,
-  "fields": {
-    "question": 101,
-    "text": "La cheminée",
-    "text_uk": "La cheminée",
-    "text_ru": "La cheminée",
-    "text_en": "La cheminée",
-    "text_fr": "La cheminée",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 302,
-  "fields": {
-    "question": 101,
-    "text": "Le traîneau",
-    "text_uk": "Le traîneau",
-    "text_ru": "Le traîneau",
-    "text_en": "Le traîneau",
-    "text_fr": "Le traîneau",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 303,
-  "fields": {
-    "question": 102,
-    "text": "Sous le sapin (під ялинку)",
-    "text_uk": "Sous le sapin (під ялинку)",
-    "text_ru": "Sous le sapin (под ёлку)",
-    "text_en": "Sous le sapin (under the tree)",
-    "text_fr": "Sous le sapin",
-    "is_correct": true
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 304,
-  "fields": {
-    "question": 102,
-    "text": "Sur le toit (на дах)",
-    "text_uk": "Sur le toit (на дах)",
-    "text_ru": "Sur le toit (на крышу)",
-    "text_en": "Sur le toit (on the roof)",
-    "text_fr": "Sur le toit",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 305,
-  "fields": {
-    "question": 102,
-    "text": "Dans la rue (на вулицю)",
-    "text_uk": "Dans la rue (на вулицю)",
-    "text_ru": "Dans la rue (на улицу)",
-    "text_en": "Dans la rue (in the street)",
-    "text_fr": "Dans la rue",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 306,
-  "fields": {
-    "question": 102,
-    "text": "Dans le frigo (у холодильник)",
-    "text_uk": "Dans le frigo (у холодильник)",
-    "text_ru": "Dans le frigo (в холодильник)",
-    "text_en": "Dans le frigo (in the fridge)",
-    "text_fr": "Dans le frigo",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 307,
-  "fields": {
-    "question": 103,
-    "text": "L'Alsace (Ельзас)",
-    "text_uk": "L'Alsace (Ельзас)",
-    "text_ru": "L'Alsace (Эльзас)",
-    "text_en": "L'Alsace (Alsace)",
-    "text_fr": "L'Alsace",
-    "is_correct": true
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 308,
-  "fields": {
-    "question": 103,
-    "text": "La Bretagne (Бретань)",
-    "text_uk": "La Bretagne (Бретань)",
-    "text_ru": "La Bretagne (Бретань)",
-    "text_en": "La Bretagne (Brittany)",
-    "text_fr": "La Bretagne",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 309,
-  "fields": {
-    "question": 103,
-    "text": "La Corse (Корсика)",
-    "text_uk": "La Corse (Корсика)",
-    "text_ru": "La Corse (Корсика)",
-    "text_en": "La Corse (Corsica)",
-    "text_fr": "La Corse",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 310,
-  "fields": {
-    "question": 103,
-    "text": "La Normandie (Нормандія)",
-    "text_uk": "La Normandie (Нормандія)",
-    "text_ru": "La Normandie (Нормандия)",
-    "text_en": "La Normandie (Normandy)",
-    "text_fr": "La Normandie",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 311,
-  "fields": {
-    "question": 104,
-    "text": "Le réveillon de Noël",
-    "text_uk": "Le réveillon de Noël",
-    "text_ru": "Le réveillon de Noël",
-    "text_en": "Le réveillon de Noël",
-    "text_fr": "Le réveillon de Noël",
-    "is_correct": true
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 312,
-  "fields": {
-    "question": 104,
-    "text": "Le petit-déjeuner",
-    "text_uk": "Le petit-déjeuner",
-    "text_ru": "Le petit-déjeuner",
-    "text_en": "Le petit-déjeuner",
-    "text_fr": "Le petit-déjeuner",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 313,
-  "fields": {
-    "question": 104,
-    "text": "Le goûter",
-    "text_uk": "Le goûter",
-    "text_ru": "Le goûter",
-    "text_en": "Le goûter",
-    "text_fr": "Le goûter",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 314,
-  "fields": {
-    "question": 104,
-    "text": "La rentrée",
-    "text_uk": "La rentrée",
-    "text_ru": "La rentrée",
-    "text_en": "La rentrée",
-    "text_fr": "La rentrée",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 315,
-  "fields": {
-    "question": 105,
-    "text": "Традиційний торт-рулет у вигляді поліна",
-    "text_uk": "Традиційний торт-рулет у вигляді поліна",
-    "text_ru": "Традиционный торт-рулет в виде полена",
-    "text_en": "A traditional Yule log cake",
-    "text_fr": "Un gâteau traditionnel en forme de bûche",
-    "is_correct": true
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 316,
-  "fields": {
-    "question": 105,
-    "text": "Запечена риба",
-    "text_uk": "Запечена риба",
-    "text_ru": "Запечённая рыба",
-    "text_en": "A baked fish dish",
-    "text_fr": "Un plat de poisson",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 317,
-  "fields": {
-    "question": 105,
-    "text": "Келих шампанського",
-    "text_uk": "Келих шампанського",
-    "text_ru": "Бокал шампанского",
-    "text_en": "A glass of champagne",
-    "text_fr": "Un verre de champagne",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 318,
-  "fields": {
-    "question": 105,
-    "text": "Цибулевий суп",
-    "text_uk": "Цибулевий суп",
-    "text_ru": "Луковый суп",
-    "text_en": "French onion soup",
-    "text_fr": "Une soupe à l'oignon",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 319,
-  "fields": {
-    "question": 106,
-    "text": "Le homard",
-    "text_uk": "Le homard",
-    "text_ru": "Le homard",
-    "text_en": "Le homard",
-    "text_fr": "Le homard",
-    "is_correct": true
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 320,
-  "fields": {
-    "question": 106,
-    "text": "L'homard",
-    "text_uk": "L'homard",
-    "text_ru": "L'homard",
-    "text_en": "L'homard",
-    "text_fr": "L'homard",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 321,
-  "fields": {
-    "question": 106,
-    "text": "La homard",
-    "text_uk": "La homard",
-    "text_ru": "La homard",
-    "text_en": "La homard",
-    "text_fr": "La homard",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 322,
-  "fields": {
-    "question": 106,
-    "text": "Une homard",
-    "text_uk": "Une homard",
-    "text_ru": "Une homard",
-    "text_en": "Une homard",
-    "text_fr": "Une homard",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 323,
-  "fields": {
-    "question": 107,
-    "text": "Par la cheminée (через камін / димохід)",
-    "text_uk": "Par la cheminée (через камін / димохід)",
-    "text_ru": "Par la cheminée (через камин / дымоход)",
-    "text_en": "Par la cheminée (through the chimney)",
-    "text_fr": "Par la cheminée",
-    "is_correct": true
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 324,
-  "fields": {
-    "question": 107,
-    "text": "Par la cave (через підвал)",
-    "text_uk": "Par la cave (через підвал)",
-    "text_ru": "Par la cave (через подвал)",
-    "text_en": "Par la cave (through the cellar)",
-    "text_fr": "Par la cave",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 325,
-  "fields": {
-    "question": 107,
-    "text": "Par le garage (через гараж)",
-    "text_uk": "Par le garage (через гараж)",
-    "text_ru": "Par le garage (через гараж)",
-    "text_en": "Par le garage (through the garage)",
-    "text_fr": "Par le garage",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 326,
-  "fields": {
-    "question": 107,
-    "text": "Par le jardin (через сад)",
-    "text_uk": "Par le jardin (через сад)",
-    "text_ru": "Par le jardin (через сад)",
-    "text_en": "Par le jardin (through the garden)",
-    "text_fr": "Par le jardin",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 327,
-  "fields": {
-    "question": 108,
-    "text": "Великий мішок / кошик для подарунків за спиною",
-    "text_uk": "Великий мішок / кошик для подарунків за спиною",
-    "text_ru": "Большой заплечный мешок / корзина для подарков",
-    "text_en": "Santa's large gift sack / basket",
-    "text_fr": "Le grand sac sur son dos pour porter les cadeaux",
-    "is_correct": true
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 328,
-  "fields": {
-    "question": 108,
-    "text": "Різдвяна свічка",
-    "text_uk": "Різдвяна свічка",
-    "text_ru": "Рождественская свеча",
-    "text_en": "A Christmas candle",
-    "text_fr": "Une bougie de Noël",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 329,
-  "fields": {
-    "question": 108,
-    "text": "Зимова шапка",
-    "text_uk": "Зимова шапка",
-    "text_ru": "Зимняя шапка",
-    "text_en": "A winter hat",
-    "text_fr": "Un bonnet d'hiver",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 330,
-  "fields": {
-    "question": 108,
-    "text": "Сніжинка",
-    "text_uk": "Сніжинка",
-    "text_ru": "Снежинка",
-    "text_en": "A snowflake",
-    "text_fr": "Un flocon de neige",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 331,
-  "fields": {
-    "question": 109,
-    "text": "Le traîneau et le renne",
-    "text_uk": "Le traîneau et le renne",
-    "text_ru": "Le traîneau et le renne",
-    "text_en": "Le traîneau et le renne",
-    "text_fr": "Le traîneau et le renne",
-    "is_correct": true
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 332,
-  "fields": {
-    "question": 109,
-    "text": "Le vélo et le cheval",
-    "text_uk": "Le vélo et le cheval",
-    "text_ru": "Le vélo et le cheval",
-    "text_en": "Le vélo et le cheval",
-    "text_fr": "Le vélo et le cheval",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 333,
-  "fields": {
-    "question": 109,
-    "text": "Le bateau et le chien",
-    "text_uk": "Le bateau et le chien",
-    "text_ru": "Le bateau et le chien",
-    "text_en": "Le bateau et le chien",
-    "text_fr": "Le bateau et le chien",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 334,
-  "fields": {
-    "question": 109,
-    "text": "La voiture et la reine",
-    "text_uk": "La voiture et la reine",
-    "text_ru": "La voiture et la reine",
-    "text_en": "La voiture et la reine",
-    "text_fr": "La voiture et la reine",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 335,
-  "fields": {
-    "question": 110,
-    "text": "25 грудня — офіційний святковий вихідний",
-    "text_uk": "25 грудня — офіційний святковий вихідний",
-    "text_ru": "25 декабря — официальный праздничный выходной",
-    "text_en": "December 25th is an official public holiday",
-    "text_fr": "C'est un jour de fête officiel où on ne travaille pas",
-    "is_correct": true
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 336,
-  "fields": {
-    "question": 110,
-    "text": "25 грудня — робочий понеділок",
-    "text_uk": "25 грудня — робочий понеділок",
-    "text_ru": "25 декабря — рабочий понедельник",
-    "text_en": "December 25th is a regular working day",
-    "text_fr": "C'est un jour de travail obligatoire",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 337,
-  "fields": {
-    "question": 110,
-    "text": "25 грудня — перший день навчання",
-    "text_uk": "25 грудня — перший день навчання",
-    "text_ru": "25 декабря — первый день школы",
-    "text_en": "December 25th is the first day of school",
-    "text_fr": "C'est le jour de la rentrée scolaire",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 338,
-  "fields": {
-    "question": 110,
-    "text": "25 грудня — літня відпустка",
-    "text_uk": "25 грудня — літня відпустка",
-    "text_ru": "25 декабря — летний отпуск",
-    "text_en": "December 25th is summer vacation",
-    "text_fr": "Ce sont les vacances d'été",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 339,
-  "fields": {
-    "question": 111,
-    "text": "Rendre visite à sa famille",
-    "text_uk": "Rendre visite à sa famille",
-    "text_ru": "Rendre visite à sa famille",
-    "text_en": "Rendre visite à sa famille",
-    "text_fr": "Rendre visite à sa famille",
-    "is_correct": true
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 340,
-  "fields": {
-    "question": 111,
-    "text": "Visiter sa famille",
-    "text_uk": "Visiter sa famille",
-    "text_ru": "Visiter sa famille",
-    "text_en": "Visiter sa famille",
-    "text_fr": "Visiter sa famille",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 341,
-  "fields": {
-    "question": 111,
-    "text": "Regarder sa famille",
-    "text_uk": "Regarder sa famille",
-    "text_ru": "Regarder sa famille",
-    "text_en": "Regarder sa famille",
-    "text_fr": "Regarder sa famille",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 342,
-  "fields": {
-    "question": 111,
-    "text": "Habiter sa famille",
-    "text_uk": "Habiter sa famille",
-    "text_ru": "Habiter sa famille",
-    "text_en": "Habiter sa famille",
-    "text_fr": "Habiter sa famille",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 343,
-  "fields": {
-    "question": 112,
-    "text": "Joyeux Noël !",
-    "text_uk": "Joyeux Noël !",
-    "text_ru": "Joyeux Noël !",
-    "text_en": "Joyeux Noël !",
-    "text_fr": "Joyeux Noël !",
-    "is_correct": true
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 344,
-  "fields": {
-    "question": 112,
-    "text": "Joyeux anniversaire !",
-    "text_uk": "Joyeux anniversaire !",
-    "text_ru": "Joyeux anniversaire !",
-    "text_en": "Joyeux anniversaire !",
-    "text_fr": "Joyeux anniversaire !",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 345,
-  "fields": {
-    "question": 112,
-    "text": "Bon voyage !",
-    "text_uk": "Bon voyage !",
-    "text_ru": "Bon voyage !",
-    "text_en": "Bon voyage !",
-    "text_fr": "Bon voyage !",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
-  "pk": 346,
-  "fields": {
-    "question": 112,
-    "text": "Bonne rentrée !",
-    "text_uk": "Bonne rentrée !",
-    "text_ru": "Bonne rentrée !",
-    "text_en": "Bonne rentrée !",
-    "text_fr": "Bonne rentrée !",
-    "is_correct": false
-  }
-},
-{
-  "model": "quizzes.choice",
   "pk": 347,
   "fields": {
     "question": 113,
@@ -6306,6 +5682,630 @@
     "text_ru": "Сеанс только утром",
     "text_en": "Morning screening only",
     "text_fr": "Séance uniquement le matin",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 368,
+  "fields": {
+    "question": 120,
+    "text": "Le sapin",
+    "text_uk": "Le sapin",
+    "text_ru": "Le sapin",
+    "text_en": "Le sapin",
+    "text_fr": "Le sapin",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 369,
+  "fields": {
+    "question": 120,
+    "text": "La bûche",
+    "text_uk": "La bûche",
+    "text_ru": "La bûche",
+    "text_en": "La bûche",
+    "text_fr": "La bûche",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 370,
+  "fields": {
+    "question": 120,
+    "text": "La cheminée",
+    "text_uk": "La cheminée",
+    "text_ru": "La cheminée",
+    "text_en": "La cheminée",
+    "text_fr": "La cheminée",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 371,
+  "fields": {
+    "question": 120,
+    "text": "Le traîneau",
+    "text_uk": "Le traîneau",
+    "text_ru": "Le traîneau",
+    "text_en": "Le traîneau",
+    "text_fr": "Le traîneau",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 372,
+  "fields": {
+    "question": 121,
+    "text": "Sous le sapin (під ялинку)",
+    "text_uk": "Sous le sapin (під ялинку)",
+    "text_ru": "Sous le sapin (под ёлку)",
+    "text_en": "Sous le sapin (under the tree)",
+    "text_fr": "Sous le sapin",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 373,
+  "fields": {
+    "question": 121,
+    "text": "Sur le toit (на дах)",
+    "text_uk": "Sur le toit (на дах)",
+    "text_ru": "Sur le toit (на крышу)",
+    "text_en": "Sur le toit (on the roof)",
+    "text_fr": "Sur le toit",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 374,
+  "fields": {
+    "question": 121,
+    "text": "Dans la rue (на вулицю)",
+    "text_uk": "Dans la rue (на вулицю)",
+    "text_ru": "Dans la rue (на улицу)",
+    "text_en": "Dans la rue (in the street)",
+    "text_fr": "Dans la rue",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 375,
+  "fields": {
+    "question": 121,
+    "text": "Dans le frigo (у холодильник)",
+    "text_uk": "Dans le frigo (у холодильник)",
+    "text_ru": "Dans le frigo (в холодильник)",
+    "text_en": "Dans le frigo (in the fridge)",
+    "text_fr": "Dans le frigo",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 376,
+  "fields": {
+    "question": 122,
+    "text": "L'Alsace (Ельзас)",
+    "text_uk": "L'Alsace (Ельзас)",
+    "text_ru": "L'Alsace (Эльзас)",
+    "text_en": "L'Alsace (Alsace)",
+    "text_fr": "L'Alsace",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 377,
+  "fields": {
+    "question": 122,
+    "text": "La Bretagne (Бретань)",
+    "text_uk": "La Bretagne (Бретань)",
+    "text_ru": "La Bretagne (Бретань)",
+    "text_en": "La Bretagne (Brittany)",
+    "text_fr": "La Bretagne",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 378,
+  "fields": {
+    "question": 122,
+    "text": "La Corse (Корсика)",
+    "text_uk": "La Corse (Корсика)",
+    "text_ru": "La Corse (Корсика)",
+    "text_en": "La Corse (Corsica)",
+    "text_fr": "La Corse",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 379,
+  "fields": {
+    "question": 122,
+    "text": "La Normandie (Нормандія)",
+    "text_uk": "La Normandie (Нормандія)",
+    "text_ru": "La Normandie (Нормандия)",
+    "text_en": "La Normandie (Normandy)",
+    "text_fr": "La Normandie",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 380,
+  "fields": {
+    "question": 123,
+    "text": "Le réveillon de Noël",
+    "text_uk": "Le réveillon de Noël",
+    "text_ru": "Le réveillon de Noël",
+    "text_en": "Le réveillon de Noël",
+    "text_fr": "Le réveillon de Noël",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 381,
+  "fields": {
+    "question": 123,
+    "text": "Le petit-déjeuner",
+    "text_uk": "Le petit-déjeuner",
+    "text_ru": "Le petit-déjeuner",
+    "text_en": "Le petit-déjeuner",
+    "text_fr": "Le petit-déjeuner",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 382,
+  "fields": {
+    "question": 123,
+    "text": "Le goûter",
+    "text_uk": "Le goûter",
+    "text_ru": "Le goûter",
+    "text_en": "Le goûter",
+    "text_fr": "Le goûter",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 383,
+  "fields": {
+    "question": 123,
+    "text": "La rentrée",
+    "text_uk": "La rentrée",
+    "text_ru": "La rentrée",
+    "text_en": "La rentrée",
+    "text_fr": "La rentrée",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 384,
+  "fields": {
+    "question": 124,
+    "text": "Традиційний торт-рулет у вигляді поліна",
+    "text_uk": "Традиційний торт-рулет у вигляді поліна",
+    "text_ru": "Традиционный торт-рулет в виде полена",
+    "text_en": "A traditional Yule log cake",
+    "text_fr": "Un gâteau traditionnel en forme de bûche",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 385,
+  "fields": {
+    "question": 124,
+    "text": "Запечена риба",
+    "text_uk": "Запечена риба",
+    "text_ru": "Запечённая рыба",
+    "text_en": "A baked fish dish",
+    "text_fr": "Un plat de poisson",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 386,
+  "fields": {
+    "question": 124,
+    "text": "Келих шампанського",
+    "text_uk": "Келих шампанського",
+    "text_ru": "Бокал шампанского",
+    "text_en": "A glass of champagne",
+    "text_fr": "Un verre de champagne",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 387,
+  "fields": {
+    "question": 124,
+    "text": "Цибулевий суп",
+    "text_uk": "Цибулевий суп",
+    "text_ru": "Луковый суп",
+    "text_en": "French onion soup",
+    "text_fr": "Une soupe à l'oignon",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 388,
+  "fields": {
+    "question": 125,
+    "text": "Le homard",
+    "text_uk": "Le homard",
+    "text_ru": "Le homard",
+    "text_en": "Le homard",
+    "text_fr": "Le homard",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 389,
+  "fields": {
+    "question": 125,
+    "text": "L'homard",
+    "text_uk": "L'homard",
+    "text_ru": "L'homard",
+    "text_en": "L'homard",
+    "text_fr": "L'homard",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 390,
+  "fields": {
+    "question": 125,
+    "text": "La homard",
+    "text_uk": "La homard",
+    "text_ru": "La homard",
+    "text_en": "La homard",
+    "text_fr": "La homard",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 391,
+  "fields": {
+    "question": 125,
+    "text": "Une homard",
+    "text_uk": "Une homard",
+    "text_ru": "Une homard",
+    "text_en": "Une homard",
+    "text_fr": "Une homard",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 392,
+  "fields": {
+    "question": 126,
+    "text": "Par la cheminée (через камін / димохід)",
+    "text_uk": "Par la cheminée (через камін / димохід)",
+    "text_ru": "Par la cheminée (через камин / дымоход)",
+    "text_en": "Par la cheminée (through the chimney)",
+    "text_fr": "Par la cheminée",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 393,
+  "fields": {
+    "question": 126,
+    "text": "Par la cave (через підвал)",
+    "text_uk": "Par la cave (через підвал)",
+    "text_ru": "Par la cave (через подвал)",
+    "text_en": "Par la cave (through the cellar)",
+    "text_fr": "Par la cave",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 394,
+  "fields": {
+    "question": 126,
+    "text": "Par le garage (через гараж)",
+    "text_uk": "Par le garage (через гараж)",
+    "text_ru": "Par le garage (через гараж)",
+    "text_en": "Par le garage (through the garage)",
+    "text_fr": "Par le garage",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 395,
+  "fields": {
+    "question": 126,
+    "text": "Par le jardin (через сад)",
+    "text_uk": "Par le jardin (через сад)",
+    "text_ru": "Par le jardin (через сад)",
+    "text_en": "Par le jardin (through the garden)",
+    "text_fr": "Par le jardin",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 396,
+  "fields": {
+    "question": 127,
+    "text": "Великий мішок / кошик для подарунків за спиною",
+    "text_uk": "Великий мішок / кошик для подарунків за спиною",
+    "text_ru": "Большой заплечный мешок / корзина для подарков",
+    "text_en": "Santa's large gift sack / basket",
+    "text_fr": "Le grand sac sur son dos pour porter les cadeaux",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 397,
+  "fields": {
+    "question": 127,
+    "text": "Різдвяна свічка",
+    "text_uk": "Різдвяна свічка",
+    "text_ru": "Рождественская свеча",
+    "text_en": "A Christmas candle",
+    "text_fr": "Une bougie de Noël",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 398,
+  "fields": {
+    "question": 127,
+    "text": "Зимова шапка",
+    "text_uk": "Зимова шапка",
+    "text_ru": "Зимняя шапка",
+    "text_en": "A winter hat",
+    "text_fr": "Un bonnet d'hiver",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 399,
+  "fields": {
+    "question": 127,
+    "text": "Сніжинка",
+    "text_uk": "Сніжинка",
+    "text_ru": "Снежинка",
+    "text_en": "A snowflake",
+    "text_fr": "Un flocon de neige",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 400,
+  "fields": {
+    "question": 128,
+    "text": "Le traîneau et le renne",
+    "text_uk": "Le traîneau et le renne",
+    "text_ru": "Le traîneau et le renne",
+    "text_en": "Le traîneau et le renne",
+    "text_fr": "Le traîneau et le renne",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 401,
+  "fields": {
+    "question": 128,
+    "text": "Le vélo et le cheval",
+    "text_uk": "Le vélo et le cheval",
+    "text_ru": "Le vélo et le cheval",
+    "text_en": "Le vélo et le cheval",
+    "text_fr": "Le vélo et le cheval",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 402,
+  "fields": {
+    "question": 128,
+    "text": "Le bateau et le chien",
+    "text_uk": "Le bateau et le chien",
+    "text_ru": "Le bateau et le chien",
+    "text_en": "Le bateau et le chien",
+    "text_fr": "Le bateau et le chien",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 403,
+  "fields": {
+    "question": 128,
+    "text": "La voiture et la reine",
+    "text_uk": "La voiture et la reine",
+    "text_ru": "La voiture et la reine",
+    "text_en": "La voiture et la reine",
+    "text_fr": "La voiture et la reine",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 404,
+  "fields": {
+    "question": 129,
+    "text": "25 грудня — офіційний святковий вихідний",
+    "text_uk": "25 грудня — офіційний святковий вихідний",
+    "text_ru": "25 декабря — официальный праздничный выходной",
+    "text_en": "December 25th is an official public holiday",
+    "text_fr": "C'est un jour de fête officiel où on ne travaille pas",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 405,
+  "fields": {
+    "question": 129,
+    "text": "25 грудня — робочий понеділок",
+    "text_uk": "25 грудня — робочий понеділок",
+    "text_ru": "25 декабря — рабочий понедельник",
+    "text_en": "December 25th is a regular working day",
+    "text_fr": "C'est un jour de travail obligatoire",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 406,
+  "fields": {
+    "question": 129,
+    "text": "25 грудня — перший день навчання",
+    "text_uk": "25 грудня — перший день навчання",
+    "text_ru": "25 декабря — первый день школы",
+    "text_en": "December 25th is the first day of school",
+    "text_fr": "C'est le jour de la rentrée scolaire",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 407,
+  "fields": {
+    "question": 129,
+    "text": "25 грудня — літня відпустка",
+    "text_uk": "25 грудня — літня відпустка",
+    "text_ru": "25 декабря — летний отпуск",
+    "text_en": "December 25th is summer vacation",
+    "text_fr": "Ce sont les vacances d'été",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 408,
+  "fields": {
+    "question": 130,
+    "text": "Rendre visite à sa famille",
+    "text_uk": "Rendre visite à sa famille",
+    "text_ru": "Rendre visite à sa famille",
+    "text_en": "Rendre visite à sa famille",
+    "text_fr": "Rendre visite à sa famille",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 409,
+  "fields": {
+    "question": 130,
+    "text": "Visiter sa famille",
+    "text_uk": "Visiter sa famille",
+    "text_ru": "Visiter sa famille",
+    "text_en": "Visiter sa famille",
+    "text_fr": "Visiter sa famille",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 410,
+  "fields": {
+    "question": 130,
+    "text": "Regarder sa famille",
+    "text_uk": "Regarder sa famille",
+    "text_ru": "Regarder sa famille",
+    "text_en": "Regarder sa famille",
+    "text_fr": "Regarder sa famille",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 411,
+  "fields": {
+    "question": 130,
+    "text": "Habiter sa famille",
+    "text_uk": "Habiter sa famille",
+    "text_ru": "Habiter sa famille",
+    "text_en": "Habiter sa famille",
+    "text_fr": "Habiter sa famille",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 412,
+  "fields": {
+    "question": 131,
+    "text": "Joyeux Noël !",
+    "text_uk": "Joyeux Noël !",
+    "text_ru": "Joyeux Noël !",
+    "text_en": "Joyeux Noël !",
+    "text_fr": "Joyeux Noël !",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 413,
+  "fields": {
+    "question": 131,
+    "text": "Joyeux anniversaire !",
+    "text_uk": "Joyeux anniversaire !",
+    "text_ru": "Joyeux anniversaire !",
+    "text_en": "Joyeux anniversaire !",
+    "text_fr": "Joyeux anniversaire !",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 414,
+  "fields": {
+    "question": 131,
+    "text": "Bon voyage !",
+    "text_uk": "Bon voyage !",
+    "text_ru": "Bon voyage !",
+    "text_en": "Bon voyage !",
+    "text_fr": "Bon voyage !",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 415,
+  "fields": {
+    "question": 131,
+    "text": "Bonne rentrée !",
+    "text_uk": "Bonne rentrée !",
+    "text_ru": "Bonne rentrée !",
+    "text_en": "Bonne rentrée !",
+    "text_fr": "Bonne rentrée !",
     "is_correct": false
   }
 }

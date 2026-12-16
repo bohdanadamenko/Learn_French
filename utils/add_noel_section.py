@@ -301,7 +301,7 @@ def seed_noel_section():
             <h3>🎬 Видеоурок (Niveau A1 — La prof Elisabeth)</h3>
             <p>Посмотрите короткое учебное видео на простом французском языке, а в конце ролика проверьте себя по картинкам без подписей:</p>
             <div class="video-container">
-                <iframe src="https://www.youtube.com/embed/7gtjgnRS_Ts" title="La fête de Noël en France. Explications et vocabulaire. Niveau A1 de FLE" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/7gtjgnRS_Ts" title="La fête de Noël en France. Explications et vocabulaire. Niveau A1 de FLE" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
 
             <h3>1. 🌲 Как украшают ёлку и дом (Les décorations de Noël)</h3>
@@ -334,7 +334,7 @@ def seed_noel_section():
             <h3>🎬 Відеоурок (Niveau A1 — La prof Elisabeth)</h3>
             <p>Перегляньте навчальне відео простою французькою мовою, а наприкінці ролика потренуйте словниковий запас за малюнками без підписів:</p>
             <div class="video-container">
-                <iframe src="https://www.youtube.com/embed/7gtjgnRS_Ts" title="La fête de Noël en France. Explications et vocabulaire. Niveau A1 de FLE" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/7gtjgnRS_Ts" title="La fête de Noël en France. Explications et vocabulaire. Niveau A1 de FLE" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
 
             <h3>1. 🌲 Як прикрашають ялинку та дім (Les décorations de Noël)</h3>
@@ -367,7 +367,7 @@ def seed_noel_section():
             <h3>🎬 Video Lesson (A1 Level — La prof Elisabeth)</h3>
             <p>Watch this clear A1 French video lesson—at the end of the video, test yourself with the unlabeled vocabulary pictures:</p>
             <div class="video-container">
-                <iframe src="https://www.youtube.com/embed/7gtjgnRS_Ts" title="La fête de Noël en France. Explications et vocabulaire. Niveau A1 de FLE" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/7gtjgnRS_Ts" title="La fête de Noël en France. Explications et vocabulaire. Niveau A1 de FLE" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
 
             <h3>1. 🌲 Decorating the Tree & House (Les décorations de Noël)</h3>
@@ -400,7 +400,7 @@ def seed_noel_section():
             <h3>🎬 Vidéo d'apprentissage (Niveau A1 — La prof Elisabeth)</h3>
             <p>Regardez la vidéo et entraînez-vous à la fin grâce aux images sans texte :</p>
             <div class="video-container">
-                <iframe src="https://www.youtube.com/embed/7gtjgnRS_Ts" title="La fête de Noël en France. Explications et vocabulaire. Niveau A1 de FLE" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/7gtjgnRS_Ts" title="La fête de Noël en France. Explications et vocabulaire. Niveau A1 de FLE" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
 
             <h3>1. 🌲 Vocabulaire des décorations</h3>

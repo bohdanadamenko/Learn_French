@@ -35,9 +35,11 @@ if os.environ.get('VERCEL') or os.environ.get('AWS_LAMBDA_FUNCTION_NAME'):
     try:
         from apps.lessons.models import Lesson
         force_reload = os.environ.get('FORCE_RELOAD_FIXTURES', '').lower() in ('1', 'true', 'yes')
-        needs_curriculum_sync = not Lesson.objects.filter(
-            data_lesson_id='lesson-noel-decorations'
-        ).exists()
+        noel_lesson = Lesson.objects.filter(data_lesson_id='lesson-noel-decorations').first()
+        needs_curriculum_sync = (
+            noel_lesson is None
+            or 'referrerpolicy' not in (noel_lesson.content_html_uk or '')
+        )
         if force_reload or needs_curriculum_sync:
             try:
                 call_command('loaddata', 'initial_lessons')

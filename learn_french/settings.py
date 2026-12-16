@@ -262,6 +262,8 @@ USE_TZ = True
 
 # Security settings for production
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+# Required so embedded YouTube players receive Origin in Referer header (fixes YouTube Error 153)
+SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
 ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'http' if DEBUG else 'https'
 
 if not DEBUG:

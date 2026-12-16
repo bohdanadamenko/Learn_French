@@ -76,6 +76,15 @@ class IndexViewTest(TestCase):
         self.assertEqual(sitemap.status_code, 200)
         self.assertIn('/lessons/test1/', sitemap.content.decode('utf-8'))
 
+    def test_referrer_policy_header_prevents_youtube_error_153(self):
+        """Ensure Referrer-Policy sends cross-origin origin so embedded YouTube players work."""
+        resp = self.client.get(reverse('core:index'))
+        self.assertEqual(resp.headers.get('Referrer-Policy'), 'strict-origin-when-cross-origin')
+        self.assertIn(
+            'content="strict-origin-when-cross-origin"',
+            resp.content.decode('utf-8'),
+        )
+
     def test_index_avoids_n_plus_one_queries(self):
         """Test that adding many lessons with questions/choices executes constant SQL queries."""
         from apps.quizzes.models import Question, Choice

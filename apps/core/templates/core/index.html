@@ -5,6 +5,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>{{ page_title|default:"FrenchLessons" }}</title>
     <meta name="description" content="{{ meta_description|default:'Interactive platform for learning French and Belgian French (A1–A2).' }}">
     {% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}
@@ -52,6 +53,6 @@
 
     {% include "components/modals.html" %}
 
-    <script src="{% static 'core/js/script_unified.js' %}?v=23"></script>
+    <script src="{% static 'core/js/script_unified.js' %}?v=24"></script>
 </body>
 </html>

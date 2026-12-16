@@ -74,8 +74,13 @@ document.addEventListener('DOMContentLoaded', () => {
     applyStoredTheme();
     applyStoredLang();
     
-    // 1. Wrap videos
+    // 1. Wrap videos & ensure YouTube iframes carry strict-origin-when-cross-origin (prevents Error 153)
     document.querySelectorAll('.video-container').forEach(div => {
+        div.querySelectorAll('iframe').forEach(iframe => {
+            if (!iframe.getAttribute('referrerpolicy')) {
+                iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+            }
+        });
         if (!div.closest('.video-wrapper')) {
             const wrapper = document.createElement('div');
             wrapper.className = 'video-wrapper';
@@ -171,6 +176,7 @@ function toggleTopic(header) {
 
 function switchLesson(lessonId, element, options = {}) {
     const { updateHash = true, customHash = null, skipScrollTop = false } = options;
+    const prevActive = document.querySelector('.lesson-view.active');
 
     // 1. Update Navigation Active State
     document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
@@ -232,12 +238,16 @@ function switchLesson(lessonId, element, options = {}) {
         }, 50);
     }
 
-    // 3. Stop all videos
-    document.querySelectorAll('iframe').forEach(iframe => {
-        const src = iframe.src;
-        iframe.src = '';
-        iframe.src = src;
-    });
+    // 3. Stop videos only in the previously active lesson when switching away
+    if (prevActive && prevActive.id !== lessonId) {
+        prevActive.querySelectorAll('iframe').forEach(iframe => {
+            const src = iframe.getAttribute('src');
+            if (src) {
+                iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                iframe.setAttribute('src', src);
+            }
+        });
+    }
 
     // 4. Save current lesson & update URL hash
     saveLastLesson(lessonId);
