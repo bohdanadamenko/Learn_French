@@ -119,3 +119,75 @@ class RegistrationValidationTest(TestCase):
         })
         self.assertFalse(form.is_valid())
         self.assertIn("password2", form.errors)
+
+
+class ProgressSyncAndProfileStatsTest(TestCase):
+    """Tests for server-side progress sync API, XP/Streak, and Profile stats dashboard."""
+
+    def setUp(self):
+        from apps.lessons.models import Topic, Lesson
+        self.user = User.objects.create_user(
+            username="learner1",
+            email="learner1@example.com",
+            password="pass_123",
+        )
+        self.topic = Topic.objects.create(
+            title="Noël : Різдво",
+            title_uk="Noël : Різдво",
+            emoji="🎄",
+            order=8,
+        )
+        self.lesson = Lesson.objects.create(
+            topic=self.topic,
+            title="🎄 Noël 1",
+            title_uk="🎄 Різдво 1",
+            data_lesson_id="lesson-noel-1",
+            content_html="<p>Joyeux Noël</p>",
+            order=54,
+        )
+
+    def test_progress_sync_and_quiz_complete_api(self):
+        import json
+        from django.urls import reverse
+        self.client.login(username="learner1", password="pass_123")
+
+        # 1. Sync guest completed lesson
+        resp = self.client.post(
+            reverse("users:api_progress"),
+            data=json.dumps({
+                "action": "sync",
+                "completed_lessons": ["lesson-noel-1"],
+                "local_xp": 0,
+            }),
+            content_type="application/json",
+        )
+        self.assertEqual(resp.status_code, 200)
+        data = resp.json()
+        self.assertTrue(data["authenticated"])
+        self.assertIn("lesson-noel-1", data["completed_lessons"])
+        self.assertEqual(data["xp"], 15)
+        self.assertEqual(data["streak"], 1)
+
+        # 2. Complete quiz
+        resp2 = self.client.post(
+            reverse("users:api_progress"),
+            data=json.dumps({
+                "action": "quiz_complete",
+                "lesson_id": "lesson-noel-1",
+                "score": 3,
+                "total": 3,
+                "xp_earned": 75,
+            }),
+            content_type="application/json",
+        )
+        data2 = resp2.json()
+        self.assertEqual(data2["xp"], 90)
+        self.assertEqual(data2["quizzes_completed"], 1)
+
+        # 3. Profile dashboard shows updated XP, streak, and 100% Noël progress
+        prof = self.client.get(reverse("users:profile"))
+        self.assertEqual(prof.status_code, 200)
+        html = prof.content.decode("utf-8")
+        self.assertIn("90", html)
+        self.assertIn("1 / 1", html)
+        self.assertIn("#noel", html)

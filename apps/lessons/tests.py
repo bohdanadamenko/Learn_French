@@ -47,6 +47,36 @@ class TopicModelTest(TestCase):
         self.assertEqual(topics[0], self.topic1)
         self.assertEqual(topics[1], self.topic2)
 
+    def test_topic_slug_generation(self):
+        """Test human-readable hash slugs for topics including Noël."""
+        self.assertEqual(self.topic1.slug, "basics")
+        self.assertEqual(self.topic2.slug, "grammar")
+        noel = Topic.objects.create(
+            title="Noël : Різдво",
+            title_fr="Noël : Traditions",
+            emoji="🎄",
+            order=8,
+        )
+        self.assertEqual(noel.slug, "noel")
+
+    def test_homepage_renders_hash_links_for_topics_and_lessons(self):
+        """Test that sidebar topics and lesson titles expose # anchor links."""
+        Lesson.objects.create(
+            topic=self.topic1,
+            title="🎄 Noël Lesson",
+            title_uk="🎄 Урок Різдва",
+            title_ru="🎄 Урок Рождества",
+            data_lesson_id="lesson-noel-test",
+            content_html="<h3>Sub</h3>",
+            order=1,
+        )
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        html = response.content.decode("utf-8")
+        self.assertIn('href="#basics"', html)
+        self.assertIn('data-topic-slug="basics"', html)
+        self.assertIn('href="#lesson-noel-test"', html)
+
 
 class LessonModelTest(TestCase):
     """Tests for the Lesson model."""

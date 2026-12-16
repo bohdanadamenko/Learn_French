@@ -23,7 +23,7 @@ if os.environ.get('VERCEL') or os.environ.get('AWS_LAMBDA_FUNCTION_NAME'):
     from django.core.management import call_command
 
     # 1. Run migrations if not yet run on this container
-    migrate_marker = Path('/tmp') / '.db_migrated_v2'
+    migrate_marker = Path('/tmp') / '.db_migrated_v3'
     if not migrate_marker.exists():
         try:
             call_command('migrate', interactive=False)
@@ -31,11 +31,14 @@ if os.environ.get('VERCEL') or os.environ.get('AWS_LAMBDA_FUNCTION_NAME'):
         except Exception as e:
             print(f"Vercel migrate notice: {e}")
 
-    # 2. Seed lessons if Lesson table is empty (or forced)
+    # 2. Seed lessons if Lesson table is empty, missing latest Noël curriculum, or forced
     try:
         from apps.lessons.models import Lesson
         force_reload = os.environ.get('FORCE_RELOAD_FIXTURES', '').lower() in ('1', 'true', 'yes')
-        if force_reload or not Lesson.objects.exists():
+        needs_curriculum_sync = not Lesson.objects.filter(
+            data_lesson_id='lesson-noel-decorations'
+        ).exists()
+        if force_reload or needs_curriculum_sync:
             try:
                 call_command('loaddata', 'initial_lessons')
             except Exception:
@@ -46,13 +49,20 @@ if os.environ.get('VERCEL') or os.environ.get('AWS_LAMBDA_FUNCTION_NAME'):
     except Exception as load_err:
         print(f"Content load notice: {load_err}")
 
-    # 3. Ensure admin permissions for owner
+    # 3. Ensure admin permissions for configured owner emails
     try:
+        from decouple import config
         from apps.users.models import User
         from django.db.models import Q
-        User.objects.filter(
-            Q(email__iexact='adamenko.bogdan@gmail.com') | Q(username__iexact='Bohdan')
-        ).update(is_staff=True, is_superuser=True)
+        admin_emails = [
+            e.strip()
+            for e in config('ADMIN_EMAILS', default='adamenko.bogdan@gmail.com').split(',')
+            if e.strip()
+        ]
+        query = Q(username__iexact='Bohdan')
+        for em in admin_emails:
+            query |= Q(email__iexact=em)
+        User.objects.filter(query).update(is_staff=True, is_superuser=True)
     except Exception as admin_err:
         print(f"Admin init warning: {admin_err}")
 

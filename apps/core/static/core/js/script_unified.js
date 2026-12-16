@@ -97,8 +97,11 @@ document.addEventListener('DOMContentLoaded', () => {
         input.addEventListener('input', (e) => handleSearch(e.target.value.trim()));
     });
     
-    // 4. Progress tracking
+    // 4. Progress tracking & Header Gamification Stats
+    loadHeaderStats();
     loadProgress();
+    syncInitialProgressWithServer();
+    attachFlashcardAudioButtons();
     document.querySelectorAll('.progress-indicator').forEach(indicator => {
         indicator.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -116,19 +119,31 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 7. Load last viewed lesson
-    loadLastLesson();
+    // 7. Attach # anchor links to lesson subheadings & resolve initial URL hash, server-selected lesson, or last lesson
+    attachSubheadingAnchors();
+    const serverInitialLesson = document.body.getAttribute('data-initial-lesson');
+    if (window.location.hash && handleHashRoute(window.location.hash, { pushHistory: false })) {
+        // Handled by URL hash
+    } else if (serverInitialLesson && document.getElementById(serverInitialLesson)) {
+        switchLesson(serverInitialLesson, null, { updateHash: false });
+    } else {
+        loadLastLesson();
+    }
+    window.addEventListener('hashchange', () => {
+        handleHashRoute(window.location.hash, { pushHistory: false });
+    });
 
     // 8. Update Nav Buttons
     updateNavButtonsState();
     
-    // 9. Theme switcher listener
+    // 9. Theme & Festive Snowfall switcher listeners
     const themeToggle = document.getElementById('themeToggle');
     if (themeToggle) {
         themeToggle.addEventListener('change', () => {
             toggleTheme();
         });
     }
+    initFestiveSnowfall();
     
     // 10. Language selection
     document.querySelectorAll('.option-btn[data-lang]').forEach(btn => {
@@ -154,7 +169,9 @@ function toggleTopic(header) {
     header.setAttribute('aria-expanded', !isCollapsed);
 }
 
-function switchLesson(lessonId, element) {
+function switchLesson(lessonId, element, options = {}) {
+    const { updateHash = true, customHash = null, skipScrollTop = false } = options;
+
     // 1. Update Navigation Active State
     document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
     
@@ -198,8 +215,10 @@ function switchLesson(lessonId, element) {
         lessonTitles.forEach(el => el.style.display = '');
         if (navButtons) navButtons.style.display = '';
 
-        // 1. Scroll to the very top of the page
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        // 1. Scroll to the very top of the page (unless scrolling to a subheading anchor)
+        if (!skipScrollTop) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
 
         // 2. Smooth reveal animation
         target.style.display = 'block';
@@ -220,8 +239,14 @@ function switchLesson(lessonId, element) {
         iframe.src = src;
     });
 
-    // 4. Save current lesson
+    // 4. Save current lesson & update URL hash
     saveLastLesson(lessonId);
+    if (updateHash && lessonId) {
+        const nextHash = '#' + (customHash || lessonId);
+        if (window.location.hash !== nextHash) {
+            history.pushState(null, '', nextHash);
+        }
+    }
 
     // 5. Close mobile sidebar
     closeSidebar();
@@ -299,6 +324,7 @@ function highlightText(root, regex) {
     textNodes.forEach(node => {
         if (!node.nodeValue.trim()) return;
         if (['MARK', 'SCRIPT', 'STYLE'].includes(node.parentNode.tagName)) return;
+        if (node.parentNode.classList?.contains('heading-hash-link') || node.parentNode.classList?.contains('subheading-hash-link')) return;
 
         const globalRegex = new RegExp(regex.source, regex.flags + 'g');
         
@@ -393,8 +419,68 @@ function handleSearch(query) {
 }
 
 // ========================================
-// PROGRESS TRACKING
+// PROGRESS TRACKING & SERVER SYNC
 // ========================================
+
+function getCsrfToken() {
+    const input = document.querySelector('[name=csrfmiddlewaretoken]');
+    if (input && input.value) return input.value;
+    const match = document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/);
+    return match ? decodeURIComponent(match[1]) : '';
+}
+
+function isUserAuthenticated() {
+    return document.body.getAttribute('data-authenticated') === 'true';
+}
+
+async function postProgressApi(payload) {
+    if (!isUserAuthenticated()) return null;
+    try {
+        const resp = await fetch('/auth/api/progress/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCsrfToken(),
+            },
+            body: JSON.stringify(payload),
+        });
+        if (!resp.ok) return null;
+        const data = await resp.json();
+        if (data && data.authenticated) {
+            applyServerProgressState(data);
+        }
+        return data;
+    } catch (_) {
+        return null;
+    }
+}
+
+function applyServerProgressState(data) {
+    const merged = JSON.parse(localStorage.getItem('lessonProgress') || '{}');
+    (data.completed_lessons || []).forEach(lid => {
+        merged[lid] = true;
+    });
+    localStorage.setItem('lessonProgress', JSON.stringify(merged));
+    if (typeof data.xp === 'number') {
+        localStorage.setItem('userXP', String(data.xp));
+    }
+    if (typeof data.streak === 'number') {
+        localStorage.setItem('userStreak', String(data.streak));
+    }
+    loadProgress();
+    renderHeaderStats(data.streak, data.xp);
+}
+
+function syncInitialProgressWithServer() {
+    if (!isUserAuthenticated()) return;
+    const savedProgress = JSON.parse(localStorage.getItem('lessonProgress') || '{}');
+    const localXp = parseInt(localStorage.getItem('userXP') || '0', 10);
+    postProgressApi({
+        action: 'sync',
+        completed_lessons: Object.keys(savedProgress),
+        local_xp: localXp,
+    });
+}
 
 function loadProgress() {
     const savedProgress = JSON.parse(localStorage.getItem('lessonProgress') || '{}');
@@ -402,15 +488,42 @@ function loadProgress() {
     document.querySelectorAll('.nav-item').forEach(item => {
         const lessonId = item.getAttribute('data-lesson-id');
         const indicator = item.querySelector('.progress-indicator');
+        const isDone = Boolean(savedProgress[lessonId]);
         
-        if (savedProgress[lessonId]) {
-            item.classList.add('completed');
-            indicator?.setAttribute('aria-checked', 'true');
-        }
+        item.classList.toggle('completed', isDone);
+        indicator?.setAttribute('aria-checked', isDone ? 'true' : 'false');
     });
 }
 
+function markLessonCompleted(lessonId) {
+    if (!lessonId) return;
+    const currentProgress = JSON.parse(localStorage.getItem('lessonProgress') || '{}');
+    currentProgress[lessonId] = true;
+    localStorage.setItem('lessonProgress', JSON.stringify(currentProgress));
+
+    const navItem = document.querySelector(`.nav-item[data-lesson-id="${CSS.escape(lessonId)}"]`);
+    if (navItem) {
+        navItem.classList.add('completed');
+        navItem.querySelector('.progress-indicator')?.setAttribute('aria-checked', 'true');
+    }
+}
+
+function bumpGuestDailyStreak() {
+    const today = new Date().toISOString().slice(0, 10);
+    const lastDate = localStorage.getItem('lastActivityDate');
+    let streak = parseInt(localStorage.getItem('userStreak') || '0', 10);
+
+    if (lastDate !== today) {
+        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        streak = lastDate === yesterday ? streak + 1 : 1;
+        localStorage.setItem('lastActivityDate', today);
+        localStorage.setItem('userStreak', String(streak));
+    }
+    return streak;
+}
+
 function toggleProgress(navItem) {
+    if (!navItem) return;
     const lessonId = navItem.getAttribute('data-lesson-id');
     const indicator = navItem.querySelector('.progress-indicator');
     
@@ -419,14 +532,30 @@ function toggleProgress(navItem) {
     indicator?.setAttribute('aria-checked', isCompleted ? 'true' : 'false');
     
     const currentProgress = JSON.parse(localStorage.getItem('lessonProgress') || '{}');
+    const rewardedMap = JSON.parse(localStorage.getItem('lessonRewarded') || '{}');
     
     if (isCompleted) {
         currentProgress[lessonId] = true;
+        bumpGuestDailyStreak();
+        if (!rewardedMap[lessonId]) {
+            rewardedMap[lessonId] = true;
+            localStorage.setItem('lessonRewarded', JSON.stringify(rewardedMap));
+            if (!isUserAuthenticated()) {
+                addXp(15);
+            }
+        } else {
+            loadHeaderStats();
+        }
     } else {
         delete currentProgress[lessonId];
     }
     
     localStorage.setItem('lessonProgress', JSON.stringify(currentProgress));
+    postProgressApi({
+        action: 'toggle',
+        lesson_id: lessonId,
+        completed: isCompleted,
+    });
 }
 
 // ========================================
@@ -500,7 +629,7 @@ function loadLastLesson() {
     if (lastLessonId) {
         const lessonElement = document.querySelector(`[data-lesson-id="${lastLessonId}"]`);
         if (lessonElement) {
-            switchLesson(lastLessonId, lessonElement);
+            switchLesson(lastLessonId, lessonElement, { updateHash: false });
             return;
         }
     }
@@ -508,8 +637,182 @@ function loadLastLesson() {
     const firstLesson = document.querySelector('.nav-item');
     if (firstLesson) {
         const firstLessonId = firstLesson.getAttribute('data-lesson-id');
-        switchLesson(firstLessonId, firstLesson);
+        switchLesson(firstLessonId, firstLesson, { updateHash: false });
     }
+}
+
+// ========================================
+// SECTION & LESSON HASH (#) ROUTING
+// ========================================
+
+function attachSubheadingAnchors() {
+    document.querySelectorAll('.lesson-view').forEach(lessonView => {
+        const lessonId = lessonView.id;
+        if (!lessonId) return;
+
+        lessonView.querySelectorAll('.lesson-body').forEach(body => {
+            body.querySelectorAll('h2, h3').forEach((heading, idx) => {
+                if (heading.querySelector('.subheading-hash-link')) return;
+                const subHash = `${lessonId}-s${idx + 1}`;
+                heading.setAttribute('data-section-hash', subHash);
+
+                const anchor = document.createElement('a');
+                anchor.href = `#${subHash}`;
+                anchor.className = 'subheading-hash-link';
+                anchor.title = `#${subHash}`;
+                anchor.setAttribute('aria-label', `Link to section ${subHash}`);
+                anchor.textContent = '#';
+                anchor.addEventListener('click', (e) => copyHashLink(e, subHash));
+                heading.appendChild(anchor);
+            });
+        });
+    });
+}
+
+function flashCopiedAnchor(anchorEl) {
+    if (!anchorEl) return;
+    anchorEl.classList.add('copied');
+    anchorEl.textContent = '✓';
+    setTimeout(() => {
+        anchorEl.classList.remove('copied');
+        anchorEl.textContent = '#';
+    }, 1200);
+}
+
+function copyUrlWithHash(hashValue, anchorEl) {
+    const clean = (hashValue || '').replace(/^#/, '');
+    const fullUrl = `${window.location.origin}${window.location.pathname}${window.location.search}#${clean}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullUrl).catch(() => {});
+    }
+    flashCopiedAnchor(anchorEl);
+}
+
+function navigateToTopicHash(event, topicSlug) {
+    if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+    const targetHash = `#${topicSlug}`;
+    if (window.location.hash !== targetHash) {
+        history.pushState(null, '', targetHash);
+    }
+    handleHashRoute(targetHash, { pushHistory: false });
+    copyUrlWithHash(topicSlug, event?.currentTarget);
+}
+
+function copyHashLink(event, hashValue) {
+    if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+    }
+    const targetHash = `#${hashValue}`;
+    if (window.location.hash !== targetHash) {
+        history.pushState(null, '', targetHash);
+    }
+    handleHashRoute(targetHash, { pushHistory: false });
+    copyUrlWithHash(hashValue, event?.currentTarget);
+}
+
+function findTopicGroupByHash(cleanLower) {
+    const normalized = cleanLower.replace(/^section-/, '');
+    let group = document.querySelector(`.topic-group[data-topic-slug="${CSS.escape(normalized)}"]`);
+    if (group) return group;
+
+    const topicNumMatch = normalized.match(/^topic-(\d+)$/);
+    if (topicNumMatch) {
+        const num = topicNumMatch[1];
+        group =
+            document.querySelector(`.topic-group[data-topic-order="${num}"]`) ||
+            document.querySelector(`.topic-group[data-topic-id="${num}"]`);
+    }
+    return group;
+}
+
+function handleHashRoute(rawHash, options = {}) {
+    if (!rawHash || rawHash === '#') return false;
+    const { pushHistory = true } = options;
+
+    let decoded = '';
+    try {
+        decoded = decodeURIComponent(rawHash.replace(/^#/, '').trim());
+    } catch (_) {
+        decoded = rawHash.replace(/^#/, '').trim();
+    }
+    if (!decoded) return false;
+    const lower = decoded.toLowerCase();
+
+    // 1. Match sidebar section / topic (#noel, #basics, #topic-8, #section-noel)
+    const topicGroup = findTopicGroupByHash(lower);
+    if (topicGroup) {
+        const slug = topicGroup.getAttribute('data-topic-slug') || lower;
+        topicGroup.classList.remove('collapsed');
+        topicGroup.querySelector('.topic-header')?.setAttribute('aria-expanded', 'true');
+        topicGroup.querySelector('.topic-header')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        const firstNavItem = topicGroup.querySelector('.nav-item');
+        if (firstNavItem) {
+            const firstLessonId = firstNavItem.getAttribute('data-lesson-id');
+            switchLesson(firstLessonId, firstNavItem, {
+                updateHash: pushHistory,
+                customHash: slug
+            });
+            if (!pushHistory && window.location.hash.toLowerCase() !== `#${slug}`) {
+                history.replaceState(null, '', `#${slug}`);
+            }
+        }
+        return true;
+    }
+
+    // 2. Match exact lesson ID (#lesson-noel-decorations, #lesson1)
+    let navItem = document.querySelector(`.nav-item[data-lesson-id="${CSS.escape(decoded)}"]`);
+    if (!navItem) {
+        navItem = Array.from(document.querySelectorAll('.nav-item')).find(
+            el => (el.getAttribute('data-lesson-id') || '').toLowerCase() === lower
+        );
+    }
+    if (navItem) {
+        const lessonId = navItem.getAttribute('data-lesson-id');
+        switchLesson(lessonId, navItem, { updateHash: pushHistory });
+        return true;
+    }
+
+    // 3. Match subsection inside a lesson (#lesson-noel-decorations-s2)
+    const subMatch = decoded.match(/^(.+)-s(\d+)$/i);
+    if (subMatch) {
+        const candidateLesson = subMatch[1];
+        const parentNav =
+            document.querySelector(`.nav-item[data-lesson-id="${CSS.escape(candidateLesson)}"]`) ||
+            Array.from(document.querySelectorAll('.nav-item')).find(
+                el => (el.getAttribute('data-lesson-id') || '').toLowerCase() === candidateLesson.toLowerCase()
+            );
+        if (parentNav) {
+            const lessonId = parentNav.getAttribute('data-lesson-id');
+            const exactSubHash = `${lessonId}-s${subMatch[2]}`;
+            switchLesson(lessonId, parentNav, {
+                updateHash: pushHistory,
+                customHash: exactSubHash,
+                skipScrollTop: true
+            });
+            setTimeout(() => {
+                const lessonEl = document.getElementById(lessonId);
+                if (!lessonEl) return;
+                const activeLang = document.body.getAttribute('data-lang') || 'uk';
+                const heading =
+                    lessonEl.querySelector(`.lesson-body.lang-${activeLang} [data-section-hash="${exactSubHash}"]`) ||
+                    lessonEl.querySelector(`[data-section-hash="${exactSubHash}"]`);
+                if (heading) {
+                    heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    heading.classList.remove('hash-target-flash');
+                    void heading.offsetWidth;
+                    heading.classList.add('hash-target-flash');
+                }
+            }, 80);
+            return true;
+        }
+    }
+
+    return false;
 }
 
 // ========================================
@@ -551,8 +854,10 @@ function updateNavButtonsState() {
         }
     }
 
+    const hasQuiz = currentLessonView.querySelectorAll('.quiz-question-card').length > 0;
+
     if (nextBtn) {
-        if (nextId) {
+        if (nextId || hasQuiz) {
             nextBtn.classList.remove('hidden');
         } else {
             nextBtn.classList.add('hidden');
@@ -561,10 +866,25 @@ function updateNavButtonsState() {
 }
 
 function openNextModal() {
+    const currentLessonView = document.querySelector('.lesson-view.active');
+    const hasQuiz = currentLessonView
+        ? currentLessonView.querySelectorAll('.quiz-question-card').length > 0
+        : false;
     const nextId = getSiblingLessonId(1);
-    
+
+    pendingNextLessonId = nextId;
+
+    if (!hasQuiz && nextId) {
+        switchLesson(nextId);
+        return;
+    }
+
+    if (hasQuiz && !nextId) {
+        startQuiz();
+        return;
+    }
+
     if (nextId) {
-        pendingNextLessonId = nextId;
         const modal = document.getElementById('nextLessonModal');
         if (modal) {
             modal.style.display = 'flex';
@@ -583,11 +903,15 @@ function closeModal(event) {
 
 function confirmNextLesson() {
     const modal = document.getElementById('nextLessonModal');
-    modal.classList.remove('open');
-    setTimeout(() => modal.style.display = 'none', 300);
+    if (modal) {
+        modal.classList.remove('open');
+        setTimeout(() => modal.style.display = 'none', 300);
+    }
 
     if (pendingNextLessonId) {
         switchLesson(pendingNextLessonId);
+    } else if (quizState.activeLessonId) {
+        switchLesson(quizState.activeLessonId);
     }
 }
 
@@ -622,11 +946,26 @@ function startQuiz() {
     lessonTitles.forEach(el => el.style.display = 'none');
     if (navButtons) navButtons.style.display = 'none';
 
+    // Reset question cards and choice buttons for clean retakes
+    const questionCards = quizContainer.querySelectorAll('.quiz-question-card');
+    questionCards.forEach((card, idx) => {
+        card.classList.toggle('active', idx === 0);
+        card.querySelector('.quiz-choices')?.classList.remove('answered');
+        card.querySelectorAll('.quiz-choice-btn').forEach(b => {
+            b.classList.remove('correct', 'incorrect', 'wrong');
+            b.disabled = false;
+        });
+    });
+    const questionsWrap = quizContainer.querySelector('.quiz-questions');
+    const resultsWrap = quizContainer.querySelector('.quiz-results');
+    if (questionsWrap) questionsWrap.style.display = 'block';
+    if (resultsWrap) resultsWrap.style.display = 'none';
+
     // Reset and show quiz
     quizState = {
         currentQuestion: 0,
         score: 0,
-        totalQuestions: quizContainer.querySelectorAll('.quiz-question-card').length,
+        totalQuestions: questionCards.length,
         activeLessonId: lessonId
     };
 
@@ -834,33 +1173,113 @@ function updateQuizProgress() {
 }
 
 // ========================================
-// HEADER STATS (STREAK & XP)
+// HEADER STATS (STREAK & XP) & FRENCH TTS
 // ========================================
 
-function loadHeaderStats() {
-    let streak = parseInt(localStorage.getItem('userStreak') || '3', 10);
-    let xp = parseInt(localStorage.getItem('userXP') || '150', 10);
-
+function renderHeaderStats(streak, xp) {
     const streakEl = document.getElementById('headerStreakVal');
     const xpEl = document.getElementById('headerXpVal');
 
-    if (streakEl) streakEl.textContent = streak;
-    if (xpEl) xpEl.textContent = xp;
+    if (streakEl && typeof streak === 'number') streakEl.textContent = streak;
+    if (xpEl && typeof xp === 'number') xpEl.textContent = xp;
+}
+
+function loadHeaderStats() {
+    if (isUserAuthenticated()) {
+        // Server rendered authoritative initial stats; keep localStorage aligned
+        const sText = document.getElementById('headerStreakVal')?.textContent;
+        const xText = document.getElementById('headerXpVal')?.textContent;
+        if (sText && !Number.isNaN(parseInt(sText, 10))) {
+            localStorage.setItem('userStreak', String(parseInt(sText, 10)));
+        }
+        if (xText && !Number.isNaN(parseInt(xText, 10))) {
+            localStorage.setItem('userXP', String(parseInt(xText, 10)));
+        }
+        return;
+    }
+    const streak = parseInt(localStorage.getItem('userStreak') || '0', 10);
+    const xp = parseInt(localStorage.getItem('userXP') || '0', 10);
+    renderHeaderStats(streak, xp);
 }
 
 function addXp(amount) {
-    let xp = parseInt(localStorage.getItem('userXP') || '150', 10);
+    const streak = bumpGuestDailyStreak();
+    let xp = parseInt(localStorage.getItem('userXP') || '0', 10);
     xp += amount;
-    localStorage.setItem('userXP', xp);
+    localStorage.setItem('userXP', String(xp));
 
+    renderHeaderStats(streak, xp);
     const xpEl = document.getElementById('headerXpVal');
     if (xpEl) {
-        xpEl.textContent = xp;
         xpEl.closest('.header-stat-pill')?.classList.add('pulse-stat');
         setTimeout(() => {
             xpEl.closest('.header-stat-pill')?.classList.remove('pulse-stat');
         }, 600);
     }
+}
+
+function cleanFrenchForSpeech(rawText) {
+    if (!rawText) return '';
+    return rawText
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F1E6}-\u{1F1FF}]/gu, '')
+        .replace(/\([^)]*\)/g, '')
+        .replace(/\s*\/\s*/g, ', ')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function speakFrench(text, btnEl) {
+    if (!('speechSynthesis' in window)) return;
+    const phrase = cleanFrenchForSpeech(text);
+    if (!phrase) return;
+
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(phrase);
+    utterance.lang = 'fr-FR';
+    utterance.rate = 0.92;
+
+    const voices = window.speechSynthesis.getVoices() || [];
+    const frVoice =
+        voices.find(v => /^fr[-_]BE/i.test(v.lang)) ||
+        voices.find(v => /^fr[-_]FR/i.test(v.lang)) ||
+        voices.find(v => /^fr/i.test(v.lang));
+    if (frVoice) {
+        utterance.voice = frVoice;
+        utterance.lang = frVoice.lang;
+    }
+
+    document.querySelectorAll('.flip-audio-btn.speaking').forEach(b => b.classList.remove('speaking'));
+    if (btnEl) {
+        btnEl.classList.add('speaking');
+        utterance.onend = () => btnEl.classList.remove('speaking');
+        utterance.onerror = () => btnEl.classList.remove('speaking');
+    }
+    window.speechSynthesis.speak(utterance);
+}
+
+function attachFlashcardAudioButtons() {
+    if (typeof window === 'undefined') return;
+    document.querySelectorAll('.flip-card-back').forEach(back => {
+        if (back.querySelector('.flip-audio-btn')) return;
+        const strong = back.querySelector('strong');
+        if (!strong) return;
+        const raw = strong.textContent.trim();
+        // Skip purely phonetic IPA cards like "[ё] / [э]"
+        if (!raw || raw.startsWith('[')) return;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'flip-audio-btn';
+        btn.title = 'Écouter la prononciation';
+        btn.setAttribute('aria-label', `Écouter : ${raw}`);
+        btn.textContent = '🔊';
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            speakFrench(raw, btn);
+        });
+        back.appendChild(btn);
+    });
 }
 
 function showQuizResults() {
@@ -872,6 +1291,7 @@ function showQuizResults() {
     const scoreText = quizContainer.querySelector('.results-score');
     const progressBar = quizContainer.querySelector('.quiz-progress-bar');
     const victoryBadge = document.getElementById(`victoryBadge-${quizState.activeLessonId}`);
+    const xpPillSpan = resultsContainer?.querySelector('.xp-reward-pill span');
 
     questionsContainer.style.display = 'none';
     resultsContainer.style.display = 'block';
@@ -891,9 +1311,20 @@ function showQuizResults() {
         }
     }
 
-    // Gamification reward
+    // Gamification reward & automatic lesson completion
     const earnedXp = Math.max(quizState.score * 25, 25);
+    if (xpPillSpan) {
+        xpPillSpan.textContent = `⚡ +${earnedXp} XP`;
+    }
+    markLessonCompleted(quizState.activeLessonId);
     addXp(earnedXp);
+    postProgressApi({
+        action: 'quiz_complete',
+        lesson_id: quizState.activeLessonId,
+        score: quizState.score,
+        total: quizState.totalQuestions,
+        xp_earned: earnedXp,
+    });
 
     if (quizState.score > 0) {
         launchCelebrationConfetti();
@@ -912,6 +1343,160 @@ document.addEventListener('click', (e) => {
 // Scroll listener for reading progress bar
 window.addEventListener('scroll', updateReadingProgress, { passive: true });
 
+
+// ========================================
+// FESTIVE SNOWFALL EFFECT (NOËL MOOD)
+// ========================================
+
+let snowfallAnimId = null;
+let snowfallFlakes = [];
+
+function initFestiveSnowfall() {
+    const snowToggle = document.getElementById('snowToggle');
+    const stored = localStorage.getItem('snowfallEnabled');
+    const enabled = stored === null ? true : stored === 'true';
+
+    if (snowToggle) {
+        snowToggle.checked = enabled;
+        snowToggle.addEventListener('change', () => {
+            const isOn = snowToggle.checked;
+            localStorage.setItem('snowfallEnabled', String(isOn));
+            if (isOn) {
+                startSnowfall();
+            } else {
+                stopSnowfall();
+            }
+        });
+    }
+
+    if (enabled) {
+        startSnowfall();
+    }
+
+    document.addEventListener('visibilitychange', () => {
+        const currentlyEnabled = localStorage.getItem('snowfallEnabled') !== 'false';
+        if (document.hidden) {
+            if (snowfallAnimId) {
+                cancelAnimationFrame(snowfallAnimId);
+                snowfallAnimId = null;
+            }
+        } else if (currentlyEnabled && !snowfallAnimId) {
+            startSnowfall();
+        }
+    });
+}
+
+function createSnowflake(width, height, randomY = false) {
+    const glyphs = ['❄', '❅', '❆'];
+    const isCrystal = Math.random() < 0.24;
+    return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -15 - Math.random() * 40,
+        r: isCrystal ? Math.random() * 6 + 10 : Math.random() * 2.8 + 1.4,
+        vy: Math.random() * 0.95 + 0.45,
+        vx: (Math.random() - 0.5) * 0.45,
+        swayAmp: Math.random() * 0.6 + 0.2,
+        swaySpeed: Math.random() * 0.02 + 0.008,
+        phase: Math.random() * Math.PI * 2,
+        opacity: Math.random() * 0.45 + 0.4,
+        isCrystal,
+        glyph: glyphs[Math.floor(Math.random() * glyphs.length)],
+        rotation: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.015,
+    };
+}
+
+function startSnowfall() {
+    let canvas = document.getElementById('snowfall-canvas');
+    if (!canvas) {
+        canvas = document.createElement('canvas');
+        canvas.id = 'snowfall-canvas';
+        canvas.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(canvas);
+    }
+    canvas.classList.remove('snow-hidden');
+
+    const ctx = canvas.getContext('2d');
+    const resize = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    };
+    resize();
+
+    if (!canvas.dataset.resizeBound) {
+        window.addEventListener('resize', resize, { passive: true });
+        canvas.dataset.resizeBound = 'true';
+    }
+
+    const targetCount = window.innerWidth < 640 ? 32 : 58;
+    if (snowfallFlakes.length === 0) {
+        for (let i = 0; i < targetCount; i++) {
+            snowfallFlakes.push(createSnowflake(canvas.width, canvas.height, true));
+        }
+    }
+
+    if (snowfallAnimId) {
+        cancelAnimationFrame(snowfallAnimId);
+    }
+
+    function renderFrame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+        for (let i = 0; i < snowfallFlakes.length; i++) {
+            const f = snowfallFlakes[i];
+            f.phase += f.swaySpeed;
+            f.y += f.vy;
+            f.x += f.vx + Math.sin(f.phase) * f.swayAmp;
+            f.rotation += f.rotSpeed;
+
+            if (f.y > canvas.height + 20) {
+                Object.assign(f, createSnowflake(canvas.width, canvas.height, false));
+            }
+            if (f.x > canvas.width + 20) f.x = -20;
+            if (f.x < -20) f.x = canvas.width + 20;
+
+            ctx.save();
+            ctx.globalAlpha = f.opacity;
+            if (f.isCrystal) {
+                ctx.translate(f.x, f.y);
+                ctx.rotate(f.rotation);
+                ctx.font = `${Math.round(f.r)}px sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = isDark ? '#E0F2FE' : '#60A5FA';
+                ctx.shadowColor = isDark ? 'rgba(186, 230, 253, 0.6)' : 'rgba(59, 130, 246, 0.35)';
+                ctx.shadowBlur = 6;
+                ctx.fillText(f.glyph, 0, 0);
+            } else {
+                ctx.beginPath();
+                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                ctx.fillStyle = isDark ? '#FFFFFF' : '#93C5FD';
+                ctx.shadowColor = isDark ? 'rgba(255, 255, 255, 0.7)' : 'rgba(59, 130, 246, 0.45)';
+                ctx.shadowBlur = isDark ? 6 : 4;
+                ctx.fill();
+            }
+            ctx.restore();
+        }
+
+        snowfallAnimId = requestAnimationFrame(renderFrame);
+    }
+
+    snowfallAnimId = requestAnimationFrame(renderFrame);
+}
+
+function stopSnowfall() {
+    if (snowfallAnimId) {
+        cancelAnimationFrame(snowfallAnimId);
+        snowfallAnimId = null;
+    }
+    const canvas = document.getElementById('snowfall-canvas');
+    if (canvas) {
+        canvas.classList.add('snow-hidden');
+        const ctx = canvas.getContext('2d');
+        setTimeout(() => ctx?.clearRect(0, 0, canvas.width, canvas.height), 400);
+    }
+}
 
 // ========================================
 // SETTINGS DROPDOWN

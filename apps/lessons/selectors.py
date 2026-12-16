@@ -1,19 +1,39 @@
 from django.db.models import QuerySet, Prefetch
+from apps.quizzes.models import Question
 from .models import Lesson, Topic
 
 
 def get_lessons_list() -> QuerySet[Lesson]:
     """
-    Returns all lessons ordered by their display order.
+    Returns all lessons ordered by their display order, with topic, questions,
+    and choices preloaded to avoid N+1 database queries.
     """
-    return Lesson.objects.all().select_related('topic').order_by('order')
+    return (
+        Lesson.objects.all()
+        .select_related('topic')
+        .prefetch_related(
+            Prefetch(
+                'questions',
+                queryset=Question.objects.order_by('order').prefetch_related('choices'),
+            )
+        )
+        .order_by('order')
+    )
 
 
 def get_topics_with_lessons() -> QuerySet[Topic]:
     """
-    Returns all topics with preloaded ordered lessons.
+    Returns all topics with preloaded ordered lessons (deferring heavy HTML bodies for sidebar).
     """
-    return Topic.objects.all().prefetch_related(
-        Prefetch('lessons', queryset=Lesson.objects.all().order_by('order'))
+    sidebar_lessons = Lesson.objects.defer(
+        'content_html',
+        'content_html_uk',
+        'content_html_ru',
+        'content_html_en',
+        'content_html_fr',
     ).order_by('order')
+    return Topic.objects.all().prefetch_related(
+        Prefetch('lessons', queryset=sidebar_lessons)
+    ).order_by('order')
+
 

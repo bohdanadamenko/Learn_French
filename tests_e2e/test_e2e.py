@@ -3,6 +3,7 @@ End-to-End (E2E) Test Suite using Playwright and Django StaticLiveServerTestCase
 Covers core user journeys: navigation, topic accordion, search, theme switching, language switching, quizzes, and authentication.
 """
 import os
+import re
 os.environ["DJANGO_ALLOW_ASYNC_UNSAFE"] = "true"
 
 from django.contrib.staticfiles.testing import StaticLiveServerTestCase
@@ -271,10 +272,45 @@ class FrenchLessonsE2ETest(StaticLiveServerTestCase):
         correct_choice.click()
 
         # Verify correct choice has .correct class
-        expect(correct_choice).to_have_class("quiz-choice-btn correct")
+        expect(correct_choice).to_have_class(re.compile(r"\bcorrect\b"))
 
         # Verify results screen appears with score 1 / 1
         results_container = quiz_container.locator(".quiz-results")
         expect(results_container).to_be_visible(timeout=5000)
         expect(results_container.locator(".results-score")).to_have_text("1 / 1")
+
+    def test_07_section_and_lesson_hash_links(self):
+        """Test navigating directly via #section and #lesson URL hashes and clicking # anchor."""
+        # Direct navigation to #grammar section opens first lesson of grammar topic (lesson3)
+        self.page.goto(f"{self.live_server_url}/#grammar")
+        expect(self.page.locator("#lesson3")).to_have_class("lesson-view active")
+
+        # Clicking the # hash anchor on topic 1 (#basics) updates hash and switches to lesson1
+        topic1_hash = self.page.locator('.topic-group[data-topic-slug="basics"] .topic-hash-link')
+        topic1_hash.click()
+        expect(self.page.locator("#lesson1")).to_have_class("lesson-view active")
+        self.assertTrue(self.page.url.endswith("#basics"))
+
+    def test_08_seo_route_gamification_header_snowfall_and_quiz_autocompletion(self):
+        """Test /lessons/<slug>/ SEO route, snowfall canvas, header XP/Streak pills, and quiz auto-completion."""
+        self.page.goto(f"{self.live_server_url}/lessons/lesson3/")
+        expect(self.page).to_have_title(re.compile(r"Дієслово être — FrenchLessons"))
+        expect(self.page.locator("#lesson3")).to_have_class("lesson-view active")
+        expect(self.page.locator("#headerXpVal")).to_be_visible()
+        expect(self.page.locator("#headerStreakVal")).to_be_visible()
+        expect(self.page.locator("#snowfall-canvas")).to_be_attached()
+
+        # Navigate explicitly to #lesson1 and complete its quiz -> lesson1 becomes completed and XP increases
+        self.page.goto(f"{self.live_server_url}/#lesson1")
+        expect(self.page.locator("#lesson1")).to_have_class("lesson-view active")
+        self.page.locator("#lesson1 .nav-btn.next").click()
+        self.page.locator("#nextLessonModal .btn-quiz").click()
+        self.page.locator('#quiz-lesson1 .quiz-choice-btn[data-is-correct="true"]').click()
+        expect(self.page.locator("#quiz-lesson1 .quiz-results")).to_be_visible(timeout=5000)
+        expect(self.page.locator('.nav-item[data-lesson-id="lesson1"]')).to_have_class(
+            re.compile(r"\bcompleted\b")
+        )
+        expect(self.page.locator("#headerXpVal")).to_have_text("25")
+
+
 

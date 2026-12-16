@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 from django_ckeditor_5.fields import CKEditor5Field
 
@@ -17,6 +18,41 @@ class Topic(models.Model):
         verbose_name_plural = _("Темы / Модули")
         ordering = ['order']
         db_table = 'lessons_topic'
+
+    @property
+    def slug(self) -> str:
+        """Human-readable URL hash slug for the topic/section (e.g. 'noel', 'basics')."""
+        combined = " ".join(
+            filter(
+                None,
+                [
+                    getattr(self, "title_en", ""),
+                    getattr(self, "title_fr", ""),
+                    self.title,
+                ],
+            )
+        ).lower()
+
+        keyword_slugs = [
+            (("noël", "noel", "різдв", "рождеств", "christmas"), "noel"),
+            (("basics", "premiers pas"), "basics"),
+            (("grammar", "grammaire"), "grammar"),
+            (("verbs", "verbes"), "verbs"),
+            (("vocabulary", "vocabulaire"), "vocabulary"),
+            (("belgian french", "life in belgium", "français belge"), "belgium"),
+            (("conversation", "dialogues"), "conversation"),
+            (("culture", "patrimoine"), "culture"),
+        ]
+        for keywords, target_slug in keyword_slugs:
+            if any(kw in combined for kw in keywords):
+                return target_slug
+
+        candidate = slugify(
+            getattr(self, "title_en", "")
+            or getattr(self, "title_fr", "")
+            or self.title
+        )
+        return candidate or f"topic-{self.order or self.pk or 'section'}"
 
     def __str__(self):
         return f"{self.emoji} {self.title}"

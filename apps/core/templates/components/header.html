@@ -35,6 +35,19 @@
                 <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
                 <input type="text" class="search-input" placeholder="{% trans 'Поиск...' %}" aria-label="Search lessons">
             </div>
+
+            <!-- Gamification Stats (Streak & XP) -->
+            <div class="header-stats" aria-label="Learning progress stats">
+                <div class="header-stat-pill streak-pill" title="{% trans 'Ударный режим (дни подряд)' %}">
+                    <span class="stat-emoji" aria-hidden="true">🔥</span>
+                    <span id="headerStreakVal">{% firstof user_stats.streak stats.streak 0 %}</span>
+                </div>
+                <div class="header-stat-pill xp-pill" title="Experience Points (XP)">
+                    <span class="stat-emoji" aria-hidden="true">⚡</span>
+                    <span id="headerXpVal">{% firstof user_stats.xp stats.xp 0 %}</span>
+                    <span class="stat-unit">XP</span>
+                </div>
+            </div>
             
             <!-- Settings Button -->
             <div class="settings-wrapper">
@@ -54,6 +67,19 @@
                                 <span class="slider"></span>
                             </label>
                             <span class="theme-icon">🌙</span>
+                        </div>
+                    </div>
+
+                    <div class="settings-divider"></div>
+
+                    <div class="settings-section snow-section">
+                        <div class="snow-switcher" title="Noël Snowfall">
+                            <span class="theme-icon">❄️</span>
+                            <label class="switch">
+                                <input type="checkbox" id="snowToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                            <span class="theme-icon">🎄</span>
                         </div>
                     </div>
                     

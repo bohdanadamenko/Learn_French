@@ -1,5 +1,6 @@
 {% load static lesson_filters %}
-                <div class="lesson-view {% if forloop.first %}active{% endif %}" id="{{ lesson.data_lesson_id }}">
+{% with loc_title=lesson|localized:"title" loc_content=lesson|localized:"content_html" %}
+                <div class="lesson-view {% if initial_lesson_id %}{% if lesson.data_lesson_id == initial_lesson_id %}active{% endif %}{% elif forloop.first %}active{% endif %}" id="{{ lesson.data_lesson_id }}">
                     <div class="content-card">
                         <!-- Reading Progress Track -->
                         <div class="reading-progress-track" title="Прогресс чтения урока">
@@ -7,35 +8,15 @@
                         </div>
 
                         <!-- Localized Title in Content -->
-                        <h2 class="lesson-title lang-content lang-ru">
-                            <span class="lesson-title-emoji">{{ lesson.title_ru|get_emoji }}</span>
-                            <span class="lesson-title-text">{{ lesson.title_ru|get_text_after_emoji }}</span>
-                        </h2>
-                        <h2 class="lesson-title lang-content lang-uk">
-                            <span class="lesson-title-emoji">{{ lesson.title_uk|default:lesson.title_ru|get_emoji }}</span>
-                            <span class="lesson-title-text">{{ lesson.title_uk|default:lesson.title_ru|get_text_after_emoji }}</span>
-                        </h2>
-                        <h2 class="lesson-title lang-content lang-en">
-                            <span class="lesson-title-emoji">{{ lesson.title_en|default:lesson.title_ru|get_emoji }}</span>
-                            <span class="lesson-title-text">{{ lesson.title_en|default:lesson.title_ru|get_text_after_emoji }}</span>
-                        </h2>
-                        <h2 class="lesson-title lang-content lang-fr">
-                            <span class="lesson-title-emoji">{{ lesson.title_fr|default:lesson.title_ru|get_emoji }}</span>
-                            <span class="lesson-title-text">{{ lesson.title_fr|default:lesson.title_ru|get_text_after_emoji }}</span>
+                        <h2 class="lesson-title">
+                            <span class="lesson-title-emoji">{{ loc_title|get_emoji }}</span>
+                            <span class="lesson-title-text">{{ loc_title|get_text_after_emoji }}</span>
+                            <a href="#{{ lesson.data_lesson_id }}" class="heading-hash-link" onclick="copyHashLink(event, '{{ lesson.data_lesson_id }}')" title="#{{ lesson.data_lesson_id }}" aria-label="Link to lesson">#</a>
                         </h2>
 
                         <!-- Localized Content -->
-                        <div class="lesson-body lang-content lang-ru">
-                            {{ lesson.content_html_ru|safe }}
-                        </div>
-                        <div class="lesson-body lang-content lang-uk">
-                            {{ lesson.content_html_uk|default:lesson.content_html_ru|safe }}
-                        </div>
-                        <div class="lesson-body lang-content lang-en">
-                            {{ lesson.content_html_en|default:lesson.content_html_ru|safe }}
-                        </div>
-                        <div class="lesson-body lang-content lang-fr">
-                            {{ lesson.content_html_fr|default:lesson.content_html_ru|safe }}
+                        <div class="lesson-body">
+                            {{ loc_content|safe }}
                         </div>
 
                         <!-- Quiz Section (Hidden by default) -->
@@ -53,20 +34,14 @@
                                 {% for question in lesson.questions.all %}
                                 <div class="quiz-question-card {% if forloop.first %}active{% endif %}" data-question-index="{{ forloop.counter0 }}">
                                     <h3 class="quiz-question-text">
-                                        <span class="lang-content lang-ru">❓ {{ question.text_ru }}</span>
-                                        <span class="lang-content lang-uk">❓ {{ question.text_uk }}</span>
-                                        <span class="lang-content lang-en">❓ {{ question.text_en }}</span>
-                                        <span class="lang-content lang-fr">❓ {{ question.text_fr }}</span>
+                                        ❓ {{ question|localized:"text" }}
                                     </h3>
                                     <div class="quiz-choices">
                                         {% for choice in question.choices.all %}
                                         <button class="quiz-choice-btn tactile-btn" 
                                                 onclick="checkAnswer(this)"
                                                 data-is-correct="{{ choice.is_correct|yesno:'true,false' }}">
-                                            <span class="lang-content lang-ru">{{ choice.text_ru }}</span>
-                                            <span class="lang-content lang-uk">{{ choice.text_uk }}</span>
-                                            <span class="lang-content lang-en">{{ choice.text_en }}</span>
-                                            <span class="lang-content lang-fr">{{ choice.text_fr }}</span>
+                                            {{ choice|localized:"text" }}
                                         </button>
                                         {% endfor %}
                                     </div>
@@ -124,3 +99,4 @@
                         </div>
                     </div>
                 </div>
+{% endwith %}

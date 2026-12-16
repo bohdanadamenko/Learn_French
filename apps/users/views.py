@@ -1,11 +1,16 @@
+import json
+from django.http import JsonResponse
 from django.urls import reverse_lazy
-from django.views import generic
+from django.views import generic, View
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django import forms
 from django.utils.translation import gettext_lazy as _
-from .models import User
+from apps.lessons.models import Lesson
+from apps.lessons.selectors import get_topics_with_lessons
+from apps.lessons.templatetags.lesson_filters import localized
+from .models import User, UserLearningStats, UserLessonProgress
 from .validators import validate_username_custom
 
 
@@ -58,7 +63,7 @@ class SignUpView(generic.CreateView):
 
 
 class ProfileView(LoginRequiredMixin, generic.TemplateView):
-    """Display user profile information."""
+    """Display user profile information and learning statistics."""
     template_name = "users/profile.html"
     login_url = reverse_lazy("users:login")
 
@@ -66,11 +71,44 @@ class ProfileView(LoginRequiredMixin, generic.TemplateView):
         context = super().get_context_data(**kwargs)
         user = self.request.user
         
-        # Check if user is connected via Google
-        is_google_user = user.socialaccount_set.filter(provider='google').exists() if hasattr(user, 'socialaccount_set') else False
-        
-        context['is_google_user'] = is_google_user
-        context['initials'] = self._get_initials(user)
+        is_google_user = (
+            user.socialaccount_set.filter(provider='google').exists()
+            if hasattr(user, 'socialaccount_set')
+            else False
+        )
+        stats, _ = UserLearningStats.objects.get_or_create(user=user)
+        completed_ids = set(
+            UserLessonProgress.objects.filter(user=user, is_completed=True)
+            .values_list('lesson_id', flat=True)
+        )
+        total_lessons = Lesson.objects.count()
+        completed_count = len(completed_ids)
+        overall_percent = round((completed_count / total_lessons) * 100) if total_lessons else 0
+
+        topic_progress = []
+        for topic in get_topics_with_lessons():
+            t_lessons = list(topic.lessons.all())
+            t_total = len(t_lessons)
+            t_done = sum(1 for l in t_lessons if l.id in completed_ids)
+            t_pct = round((t_done / t_total) * 100) if t_total else 0
+            topic_progress.append({
+                'emoji': topic.emoji,
+                'title': localized(topic, 'title'),
+                'slug': topic.slug,
+                'done': t_done,
+                'total': t_total,
+                'percent': t_pct,
+            })
+
+        context.update({
+            'is_google_user': is_google_user,
+            'initials': self._get_initials(user),
+            'stats': stats,
+            'completed_count': completed_count,
+            'total_lessons': total_lessons,
+            'overall_percent': overall_percent,
+            'topic_progress': topic_progress,
+        })
         return context
 
     def _get_initials(self, user):
@@ -94,3 +132,110 @@ class ProfileUpdateView(LoginRequiredMixin, generic.UpdateView):
 
     def get_object(self, queryset=None):
         return self.request.user
+
+
+class ProgressSyncView(View):
+    """JSON endpoint to sync localStorage progress, toggle lessons, and record quiz XP."""
+
+    def get(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return JsonResponse({'authenticated': False})
+        return JsonResponse(self._serialize_user_progress(request.user))
+
+    def post(self, request, *args, **kwargs):
+        if not request.user.is_authenticated:
+            return JsonResponse({'authenticated': False})
+
+        try:
+            payload = json.loads(request.body.decode('utf-8') or '{}')
+        except (ValueError, UnicodeDecodeError):
+            return JsonResponse({'error': 'Invalid JSON'}, status=400)
+
+        user = request.user
+        stats, _ = UserLearningStats.objects.get_or_create(user=user)
+        action = payload.get('action', 'sync')
+
+        if action == 'sync':
+            local_lessons = payload.get('completed_lessons') or []
+            local_xp = max(int(payload.get('local_xp') or 0), 0)
+            if isinstance(local_lessons, list) and local_lessons:
+                lessons = list(Lesson.objects.filter(data_lesson_id__in=local_lessons))
+                existing = set(
+                    UserLessonProgress.objects.filter(user=user, lesson__in=lessons)
+                    .values_list('lesson_id', flat=True)
+                )
+                newly_added = 0
+                for lesson in lessons:
+                    if lesson.id not in existing:
+                        UserLessonProgress.objects.create(
+                            user=user, lesson=lesson, is_completed=True
+                        )
+                        newly_added += 1
+                    else:
+                        UserLessonProgress.objects.filter(
+                            user=user, lesson=lesson
+                        ).update(is_completed=True)
+                if newly_added > 0:
+                    stats.record_activity(xp_gain=newly_added * 15)
+            if stats.xp == 0 and local_xp > 0:
+                stats.record_activity(xp_gain=local_xp)
+
+        elif action == 'toggle':
+            lesson_slug = payload.get('lesson_id')
+            is_completed = bool(payload.get('completed', True))
+            lesson = Lesson.objects.filter(data_lesson_id=lesson_slug).first()
+            if lesson:
+                prog, created = UserLessonProgress.objects.get_or_create(
+                    user=user,
+                    lesson=lesson,
+                    defaults={'is_completed': is_completed},
+                )
+                if created and is_completed:
+                    stats.record_activity(xp_gain=15)
+                elif prog.is_completed != is_completed:
+                    prog.is_completed = is_completed
+                    prog.save(update_fields=['is_completed', 'updated_at'])
+                    if is_completed:
+                        stats.record_activity(xp_gain=0)
+
+        elif action == 'quiz_complete':
+            lesson_slug = payload.get('lesson_id')
+            score = max(int(payload.get('score') or 0), 0)
+            total = max(int(payload.get('total') or 0), 0)
+            xp_earned = min(max(int(payload.get('xp_earned') or 25), 0), 500)
+            lesson = Lesson.objects.filter(data_lesson_id=lesson_slug).first()
+            if lesson:
+                prog, _ = UserLessonProgress.objects.get_or_create(
+                    user=user,
+                    lesson=lesson,
+                    defaults={
+                        'is_completed': True,
+                        'best_score': score,
+                        'total_questions': total,
+                    },
+                )
+                prog.is_completed = True
+                if score >= prog.best_score:
+                    prog.best_score = score
+                if total > 0:
+                    prog.total_questions = total
+                prog.save()
+                stats.record_activity(xp_gain=xp_earned, quiz_completed=True)
+
+        return JsonResponse(self._serialize_user_progress(user))
+
+    @staticmethod
+    def _serialize_user_progress(user):
+        stats, _ = UserLearningStats.objects.get_or_create(user=user)
+        completed = list(
+            UserLessonProgress.objects.filter(user=user, is_completed=True)
+            .select_related('lesson')
+            .values_list('lesson__data_lesson_id', flat=True)
+        )
+        return {
+            'authenticated': True,
+            'completed_lessons': completed,
+            'xp': stats.xp,
+            'streak': stats.streak,
+            'quizzes_completed': stats.quizzes_completed,
+        }

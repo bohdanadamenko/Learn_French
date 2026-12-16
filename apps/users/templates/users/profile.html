@@ -6,19 +6,152 @@
 
 {% block auth_form %}
     <style>
+        .auth-card {
+            max-width: 620px;
+        }
+
         .profile-avatar {
-            width: 100px;
-            height: 100px;
+            width: 88px;
+            height: 88px;
             border-radius: 50%;
             background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 24px;
-            font-size: 2.5rem;
+            margin: 0 auto 20px;
+            font-size: 2.2rem;
             font-weight: 700;
             color: white;
             box-shadow: 0 10px 30px -5px rgba(0, 122, 255, 0.3);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        @media (min-width: 520px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .stat-card {
+            padding: 14px 10px;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.55);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        [data-theme="dark"] .stat-card {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .stat-icon {
+            font-size: 1.35rem;
+        }
+
+        .stat-val {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .stat-lbl {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .course-progress-box {
+            padding: 18px 20px;
+            border-radius: 18px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.55);
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        [data-theme="dark"] .course-progress-box {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .progress-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        [data-theme="dark"] .progress-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--accent-primary), #10B981);
+            transition: width 0.4s ease;
+        }
+
+        .topics-progress-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .topic-progress-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            text-decoration: none !important;
+            border: 1px solid transparent;
+            background: rgba(0, 0, 0, 0.02);
+            transition: all 0.2s ease;
+        }
+
+        [data-theme="dark"] .topic-progress-item {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .topic-progress-item:hover {
+            border-color: var(--accent-primary);
+            transform: translateX(3px);
+        }
+
+        .topic-progress-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .topic-progress-count {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 700;
         }
         
         .profile-info {
@@ -152,6 +285,56 @@
     </style>
     
     <div class="profile-avatar">{{ initials }}</div>
+
+    <!-- Learning Statistics Dashboard -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-icon">⚡</span>
+            <span class="stat-val">{{ stats.xp }}</span>
+            <span class="stat-lbl">XP</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">🔥</span>
+            <span class="stat-val">{{ stats.streak }}</span>
+            <span class="stat-lbl">{% trans "Дней подряд" %}</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">📚</span>
+            <span class="stat-val">{{ completed_count }}/{{ total_lessons }}</span>
+            <span class="stat-lbl">{% trans "Уроков" %}</span>
+        </div>
+        <div class="stat-card">
+            <span class="stat-icon">🏆</span>
+            <span class="stat-val">{{ stats.quizzes_completed }}</span>
+            <span class="stat-lbl">{% trans "Квизов" %}</span>
+        </div>
+    </div>
+
+    <div class="course-progress-box">
+        <div class="progress-header-row">
+            <span>{% trans "Прогресс курса" %}</span>
+            <span>{{ overall_percent }}%</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" style="width: {{ overall_percent }}%;"></div>
+        </div>
+
+        {% if topic_progress %}
+        <div class="topics-progress-list">
+            {% for tp in topic_progress %}
+            <a href="{% url 'core:index' %}#{{ tp.slug }}" class="topic-progress-item">
+                <div class="topic-progress-top">
+                    <span>{{ tp.emoji }} {{ tp.title }}</span>
+                    <span class="topic-progress-count">{{ tp.done }} / {{ tp.total }}</span>
+                </div>
+                <div class="progress-track" style="height: 6px;">
+                    <div class="progress-fill" style="width: {{ tp.percent }}%;"></div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
     
     <div class="profile-info">
         <div class="profile-info-item">
@@ -202,6 +385,9 @@
     </script>
     <div class="profile-actions">
         <a href="{% url 'core:index' %}" class="btn-secondary">{% trans "Вернуться к урокам" %}</a>
-        <a href="{% url 'users:logout' %}" class="btn-secondary btn-danger">{% trans "Выйти из аккаунта" %}</a>
+        <form action="{% url 'users:logout' %}" method="post" style="margin: 0;">
+            {% csrf_token %}
+            <button type="submit" class="btn-secondary btn-danger">{% trans "Выйти из аккаунта" %}</button>
+        </form>
     </div>
 {% endblock %}

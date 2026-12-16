@@ -48,6 +48,53 @@ class IndexViewTest(TestCase):
         self.assertIn('lessons', response.context)
         self.assertEqual(response.context['lessons'].count(), 1)
 
+    def test_lesson_detail_seo_route(self):
+        """Test direct /lessons/<slug>/ URL sets active lesson and OpenGraph metadata."""
+        response = self.client.get(
+            reverse('core:lesson_detail', kwargs={'lesson_slug': 'test1'})
+        )
+        self.assertEqual(response.status_code, 200)
+        html = response.content.decode('utf-8')
+        self.assertIn('Test Lesson — FrenchLessons', html)
+        self.assertIn('data-initial-lesson="test1"', html)
+        self.assertIn('property="og:title"', html)
+
+    def test_lesson_detail_unknown_returns_404(self):
+        """Test unknown lesson slug returns 404."""
+        response = self.client.get(
+            reverse('core:lesson_detail', kwargs={'lesson_slug': 'missing-slug'})
+        )
+        self.assertEqual(response.status_code, 404)
+
+    def test_robots_txt_and_sitemap_xml(self):
+        """Test /robots.txt and /sitemap.xml endpoints."""
+        robots = self.client.get(reverse('core:robots_txt'))
+        self.assertEqual(robots.status_code, 200)
+        self.assertIn('Sitemap:', robots.content.decode('utf-8'))
+
+        sitemap = self.client.get(reverse('core:sitemap_xml'))
+        self.assertEqual(sitemap.status_code, 200)
+        self.assertIn('/lessons/test1/', sitemap.content.decode('utf-8'))
+
+    def test_index_avoids_n_plus_one_queries(self):
+        """Test that adding many lessons with questions/choices executes constant SQL queries."""
+        from apps.quizzes.models import Question, Choice
+        for i in range(2, 12):
+            lesson = Lesson.objects.create(
+                title=f"🚀 Lesson {i}",
+                title_uk=f"🚀 Урок {i}",
+                data_lesson_id=f"test{i}",
+                content_html=f"<p>Body {i}</p>",
+                order=i,
+            )
+            q = Question.objects.create(lesson=lesson, text_uk=f"Q{i}?", order=1)
+            Choice.objects.create(question=q, text_uk="A", is_correct=True)
+            Choice.objects.create(question=q, text_uk="B", is_correct=False)
+
+        with self.assertNumQueries(5):
+            resp = self.client.get(reverse('core:index'))
+            self.assertEqual(resp.status_code, 200)
+
 
 class ErrorPagesTest(TestCase):
     """Tests for custom error pages."""
