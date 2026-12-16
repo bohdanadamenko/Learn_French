@@ -120,20 +120,21 @@ body {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Mesh Background (Dark theme only) */
+/* Mesh Background (Dark theme only) - pure radial gradients without expensive fullscreen filter:blur */
 .mesh-background {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100%;
     height: 100%;
     z-index: -1;
+    pointer-events: none;
     background: 
-        radial-gradient(circle at 0% 0%, var(--mesh-1) 0%, transparent 50%),
-        radial-gradient(circle at 100% 100%, var(--mesh-2) 0%, transparent 50%),
-        radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 40%);
-    filter: blur(60px);
+        radial-gradient(circle at 0% 0%, var(--mesh-1) 0%, transparent 65%),
+        radial-gradient(circle at 100% 100%, var(--mesh-2) 0%, transparent 65%),
+        radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.09) 0%, transparent 55%);
     opacity: var(--mesh-opacity);
+    transform: translateZ(0);
+    contain: strict;
     transition: opacity 0.3s ease;
 }
 
@@ -159,13 +160,14 @@ body {
     z-index: 100;
     padding: 0 40px;
     background: var(--bg-header);
-    backdrop-filter: blur(30px);
-    -webkit-backdrop-filter: blur(30px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transform: translateZ(0);
     border-bottom: 1px solid var(--glass-border);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 [data-theme="dark"] .top-bar {
@@ -316,9 +318,6 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    animation: heartBeat 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-    transform-origin: center;
-    filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.4));
 }
 
 @keyframes heartBeat {
@@ -416,10 +415,13 @@ body {
 #snowfall-canvas {
     position: fixed;
     inset: 0;
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
     z-index: 950;
+    transform: translateZ(0);
+    will-change: transform;
+    contain: strict;
     transition: opacity 0.4s ease;
 }
 
@@ -630,14 +632,13 @@ body {
     left: 0;
     top: var(--header-height);
     background: var(--bg-sidebar);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
     border-right: 1px solid var(--glass-border);
     box-shadow: var(--shadow-sidebar);
     display: flex;
     flex-direction: column;
     z-index: 50;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateZ(0);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
     padding-top: 24px;
 }
 
@@ -1068,7 +1069,6 @@ body {
     margin-left: var(--sidebar-width);
     margin-top: var(--header-height);
     padding: 0 40px;
-    transition: all 0.3s ease;
 }
 
 .lesson-scroll-area {
@@ -1082,14 +1082,13 @@ body {
     margin: 0 auto;
     padding-top: 40px;
     opacity: 0;
-    transform: scale(0.98) translateY(20px);
-    transition: opacity 0.5s ease, transform 0.5s ease;
+    transition: opacity 0.25s ease;
 }
 
 .lesson-view.active {
     display: block;
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: none;
 }
 
 /* Content Card */
@@ -1101,7 +1100,7 @@ body {
     position: relative;
     overflow: hidden;
     box-shadow: var(--shadow-card);
-    transition: all 0.3s ease;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 /* Top gradient line */
@@ -2406,24 +2405,22 @@ input:checked + .slider:before {
    READING PROGRESS BAR
    ========================================= */
 .reading-progress-track {
-    position: sticky;
-    top: 0;
-    left: 0;
     width: 100%;
     height: 4px;
     background: rgba(120, 120, 128, 0.12);
     border-radius: 2px;
     overflow: hidden;
     margin-bottom: 24px;
-    z-index: 10;
 }
 
 .reading-progress-bar {
     height: 100%;
-    width: 0%;
+    width: 100%;
     background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), var(--accent-cyan));
     border-radius: 2px;
-    transition: width 0.12s ease-out;
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
 }
 
 /* =========================================
@@ -2667,11 +2664,14 @@ input:checked + .slider:before {
     justify-content: center;
     border-radius: 16px;
     padding: 16px;
-    box-shadow: var(--shadow-card);
+    box-shadow: var(--shadow-btn);
     border: 1px solid var(--glass-border);
     background: var(--bg-card);
-    backdrop-filter: blur(12px);
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color 0.2s ease;
+}
+
+[data-theme="dark"] .flip-card-front {
+    background: #131c2e;
 }
 
 .flip-card:hover .flip-card-front {

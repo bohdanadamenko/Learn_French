@@ -221,21 +221,21 @@ function switchLesson(lessonId, element, options = {}) {
         lessonTitles.forEach(el => el.style.display = '');
         if (navButtons) navButtons.style.display = '';
 
-        // 1. Scroll to the very top of the page (unless scrolling to a subheading anchor)
+        // 1. Jump cleanly to top of new lesson (unless scrolling to a subheading anchor)
         if (!skipScrollTop) {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo(0, 0);
         }
 
-        // 2. Smooth reveal animation
+        // 2. Clean opacity reveal without persistent 3D/2D transform layer on tall container
         target.style.display = 'block';
         target.style.opacity = '0';
-        target.style.transform = 'translateY(20px) scale(0.98)';
 
-        setTimeout(() => {
+        requestAnimationFrame(() => {
             target.classList.add('active');
-            target.style.opacity = ''; 
-            target.style.transform = '';
-        }, 50);
+            target.style.opacity = '';
+            cachedProgressBar = target.querySelector('.reading-progress-bar');
+            scheduleReadingProgressUpdate();
+        });
     }
 
     // 3. Stop videos only in the previously active lesson when switching away
@@ -996,27 +996,43 @@ function startQuiz() {
 }
 
 // ========================================
-// READING PROGRESS TRACKER
+// READING PROGRESS TRACKER (RAF + GPU scaleX)
 // ========================================
 
+let cachedProgressBar = null;
+let readingProgressRafPending = false;
+let isActivelyScrolling = false;
+let scrollIdleTimer = null;
+
 function updateReadingProgress() {
-    const activeLesson = document.querySelector('.lesson-view.active');
-    if (!activeLesson) return;
+    readingProgressRafPending = false;
+    if (!cachedProgressBar) {
+        cachedProgressBar = document.querySelector('.lesson-view.active .reading-progress-bar');
+        if (!cachedProgressBar) return;
+    }
 
-    const progressBar = activeLesson.querySelector('.reading-progress-bar');
-    if (!progressBar) return;
-
-    const rect = activeLesson.getBoundingClientRect();
-    const totalHeight = activeLesson.offsetHeight - window.innerHeight;
-    
-    if (totalHeight <= 0) {
-        progressBar.style.width = '100%';
+    const docEl = document.documentElement;
+    const maxScroll = docEl.scrollHeight - window.innerHeight;
+    if (maxScroll <= 0) {
+        cachedProgressBar.style.transform = 'scaleX(1)';
         return;
     }
 
-    const currentScroll = -rect.top;
-    const progress = Math.min(Math.max((currentScroll / totalHeight) * 100, 0), 100);
-    progressBar.style.width = `${progress}%`;
+    const ratio = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+    cachedProgressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+}
+
+function scheduleReadingProgressUpdate() {
+    isActivelyScrolling = true;
+    if (scrollIdleTimer) clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = setTimeout(() => {
+        isActivelyScrolling = false;
+    }, 140);
+
+    if (!readingProgressRafPending) {
+        readingProgressRafPending = true;
+        requestAnimationFrame(updateReadingProgress);
+    }
 }
 
 // ========================================
@@ -1350,16 +1366,58 @@ document.addEventListener('click', (e) => {
     }
 });
 
-// Scroll listener for reading progress bar
-window.addEventListener('scroll', updateReadingProgress, { passive: true });
+// Scroll listener for reading progress bar (RAF-throttled, zero layout thrashing)
+window.addEventListener('scroll', scheduleReadingProgressUpdate, { passive: true });
 
 
 // ========================================
-// FESTIVE SNOWFALL EFFECT (NOËL MOOD)
+// FESTIVE SNOWFALL EFFECT (PRE-RENDERED SPRITES, ZERO SCROLL JANK)
 // ========================================
 
 let snowfallAnimId = null;
 let snowfallFlakes = [];
+let snowSpritesCache = null;
+
+function buildSnowSprites() {
+    if (snowSpritesCache) return snowSpritesCache;
+
+    function makeDotSprite(color, glowColor) {
+        const c = document.createElement('canvas');
+        c.width = 24;
+        c.height = 24;
+        const g = c.getContext('2d');
+        const grad = g.createRadialGradient(12, 12, 1, 12, 12, 10);
+        grad.addColorStop(0, color);
+        grad.addColorStop(0.45, color);
+        grad.addColorStop(1, glowColor);
+        g.fillStyle = grad;
+        g.beginPath();
+        g.arc(12, 12, 10, 0, Math.PI * 2);
+        g.fill();
+        return c;
+    }
+
+    function makeCrystalSprite(color) {
+        const c = document.createElement('canvas');
+        c.width = 32;
+        c.height = 32;
+        const g = c.getContext('2d');
+        g.font = '20px sans-serif';
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillStyle = color;
+        g.fillText('❄', 16, 16);
+        return c;
+    }
+
+    snowSpritesCache = {
+        darkDot: makeDotSprite('rgba(255,255,255,0.95)', 'rgba(255,255,255,0)'),
+        lightDot: makeDotSprite('rgba(96,165,250,0.9)', 'rgba(147,197,253,0)'),
+        darkCrystal: makeCrystalSprite('#E0F2FE'),
+        lightCrystal: makeCrystalSprite('#60A5FA'),
+    };
+    return snowSpritesCache;
+}
 
 function initFestiveSnowfall() {
     const snowToggle = document.getElementById('snowToggle');
@@ -1397,22 +1455,18 @@ function initFestiveSnowfall() {
 }
 
 function createSnowflake(width, height, randomY = false) {
-    const glyphs = ['❄', '❅', '❆'];
-    const isCrystal = Math.random() < 0.24;
+    const isCrystal = Math.random() < 0.2;
     return {
         x: Math.random() * width,
-        y: randomY ? Math.random() * height : -15 - Math.random() * 40,
-        r: isCrystal ? Math.random() * 6 + 10 : Math.random() * 2.8 + 1.4,
-        vy: Math.random() * 0.95 + 0.45,
-        vx: (Math.random() - 0.5) * 0.45,
-        swayAmp: Math.random() * 0.6 + 0.2,
-        swaySpeed: Math.random() * 0.02 + 0.008,
+        y: randomY ? Math.random() * height : -20 - Math.random() * 30,
+        size: isCrystal ? Math.random() * 8 + 14 : Math.random() * 7 + 6,
+        vy: Math.random() * 0.85 + 0.4,
+        vx: (Math.random() - 0.5) * 0.35,
+        swayAmp: Math.random() * 0.5 + 0.18,
+        swaySpeed: Math.random() * 0.018 + 0.008,
         phase: Math.random() * Math.PI * 2,
-        opacity: Math.random() * 0.45 + 0.4,
+        opacity: Math.random() * 0.4 + 0.42,
         isCrystal,
-        glyph: glyphs[Math.floor(Math.random() * glyphs.length)],
-        rotation: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.015,
     };
 }
 
@@ -1427,6 +1481,7 @@ function startSnowfall() {
     canvas.classList.remove('snow-hidden');
 
     const ctx = canvas.getContext('2d');
+    const sprites = buildSnowSprites();
     const resize = () => {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
@@ -1438,7 +1493,7 @@ function startSnowfall() {
         canvas.dataset.resizeBound = 'true';
     }
 
-    const targetCount = window.innerWidth < 640 ? 32 : 58;
+    const targetCount = window.innerWidth < 640 ? 24 : 42;
     if (snowfallFlakes.length === 0) {
         for (let i = 0; i < targetCount; i++) {
             snowfallFlakes.push(createSnowflake(canvas.width, canvas.height, true));
@@ -1449,47 +1504,37 @@ function startSnowfall() {
         cancelAnimationFrame(snowfallAnimId);
     }
 
-    function renderFrame() {
+    let lastSnowTime = 0;
+    function renderFrame(now) {
+        snowfallAnimId = requestAnimationFrame(renderFrame);
+        // Yield 100% of GPU compositor bandwidth while user is actively scrolling, and cap snow to ~30fps
+        if (isActivelyScrolling || now - lastSnowTime < 32) {
+            return;
+        }
+        lastSnowTime = now;
+
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const dotSprite = isDark ? sprites.darkDot : sprites.lightDot;
+        const crystalSprite = isDark ? sprites.darkCrystal : sprites.lightCrystal;
 
         for (let i = 0; i < snowfallFlakes.length; i++) {
             const f = snowfallFlakes[i];
             f.phase += f.swaySpeed;
-            f.y += f.vy;
+            f.y += f.vy * 1.6;
             f.x += f.vx + Math.sin(f.phase) * f.swayAmp;
-            f.rotation += f.rotSpeed;
 
-            if (f.y > canvas.height + 20) {
+            if (f.y > canvas.height + 24) {
                 Object.assign(f, createSnowflake(canvas.width, canvas.height, false));
             }
-            if (f.x > canvas.width + 20) f.x = -20;
-            if (f.x < -20) f.x = canvas.width + 20;
+            if (f.x > canvas.width + 24) f.x = -24;
+            if (f.x < -24) f.x = canvas.width + 24;
 
-            ctx.save();
             ctx.globalAlpha = f.opacity;
-            if (f.isCrystal) {
-                ctx.translate(f.x, f.y);
-                ctx.rotate(f.rotation);
-                ctx.font = `${Math.round(f.r)}px sans-serif`;
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillStyle = isDark ? '#E0F2FE' : '#60A5FA';
-                ctx.shadowColor = isDark ? 'rgba(186, 230, 253, 0.6)' : 'rgba(59, 130, 246, 0.35)';
-                ctx.shadowBlur = 6;
-                ctx.fillText(f.glyph, 0, 0);
-            } else {
-                ctx.beginPath();
-                ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                ctx.fillStyle = isDark ? '#FFFFFF' : '#93C5FD';
-                ctx.shadowColor = isDark ? 'rgba(255, 255, 255, 0.7)' : 'rgba(59, 130, 246, 0.45)';
-                ctx.shadowBlur = isDark ? 6 : 4;
-                ctx.fill();
-            }
-            ctx.restore();
+            const sprite = f.isCrystal ? crystalSprite : dotSprite;
+            ctx.drawImage(sprite, f.x - f.size * 0.5, f.y - f.size * 0.5, f.size, f.size);
         }
-
-        snowfallAnimId = requestAnimationFrame(renderFrame);
+        ctx.globalAlpha = 1;
     }
 
     snowfallAnimId = requestAnimationFrame(renderFrame);
