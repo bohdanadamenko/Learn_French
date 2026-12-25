@@ -77,6 +77,7 @@ INSTALLED_APPS = [
     'apps.users',
     'apps.lessons',
     'apps.quizzes',
+    'apps.classrooms',
 
     # Allauth
     'allauth',

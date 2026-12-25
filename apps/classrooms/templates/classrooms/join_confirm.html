@@ -1,0 +1,30 @@
+{% extends "classrooms/base_classroom.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Приглашение в класс" %} — FrenchLessons{% endblock %}
+
+{% block content %}
+<div class="cr-card" style="max-width:520px; margin:40px auto; text-align:center;">
+    <div style="font-size:2.8rem; margin-bottom:10px;">🎓</div>
+    <h1 class="cr-title" style="font-size:1.65rem;">{% trans "Приглашение в класс" %}</h1>
+    <p class="cr-subtitle" style="margin:10px 0 20px;">
+        {% trans "Учитель" %} <strong>{{ classroom.teacher.username }}</strong> {% trans "приглашает вас в класс:" %}
+    </p>
+    <div style="padding:18px; border-radius:16px; border:1px solid var(--cr-border); background:var(--cr-bg-soft); margin-bottom:22px;">
+        <div style="margin-bottom:8px;">
+            <span class="cr-badge">{{ classroom.get_level_display }}</span>
+            <span class="cr-badge cr-badge-code">{{ classroom.invite_code }}</span>
+        </div>
+        <strong style="font-size:1.2rem; display:block;">{{ classroom.name }}</strong>
+        {% if classroom.description %}
+        <p class="cr-subtitle" style="margin-top:6px; font-size:0.9rem;">{{ classroom.description }}</p>
+        {% endif %}
+    </div>
+
+    <form method="post" style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        {% csrf_token %}
+        <button type="submit" class="cr-btn cr-btn-primary">✅ {% trans "Присоединиться к классу" %}</button>
+        <a href="{% url 'classrooms:hub' %}" class="cr-btn cr-btn-secondary">{% trans "Отмена" %}</a>
+    </form>
+</div>
+{% endblock %}

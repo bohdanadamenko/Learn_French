@@ -1,0 +1,142 @@
+{% extends "classrooms/base_classroom.html" %}
+{% load i18n %}
+
+{% block title %}{{ display_name }} — {{ classroom.name }}{% endblock %}
+
+{% block content %}
+<div class="cr-top-nav">
+    <div>
+        <a href="{% url 'classrooms:detail' pk=classroom.pk %}" class="cr-breadcrumb">← {{ classroom.name }}</a>
+        <div style="display:flex; align-items:center; gap:14px; margin-top:10px;">
+            <span class="cr-avatar" style="width:52px; height:52px; font-size:1.25rem;">{{ initials }}</span>
+            <div>
+                <h1 class="cr-title" style="margin:0; font-size:1.6rem;">{{ display_name }}</h1>
+                <p class="cr-subtitle">@{{ student.username }} · {{ student.email }} · {% trans "в классе с" %} {{ membership.joined_at|date:"d.m.Y" }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- STUDENT KPIS -->
+<div class="cr-kpi-grid">
+    <div class="cr-kpi">
+        <span>⚡</span>
+        <span class="cr-kpi-val">{{ stats.xp }}</span>
+        <span class="cr-kpi-lbl">XP</span>
+    </div>
+    <div class="cr-kpi">
+        <span>🔥</span>
+        <span class="cr-kpi-val">{{ stats.streak }}</span>
+        <span class="cr-kpi-lbl">{% trans "Дней подряд" %}</span>
+    </div>
+    <div class="cr-kpi">
+        <span>📚</span>
+        <span class="cr-kpi-val">{{ completed_count }}/{{ total_lessons }}</span>
+        <span class="cr-kpi-lbl">{% trans "Уроков" %} ({{ overall_percent }}%)</span>
+    </div>
+    <div class="cr-kpi">
+        <span>🏆</span>
+        <span class="cr-kpi-val">{{ stats.quizzes_completed }}</span>
+        <span class="cr-kpi-lbl">{% trans "Пройдено квизов" %}</span>
+    </div>
+</div>
+
+<div class="cr-grid-2">
+    <!-- HOMEWORK STATUS -->
+    <div class="cr-card">
+        <div class="cr-card-header">
+            <h2 class="cr-card-title">📝 {% trans "Домашние задания класса" %}</h2>
+            <span class="cr-badge">{{ hw_rows|length }}</span>
+        </div>
+        {% if hw_rows %}
+        <div style="display:flex; flex-direction:column; gap:10px;">
+            {% for row in hw_rows %}
+            <div style="padding:12px 14px; border-radius:14px; border:1px solid var(--cr-border); background:var(--cr-bg-soft);">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <strong style="font-size:0.94rem;">{{ row.lesson_title }}</strong>
+                    {% if row.is_done %}
+                        <span class="cr-badge cr-badge-green">✅ {% trans "Сдано" %}{% if row.total_questions %} ({{ row.best_score }}/{{ row.total_questions }}){% endif %}</span>
+                    {% elif row.is_overdue %}
+                        <span class="cr-badge cr-badge-red">⏰ {% trans "Просрочено" %}</span>
+                    {% else %}
+                        <span class="cr-badge cr-badge-amber">⏳ {% trans "Не выполнено" %}</span>
+                    {% endif %}
+                </div>
+                {% if row.assignment.due_date %}
+                <div class="cr-subtitle" style="font-size:0.8rem; margin-top:4px;">📅 {% trans "Срок" %}: {{ row.assignment.due_date|date:"d.m.Y" }}</div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="cr-empty">{% trans "Для этого класса пока нет назначенных ДЗ." %}</div>
+        {% endif %}
+    </div>
+
+    <!-- TOPIC PROGRESS -->
+    <div class="cr-card">
+        <div class="cr-card-header">
+            <h2 class="cr-card-title">📈 {% trans "Прогресс по модулям" %}</h2>
+            <span class="cr-badge">{{ overall_percent }}%</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+            {% for tp in topic_progress %}
+            <div>
+                <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:700; margin-bottom:4px;">
+                    <span>{{ tp.emoji }} {{ tp.title }}</span>
+                    <span>{{ tp.done }}/{{ tp.total }}</span>
+                </div>
+                <div class="cr-progress-track">
+                    <div class="cr-progress-fill" style="width: {{ tp.percent }}%;"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- RECENT ACTIVITY -->
+<div class="cr-card">
+    <div class="cr-card-header">
+        <h2 class="cr-card-title">🕒 {% trans "Последние пройденные уроки и квизы" %}</h2>
+    </div>
+    {% if recent_lessons %}
+    <div class="cr-table-wrap">
+        <table class="cr-table">
+            <thead>
+                <tr>
+                    <th>{% trans "Урок" %}</th>
+                    <th>{% trans "Статус" %}</th>
+                    <th>{% trans "Лучший квиз" %}</th>
+                    <th>{% trans "Обновлено" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in recent_lessons %}
+                <tr>
+                    <td><strong>{{ item.title }}</strong></td>
+                    <td>
+                        {% if item.is_completed %}
+                            <span class="cr-badge cr-badge-green">✅ {% trans "Завершён" %}</span>
+                        {% else %}
+                            <span class="cr-badge cr-badge-amber">⏳ {% trans "В процессе" %}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if item.total_questions %}
+                            <strong>{{ item.best_score }}/{{ item.total_questions }}</strong>
+                        {% else %}
+                            <span style="color:var(--cr-muted);">—</span>
+                        {% endif %}
+                    </td>
+                    <td style="color:var(--cr-muted); font-size:0.84rem;">{{ item.updated_at|date:"d.m.Y H:i" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="cr-empty">{% trans "Ученик пока не завершил ни одного урока." %}</div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -107,7 +107,7 @@
                     <div class="user-profile" onclick="toggleUserMenu()">
                         <div class="user-info">
                             <span class="user-name">{{ user.username }}</span>
-                            <span class="user-role">{% if user.is_staff %}{% trans "Администратор" %}{% else %}{% trans "Студент" %}{% endif %}</span>
+                            <span class="user-role">{% if user.is_staff %}{% trans "Администратор" %}{% elif user.is_teacher %}{% trans "Учитель" %}{% else %}{% trans "Студент" %}{% endif %}</span>
                         </div>
                         <div class="avatar">{{ user.username|first|upper }}</div>
                         <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px; opacity: 0.5;">
@@ -119,6 +119,10 @@
                         <div class="settings-section">
                             <a href="{% url 'users:profile' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: center;">
                                 {% trans "Мой профиль" %}
+                            </a>
+                            <div class="settings-divider"></div>
+                            <a href="{% url 'classrooms:hub' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: center;">
+                                🎓 {% trans "Классы" %}
                             </a>
                             <div class="settings-divider"></div>
                             <form action="{% url 'users:logout' %}" method="post" style="width: 100%;">

@@ -1,0 +1,236 @@
+{% extends "classrooms/base_classroom.html" %}
+{% load i18n %}
+
+{% block title %}{{ classroom.name }} — FrenchLessons{% endblock %}
+
+{% block content %}
+<div class="cr-top-nav">
+    <div>
+        <a href="{% url 'classrooms:hub' %}" class="cr-breadcrumb">← {% trans "Все классы" %}</a>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:6px;">
+            <h1 class="cr-title" style="margin:0;">{{ classroom.name }}</h1>
+            <span class="cr-badge">{{ classroom.get_level_display }}</span>
+        </div>
+        {% if classroom.description %}
+        <p class="cr-subtitle" style="margin-top:4px;">{{ classroom.description }}</p>
+        {% endif %}
+    </div>
+    <form method="post" action="{% url 'classrooms:delete' pk=classroom.pk %}" onsubmit="return confirm('Удалить этот класс? Ученики потеряют доступ к его ДЗ.');">
+        {% csrf_token %}
+        <button type="submit" class="cr-btn cr-btn-danger cr-btn-sm">🗑️ {% trans "Удалить класс" %}</button>
+    </form>
+</div>
+
+<!-- INVITE BAR -->
+<div class="cr-card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+    <div>
+        <div style="font-size:0.82rem; font-weight:700; color:var(--cr-muted); text-transform:uppercase; letter-spacing:0.05em;">
+            {% trans "Приглашение для учеников" %}
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:6px;">
+            <span class="cr-badge cr-badge-code" style="font-size:1.15rem; padding:6px 14px;">{{ classroom.invite_code }}</span>
+            <span style="font-size:0.86rem; color:var(--cr-muted); word-break:break-all;">{{ invite_url }}</span>
+        </div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button type="button" class="cr-btn cr-btn-primary cr-btn-sm" onclick="copyTextToClipboard('{{ invite_url|escapejs }}', this)">
+            📋 {% trans "Скопировать ссылку" %}
+        </button>
+        <button type="button" class="cr-btn cr-btn-secondary cr-btn-sm" onclick="copyTextToClipboard('{{ classroom.invite_code|escapejs }}', this)">
+            🔑 {% trans "Код" %}
+        </button>
+        <form method="post" action="{% url 'classrooms:regenerate_code' pk=classroom.pk %}" style="margin:0;">
+            {% csrf_token %}
+            <button type="submit" class="cr-btn cr-btn-secondary cr-btn-sm" title="{% trans 'Сгенерировать новый код' %}">🔄</button>
+        </form>
+    </div>
+</div>
+
+<!-- KPI CARDS -->
+<div class="cr-kpi-grid">
+    <div class="cr-kpi">
+        <span>👥</span>
+        <span class="cr-kpi-val">{{ students_count }}</span>
+        <span class="cr-kpi-lbl">{% trans "Учеников" %}</span>
+    </div>
+    <div class="cr-kpi">
+        <span>🔥</span>
+        <span class="cr-kpi-val">{{ active_last_7d }}</span>
+        <span class="cr-kpi-lbl">{% trans "Активны за 7 дней" %}</span>
+    </div>
+    <div class="cr-kpi">
+        <span>📚</span>
+        <span class="cr-kpi-val">{{ avg_class_progress }}%</span>
+        <span class="cr-kpi-lbl">{% trans "Средний прогресс" %}</span>
+    </div>
+    <div class="cr-kpi">
+        <span>📝</span>
+        <span class="cr-kpi-val">{{ avg_hw_completion }}%</span>
+        <span class="cr-kpi-lbl">{% trans "Выполнение ДЗ" %}</span>
+    </div>
+</div>
+
+<!-- STUDENTS PROGRESS TABLE -->
+<div class="cr-card">
+    <div class="cr-card-header">
+        <h2 class="cr-card-title">📊 {% trans "Прогресс учеников" %}</h2>
+        <span class="cr-badge">{{ students_count }}</span>
+    </div>
+
+    {% if student_rows %}
+    <div class="cr-table-wrap">
+        <table class="cr-table">
+            <thead>
+                <tr>
+                    <th>{% trans "Ученик" %}</th>
+                    <th>⚡ XP</th>
+                    <th>🔥 {% trans "Стрик" %}</th>
+                    <th>📚 {% trans "Курс" %}</th>
+                    <th>🏆 {% trans "Квизы" %}</th>
+                    <th>📝 {% trans "ДЗ" %}</th>
+                    <th>{% trans "Активность" %}</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in student_rows %}
+                <tr>
+                    <td>
+                        <div style="display:flex; align-items:center; gap:10px;">
+                            <span class="cr-avatar">{{ row.initials }}</span>
+                            <div>
+                                <strong style="display:block;">{{ row.display_name }}</strong>
+                                <span style="font-size:0.78rem; color:var(--cr-muted);">@{{ row.student.username }}</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td><strong>{{ row.xp }}</strong></td>
+                    <td>{{ row.streak }} {% trans "дн." %}</td>
+                    <td style="min-width:140px;">
+                        <div style="display:flex; justify-content:space-between; font-size:0.8rem; font-weight:700; margin-bottom:4px;">
+                            <span>{{ row.completed_count }}/{{ row.total_lessons }}</span>
+                            <span>{{ row.course_pct }}%</span>
+                        </div>
+                        <div class="cr-progress-track">
+                            <div class="cr-progress-fill" style="width: {{ row.course_pct }}%;"></div>
+                        </div>
+                    </td>
+                    <td>
+                        {% if row.avg_quiz_pct is not None %}
+                            <span class="cr-badge {% if row.avg_quiz_pct >= 75 %}cr-badge-green{% elif row.avg_quiz_pct >= 50 %}cr-badge-amber{% else %}cr-badge-red{% endif %}">
+                                {{ row.avg_quiz_pct }}%
+                            </span>
+                        {% else %}
+                            <span style="color:var(--cr-muted);">—</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if row.hw_total %}
+                            <span class="cr-badge {% if row.hw_done == row.hw_total %}cr-badge-green{% else %}cr-badge-amber{% endif %}">
+                                {{ row.hw_done }}/{{ row.hw_total }}
+                            </span>
+                        {% else %}
+                            <span style="color:var(--cr-muted);">—</span>
+                        {% endif %}
+                    </td>
+                    <td style="white-space:nowrap; color:var(--cr-muted); font-size:0.84rem;">
+                        {% if row.last_active %}{{ row.last_active|date:"d.m.Y" }}{% else %}—{% endif %}
+                    </td>
+                    <td style="white-space:nowrap;">
+                        <div style="display:flex; gap:6px; justify-content:flex-end;">
+                            <a href="{% url 'classrooms:student_report' pk=classroom.pk student_id=row.student.id %}" class="cr-btn cr-btn-secondary cr-btn-sm">
+                                {% trans "Подробнее" %} →
+                            </a>
+                            <form method="post" action="{% url 'classrooms:remove_student' pk=classroom.pk student_id=row.student.id %}" style="margin:0;" onsubmit="return confirm('Удалить ученика из класса?');">
+                                {% csrf_token %}
+                                <button type="submit" class="cr-btn cr-btn-danger cr-btn-sm" title="{% trans 'Удалить из класса' %}">✕</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="cr-empty">
+        {% trans "В классе пока нет учеников. Отправьте им код" %} <strong>{{ classroom.invite_code }}</strong> {% trans "или ссылку-приглашение выше!" %}
+    </div>
+    {% endif %}
+</div>
+
+<!-- HOMEWORK / ASSIGNMENTS -->
+<div class="cr-card">
+    <div class="cr-card-header">
+        <h2 class="cr-card-title">📝 {% trans "Домашние задания (ДЗ)" %}</h2>
+        <span class="cr-badge">{{ assignment_rows|length }}</span>
+    </div>
+
+    {% if assignment_rows %}
+    <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:22px;">
+        {% for item in assignment_rows %}
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border-radius:16px; border:1px solid var(--cr-border); background:var(--cr-bg-soft);">
+            <div style="flex:1; min-width:220px;">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:4px;">
+                    <strong>{{ item.lesson_title }}</strong>
+                    <span class="cr-badge {% if item.done_pct == 100 and item.students_count %}cr-badge-green{% else %}cr-badge-amber{% endif %}">
+                        ✅ {{ item.done_students }}/{{ item.students_count }} ({{ item.done_pct }}%)
+                    </span>
+                    {% if item.assignment.due_date %}
+                    <span class="cr-badge {% if item.is_overdue %}cr-badge-red{% endif %}">
+                        📅 {{ item.assignment.due_date|date:"d.m.Y" }}
+                    </span>
+                    {% endif %}
+                </div>
+                {% if item.assignment.note %}
+                <div class="cr-subtitle" style="font-size:0.85rem;">💬 {{ item.assignment.note }}</div>
+                {% endif %}
+            </div>
+            <div style="display:flex; gap:8px;">
+                <a href="{% url 'core:lesson_detail' lesson_slug=item.assignment.lesson.data_lesson_id %}" class="cr-btn cr-btn-secondary cr-btn-sm" target="_blank">
+                    {% trans "Открыть" %}
+                </a>
+                <form method="post" action="{% url 'classrooms:delete_assignment' pk=classroom.pk assignment_id=item.assignment.id %}" style="margin:0;">
+                    {% csrf_token %}
+                    <button type="submit" class="cr-btn cr-btn-danger cr-btn-sm">✕</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="cr-empty" style="padding-top:4px; padding-bottom:18px;">
+        {% trans "Домашние задания ещё не назначены. Выберите урок ниже, чтобы задать его классу." %}
+    </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'classrooms:add_assignment' pk=classroom.pk %}" style="border-top:1px solid var(--cr-border); padding-top:18px;">
+        {% csrf_token %}
+        <strong style="display:block; margin-bottom:12px;">➕ {% trans "Назначить урок как ДЗ" %}</strong>
+        <div class="cr-grid-2">
+            <div class="cr-form-group">
+                <label for="id_lesson">{% trans "Урок" %}</label>
+                <select name="lesson" id="id_lesson" class="cr-input" required>
+                    <option value="">— {% trans "Выберите урок" %} —</option>
+                    {% for grp in topics_with_lessons %}
+                    <optgroup label="{{ grp.label }}">
+                        {% for l in grp.lessons %}
+                        <option value="{{ l.id }}">{% if l.assigned %}✓ {% endif %}{{ l.title }}</option>
+                        {% endfor %}
+                    </optgroup>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="cr-form-group">
+                <label for="id_due_date">{% trans "Срок сдачи (необязательно)" %}</label>
+                {{ assignment_form.due_date }}
+            </div>
+        </div>
+        <div class="cr-form-group">
+            <label for="id_note">{% trans "Комментарий для учеников (необязательно)" %}</label>
+            {{ assignment_form.note }}
+        </div>
+        <button type="submit" class="cr-btn cr-btn-primary">📌 {% trans "Назначить ДЗ" %}</button>
+    </form>
+</div>
+{% endblock %}

@@ -25,6 +25,21 @@ class User(AbstractUser):
     )
     email = models.EmailField(_('email address'), unique=True)
 
+    class Role(models.TextChoices):
+        STUDENT = 'student', _('Ученик')
+        TEACHER = 'teacher', _('Учитель')
+
+    role = models.CharField(
+        max_length=20,
+        choices=Role.choices,
+        default=Role.STUDENT,
+        verbose_name=_('Роль'),
+    )
+
+    @property
+    def is_teacher(self) -> bool:
+        return self.role == self.Role.TEACHER or self.is_staff
+
     def __str__(self):
         return self.username
 

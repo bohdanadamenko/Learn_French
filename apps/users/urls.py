@@ -10,5 +10,6 @@ urlpatterns = [
     path('signup/', views.SignUpView.as_view(), name='signup'),
     path('profile/', views.ProfileView.as_view(), name='profile'),
     path('profile/edit/', views.ProfileUpdateView.as_view(), name='profile_edit'),
+    path('become-teacher/', views.BecomeTeacherView.as_view(), name='become_teacher'),
     path('api/progress/', views.ProgressSyncView.as_view(), name='api_progress'),
 ]

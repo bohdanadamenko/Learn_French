@@ -351,6 +351,16 @@
         </div>
         {% endif %}
         <div class="profile-info-item">
+            <span class="profile-info-label">{% trans "Роль" %}</span>
+            <span class="profile-info-value">
+                {% if user.is_teacher %}
+                    👩‍🏫 {% trans "Учитель" %} ({{ taught_classrooms_count }})
+                {% else %}
+                    🎒 {% trans "Ученик" %} ({{ enrolled_classrooms_count }})
+                {% endif %}
+            </span>
+        </div>
+        <div class="profile-info-item">
             <span class="profile-info-label">{% trans "Дата регистрации" %}</span>
             <span class="profile-info-value">{{ user.date_joined|date:"d.m.Y" }}</span>
         </div>
@@ -384,6 +394,14 @@
         });
     </script>
     <div class="profile-actions">
+        <a href="{% url 'classrooms:hub' %}" class="btn-secondary">🎓 {% trans "Мои классы" %}</a>
+        {% if not user.is_teacher %}
+        <form action="{% url 'users:become_teacher' %}" method="post" style="margin: 0;">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{% url 'classrooms:hub' %}">
+            <button type="submit" class="btn-secondary">👩‍🏫 {% trans "Стать учителем" %}</button>
+        </form>
+        {% endif %}
         <a href="{% url 'core:index' %}" class="btn-secondary">{% trans "Вернуться к урокам" %}</a>
         <form action="{% url 'users:logout' %}" method="post" style="margin: 0;">
             {% csrf_token %}

@@ -5,6 +5,37 @@
 {% block auth_title %}{% trans "Создать аккаунт" %}{% endblock %}
 
 {% block auth_form %}
+    <style>
+        .role-radio-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 4px;
+        }
+        .role-radio-group > div {
+            flex: 1;
+            min-width: 120px;
+        }
+        .role-radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: #F5F5F7;
+            cursor: pointer;
+            margin: 0 !important;
+        }
+        [data-theme="dark"] .role-radio-group label {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .role-radio-group input[type="radio"] {
+            width: auto;
+            padding: 0;
+            margin: 0;
+        }
+    </style>
     <p class="auth-subtitle">{% trans "Присоединяйтесь к нам и начните учить французский сегодня!" %}</p>
     {{ form.as_p }}
 {% endblock %}

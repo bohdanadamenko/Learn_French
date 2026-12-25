@@ -11,6 +11,7 @@ urlpatterns = [
     path('ckeditor5/', include('django_ckeditor_5.urls')),
     path('accounts/', include('allauth.urls')),
     path('auth/', include('apps.users.urls')),
+    path('classrooms/', include('apps.classrooms.urls')),
     path('', include('apps.core.urls')),  # <--- Отправляем / в lessons
 ]
 

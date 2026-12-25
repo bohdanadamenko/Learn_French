@@ -1,0 +1,75 @@
+{% extends "classrooms/base_classroom.html" %}
+{% load i18n %}
+
+{% block title %}{{ classroom.name }} — FrenchLessons{% endblock %}
+
+{% block content %}
+<div class="cr-top-nav">
+    <div>
+        <a href="{% url 'classrooms:hub' %}" class="cr-breadcrumb">← {% trans "Все классы" %}</a>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:6px;">
+            <h1 class="cr-title" style="margin:0;">{{ classroom.name }}</h1>
+            <span class="cr-badge">{{ classroom.get_level_display }}</span>
+        </div>
+        <p class="cr-subtitle" style="margin-top:4px;">
+            👩‍🏫 {% trans "Учитель" %}: <strong>{{ teacher_name }}</strong>
+            {% if classroom.description %} · {{ classroom.description }}{% endif %}
+        </p>
+    </div>
+    <form method="post" action="{% url 'classrooms:leave' pk=classroom.pk %}" onsubmit="return confirm('Покинуть этот класс?');">
+        {% csrf_token %}
+        <button type="submit" class="cr-btn cr-btn-danger cr-btn-sm">{% trans "Покинуть класс" %}</button>
+    </form>
+</div>
+
+{% if total_hw %}
+<div class="cr-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-weight:800;">
+        <span>📝 {% trans "Выполнение домашних заданий" %}</span>
+        <span>{{ done_count }} / {{ total_hw }} ({{ hw_percent }}%)</span>
+    </div>
+    <div class="cr-progress-track" style="height:10px;">
+        <div class="cr-progress-fill" style="width: {{ hw_percent }}%;"></div>
+    </div>
+</div>
+{% endif %}
+
+<div class="cr-card">
+    <div class="cr-card-header">
+        <h2 class="cr-card-title">📚 {% trans "Задания от учителя" %}</h2>
+        <span class="cr-badge">{{ total_hw }}</span>
+    </div>
+
+    {% if assignment_rows %}
+    <div style="display:flex; flex-direction:column; gap:12px;">
+        {% for item in assignment_rows %}
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:16px; border-radius:16px; border:1px solid var(--cr-border); background:var(--cr-bg-soft);">
+            <div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:5px;">
+                    <strong style="font-size:1.02rem;">{{ item.lesson_title }}</strong>
+                    {% if item.is_done %}
+                        <span class="cr-badge cr-badge-green">✅ {% trans "Выполнено" %}{% if item.total_questions %} ({{ item.best_score }}/{{ item.total_questions }}){% endif %}</span>
+                    {% elif item.is_overdue %}
+                        <span class="cr-badge cr-badge-red">⏰ {% trans "Просрочено" %}</span>
+                    {% else %}
+                        <span class="cr-badge cr-badge-amber">⏳ {% trans "Нужно пройти" %}</span>
+                    {% endif %}
+                </div>
+                <div class="cr-subtitle" style="font-size:0.86rem;">
+                    {% if item.assignment.due_date %}📅 {% trans "Срок" %}: {{ item.assignment.due_date|date:"d.m.Y" }}{% endif %}
+                    {% if item.assignment.note %} · 💬 {{ item.assignment.note }}{% endif %}
+                </div>
+            </div>
+            <a href="{% url 'core:lesson_detail' lesson_slug=item.lesson.data_lesson_id %}" class="cr-btn cr-btn-primary cr-btn-sm">
+                {% trans "Открыть урок" %} →
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="cr-empty">
+        {% trans "Учитель пока не назначил домашних заданий. Вы можете свободно проходить любые уроки курса!" %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

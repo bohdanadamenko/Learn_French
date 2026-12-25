@@ -1,6 +1,8 @@
 import json
 from django.http import JsonResponse
+from django.shortcuts import redirect
 from django.urls import reverse_lazy
+from django.contrib import messages
 from django.views import generic, View
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
@@ -15,9 +17,16 @@ from .validators import validate_username_custom
 
 
 class SignUpForm(UserCreationForm):
+    role = forms.ChoiceField(
+        choices=User.Role.choices,
+        initial=User.Role.STUDENT,
+        widget=forms.RadioSelect(attrs={'class': 'role-radio-group'}),
+        label=_('Я регистрируюсь как'),
+    )
+
     class Meta(UserCreationForm.Meta):
         model = User
-        fields = ("username", "email")
+        fields = ("username", "email", "role")
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -108,6 +117,8 @@ class ProfileView(LoginRequiredMixin, generic.TemplateView):
             'total_lessons': total_lessons,
             'overall_percent': overall_percent,
             'topic_progress': topic_progress,
+            'taught_classrooms_count': user.taught_classrooms.count(),
+            'enrolled_classrooms_count': user.classroom_memberships.count(),
         })
         return context
 
@@ -132,6 +143,20 @@ class ProfileUpdateView(LoginRequiredMixin, generic.UpdateView):
 
     def get_object(self, queryset=None):
         return self.request.user
+
+
+class BecomeTeacherView(LoginRequiredMixin, View):
+    """Allows any authenticated user to enable teacher mode in one click."""
+    login_url = reverse_lazy("users:login")
+
+    def post(self, request, *args, **kwargs):
+        user = request.user
+        if user.role != User.Role.TEACHER:
+            user.role = User.Role.TEACHER
+            user.save(update_fields=['role'])
+            messages.success(request, _('Режим учителя активирован! Теперь вы можете создавать классы.'))
+        next_url = request.POST.get('next') or 'classrooms:hub'
+        return redirect(next_url)
 
 
 class ProgressSyncView(View):

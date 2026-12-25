@@ -1,0 +1,176 @@
+{% extends "classrooms/base_classroom.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Классы" %} — FrenchLessons{% endblock %}
+
+{% block content %}
+<div class="cr-top-nav">
+    <div>
+        <h1 class="cr-title">🎓 {% trans "Классы и обучение" %}</h1>
+        <p class="cr-subtitle">
+            {% if user.is_teacher %}
+                {% trans "Управляйте своими классами, отслеживайте прогресс учеников и назначайте домашние задания." %}
+            {% else %}
+                {% trans "Присоединяйтесь к классу по коду от учителя и выполняйте назначенные уроки." %}
+            {% endif %}
+        </p>
+    </div>
+    <a href="{% url 'core:index' %}" class="cr-btn cr-btn-secondary">← {% trans "К урокам" %}</a>
+</div>
+
+{% if not user.is_teacher %}
+<div class="cr-card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; border-color: rgba(0,122,255,0.3);">
+    <div>
+        <h2 class="cr-card-title">👩‍🏫 {% trans "Вы преподаёте французский?" %}</h2>
+        <p class="cr-subtitle" style="margin-top:4px;">
+            {% trans "Включите режим учителя, чтобы создавать классы, приглашать учеников по коду и видеть их прогресс." %}
+        </p>
+    </div>
+    <form method="post" action="{% url 'users:become_teacher' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{% url 'classrooms:hub' %}">
+        <button type="submit" class="cr-btn cr-btn-primary">✨ {% trans "Стать учителем" %}</button>
+    </form>
+</div>
+{% endif %}
+
+{% if user.is_teacher %}
+<!-- TEACHER SECTION -->
+<div class="cr-card">
+    <div class="cr-card-header">
+        <h2 class="cr-card-title">👩‍🏫 {% trans "Мои классы (Учитель)" %}</h2>
+        <span class="cr-badge">{{ taught_classrooms|length }}</span>
+    </div>
+
+    {% if taught_classrooms %}
+    <div class="cr-grid-3" style="margin-bottom: 22px;">
+        {% for cls in taught_classrooms %}
+        <a href="{% url 'classrooms:detail' pk=cls.pk %}" class="cr-class-tile">
+            <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                    <span class="cr-badge">{{ cls.get_level_display }}</span>
+                    <span class="cr-badge cr-badge-code">{{ cls.invite_code }}</span>
+                </div>
+                <strong style="font-size:1.08rem; display:block; margin-bottom:4px;">{{ cls.name }}</strong>
+                {% if cls.description %}
+                <p class="cr-subtitle" style="font-size:0.86rem;">{{ cls.description|truncatechars:85 }}</p>
+                {% endif %}
+            </div>
+            <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--cr-muted); font-weight:600; padding-top:10px; border-top:1px solid var(--cr-border);">
+                <span>👥 {{ cls.students_count }} {% trans "учеников" %}</span>
+                <span>📝 {{ cls.assignments_count }} {% trans "ДЗ" %}</span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="cr-empty" style="padding-top:8px;">
+        {% trans "У вас пока нет созданных классов. Создайте свой первый класс ниже!" %}
+    </div>
+    {% endif %}
+
+    <details {% if not taught_classrooms %}open{% endif %} style="border-top:1px solid var(--cr-border); padding-top:18px;">
+        <summary style="cursor:pointer; font-weight:800; color:var(--cr-primary); list-style:none; display:inline-flex; align-items:center; gap:6px;">
+            ➕ {% trans "Создать новый класс" %}
+        </summary>
+        <form method="post" action="{% url 'classrooms:create' %}" style="margin-top:16px;">
+            {% csrf_token %}
+            <div class="cr-grid-2">
+                <div class="cr-form-group">
+                    <label for="id_name">{{ create_form.name.label }}</label>
+                    {{ create_form.name }}
+                </div>
+                <div class="cr-form-group">
+                    <label for="id_level">{{ create_form.level.label }}</label>
+                    {{ create_form.level }}
+                </div>
+            </div>
+            <div class="cr-form-group">
+                <label for="id_description">{{ create_form.description.label }}</label>
+                {{ create_form.description }}
+            </div>
+            <button type="submit" class="cr-btn cr-btn-primary">🚀 {% trans "Создать класс" %}</button>
+        </form>
+    </details>
+</div>
+{% endif %}
+
+<!-- STUDENT SECTION: JOIN + ENROLLED CLASSES -->
+<div class="cr-grid-2">
+    <div class="cr-card">
+        <div class="cr-card-header">
+            <h2 class="cr-card-title">🔑 {% trans "Войти в класс по коду" %}</h2>
+        </div>
+        <p class="cr-subtitle" style="margin-bottom:14px;">
+            {% trans "Введите код приглашения от вашего учителя (например, FR-7K2M):" %}
+        </p>
+        <form method="post" action="{% url 'classrooms:join_code' %}" style="display:flex; gap:10px; align-items:center;">
+            {% csrf_token %}
+            <div style="flex:1;">{{ join_form.invite_code }}</div>
+            <button type="submit" class="cr-btn cr-btn-primary">{% trans "Войти" %}</button>
+        </form>
+    </div>
+
+    <div class="cr-card">
+        <div class="cr-card-header">
+            <h2 class="cr-card-title">🎒 {% trans "Мои классы (Ученик)" %}</h2>
+            <span class="cr-badge">{{ memberships|length }}</span>
+        </div>
+        {% if memberships %}
+        <div style="display:flex; flex-direction:column; gap:10px;">
+            {% for m in memberships %}
+            <a href="{% url 'classrooms:detail' pk=m.classroom.pk %}" class="cr-class-tile" style="padding:14px 16px; flex-direction:row; align-items:center;">
+                <div>
+                    <strong style="display:block;">{{ m.classroom.name }}</strong>
+                    <span class="cr-subtitle" style="font-size:0.84rem;">
+                        👩‍🏫 {{ m.classroom.teacher.username }} · {{ m.classroom.get_level_display }}
+                    </span>
+                </div>
+                <span class="cr-badge">→</span>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="cr-empty" style="padding:14px 0;">
+            {% trans "Вы пока не состоите ни в одном классе." %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- UPCOMING HOMEWORK ACROSS ALL CLASSES -->
+{% if student_assignments %}
+<div class="cr-card">
+    <div class="cr-card-header">
+        <h2 class="cr-card-title">📝 {% trans "Мои домашние задания" %}</h2>
+        <span class="cr-badge">{{ student_assignments|length }}</span>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+        {% for item in student_assignments %}
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border-radius:16px; border:1px solid var(--cr-border); background:var(--cr-bg-soft);">
+            <div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:4px;">
+                    <strong>{{ item.lesson_title }}</strong>
+                    <span class="cr-badge">{{ item.classroom.name }}</span>
+                    {% if item.is_done %}
+                        <span class="cr-badge cr-badge-green">✅ {% trans "Выполнено" %}{% if item.total_questions %} ({{ item.best_score }}/{{ item.total_questions }}){% endif %}</span>
+                    {% elif item.is_overdue %}
+                        <span class="cr-badge cr-badge-red">⏰ {% trans "Просрочено" %}</span>
+                    {% else %}
+                        <span class="cr-badge cr-badge-amber">⏳ {% trans "В процессе" %}</span>
+                    {% endif %}
+                </div>
+                <div class="cr-subtitle" style="font-size:0.86rem;">
+                    {% if item.assignment.due_date %}📅 {% trans "Срок" %}: {{ item.assignment.due_date|date:"d.m.Y" }}{% endif %}
+                    {% if item.assignment.note %} · 💬 {{ item.assignment.note }}{% endif %}
+                </div>
+            </div>
+            <a href="{% url 'core:lesson_detail' lesson_slug=item.lesson.data_lesson_id %}" class="cr-btn cr-btn-primary cr-btn-sm">
+                {% trans "Открыть урок" %} →
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}
