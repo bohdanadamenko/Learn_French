@@ -16,7 +16,7 @@
             {% if classroom.description %} · {{ classroom.description }}{% endif %}
         </p>
     </div>
-    <form method="post" action="{% url 'classrooms:leave' pk=classroom.pk %}" onsubmit="return confirm('Покинуть этот класс?');">
+    <form method="post" action="{% url 'classrooms:leave' pk=classroom.pk %}" onsubmit="return confirm('{% trans "Покинуть этот класс?" %}');">
         {% csrf_token %}
         <button type="submit" class="cr-btn cr-btn-danger cr-btn-sm">{% trans "Покинуть класс" %}</button>
     </form>

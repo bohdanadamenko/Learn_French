@@ -416,12 +416,13 @@
 
     <script src="{% static 'core/js/script_unified.js' %}?v=26"></script>
     <script>
+        const CR_COPIED_TEXT = "{% trans '✓ Скопировано!' %}";
         function copyTextToClipboard(text, btn) {
             if (!navigator.clipboard) return;
             navigator.clipboard.writeText(text).then(() => {
                 if (!btn) return;
                 const prev = btn.textContent;
-                btn.textContent = '✓ Скопировано!';
+                btn.textContent = CR_COPIED_TEXT;
                 setTimeout(() => { btn.textContent = prev; }, 1800);
             });
         }

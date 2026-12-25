@@ -15,7 +15,7 @@
         <p class="cr-subtitle" style="margin-top:4px;">{{ classroom.description }}</p>
         {% endif %}
     </div>
-    <form method="post" action="{% url 'classrooms:delete' pk=classroom.pk %}" onsubmit="return confirm('Удалить этот класс? Ученики потеряют доступ к его ДЗ.');">
+    <form method="post" action="{% url 'classrooms:delete' pk=classroom.pk %}" onsubmit="return confirm('{% trans "Удалить этот класс? Ученики потеряют доступ к его ДЗ." %}');">
         {% csrf_token %}
         <button type="submit" class="cr-btn cr-btn-danger cr-btn-sm">🗑️ {% trans "Удалить класс" %}</button>
     </form>
@@ -141,7 +141,7 @@
                             <a href="{% url 'classrooms:student_report' pk=classroom.pk student_id=row.student.id %}" class="cr-btn cr-btn-secondary cr-btn-sm">
                                 {% trans "Подробнее" %} →
                             </a>
-                            <form method="post" action="{% url 'classrooms:remove_student' pk=classroom.pk student_id=row.student.id %}" style="margin:0;" onsubmit="return confirm('Удалить ученика из класса?');">
+                            <form method="post" action="{% url 'classrooms:remove_student' pk=classroom.pk student_id=row.student.id %}" style="margin:0;" onsubmit="return confirm('{% trans "Удалить ученика из класса?" %}');">
                                 {% csrf_token %}
                                 <button type="submit" class="cr-btn cr-btn-danger cr-btn-sm" title="{% trans 'Удалить из класса' %}">✕</button>
                             </form>

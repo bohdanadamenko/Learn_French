@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-14 07:10+0000\n"
+"POT-Creation-Date: 2026-12-25 20:24+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -10,94 +10,661 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: apps/core/templates/components/header.html:23
-msgid "Поиск..."
-msgstr "Пошук..."
+#: apps/classrooms/apps.py:8 apps/classrooms/templates/classrooms/hub.html:9
+msgid "Классы и обучение"
+msgstr "Класи та навчання"
 
-#: apps/core/templates/components/header.html:28
-msgid "Настройки"
-msgstr "Налаштування"
+#: apps/classrooms/forms.py:14
+msgid "Напр., Группа A1 — Вторник/Четверг"
+msgstr "Напр., Група A1 — Вівторок/Четвер"
 
-#: apps/core/templates/components/header.html:71
-msgid "Администратор"
-msgstr "Адміністратор"
+#: apps/classrooms/forms.py:20
+msgid "Расписание, цели курса или заметка для учеников (необязательно)"
+msgstr "Розклад, цілі курсу або нотатка для учнів (необов'язково)"
 
-#: apps/core/templates/components/header.html:71
-msgid "Студент"
-msgstr "Студент"
+#: apps/classrooms/forms.py:28
+msgid "Код класса"
+msgstr "Код класу"
 
-#: apps/core/templates/components/header.html:82
-msgid "👤 Мой профиль"
-msgstr "👤 Мій профіль"
+#: apps/classrooms/forms.py:50
+msgid "Напр., Выучить карточки и пройти тест на 4/4"
+msgstr "Напр., Вивчити картки та пройти тест на 4/4"
 
-#: apps/core/templates/components/header.html:88
-msgid "🚪 Выйти"
-msgstr "🚪 Вийти"
+#: apps/classrooms/models.py:28
+#: apps/classrooms/templates/classrooms/join_confirm.html:11
+#: apps/classrooms/templates/classrooms/student_detail.html:15
+#: apps/core/templates/components/header.html:110 apps/users/models.py:30
+#: apps/users/templates/users/profile.html:357
+msgid "Учитель"
+msgstr "Вчитель"
 
-#: apps/core/templates/components/header.html:98
+#: apps/classrooms/models.py:32
+msgid "Название класса"
+msgstr "Назва класу"
+
+#: apps/classrooms/models.py:36
+msgid "Описание"
+msgstr "Опис"
+
+#: apps/classrooms/models.py:42
+msgid "Уровень"
+msgstr "Рівень"
+
+#: apps/classrooms/models.py:49
+msgid "Код приглашения"
+msgstr "Код запрошення"
+
+#: apps/classrooms/models.py:51
+msgid "Активен"
+msgstr "Активний"
+
+#: apps/classrooms/models.py:52
+msgid "Создан"
+msgstr "Створено"
+
+#: apps/classrooms/models.py:55 apps/classrooms/models.py:87
+#: apps/classrooms/models.py:114
+msgid "Класс"
+msgstr "Клас"
+
+#: apps/classrooms/models.py:56
+#: apps/classrooms/templates/classrooms/base_classroom.html:7
+#: apps/classrooms/templates/classrooms/hub.html:4
+#: apps/core/templates/components/header.html:125
+msgid "Классы"
+msgstr "Класи"
+
+#: apps/classrooms/models.py:93
+#: apps/classrooms/templates/classrooms/teacher_detail.html:85
+#: apps/users/models.py:29 apps/users/templates/users/profile.html:359
+msgid "Ученик"
+msgstr "Учень"
+
+#: apps/classrooms/models.py:95
+msgid "Присоединился"
+msgstr "Приєднався"
+
+#: apps/classrooms/models.py:98
+msgid "Участник класса"
+msgstr "Учасник класу"
+
+#: apps/classrooms/models.py:99
+msgid "Участники классов"
+msgstr "Учасники класів"
+
+#: apps/classrooms/models.py:120
+#: apps/classrooms/templates/classrooms/student_report.html:108
+#: apps/classrooms/templates/classrooms/teacher_detail.html:212
+#: apps/lessons/models.py:89 apps/quizzes/models.py:7 apps/users/models.py:95
+msgid "Урок"
+msgstr "Урок"
+
+#: apps/classrooms/models.py:125
+msgid "Комментарий учителя"
+msgstr "Коментар вчителя"
+
+#: apps/classrooms/models.py:130
+msgid "Срок сдачи"
+msgstr "Термін здачі"
+
+#: apps/classrooms/models.py:132
+msgid "Назначено"
+msgstr "Призначено"
+
+#: apps/classrooms/models.py:135
+#, fuzzy
+#| msgid "Дата создания"
+msgid "Домашнее задание"
+msgstr "Дата створення"
+
+#: apps/classrooms/models.py:136
+#, fuzzy
+#| msgid "Дата создания"
+msgid "Домашние задания"
+msgstr "Дата створення"
+
+#: apps/classrooms/templates/classrooms/base_classroom.html:419
+msgid "✓ Скопировано!"
+msgstr "✓ Скопійовано!"
+
+#: apps/classrooms/templates/classrooms/hub.html:12
+msgid ""
+"Управляйте своими классами, отслеживайте прогресс учеников и назначайте "
+"домашние задания."
+msgstr "Керуйте своїми класами, відстежуйте прогрес учнів та призначайте домашні завдання."
+
+#: apps/classrooms/templates/classrooms/hub.html:14
+#, fuzzy
+#| msgid "Присоединяйтесь к нам и начните учить французский сегодня!"
+msgid ""
+"Присоединяйтесь к классу по коду от учителя и выполняйте назначенные уроки."
+msgstr "Приєднуйтесь до нас і почніть вчити французьку сьогодні!"
+
+#: apps/classrooms/templates/classrooms/hub.html:18
+msgid "К урокам"
+msgstr "До уроків"
+
+#: apps/classrooms/templates/classrooms/hub.html:24
+msgid "Вы преподаёте французский?"
+msgstr "Ви викладаєте французьку?"
+
+#: apps/classrooms/templates/classrooms/hub.html:26
+msgid ""
+"Включите режим учителя, чтобы создавать классы, приглашать учеников по коду "
+"и видеть их прогресс."
+msgstr "Увімкніть режим вчителя, щоб створювати класи, запрошувати учнів за кодом і бачити їхній прогрес."
+
+#: apps/classrooms/templates/classrooms/hub.html:32
+#: apps/users/templates/users/profile.html:402
+msgid "Стать учителем"
+msgstr "Стати вчителем"
+
+#: apps/classrooms/templates/classrooms/hub.html:41
+msgid "Мои классы (Учитель)"
+msgstr "Мої класи (Вчитель)"
+
+#: apps/classrooms/templates/classrooms/hub.html:60
+msgid "учеников"
+msgstr "учнів"
+
+#: apps/classrooms/templates/classrooms/hub.html:61
+#: apps/classrooms/templates/classrooms/teacher_detail.html:90
+msgid "ДЗ"
+msgstr "ДЗ"
+
+#: apps/classrooms/templates/classrooms/hub.html:68
+msgid "У вас пока нет созданных классов. Создайте свой первый класс ниже!"
+msgstr "У вас поки немає створених класів. Створіть свій перший клас нижче!"
+
+#: apps/classrooms/templates/classrooms/hub.html:74
+#, fuzzy
+#| msgid "Создать аккаунт"
+msgid "Создать новый класс"
+msgstr "Створити акаунт"
+
+#: apps/classrooms/templates/classrooms/hub.html:92
+#, fuzzy
+#| msgid "Создать аккаунт"
+msgid "Создать класс"
+msgstr "Створити акаунт"
+
+#: apps/classrooms/templates/classrooms/hub.html:102
+#, fuzzy
+#| msgid "Войти в аккаунт"
+msgid "Войти в класс по коду"
+msgstr "Увійти в акаунт"
+
+#: apps/classrooms/templates/classrooms/hub.html:105
+msgid "Введите код приглашения от вашего учителя (например, FR-7K2M):"
+msgstr "Введіть код запрошення від вашого вчителя (наприклад, FR-7K2M):"
+
+#: apps/classrooms/templates/classrooms/hub.html:110
+#: apps/core/templates/components/header.html:141
 #: apps/users/templates/users/base_auth.html:359
-#: apps/users/templates/users/signup.html:15
+#: apps/users/templates/users/signup.html:46
 #: templates/socialaccount/signup.html:31
 msgid "Войти"
 msgstr "Увійти"
 
-#: apps/core/templates/components/header.html:114
+#: apps/classrooms/templates/classrooms/hub.html:116
+msgid "Мои классы (Ученик)"
+msgstr "Мої класи (Учень)"
+
+#: apps/classrooms/templates/classrooms/hub.html:135
+msgid "Вы пока не состоите ни в одном классе."
+msgstr "Ви поки не перебуваєте в жодному класі."
+
+#: apps/classrooms/templates/classrooms/hub.html:145
+msgid "Мои домашние задания"
+msgstr "Мої домашні завдання"
+
+#: apps/classrooms/templates/classrooms/hub.html:156
+#: apps/classrooms/templates/classrooms/student_detail.html:51
+msgid "Выполнено"
+msgstr "Виконано"
+
+#: apps/classrooms/templates/classrooms/hub.html:158
+#: apps/classrooms/templates/classrooms/student_detail.html:53
+#: apps/classrooms/templates/classrooms/student_report.html:60
+msgid "Просрочено"
+msgstr "Прострочено"
+
+#: apps/classrooms/templates/classrooms/hub.html:160
+#: apps/classrooms/templates/classrooms/student_report.html:122
+msgid "В процессе"
+msgstr "У процесі"
+
+#: apps/classrooms/templates/classrooms/hub.html:164
+#: apps/classrooms/templates/classrooms/student_detail.html:59
+#: apps/classrooms/templates/classrooms/student_report.html:66
+msgid "Срок"
+msgstr "Термін"
+
+#: apps/classrooms/templates/classrooms/hub.html:169
+#: apps/classrooms/templates/classrooms/student_detail.html:64
+#, fuzzy
+#| msgid "Вернуться к урокам"
+msgid "Открыть урок"
+msgstr "Повернутися до уроків"
+
+#: apps/classrooms/templates/classrooms/join_confirm.html:4
+#: apps/classrooms/templates/classrooms/join_confirm.html:9
+msgid "Приглашение в класс"
+msgstr "Запрошення до класу"
+
+#: apps/classrooms/templates/classrooms/join_confirm.html:11
+msgid "приглашает вас в класс:"
+msgstr "запрошує вас до класу:"
+
+#: apps/classrooms/templates/classrooms/join_confirm.html:26
+msgid "Присоединиться к классу"
+msgstr "Приєднатися до класу"
+
+#: apps/classrooms/templates/classrooms/join_confirm.html:27
+#, fuzzy
+#| msgid "Отменить"
+msgid "Отмена"
+msgstr "Скасувати"
+
+#: apps/classrooms/templates/classrooms/student_detail.html:9
+#: apps/classrooms/templates/classrooms/teacher_detail.html:9
+msgid "Все классы"
+msgstr "Усі класи"
+
+#: apps/classrooms/templates/classrooms/student_detail.html:19
+msgid "Покинуть этот класс?"
+msgstr "Покинути цей клас?"
+
+#: apps/classrooms/templates/classrooms/student_detail.html:21
+msgid "Покинуть класс"
+msgstr "Покинути клас"
+
+#: apps/classrooms/templates/classrooms/student_detail.html:28
+msgid "Выполнение домашних заданий"
+msgstr "Виконання домашніх завдань"
+
+#: apps/classrooms/templates/classrooms/student_detail.html:39
+msgid "Задания от учителя"
+msgstr "Завдання від вчителя"
+
+#: apps/classrooms/templates/classrooms/student_detail.html:55
+msgid "Нужно пройти"
+msgstr "Потрібно пройти"
+
+#: apps/classrooms/templates/classrooms/student_detail.html:71
+msgid ""
+"Учитель пока не назначил домашних заданий. Вы можете свободно проходить "
+"любые уроки курса!"
+msgstr "Вчитель поки не призначив домашніх завдань. Ви можете вільно проходити будь-які уроки курсу!"
+
+#: apps/classrooms/templates/classrooms/student_report.html:14
+msgid "в классе с"
+msgstr "у класі з"
+
+#: apps/classrooms/templates/classrooms/student_report.html:30
+#: apps/users/templates/users/profile.html:299
+msgid "Дней подряд"
+msgstr "Днів поспіль"
+
+#: apps/classrooms/templates/classrooms/student_report.html:35
+#: apps/users/templates/users/profile.html:304
+#, fuzzy
+#| msgid "Уроки"
+msgid "Уроков"
+msgstr "Уроки"
+
+#: apps/classrooms/templates/classrooms/student_report.html:40
+#: apps/users/models.py:58
+msgid "Пройдено квизов"
+msgstr "Пройдено квізів"
+
+#: apps/classrooms/templates/classrooms/student_report.html:48
+msgid "Домашние задания класса"
+msgstr "Домашні завдання класу"
+
+#: apps/classrooms/templates/classrooms/student_report.html:58
+msgid "Сдано"
+msgstr "Здано"
+
+#: apps/classrooms/templates/classrooms/student_report.html:62
+msgid "Не выполнено"
+msgstr "Не виконано"
+
+#: apps/classrooms/templates/classrooms/student_report.html:72
+msgid "Для этого класса пока нет назначенных ДЗ."
+msgstr "Для цього класу поки немає призначених ДЗ."
+
+#: apps/classrooms/templates/classrooms/student_report.html:79
+msgid "Прогресс по модулям"
+msgstr "Прогрес за модулями"
+
+#: apps/classrooms/templates/classrooms/student_report.html:101
+msgid "Последние пройденные уроки и квизы"
+msgstr "Останні пройдені уроки та квізи"
+
+#: apps/classrooms/templates/classrooms/student_report.html:109
+msgid "Статус"
+msgstr "Статус"
+
+#: apps/classrooms/templates/classrooms/student_report.html:110
+msgid "Лучший квиз"
+msgstr "Найкращий квіз"
+
+#: apps/classrooms/templates/classrooms/student_report.html:111
+#: apps/users/models.py:100
+msgid "Обновлено"
+msgstr "Оновлено"
+
+#: apps/classrooms/templates/classrooms/student_report.html:120
+#: apps/users/models.py:97
+msgid "Завершён"
+msgstr "Завершено"
+
+#: apps/classrooms/templates/classrooms/student_report.html:139
+msgid "Ученик пока не завершил ни одного урока."
+msgstr "Учень поки не завершив жодного уроку."
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:18
+msgid "Удалить этот класс? Ученики потеряют доступ к его ДЗ."
+msgstr "Видалити цей клас? Учні втратять доступ до його ДЗ."
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:20
+msgid "Удалить класс"
+msgstr "Видалити клас"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:28
+msgid "Приглашение для учеников"
+msgstr "Запрошення для учнів"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:37
+#, fuzzy
+#| msgid "Редактировать профиль"
+msgid "Скопировать ссылку"
+msgstr "Редагувати профіль"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:40
+#, fuzzy
+#| msgid "Вход"
+msgid "Код"
+msgstr "Вхід"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:44
+#, fuzzy
+#| msgid "Редактировать профиль"
+msgid "Сгенерировать новый код"
+msgstr "Редагувати профіль"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:54
+msgid "Учеников"
+msgstr "Учнів"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:59
+msgid "Активны за 7 дней"
+msgstr "Активні за 7 днів"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:64
+msgid "Средний прогресс"
+msgstr "Середній прогрес"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:69
+msgid "Выполнение ДЗ"
+msgstr "Виконання ДЗ"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:76
+msgid "Прогресс учеников"
+msgstr "Прогрес учнів"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:87
+msgid "Стрик"
+msgstr "Стрік"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:88
+msgid "Курс"
+msgstr "Курс"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:89
+msgid "Квизы"
+msgstr "Квізи"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:91
+#, fuzzy
+#| msgid "Войти как гость"
+msgid "Активность"
+msgstr "Увійти як гість"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:108
+msgid "дн."
+msgstr "дн."
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:142
+msgid "Подробнее"
+msgstr "Детальніше"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:144
+msgid "Удалить ученика из класса?"
+msgstr "Видалити учня з класу?"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:146
+msgid "Удалить из класса"
+msgstr "Видалити з класу"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:157
+msgid "В классе пока нет учеников. Отправьте им код"
+msgstr "У класі поки немає учнів. Надішліть їм код"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:157
+msgid "или ссылку-приглашение выше!"
+msgstr "або посилання-запрошення вище!"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:165
+#, fuzzy
+#| msgid "Дата создания"
+msgid "Домашние задания (ДЗ)"
+msgstr "Дата створення"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:191
+msgid "Открыть"
+msgstr "Відкрити"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:203
+msgid ""
+"Домашние задания ещё не назначены. Выберите урок ниже, чтобы задать его "
+"классу."
+msgstr "Домашні завдання ще не призначені. Оберіть урок нижче, щоб задати його класу."
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:209
+msgid "Назначить урок как ДЗ"
+msgstr "Призначити урок як ДЗ"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:214
+#, fuzzy
+#| msgid "Вернуться к урокам"
+msgid "Выберите урок"
+msgstr "Повернутися до уроків"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:225
+msgid "Срок сдачи (необязательно)"
+msgstr "Термін здачі (необов'язково)"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:230
+msgid "Комментарий для учеников (необязательно)"
+msgstr "Коментар для учнів (необов'язково)"
+
+#: apps/classrooms/templates/classrooms/teacher_detail.html:233
+msgid "Назначить ДЗ"
+msgstr "Призначити ДЗ"
+
+#: apps/classrooms/views.py:111
+#, python-format
+msgid "Класс «%(name)s» создан! Код приглашения: %(code)s"
+msgstr "Клас «%(name)s» створено! Код запрошення: %(code)s"
+
+#: apps/classrooms/views.py:118
+msgid "Проверьте корректность названия класса."
+msgstr "Перевірте коректність назви класу."
+
+#: apps/classrooms/views.py:129
+msgid "Введите корректный код класса."
+msgstr "Введіть коректний код класу."
+
+#: apps/classrooms/views.py:144
+msgid "Класс с таким кодом приглашения не найден."
+msgstr "Клас із таким кодом запрошення не знайдено."
+
+#: apps/classrooms/views.py:164
+#, python-format
+msgid "Класс с кодом «%(code)s» не найден."
+msgstr "Клас із кодом «%(code)s» не знайдено."
+
+#: apps/classrooms/views.py:168
+msgid "Вы уже являетесь учителем этого класса."
+msgstr "Ви вже є вчителем цього класу."
+
+#: apps/classrooms/views.py:178
+#, python-format
+msgid "Вы присоединились к классу «%(name)s»!"
+msgstr "Ви приєдналися до класу «%(name)s»!"
+
+#: apps/classrooms/views.py:181
+msgid "Вы уже состоите в этом классе."
+msgstr "Ви вже перебуваєте в цьому класі."
+
+#: apps/classrooms/views.py:468
+msgid "Домашнее задание назначено!"
+msgstr "Домашнє завдання призначено!"
+
+#: apps/classrooms/views.py:470
+msgid "Домашнее задание обновлено."
+msgstr "Домашнє завдання оновлено."
+
+#: apps/classrooms/views.py:472
+msgid "Выберите урок для домашнего задания."
+msgstr "Оберіть урок для домашнього завдання."
+
+#: apps/classrooms/views.py:482
+msgid "Домашнее задание удалено."
+msgstr "Домашнє завдання видалено."
+
+#: apps/classrooms/views.py:492
+msgid "Ученик удалён из класса."
+msgstr "Учня видалено з класу."
+
+#: apps/classrooms/views.py:501
+msgid "Вы покинули класс."
+msgstr "Ви покинули клас."
+
+#: apps/classrooms/views.py:513
+#, python-format
+msgid "Новый код приглашения: %(code)s"
+msgstr "Новий код запрошення: %(code)s"
+
+#: apps/classrooms/views.py:525
+#, python-format
+msgid "Класс «%(name)s» удалён."
+msgstr "Клас «%(name)s» видалено."
+
+#: apps/core/templates/components/header.html:36
+msgid "Поиск..."
+msgstr "Пошук..."
+
+#: apps/core/templates/components/header.html:41
+msgid "Ударный режим (дни подряд)"
+msgstr "Ударний режим (днів поспіль)"
+
+#: apps/core/templates/components/header.html:54
+msgid "Настройки"
+msgstr "Налаштування"
+
+#: apps/core/templates/components/header.html:110
+msgid "Администратор"
+msgstr "Адміністратор"
+
+#: apps/core/templates/components/header.html:110
+msgid "Студент"
+msgstr "Студент"
+
+#: apps/core/templates/components/header.html:121
+#, fuzzy
+#| msgid "👤 Мой профиль"
+msgid "Мой профиль"
+msgstr "👤 Мій профіль"
+
+#: apps/core/templates/components/header.html:131
+#, fuzzy
+#| msgid "🚪 Выйти"
+msgid "Выйти"
+msgstr "🚪 Вийти"
+
+#: apps/core/templates/components/header.html:157
 #: apps/users/templates/users/login.html:4
 msgid "Вход"
 msgstr "Вхід"
 
-#: apps/core/templates/components/header.html:118
+#: apps/core/templates/components/header.html:161
 #: apps/users/templates/users/signup.html:4
 msgid "Регистрация"
 msgstr "Реєстрація"
 
-#: apps/lessons/admin.py:13
+#: apps/lessons/admin.py:14 apps/lessons/admin.py:44
 msgid "Основные настройки"
-msgstr ""
+msgstr "Основні налаштування"
 
-#: apps/lessons/admin.py:16 apps/quizzes/admin.py:45
+#: apps/lessons/admin.py:17 apps/lessons/admin.py:47 apps/quizzes/admin.py:45
 msgid "Русский язык (RU)"
-msgstr ""
+msgstr "Російська мова (RU)"
 
-#: apps/lessons/admin.py:19 apps/quizzes/admin.py:46
+#: apps/lessons/admin.py:20 apps/lessons/admin.py:50 apps/quizzes/admin.py:46
 msgid "Українська мова (UK)"
-msgstr ""
+msgstr "Українська мова (UK)"
 
-#: apps/lessons/admin.py:22 apps/quizzes/admin.py:47
+#: apps/lessons/admin.py:23 apps/lessons/admin.py:53 apps/quizzes/admin.py:47
 msgid "English (EN)"
-msgstr ""
+msgstr "English (EN)"
 
-#: apps/lessons/admin.py:25 apps/quizzes/admin.py:48
+#: apps/lessons/admin.py:26 apps/lessons/admin.py:56 apps/quizzes/admin.py:48
 msgid "Français (FR)"
-msgstr ""
+msgstr "Français (FR)"
+
+#: apps/lessons/models.py:10
+msgid "Название темы"
+msgstr "Назва теми"
 
 #: apps/lessons/models.py:12
-msgid "Заголовок и эмодзи (напр., Урок 1: 🇫🇷 Фонетика)"
-msgstr "Заголовок та емодзі (напр., Урок 1: 🇫🇷 Фонетика)"
+msgid "Эмодзи / Иконка"
+msgstr "Емодзі / Іконка"
 
-#: apps/lessons/models.py:15
-msgid "ID урока (lesson1, lesson2...)"
-msgstr "ID уроку (lesson1, lesson2...)"
-
-#: apps/lessons/models.py:18
-msgid "HTML-содержимое урока (с тегами H3, P, UL и т.д.)"
-msgstr "HTML-вміст уроку (з тегами H3, P, UL тощо)"
-
-#: apps/lessons/models.py:21
+#: apps/lessons/models.py:14 apps/lessons/models.py:83
 msgid "Порядок сортировки"
 msgstr "Порядок сортування"
 
-#: apps/lessons/models.py:24
+#: apps/lessons/models.py:17 apps/lessons/models.py:70
+msgid "Тема / Модуль"
+msgstr "Тема / Модуль"
+
+#: apps/lessons/models.py:18
+msgid "Темы / Модули"
+msgstr "Теми / Модулі"
+
+#: apps/lessons/models.py:74
+msgid "Заголовок и эмодзи (напр., Урок 1: 🇫🇷 Фонетика)"
+msgstr "Заголовок та емодзі (напр., Урок 1: 🇫🇷 Фонетика)"
+
+#: apps/lessons/models.py:77
+msgid "ID урока (lesson1, lesson2...)"
+msgstr "ID уроку (lesson1, lesson2...)"
+
+#: apps/lessons/models.py:80
+msgid "HTML-содержимое урока (с тегами H3, P, UL и т.д.)"
+msgstr "HTML-вміст уроку (з тегами H3, P, UL тощо)"
+
+#: apps/lessons/models.py:86
 msgid "Дата создания"
 msgstr "Дата створення"
 
-#: apps/lessons/models.py:27 apps/quizzes/models.py:7
-msgid "Урок"
-msgstr "Урок"
-
-#: apps/lessons/models.py:28
+#: apps/lessons/models.py:90
 msgid "Уроки"
 msgstr "Уроки"
 
@@ -159,9 +726,69 @@ msgstr "Варіант відповіді"
 msgid "Варианты ответов"
 msgstr "Варіанти відповідей"
 
-#: apps/users/models.py:10
+#: apps/users/models.py:17
+msgid "username"
+msgstr "ім'я користувача"
+
+#: apps/users/models.py:20
+msgid "Не менее 4 символов (буквы, цифры и знаки !, _, -)."
+msgstr "Не менше 4 символів (літери, цифри та знаки !, _, -)."
+
+#: apps/users/models.py:23
+msgid "A user with that username already exists."
+msgstr "Користувач із таким ім'ям вже існує."
+
+#: apps/users/models.py:26
 msgid "email address"
-msgstr ""
+msgstr "електронна пошта"
+
+#: apps/users/models.py:36 apps/users/templates/users/profile.html:354
+msgid "Роль"
+msgstr "Роль"
+
+#: apps/users/models.py:53 apps/users/models.py:89
+#, fuzzy
+#| msgid "Имя пользователя"
+msgid "Пользователь"
+msgstr "Ім'я користувача"
+
+#: apps/users/models.py:55
+msgid "Опыт (XP)"
+msgstr "Досвід (XP)"
+
+#: apps/users/models.py:56
+msgid "Ударный режим (дни)"
+msgstr "Ударний режим (дні)"
+
+#: apps/users/models.py:57
+msgid "Дата последней активности"
+msgstr "Дата останньої активності"
+
+#: apps/users/models.py:61 apps/users/models.py:62
+#, fuzzy
+#| msgid "Сохранить изменения"
+msgid "Статистика обучения"
+msgstr "Зберегти зміни"
+
+#: apps/users/models.py:98
+msgid "Лучший результат квиза"
+msgstr "Найкращий результат квізу"
+
+#: apps/users/models.py:99
+#, fuzzy
+#| msgid "Текст вопроса (RU)"
+msgid "Всего вопросов"
+msgstr "Текст питання (RU)"
+
+#: apps/users/models.py:103
+msgid "Прогресс по уроку"
+msgstr "Прогрес за уроком"
+
+#: apps/users/models.py:104
+#, fuzzy
+#| msgid "Вернуться к урокам"
+msgid "Прогресс по урокам"
+msgstr "Повернутися до уроків"
 
 #: apps/users/templates/users/login.html:5
 msgid "С возвращением!"
@@ -176,7 +803,7 @@ msgid "Войти в аккаунт"
 msgstr "Увійти в акаунт"
 
 #: apps/users/templates/users/login.html:17
-#: apps/users/templates/users/signup.html:17
+#: apps/users/templates/users/signup.html:48
 msgid "или"
 msgstr "або"
 
@@ -185,15 +812,11 @@ msgid "Войти через Google"
 msgstr "Увійти через Google"
 
 #: apps/users/templates/users/login.html:30
-msgid "Войти как гость"
-msgstr "Увійти як гість"
-
-#: apps/users/templates/users/login.html:34
 msgid "Нет аккаунта?"
 msgstr "Немає акаунту?"
 
-#: apps/users/templates/users/login.html:34
-#: apps/users/templates/users/signup.html:12
+#: apps/users/templates/users/login.html:30
+#: apps/users/templates/users/signup.html:43
 msgid "Зарегистрироваться"
 msgstr "Зареєструватися"
 
@@ -202,45 +825,49 @@ msgstr "Зареєструватися"
 msgid "Личный кабинет"
 msgstr "Особистий кабінет"
 
-#: apps/users/templates/users/profile.html:158
+#: apps/users/templates/users/profile.html:309
+msgid "Квизов"
+msgstr "Квізів"
+
+#: apps/users/templates/users/profile.html:315
+msgid "Прогресс курса"
+msgstr "Прогрес курсу"
+
+#: apps/users/templates/users/profile.html:341
 msgid "Имя пользователя"
 msgstr "Ім'я користувача"
 
-#: apps/users/templates/users/profile.html:162
-msgid "Email"
-msgstr "Email"
-
-#: apps/users/templates/users/profile.html:167
+#: apps/users/templates/users/profile.html:349
 msgid "Имя"
 msgstr "Ім'я"
 
-#: apps/users/templates/users/profile.html:172
+#: apps/users/templates/users/profile.html:364
 msgid "Дата регистрации"
 msgstr "Дата реєстрації"
 
-#: apps/users/templates/users/profile.html:176
+#: apps/users/templates/users/profile.html:368
 msgid "Тип аккаунта"
 msgstr "Тип акаунту"
 
-#: apps/users/templates/users/profile.html:186
-msgid "Гость"
-msgstr "Гість"
-
-#: apps/users/templates/users/profile.html:191
+#: apps/users/templates/users/profile.html:378
 msgid "Стандартный"
 msgstr "Стандартний"
 
-#: apps/users/templates/users/profile.html:199
+#: apps/users/templates/users/profile.html:386
 #: apps/users/templates/users/profile_edit.html:4
 #: apps/users/templates/users/profile_edit.html:5
 msgid "Редактировать профиль"
 msgstr "Редагувати профіль"
 
-#: apps/users/templates/users/profile.html:210
+#: apps/users/templates/users/profile.html:397
+msgid "Мои классы"
+msgstr "Мої класи"
+
+#: apps/users/templates/users/profile.html:405
 msgid "Вернуться к урокам"
 msgstr "Повернутися до уроків"
 
-#: apps/users/templates/users/profile.html:211
+#: apps/users/templates/users/profile.html:408
 msgid "Выйти из аккаунта"
 msgstr "Вийти з акаунту"
 
@@ -260,90 +887,76 @@ msgstr "Скасувати"
 msgid "Создать аккаунт"
 msgstr "Створити акаунт"
 
-#: apps/users/templates/users/signup.html:8
+#: apps/users/templates/users/signup.html:39
 msgid "Присоединяйтесь к нам и начните учить французский сегодня!"
 msgstr "Приєднуйтесь до нас і почніть вчити французьку сьогодні!"
 
-#: apps/users/templates/users/signup.html:15
+#: apps/users/templates/users/signup.html:46
 #: templates/socialaccount/signup.html:31
 msgid "Уже есть аккаунт?"
 msgstr "Вже є акаунт?"
 
-#: apps/users/templates/users/signup.html:25
+#: apps/users/templates/users/signup.html:56
 msgid "Регистрация через Google"
 msgstr "Реєстрація через Google"
 
+#: apps/users/validators.py:9
+msgid "Разрешены только буквы, цифры и знаки !, _, -"
+msgstr "Дозволені лише літери, цифри та знаки !, _, -"
+
+#: apps/users/validators.py:20
+msgid "Имя пользователя должно содержать не менее 4 символов."
+msgstr "Ім'я користувача має містити щонайменше 4 символи."
+
+#: apps/users/validators.py:25
+msgid "Имя пользователя может содержать только буквы, цифры и знаки !, _, -"
+msgstr "Ім'я користувача може містити лише літери, цифри та знаки !, _, -"
+
+#: apps/users/validators.py:39
+msgid "Пароль должен содержать не менее 4 символов."
+msgstr "Пароль має містити щонайменше 4 символи."
+
+#: apps/users/validators.py:44
+msgid "Пароль может содержать только буквы, цифры и знаки !, _, -"
+msgstr "Пароль може містити лише літери, цифри та знаки !, _, -"
+
+#: apps/users/validators.py:49
+msgid ""
+"Пароль должен содержать не менее 4 символов (разрешены буквы, цифры и "
+"знаки !, _, -)."
+msgstr "Пароль має містити щонайменше 4 символи (дозволені літери, цифри та знаки !, _, -)."
+
+#: apps/users/views.py:24
+#, fuzzy
+#| msgid "Зарегистрироваться"
+msgid "Я регистрируюсь как"
+msgstr "Зареєструватися"
+
+#: apps/users/views.py:33
+msgid "Не менее 4 символов (разрешены буквы, цифры и знаки !, _, -)."
+msgstr "Не менше 4 символів (дозволені літери, цифри та знаки !, _, -)."
+
+#: apps/users/views.py:157
+msgid "Режим учителя активирован! Теперь вы можете создавать классы."
+msgstr "Режим вчителя активовано! Тепер ви можете створювати класи."
+
 #: templates/socialaccount/signup.html:4
 msgid "Завершение регистрации"
-msgstr ""
+msgstr "Завершення реєстрації"
 
 #: templates/socialaccount/signup.html:5
 msgid "Почти готово"
-msgstr ""
+msgstr "Майже готово"
 
 #: templates/socialaccount/signup.html:9
 #, python-format
-msgid "Вы собираетесь использовать свой аккаунт %(provider_name)s для входа в %(site_name)s. Пожалуйста, выберите имя пользователя для этого сайта ниже."
-msgstr ""
+msgid ""
+"Вы собираетесь использовать свой аккаунт %(provider_name)s для входа в "
+"%(site_name)s. Пожалуйста, выберите имя пользователя для этого сайта ниже."
+msgstr "Ви збираєтеся використати свій акаунт %(provider_name)s для входу в %(site_name)s. Будь ласка, оберіть ім'я користувача нижче."
 
 #: templates/socialaccount/signup.html:26
 #, fuzzy
 #| msgid "Регистрация"
 msgid "Завершить регистрация"
 msgstr "Реєстрація"
-
-#~ msgid "Заголовок (RU)"
-#~ msgstr "Заголовок (RU)"
-
-#, fuzzy
-#~| msgid "Заголовок (UA)"
-#~ msgid "Заголовок (UK)"
-#~ msgstr "Заголовок (UA)"
-
-#~ msgid "Заголовок (EN)"
-#~ msgstr "Заголовок (EN)"
-
-#~ msgid "Заголовок (FR)"
-#~ msgstr "Заголовок (FR)"
-
-#~ msgid "Контент (RU)"
-#~ msgstr "Вміст (RU)"
-
-#, fuzzy
-#~| msgid "Контент (UA)"
-#~ msgid "Контент (UK)"
-#~ msgstr "Вміст (UA)"
-
-#~ msgid "Контент (EN)"
-#~ msgstr "Вміст (EN)"
-
-#~ msgid "Контент (FR)"
-#~ msgstr "Вміст (FR)"
-
-#, fuzzy
-#~| msgid "Текст вопроса (UA)"
-#~ msgid "Текст вопроса (UK)"
-#~ msgstr "Текст питання (UA)"
-
-#~ msgid "Текст вопроса (EN)"
-#~ msgstr "Текст питання (EN)"
-
-#~ msgid "Текст вопроса (FR)"
-#~ msgstr "Текст питання (FR)"
-
-#, fuzzy
-#~| msgid "Текст ответа (UA)"
-#~ msgid "Текст ответа (UK)"
-#~ msgstr "Текст відповіді (UA)"
-
-#~ msgid "Текст ответа (EN)"
-#~ msgstr "Текст відповіді (EN)"
-
-#~ msgid "Текст ответа (FR)"
-#~ msgstr "Текст відповіді (FR)"
-
-#~ msgid "Django site admin"
-#~ msgstr "Адміністрування сайту Django"
-
-#~ msgid "Django administration"
-#~ msgstr "Адміністрування Django"
