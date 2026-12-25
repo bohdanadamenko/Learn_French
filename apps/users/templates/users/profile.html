@@ -354,7 +354,7 @@
             <span class="profile-info-label">{% trans "Роль" %}</span>
             <span class="profile-info-value">
                 {% if user.is_teacher %}
-                    👩‍🏫 {% trans "Учитель" %} ({{ taught_classrooms_count }})
+                    📚 {% trans "Учитель" %} ({{ taught_classrooms_count }})
                 {% else %}
                     🎒 {% trans "Ученик" %} ({{ enrolled_classrooms_count }})
                 {% endif %}
@@ -399,7 +399,7 @@
         <form action="{% url 'users:become_teacher' %}" method="post" style="margin: 0;">
             {% csrf_token %}
             <input type="hidden" name="next" value="{% url 'classrooms:hub' %}">
-            <button type="submit" class="btn-secondary">👩‍🏫 {% trans "Стать учителем" %}</button>
+            <button type="submit" class="btn-secondary">✨ {% trans "Стать учителем" %}</button>
         </form>
         {% endif %}
         <a href="{% url 'core:index' %}" class="btn-secondary">{% trans "Вернуться к урокам" %}</a>
