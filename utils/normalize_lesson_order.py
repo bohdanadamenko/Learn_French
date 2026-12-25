@@ -41,6 +41,7 @@ PEDAGOGICAL_ORDER = {
         "lesson-relatifs-qui-que-ou",
         "lesson-time-markers",
         "lesson-adverbs-quantity",
+        "lesson-indefinites-tout-chaque",
         "lesson-connectors-si-clauses",
     ],
     3: [
@@ -61,12 +62,15 @@ PEDAGOGICAL_ORDER = {
         "lesson-imparfait",
         "lesson-futur-simple",
         "lesson-conditionnel",
+        "lesson-reported-speech-a2",
     ],
     4: [
         "lesson-adjectives",
         "lesson-colors-antonyms",
         "lesson-prepositions",
         "lesson-family-appearance",
+        "lesson-professions-studies",
+        "lesson-body-health",
         "lesson-daily-routine",
         "lesson-countries-nationalities",
         "lesson-weather",
@@ -81,6 +85,7 @@ PEDAGOGICAL_ORDER = {
         "lesson-hobbies-sport",
         "lesson-movies",
         "lesson-holidays-hotel",
+        "lesson-tech-internet",
         "lesson-video",
     ],
 }
