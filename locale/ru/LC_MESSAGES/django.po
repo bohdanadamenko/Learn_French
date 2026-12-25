@@ -140,11 +140,10 @@ msgid ""
 msgstr "Управляйте своими классами, отслеживайте прогресс учеников и назначайте домашние задания."
 
 #: apps/classrooms/templates/classrooms/hub.html:14
-#, fuzzy
 #| msgid "Присоединяйтесь к нам и начните учить французский сегодня!"
 msgid ""
 "Присоединяйтесь к классу по коду от учителя и выполняйте назначенные уроки."
-msgstr "Присоединяйтесь к нам и начните учить французский сегодня!"
+msgstr "Присоединяйтесь к классу по коду от учителя и выполняйте назначенные уроки."
 
 #: apps/classrooms/templates/classrooms/hub.html:18
 msgid "К урокам"
@@ -183,22 +182,19 @@ msgid "У вас пока нет созданных классов. Создай
 msgstr "У вас пока нет созданных классов. Создайте свой первый класс ниже!"
 
 #: apps/classrooms/templates/classrooms/hub.html:74
-#, fuzzy
 #| msgid "Создать аккаунт"
 msgid "Создать новый класс"
-msgstr "Создать аккаунт"
+msgstr "Создать новый класс"
 
 #: apps/classrooms/templates/classrooms/hub.html:92
-#, fuzzy
 #| msgid "Создать аккаунт"
 msgid "Создать класс"
-msgstr "Создать аккаунт"
+msgstr "Создать класс"
 
 #: apps/classrooms/templates/classrooms/hub.html:102
-#, fuzzy
 #| msgid "Войти в аккаунт"
 msgid "Войти в класс по коду"
-msgstr "Войти в аккаунт"
+msgstr "Войти в класс по коду"
 
 #: apps/classrooms/templates/classrooms/hub.html:105
 msgid "Введите код приглашения от вашего учителя (например, FR-7K2M):"
@@ -248,10 +244,9 @@ msgstr "Срок"
 
 #: apps/classrooms/templates/classrooms/hub.html:169
 #: apps/classrooms/templates/classrooms/student_detail.html:64
-#, fuzzy
 #| msgid "Вернуться к урокам"
 msgid "Открыть урок"
-msgstr "Вернуться к урокам"
+msgstr "Открыть урок"
 
 #: apps/classrooms/templates/classrooms/join_confirm.html:4
 #: apps/classrooms/templates/classrooms/join_confirm.html:9
@@ -267,10 +262,9 @@ msgid "Присоединиться к классу"
 msgstr "Присоединиться к классу"
 
 #: apps/classrooms/templates/classrooms/join_confirm.html:27
-#, fuzzy
 #| msgid "Отменить"
 msgid "Отмена"
-msgstr "Отменить"
+msgstr "Отмена"
 
 #: apps/classrooms/templates/classrooms/student_detail.html:9
 #: apps/classrooms/templates/classrooms/teacher_detail.html:9
@@ -381,22 +375,19 @@ msgid "Приглашение для учеников"
 msgstr "Приглашение для учеников"
 
 #: apps/classrooms/templates/classrooms/teacher_detail.html:37
-#, fuzzy
 #| msgid "Редактировать профиль"
 msgid "Скопировать ссылку"
-msgstr "Редактировать профиль"
+msgstr "Скопировать ссылку"
 
 #: apps/classrooms/templates/classrooms/teacher_detail.html:40
-#, fuzzy
 #| msgid "Вход"
 msgid "Код"
-msgstr "Вход"
+msgstr "Код"
 
 #: apps/classrooms/templates/classrooms/teacher_detail.html:44
-#, fuzzy
 #| msgid "Редактировать профиль"
 msgid "Сгенерировать новый код"
-msgstr "Редактировать профиль"
+msgstr "Сгенерировать новый код"
 
 #: apps/classrooms/templates/classrooms/teacher_detail.html:54
 msgid "Учеников"
@@ -431,10 +422,9 @@ msgid "Квизы"
 msgstr "Квизы"
 
 #: apps/classrooms/templates/classrooms/teacher_detail.html:91
-#, fuzzy
 #| msgid "Войти как гость"
 msgid "Активность"
-msgstr "Войти как гость"
+msgstr "Активность"
 
 #: apps/classrooms/templates/classrooms/teacher_detail.html:108
 msgid "дн."
@@ -479,10 +469,9 @@ msgid "Назначить урок как ДЗ"
 msgstr "Назначить урок как ДЗ"
 
 #: apps/classrooms/templates/classrooms/teacher_detail.html:214
-#, fuzzy
 #| msgid "Вернуться к урокам"
 msgid "Выберите урок"
-msgstr "Вернуться к урокам"
+msgstr "Выберите урок"
 
 #: apps/classrooms/templates/classrooms/teacher_detail.html:225
 msgid "Срок сдачи (необязательно)"
@@ -586,16 +575,14 @@ msgid "Студент"
 msgstr "Студент"
 
 #: apps/core/templates/components/header.html:121
-#, fuzzy
 #| msgid "👤 Мой профиль"
 msgid "Мой профиль"
-msgstr "👤 Мой профиль"
+msgstr "Мой профиль"
 
 #: apps/core/templates/components/header.html:131
-#, fuzzy
 #| msgid "🚪 Выйти"
 msgid "Выйти"
-msgstr "🚪 Выйти"
+msgstr "Выйти"
 
 #: apps/core/templates/components/header.html:157
 #: apps/users/templates/users/login.html:4
@@ -740,10 +727,9 @@ msgid "Роль"
 msgstr "Роль"
 
 #: apps/users/models.py:53 apps/users/models.py:89
-#, fuzzy
 #| msgid "Имя пользователя"
 msgid "Пользователь"
-msgstr "Имя пользователя"
+msgstr "Пользователь"
 
 #: apps/users/models.py:55
 msgid "Опыт (XP)"
@@ -758,10 +744,9 @@ msgid "Дата последней активности"
 msgstr "Дата последней активности"
 
 #: apps/users/models.py:61 apps/users/models.py:62
-#, fuzzy
 #| msgid "Сохранить изменения"
 msgid "Статистика обучения"
-msgstr "Сохранить изменения"
+msgstr "Статистика обучения"
 
 #: apps/users/models.py:98
 msgid "Лучший результат квиза"
@@ -776,10 +761,9 @@ msgid "Прогресс по уроку"
 msgstr "Прогресс по уроку"
 
 #: apps/users/models.py:104
-#, fuzzy
 #| msgid "Вернуться к урокам"
 msgid "Прогресс по урокам"
-msgstr "Вернуться к урокам"
+msgstr "Прогресс по урокам"
 
 #: apps/users/templates/users/login.html:5
 msgid "С возвращением!"
@@ -888,10 +872,9 @@ msgid "Уже есть аккаунт?"
 msgstr "Уже есть аккаунт?"
 
 #: apps/users/templates/users/signup.html:56
-#, fuzzy
 #| msgid "Регистрация"
 msgid "Регистрация через Google"
-msgstr "Регистрация"
+msgstr "Регистрация через Google"
 
 #: apps/users/validators.py:9
 msgid "Разрешены только буквы, цифры и знаки !, _, -"
@@ -920,10 +903,9 @@ msgid ""
 msgstr "Пароль должен содержать не менее 4 символов (разрешены буквы, цифры и знаки !, _, -)."
 
 #: apps/users/views.py:24
-#, fuzzy
 #| msgid "Зарегистрироваться"
 msgid "Я регистрируюсь как"
-msgstr "Зарегистрироваться"
+msgstr "Я регистрируюсь как"
 
 #: apps/users/views.py:33
 msgid "Не менее 4 символов (разрешены буквы, цифры и знаки !, _, -)."
@@ -949,7 +931,6 @@ msgid ""
 msgstr "Вы собираетесь использовать свой аккаунт %(provider_name)s для входа в %(site_name)s. Пожалуйста, выберите имя пользователя для этого сайта ниже."
 
 #: templates/socialaccount/signup.html:26
-#, fuzzy
 #| msgid "Регистрация"
 msgid "Завершить регистрация"
-msgstr "Регистрация"
+msgstr "Завершить регистрация"
