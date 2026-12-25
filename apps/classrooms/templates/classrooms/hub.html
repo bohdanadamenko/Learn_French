@@ -5,25 +5,18 @@
 
 {% block content %}
 <div class="cr-top-nav">
-    <div style="display:flex; align-items:center; gap:14px;">
-        <div style="width:48px; height:48px; border-radius:14px; background:linear-gradient(135deg, rgba(0,122,255,0.14), rgba(175,82,222,0.16)); border:1px solid var(--cr-border); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--cr-primary);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
+    <div>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+            <span style="font-size:2rem; line-height:1;" aria-hidden="true">🎓</span>
+            <h1 class="cr-title" style="margin:0;">{% trans "Классы и обучение" %}</h1>
         </div>
-        <div>
-            <h1 class="cr-title">{% trans "Классы и обучение" %}</h1>
-            <p class="cr-subtitle">
-                {% if user.is_teacher %}
-                    {% trans "Управляйте своими классами, отслеживайте прогресс учеников и назначайте домашние задания." %}
-                {% else %}
-                    {% trans "Присоединяйтесь к классу по коду от учителя и выполняйте назначенные уроки." %}
-                {% endif %}
-            </p>
-        </div>
+        <p class="cr-subtitle">
+            {% if user.is_teacher %}
+                {% trans "Управляйте своими классами, отслеживайте прогресс учеников и назначайте домашние задания." %}
+            {% else %}
+                {% trans "Присоединяйтесь к классу по коду от учителя и выполняйте назначенные уроки." %}
+            {% endif %}
+        </p>
     </div>
     <a href="{% url 'core:index' %}" class="cr-btn cr-btn-secondary">← {% trans "К урокам" %}</a>
 </div>
