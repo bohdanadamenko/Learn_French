@@ -31,14 +31,17 @@ if os.environ.get('VERCEL') or os.environ.get('AWS_LAMBDA_FUNCTION_NAME'):
         except Exception as e:
             print(f"Vercel migrate notice: {e}")
 
-    # 2. Seed lessons if Lesson table is empty, missing latest Noël curriculum, or forced
+    # 2. Seed lessons if Lesson table is empty, missing latest A1-A2/Noël curriculum, or forced
     try:
         from apps.lessons.models import Lesson
         force_reload = os.environ.get('FORCE_RELOAD_FIXTURES', '').lower() in ('1', 'true', 'yes')
         noel_lesson = Lesson.objects.filter(data_lesson_id='lesson-noel-decorations').first()
+        latest_a2_lesson = Lesson.objects.filter(data_lesson_id='lesson-writing-a2').first()
         needs_curriculum_sync = (
             noel_lesson is None
             or 'referrerpolicy' not in (noel_lesson.content_html_uk or '')
+            or latest_a2_lesson is None
+            or latest_a2_lesson.order != 77
         )
         if force_reload or needs_curriculum_sync:
             try:

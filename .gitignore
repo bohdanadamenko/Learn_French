@@ -48,3 +48,5 @@ utils/lessons_export.json
 utils/export_lessons.py
 utils/translate_lessons.py
 utils/translate_po.py
+.vercel
+.env*
