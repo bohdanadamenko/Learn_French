@@ -32,7 +32,16 @@ class SignUpForm(UserCreationForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields['username'].help_text = _("Не менее 4 символов (разрешены буквы, цифры и знаки !, _, -).")
+        self.fields['username'].help_text = ""
+        self.fields['username'].widget.attrs.setdefault('placeholder', _('От 4 символов'))
+        self.fields['email'].help_text = ""
+        self.fields['email'].widget.attrs.setdefault('placeholder', 'name@example.com')
+        if 'password1' in self.fields:
+            self.fields['password1'].help_text = _("Минимум 8 символов.")
+            self.fields['password1'].widget.attrs.setdefault('placeholder', '••••••••')
+        if 'password2' in self.fields:
+            self.fields['password2'].help_text = ""
+            self.fields['password2'].widget.attrs.setdefault('placeholder', '••••••••')
 
     def clean_username(self):
         username = super().clean_username()

@@ -48,16 +48,38 @@
         .auth-card {
             width: 100%;
             max-width: 440px;
-            padding: 48px;
-            background: var(--glass-bg);
+            padding: 44px 42px;
+            background: var(--bg-card, var(--glass-bg));
             backdrop-filter: blur(20px) saturate(180%);
             -webkit-backdrop-filter: blur(20px) saturate(180%);
             border: 1px solid var(--glass-border);
-            border-radius: 32px;
-            box-shadow: var(--card-shadow);
+            border-radius: 28px;
+            box-shadow: var(--shadow-card, var(--card-shadow));
             text-align: center;
+            position: relative;
+            overflow: hidden;
             z-index: 10;
             animation: cardAppear 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--accent-blue, #007AFF), var(--accent-green, #34C759));
+        }
+
+        [data-theme="dark"] .auth-card {
+            border-color: rgba(129, 140, 248, 0.28);
+            box-shadow: 0 14px 36px -6px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(139, 92, 246, 0.16);
+        }
+
+        [data-theme="dark"] .auth-card::before {
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue, #3B82F6), var(--accent-purple, #8B5CF6), var(--accent-cyan, #06B6D4));
         }
 
         @keyframes cardAppear {
