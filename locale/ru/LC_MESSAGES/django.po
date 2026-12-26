@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 06:02+0000\n"
+"POT-Creation-Date: 2026-12-26 13:07+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -65,7 +65,7 @@ msgstr "Напр., Выучить карточки и пройти тест на
 #: apps/classrooms/models.py:28
 #: apps/classrooms/templates/classrooms/join_confirm.html:11
 #: apps/classrooms/templates/classrooms/student_detail.html:15
-#: apps/core/templates/components/header.html:110 apps/users/models.py:30
+#: apps/core/templates/components/header.html:112 apps/users/models.py:30
 #: apps/users/templates/users/profile.html:357
 msgid "Учитель"
 msgstr "Учитель"
@@ -102,7 +102,8 @@ msgstr "Класс"
 #: apps/classrooms/models.py:56
 #: apps/classrooms/templates/classrooms/base_classroom.html:7
 #: apps/classrooms/templates/classrooms/hub.html:4
-#: apps/core/templates/components/header.html:125
+#: apps/core/templates/components/header.html:127
+#: apps/core/templates/core/pricing.html:269
 msgid "Классы"
 msgstr "Классы"
 
@@ -257,7 +258,8 @@ msgstr "[%(classroom)s] Новый авторский урок: %(title)s"
 #, python-format
 msgid ""
 "Учитель проверил вашу работу по уроку «%(title)s» в классе «%(classroom)s»."
-msgstr "Учитель проверил вашу работу по уроку «%(title)s» в классе «%(classroom)s»."
+msgstr ""
+"Учитель проверил вашу работу по уроку «%(title)s» в классе «%(classroom)s»."
 
 #: apps/classrooms/notifications.py:143
 #, python-format
@@ -274,7 +276,7 @@ msgstr "Посмотреть результат: %(url)s"
 msgid "[%(classroom)s] Работа проверена: %(title)s"
 msgstr "[%(classroom)s] Работа проверена: %(title)s"
 
-#: apps/classrooms/templates/classrooms/base_classroom.html:464
+#: apps/classrooms/templates/classrooms/base_classroom.html:498
 msgid "✓ Скопировано!"
 msgstr "✓ Скопировано!"
 
@@ -406,7 +408,7 @@ msgid "Введите код приглашения от вашего учите
 msgstr "Введите код приглашения от вашего учителя (например, FR-7K2M):"
 
 #: apps/classrooms/templates/classrooms/hub.html:113
-#: apps/core/templates/components/header.html:173
+#: apps/core/templates/components/header.html:175
 #: apps/users/templates/users/base_auth.html:359
 #: apps/users/templates/users/signup.html:46
 #: templates/socialaccount/signup.html:31
@@ -825,79 +827,79 @@ msgstr "Не удалось создать сессию оплаты Stripe: %(e
 msgid "Поиск..."
 msgstr "Поиск..."
 
-#: apps/core/templates/components/header.html:41
+#: apps/core/templates/components/header.html:42
 msgid "Ударный режим (дни подряд)"
 msgstr "Ударный режим (дни подряд)"
 
-#: apps/core/templates/components/header.html:54
+#: apps/core/templates/components/header.html:56
 msgid "Настройки"
 msgstr "Настройки"
 
-#: apps/core/templates/components/header.html:110
+#: apps/core/templates/components/header.html:112
 msgid "Администратор"
 msgstr "Администратор"
 
-#: apps/core/templates/components/header.html:110
+#: apps/core/templates/components/header.html:112
 msgid "Студент"
 msgstr "Студент"
 
-#: apps/core/templates/components/header.html:121
+#: apps/core/templates/components/header.html:123
 #: apps/core/templates/core/certificate.html:57
 msgid "Мой профиль"
 msgstr "Мой профиль"
 
-#: apps/core/templates/components/header.html:129 apps/users/models.py:160
+#: apps/core/templates/components/header.html:131 apps/users/models.py:160
 #: apps/users/templates/users/profile.html:398
 msgid "Карточки SRS"
 msgstr "Карточки SRS"
 
-#: apps/core/templates/components/header.html:133
+#: apps/core/templates/components/header.html:135
 msgid "Диалоги"
 msgstr "Диалоги"
 
-#: apps/core/templates/components/header.html:137
-#: apps/core/templates/components/header.html:145
-#: apps/core/templates/components/header.html:201
+#: apps/core/templates/components/header.html:139
+#: apps/core/templates/components/header.html:147
+#: apps/core/templates/components/header.html:203
 #: apps/core/templates/core/speech_trainer.html:229
 msgid "Произношение"
 msgstr "Произношение"
 
-#: apps/core/templates/components/header.html:141
-#: apps/core/templates/components/header.html:197
+#: apps/core/templates/components/header.html:143
+#: apps/core/templates/components/header.html:199
 msgid "Тест уровня"
 msgstr "Тест уровня"
 
-#: apps/core/templates/components/header.html:149
+#: apps/core/templates/components/header.html:151
 #: apps/users/templates/users/profile.html:399
 msgid "Пробник DELF"
 msgstr "Пробник DELF"
 
-#: apps/core/templates/components/header.html:153
-#: apps/core/templates/components/header.html:205
+#: apps/core/templates/components/header.html:155
+#: apps/core/templates/components/header.html:207
 #: apps/core/templates/components/sidebar.html:89
 msgid "Для учителей"
 msgstr "Для учителей"
 
-#: apps/core/templates/components/header.html:157
-#: apps/core/templates/components/header.html:209
+#: apps/core/templates/components/header.html:159
+#: apps/core/templates/components/header.html:211
 #: apps/core/templates/components/sidebar.html:91
 #: apps/core/templates/core/for_teachers.html:21
 #: apps/core/templates/core/pricing.html:4
-#: apps/core/templates/core/pricing.html:12
+#: apps/core/templates/core/pricing.html:227
 #: apps/core/templates/core/speech_trainer.html:218
 msgid "Подписка"
 msgstr "Подписка"
 
-#: apps/core/templates/components/header.html:163
+#: apps/core/templates/components/header.html:165
 msgid "Выйти"
 msgstr "Выйти"
 
-#: apps/core/templates/components/header.html:189
+#: apps/core/templates/components/header.html:191
 #: apps/users/templates/users/login.html:4
 msgid "Вход"
 msgstr "Вход"
 
-#: apps/core/templates/components/header.html:193
+#: apps/core/templates/components/header.html:195
 #: apps/users/templates/users/signup.html:4
 msgid "Регистрация"
 msgstr "Регистрация"
@@ -1073,7 +1075,7 @@ msgstr ""
 "каждого студента в реальном времени."
 
 #: apps/core/templates/core/for_teachers.html:17
-#: apps/core/templates/core/pricing.html:86
+#: apps/core/templates/core/pricing.html:342
 msgid "Открыть кабинет учителя"
 msgstr "Открыть кабинет учителя"
 
@@ -1200,107 +1202,163 @@ msgstr "Базовый уровень (CEFR A1)"
 msgid "Элементарный уровень (CEFR A2 — уверенный старт!)"
 msgstr "Элементарный уровень (CEFR A2 — уверенный старт!)"
 
-#: apps/core/templates/core/pricing.html:15
+#: apps/core/templates/core/pricing.html:231
+msgid "База A1–A2 бесплатна. Pro открывает B1 и инструменты."
+msgstr "База A1–A2 бесплатна. Pro открывает B1 и инструменты."
+
+#: apps/core/templates/core/pricing.html:232
 msgid ""
-"Вся база из 90 уроков A1–A2 открыта бесплатно. Подписка Pro ускоряет "
-"подготовку к DELF и даёт расширенные инструменты для учителей."
-msgstr ""
-"Вся база из 90 уроков A1–A2 открыта бесплатно. Подписка Pro ускоряет "
-"подготовку к DELF и даёт расширенные инструменты для учителей."
+"Начните бесплатно и подключите Pro, когда понадобятся курс B1, пробники "
+"DELF, сертификаты или безлимит классов."
+msgstr "Начните бесплатно и подключите Pro, когда понадобятся курс B1, пробники DELF, сертификаты или безлимит классов."
 
-#: apps/core/templates/core/pricing.html:24
-msgid "Базовый"
-msgstr "Базовый"
-
-#: apps/core/templates/core/pricing.html:25
+#: apps/core/templates/core/pricing.html:243
 msgid "навсегда"
 msgstr "навсегда"
 
-#: apps/core/templates/core/pricing.html:27
-msgid "уроков A1–A2 на 4 языках"
-msgstr "уроков A1–A2 на 4 языках"
-
-#: apps/core/templates/core/pricing.html:28
-msgid "Интерактивные карточки и квизы"
-msgstr "Интерактивные карточки и квизы"
-
-#: apps/core/templates/core/pricing.html:29
-msgid "Тест определения уровня"
-msgstr "Тест определения уровня"
-
-#: apps/core/templates/core/pricing.html:30
-msgid "Участие в классах учителей"
-msgstr "Участие в классах учителей"
-
-#: apps/core/templates/core/pricing.html:31
-msgid "1 класс для учителя (до 10 учеников)"
-msgstr "1 класс для учителя (до 10 учеников)"
-
-#: apps/core/templates/core/pricing.html:35
+#: apps/core/templates/core/pricing.html:247
 msgid "Начать бесплатно"
 msgstr "Начать бесплатно"
 
-#: apps/core/templates/core/pricing.html:42
+#: apps/core/templates/core/pricing.html:252
+msgid "Базовый бесплатный доступ:"
+msgstr "Базовый бесплатный доступ:"
+
+#: apps/core/templates/core/pricing.html:255
+msgid "уроков на 4 языках"
+msgstr "уроков на 4 языках"
+
+#: apps/core/templates/core/pricing.html:259
+msgid "Обучение"
+msgstr "Обучение"
+
+#: apps/core/templates/core/pricing.html:261
+msgid "уроков A1–A2 на 4 языках"
+msgstr "уроков A1–A2 на 4 языках"
+
+#: apps/core/templates/core/pricing.html:262
+msgid "Интерактивные карточки и квизы"
+msgstr "Интерактивные карточки и квизы"
+
+#: apps/core/templates/core/pricing.html:263
+msgid "Тест определения уровня"
+msgstr "Тест определения уровня"
+
+#: apps/core/templates/core/pricing.html:264
+msgid "Тренажёр диалогов и произношения (A1–A2)"
+msgstr "Тренажёр диалогов и произношения (A1–A2)"
+
+#: apps/core/templates/core/pricing.html:271
+msgid "Участие в классах учителей"
+msgstr "Участие в классах учителей"
+
+#: apps/core/templates/core/pricing.html:272
+msgid "1 класс для учителя (до 10 учеников)"
+msgstr "1 класс для учителя (до 10 учеников)"
+
+#: apps/core/templates/core/pricing.html:280
 msgid "Популярный"
 msgstr "Популярный"
 
-#: apps/core/templates/core/pricing.html:44
-#: apps/core/templates/core/pricing.html:70
+#: apps/core/templates/core/pricing.html:285
+#: apps/core/templates/core/pricing.html:332
 msgid "мес"
 msgstr "мес"
 
-#: apps/core/templates/core/pricing.html:46
-msgid "Всё из плана «Базовый»"
-msgstr "Всё из плана «Базовый»"
-
-#: apps/core/templates/core/pricing.html:47
-msgid "Безлимитный SRS-тренажёр карточек"
-msgstr "Безлимитный SRS-тренажёр карточек"
-
-#: apps/core/templates/core/pricing.html:48
-msgid "Пробные экзамены DELF A1 и A2"
-msgstr "Пробные экзамены DELF A1 и A2"
-
-#: apps/core/templates/core/pricing.html:49
-msgid "Именные PDF-сертификаты A1 / A2"
-msgstr "Именные PDF-сертификаты A1 / A2"
-
-#: apps/core/templates/core/pricing.html:50
-msgid "Ранний доступ к курсу B1"
-msgstr "Ранний доступ к курсу B1"
-
-#: apps/core/templates/core/pricing.html:56
-#: apps/core/templates/core/pricing.html:60
+#: apps/core/templates/core/pricing.html:291
+#: apps/core/templates/core/pricing.html:295
 msgid "Попробовать Student Pro"
 msgstr "Попробовать Student Pro"
 
-#: apps/core/templates/core/pricing.html:68
-msgid "Школы"
-msgstr "Школы"
+#: apps/core/templates/core/pricing.html:301
+msgid "Всё из Free, плюс:"
+msgstr "Всё из Free, плюс:"
 
-#: apps/core/templates/core/pricing.html:72
+#: apps/core/templates/core/pricing.html:304
+msgid "Полный курс, экзамены и сертификаты"
+msgstr "Полный курс, экзамены и сертификаты"
+
+#: apps/core/templates/core/pricing.html:308
+msgid "Курс B1 и тренажёры"
+msgstr "Курс B1 и тренажёры"
+
+#: apps/core/templates/core/pricing.html:310
+msgid "Полный доступ к курсу B1 (уроки и квизы)"
+msgstr "Полный доступ к курсу B1 (уроки и квизы)"
+
+#: apps/core/templates/core/pricing.html:311
+msgid "Фразы уровня B1 в тренажёре произношения"
+msgstr "Фразы уровня B1 в тренажёре произношения"
+
+#: apps/core/templates/core/pricing.html:312
+msgid "Безлимитный SRS-тренажёр карточек"
+msgstr "Безлимитный SRS-тренажёр карточек"
+
+#: apps/core/templates/core/pricing.html:317
+msgid "Экзамены и дипломы"
+msgstr "Экзамены и дипломы"
+
+#: apps/core/templates/core/pricing.html:319
+msgid "Пробные экзамены DELF A1 и A2"
+msgstr "Пробные экзамены DELF A1 и A2"
+
+#: apps/core/templates/core/pricing.html:320
+msgid "Именные PDF-сертификаты A1 / A2"
+msgstr "Именные PDF-сертификаты A1 / A2"
+
+#: apps/core/templates/core/pricing.html:338
+msgid "Подключить Teacher Pro"
+msgstr "Подключить Teacher Pro"
+
+#: apps/core/templates/core/pricing.html:348
+msgid "Всё из Student Pro, плюс:"
+msgstr "Всё из Student Pro, плюс:"
+
+#: apps/core/templates/core/pricing.html:350
+msgid "Безлимит"
+msgstr "Безлимит"
+
+#: apps/core/templates/core/pricing.html:351
+msgid "Для репетиторов, курсов и школ"
+msgstr "Для репетиторов, курсов и школ"
+
+#: apps/core/templates/core/pricing.html:355
+msgid "Классы и задания"
+msgstr "Классы и задания"
+
+#: apps/core/templates/core/pricing.html:357
 msgid "Безлимит классов и учеников"
 msgstr "Безлимит классов и учеников"
 
-#: apps/core/templates/core/pricing.html:73
+#: apps/core/templates/core/pricing.html:358
 msgid "Авторские уроки и проверка письменных ДЗ"
 msgstr "Авторские уроки и проверка письменных ДЗ"
 
-#: apps/core/templates/core/pricing.html:74
+#: apps/core/templates/core/pricing.html:359
+msgid "Email-уведомления ученикам о ДЗ и оценках"
+msgstr "Email-уведомления ученикам о ДЗ и оценках"
+
+#: apps/core/templates/core/pricing.html:364
+msgid "Аналитика и отчёты"
+msgstr "Аналитика и отчёты"
+
+#: apps/core/templates/core/pricing.html:366
 msgid "Детальная аналитика каждого студента"
 msgstr "Детальная аналитика каждого студента"
 
-#: apps/core/templates/core/pricing.html:75
+#: apps/core/templates/core/pricing.html:367
 msgid "Экспорт отчётов класса в CSV / Excel"
 msgstr "Экспорт отчётов класса в CSV / Excel"
 
-#: apps/core/templates/core/pricing.html:76
+#: apps/core/templates/core/pricing.html:368
 msgid "Приоритетная поддержка для школ"
 msgstr "Приоритетная поддержка для школ"
 
-#: apps/core/templates/core/pricing.html:82
-msgid "Подключить Teacher Pro"
-msgstr "Подключить Teacher Pro"
+#: apps/core/templates/core/pricing.html:376
+msgid ""
+"Отмена подписки в любой момент в один клик. Все 90 уроков A1–A2 всегда "
+"остаются бесплатными."
+msgstr "Отмена подписки в любой момент в один клик. Все 90 уроков A1–A2 всегда остаются бесплатными."
 
 #: apps/core/templates/core/speech_trainer.html:4
 #: apps/core/templates/core/speech_trainer.html:208
@@ -1311,7 +1369,9 @@ msgstr "Аудирование и произношение"
 msgid ""
 "Тренируйте понимание французской речи на слух и проверяйте произношение "
 "через микрофон."
-msgstr "Тренируйте понимание французской речи на слух и проверяйте произношение через микрофон."
+msgstr ""
+"Тренируйте понимание французской речи на слух и проверяйте произношение "
+"через микрофон."
 
 #: apps/core/templates/core/speech_trainer.html:217
 msgid "Фразы уровня B1 доступны в подписке Pro. Сейчас открыт уровень A2."
@@ -1356,7 +1416,9 @@ msgstr "Нажмите на микрофон и произнесите фраз�
 msgid ""
 "Распознавание речи доступно в браузерах Chrome, Edge и Safari. В этом "
 "браузере вы можете тренироваться в режиме «Аудирование»."
-msgstr "Распознавание речи доступно в браузерах Chrome, Edge и Safari. В этом браузере вы можете тренироваться в режиме «Аудирование»."
+msgstr ""
+"Распознавание речи доступно в браузерах Chrome, Edge и Safari. В этом "
+"браузере вы можете тренироваться в режиме «Аудирование»."
 
 #: apps/core/templates/core/speech_trainer.html:311
 msgid "Пропустить"

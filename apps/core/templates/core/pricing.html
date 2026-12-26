@@ -4,88 +4,375 @@
 {% block title %}{% trans "Подписка" %} — FrenchLessons{% endblock %}
 
 {% block content %}
-<div style="text-align:center; margin-bottom:28px;">
-    <div style="display:inline-flex; align-items:center; justify-content:center; gap:10px; margin-bottom:6px;">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--cr-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 18h20L19 7l-4.5 4.5L12 5l-2.5 6.5L5 7l-3 11z"></path>
-        </svg>
-        <h1 class="cr-title" style="font-size:2.1rem; margin:0;">{% trans "Подписка" %}</h1>
+<style>
+    .pr-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 16px;
+        margin-bottom: 30px;
+    }
+
+    .pr-header-right {
+        max-width: 420px;
+        font-size: 0.96rem;
+        line-height: 1.55;
+        color: var(--cr-muted);
+    }
+
+    .pr-header-right strong {
+        display: block;
+        color: var(--cr-text);
+        font-size: 1.04rem;
+        margin-bottom: 4px;
+    }
+
+    .pr-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        align-items: stretch;
+        padding-top: 14px;
+    }
+
+    @media (min-width: 820px) {
+        .pr-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    .pr-col {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .pr-popular-pill {
+        position: absolute;
+        top: -13px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+        padding: 4px 14px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: #fff;
+        background: var(--cr-primary);
+        box-shadow: 0 6px 16px rgba(0, 122, 255, 0.35);
+        white-space: nowrap;
+    }
+
+    .pr-card {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 28px 24px 24px;
+        margin-bottom: 0;
+    }
+
+    .pr-card-free {
+        opacity: 0.96;
+    }
+
+    .pr-card-popular {
+        border-color: rgba(0, 122, 255, 0.48) !important;
+        box-shadow: 0 18px 42px rgba(0, 122, 255, 0.14) !important;
+    }
+
+    [data-theme="dark"] .pr-card-popular {
+        border-color: rgba(129, 140, 248, 0.65) !important;
+        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(139, 92, 246, 0.38) !important;
+    }
+
+    .pr-plan-name {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--cr-text);
+        margin: 0 0 10px;
+    }
+
+    .pr-price-row {
+        display: flex;
+        align-items: baseline;
+        gap: 6px;
+        margin-bottom: 18px;
+    }
+
+    .pr-price-amount {
+        font-size: 2.35rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1;
+        color: var(--cr-text);
+    }
+
+    .pr-price-period {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--cr-muted);
+    }
+
+    .pr-cta {
+        width: 100%;
+        border-radius: 999px;
+        padding: 12px 18px;
+        font-size: 0.94rem;
+        font-weight: 700;
+        box-sizing: border-box;
+    }
+
+    .pr-divider {
+        height: 1px;
+        background: var(--cr-border);
+        margin: 22px 0 18px;
+    }
+
+    .pr-includes-note {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--cr-muted);
+        margin: 0 0 10px;
+        min-height: 20px;
+    }
+
+    .pr-tier-metric {
+        margin-bottom: 20px;
+    }
+
+    .pr-tier-metric-val {
+        font-size: 1.45rem;
+        font-weight: 800;
+        color: var(--cr-text);
+        line-height: 1.2;
+    }
+
+    .pr-tier-metric-sub {
+        font-size: 0.83rem;
+        color: var(--cr-muted);
+        margin-top: 3px;
+    }
+
+    .pr-group {
+        margin-bottom: 18px;
+    }
+
+    .pr-group:last-child {
+        margin-bottom: 0;
+    }
+
+    .pr-group-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--cr-muted);
+        letter-spacing: 0.02em;
+        margin: 0 0 10px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--cr-border);
+    }
+
+    .pr-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .pr-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        font-size: 0.9rem;
+        line-height: 1.45;
+        color: var(--cr-text);
+    }
+
+    .pr-check {
+        color: var(--cr-muted);
+        font-weight: 700;
+        flex-shrink: 0;
+        margin-top: 1px;
+    }
+
+    .pr-card-popular .pr-check {
+        color: var(--cr-primary);
+    }
+
+    .pr-footnote {
+        margin-top: 22px;
+        font-size: 0.82rem;
+        color: var(--cr-muted);
+        line-height: 1.5;
+    }
+
+    @media (max-width: 640px) {
+        .pr-card {
+            padding: 24px 18px 20px;
+        }
+        .pr-price-amount {
+            font-size: 2rem;
+        }
+    }
+</style>
+
+<div class="pr-header">
+    <div>
+        <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:6px;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--cr-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 18h20L19 7l-4.5 4.5L12 5l-2.5 6.5L5 7l-3 11z"></path>
+            </svg>
+            <h1 class="cr-title" style="font-size:2.2rem; margin:0;">{% trans "Подписка" %}</h1>
+        </div>
     </div>
-    <p class="cr-subtitle" style="max-width:580px; margin:6px auto 0;">
-        {% trans "Вся база из 90 уроков A1–A2 открыта бесплатно. Подписка Pro ускоряет подготовку к DELF и даёт расширенные инструменты для учителей." %}
-    </p>
+    <div class="pr-header-right">
+        <strong>{% trans "База A1–A2 бесплатна. Pro открывает B1 и инструменты." %}</strong>
+        {% trans "Начните бесплатно и подключите Pro, когда понадобятся курс B1, пробники DELF, сертификаты или безлимит классов." %}
+    </div>
 </div>
 
-<div class="cr-grid-3">
+<div class="pr-grid">
     <!-- FREE -->
-    <div class="cr-card cr-card-lesson" style="display:flex; flex-direction:column; justify-content:space-between;">
-        <div>
-            <span class="cr-badge">Free</span>
-            <h2 style="margin:12px 0 4px;">{% trans "Базовый" %}</h2>
-            <div style="font-size:2rem; font-weight:800; margin-bottom:16px;">€0 <span style="font-size:0.9rem; font-weight:600; color:var(--cr-muted);">/ {% trans "навсегда" %}</span></div>
-            <ul style="padding-left:18px; line-height:1.85; color:var(--cr-text); font-size:0.94rem;">
-                <li>✅ 90 {% trans "уроков A1–A2 на 4 языках" %}</li>
-                <li>✅ {% trans "Интерактивные карточки и квизы" %}</li>
-                <li>✅ {% trans "Тест определения уровня" %}</li>
-                <li>✅ {% trans "Участие в классах учителей" %}</li>
-                <li>✅ {% trans "1 класс для учителя (до 10 учеников)" %}</li>
-            </ul>
+    <div class="pr-col">
+        <div class="cr-card cr-card-lesson pr-card pr-card-free">
+            <h2 class="pr-plan-name">Free</h2>
+            <div class="pr-price-row">
+                <span class="pr-price-amount">€0</span>
+                <span class="pr-price-period">/ {% trans "навсегда" %}</span>
+            </div>
+
+            <a href="{% if user.is_authenticated %}{% url 'core:index' %}{% else %}{% url 'users:signup' %}{% endif %}" class="cr-btn cr-btn-secondary pr-cta">
+                {% trans "Начать бесплатно" %}
+            </a>
+
+            <div class="pr-divider"></div>
+
+            <p class="pr-includes-note">{% trans "Базовый бесплатный доступ:" %}</p>
+            <div class="pr-tier-metric">
+                <div class="pr-tier-metric-val">A1–A2</div>
+                <div class="pr-tier-metric-sub">90 {% trans "уроков на 4 языках" %}</div>
+            </div>
+
+            <div class="pr-group">
+                <div class="pr-group-title">{% trans "Обучение" %}</div>
+                <ul class="pr-list">
+                    <li><span class="pr-check">✓</span><span>90 {% trans "уроков A1–A2 на 4 языках" %}</span></li>
+                    <li><span class="pr-check">✓</span><span>{% trans "Интерактивные карточки и квизы" %}</span></li>
+                    <li><span class="pr-check">✓</span><span>{% trans "Тест определения уровня" %}</span></li>
+                    <li><span class="pr-check">✓</span><span>{% trans "Тренажёр диалогов и произношения (A1–A2)" %}</span></li>
+                </ul>
+            </div>
+
+            <div class="pr-group">
+                <div class="pr-group-title">{% trans "Классы" %}</div>
+                <ul class="pr-list">
+                    <li><span class="pr-check">✓</span><span>{% trans "Участие в классах учителей" %}</span></li>
+                    <li><span class="pr-check">✓</span><span>{% trans "1 класс для учителя (до 10 учеников)" %}</span></li>
+                </ul>
+            </div>
         </div>
-        <a href="{% if user.is_authenticated %}{% url 'core:index' %}{% else %}{% url 'users:signup' %}{% endif %}" class="cr-btn cr-btn-secondary" style="margin-top:20px; width:100%;">
-            {% trans "Начать бесплатно" %}
-        </a>
     </div>
 
     <!-- STUDENT PRO -->
-    <div class="cr-card cr-card-lesson" style="display:flex; flex-direction:column; justify-content:space-between;">
-        <div>
-            <span class="cr-badge cr-badge-green">⭐ {% trans "Популярный" %}</span>
-            <h2 style="margin:12px 0 4px;">Student Pro</h2>
-            <div style="font-size:2rem; font-weight:800; margin-bottom:16px;">€7 <span style="font-size:0.9rem; font-weight:600; color:var(--cr-muted);">/ {% trans "мес" %}</span></div>
-            <ul style="padding-left:18px; line-height:1.85; color:var(--cr-text); font-size:0.94rem;">
-                <li>✅ {% trans "Всё из плана «Базовый»" %}</li>
-                <li>✅ {% trans "Безлимитный SRS-тренажёр карточек" %}</li>
-                <li>✅ {% trans "Пробные экзамены DELF A1 и A2" %}</li>
-                <li>✅ {% trans "Именные PDF-сертификаты A1 / A2" %}</li>
-                <li>✅ {% trans "Ранний доступ к курсу B1" %}</li>
-            </ul>
+    <div class="pr-col">
+        <span class="pr-popular-pill">{% trans "Популярный" %}</span>
+        <div class="cr-card cr-card-lesson pr-card pr-card-popular">
+            <h2 class="pr-plan-name">Student Pro</h2>
+            <div class="pr-price-row">
+                <span class="pr-price-amount">€7</span>
+                <span class="pr-price-period">/ {% trans "мес" %}</span>
+            </div>
+
+            {% if user.is_authenticated %}
+            <form method="post" action="{% url 'core:billing_checkout' plan='student_pro' %}">
+                {% csrf_token %}
+                <button type="submit" class="cr-btn cr-btn-primary pr-cta">{% trans "Попробовать Student Pro" %}</button>
+            </form>
+            {% else %}
+            <a href="{% url 'users:signup' %}" class="cr-btn cr-btn-primary pr-cta">
+                {% trans "Попробовать Student Pro" %}
+            </a>
+            {% endif %}
+
+            <div class="pr-divider"></div>
+
+            <p class="pr-includes-note">{% trans "Всё из Free, плюс:" %}</p>
+            <div class="pr-tier-metric">
+                <div class="pr-tier-metric-val">A1–B1 + DELF</div>
+                <div class="pr-tier-metric-sub">{% trans "Полный курс, экзамены и сертификаты" %}</div>
+            </div>
+
+            <div class="pr-group">
+                <div class="pr-group-title">{% trans "Курс B1 и тренажёры" %}</div>
+                <ul class="pr-list">
+                    <li><span class="pr-check">✓</span><span>{% trans "Полный доступ к курсу B1 (уроки и квизы)" %}</span></li>
+                    <li><span class="pr-check">✓</span><span>{% trans "Фразы уровня B1 в тренажёре произношения" %}</span></li>
+                    <li><span class="pr-check">✓</span><span>{% trans "Безлимитный SRS-тренажёр карточек" %}</span></li>
+                </ul>
+            </div>
+
+            <div class="pr-group">
+                <div class="pr-group-title">{% trans "Экзамены и дипломы" %}</div>
+                <ul class="pr-list">
+                    <li><span class="pr-check">✓</span><span>{% trans "Пробные экзамены DELF A1 и A2" %}</span></li>
+                    <li><span class="pr-check">✓</span><span>{% trans "Именные PDF-сертификаты A1 / A2" %}</span></li>
+                </ul>
+            </div>
         </div>
-        {% if user.is_authenticated %}
-        <form method="post" action="{% url 'core:billing_checkout' plan='student_pro' %}" style="margin-top:20px;">
-            {% csrf_token %}
-            <button type="submit" class="cr-btn cr-btn-primary" style="width:100%;">🚀 {% trans "Попробовать Student Pro" %}</button>
-        </form>
-        {% else %}
-        <a href="{% url 'users:signup' %}" class="cr-btn cr-btn-primary" style="margin-top:20px; width:100%;">
-            🚀 {% trans "Попробовать Student Pro" %}
-        </a>
-        {% endif %}
     </div>
 
     <!-- TEACHER PRO -->
-    <div class="cr-card cr-card-lesson" style="display:flex; flex-direction:column; justify-content:space-between;">
-        <div>
-            <span class="cr-badge cr-badge-code">B2B / {% trans "Школы" %}</span>
-            <h2 style="margin:12px 0 4px;">Teacher Pro</h2>
-            <div style="font-size:2rem; font-weight:800; margin-bottom:16px;">€19 <span style="font-size:0.9rem; font-weight:600; color:var(--cr-muted);">/ {% trans "мес" %}</span></div>
-            <ul style="padding-left:18px; line-height:1.85; color:var(--cr-text); font-size:0.94rem;">
-                <li>✅ {% trans "Безлимит классов и учеников" %}</li>
-                <li>✅ {% trans "Авторские уроки и проверка письменных ДЗ" %}</li>
-                <li>✅ {% trans "Детальная аналитика каждого студента" %}</li>
-                <li>✅ {% trans "Экспорт отчётов класса в CSV / Excel" %}</li>
-                <li>✅ {% trans "Приоритетная поддержка для школ" %}</li>
-            </ul>
+    <div class="pr-col">
+        <div class="cr-card cr-card-lesson pr-card">
+            <h2 class="pr-plan-name">Teacher Pro</h2>
+            <div class="pr-price-row">
+                <span class="pr-price-amount">€19</span>
+                <span class="pr-price-period">/ {% trans "мес" %}</span>
+            </div>
+
+            {% if user.is_authenticated %}
+            <form method="post" action="{% url 'core:billing_checkout' plan='teacher_pro' %}">
+                {% csrf_token %}
+                <button type="submit" class="cr-btn cr-btn-secondary pr-cta">{% trans "Подключить Teacher Pro" %}</button>
+            </form>
+            {% else %}
+            <a href="{% url 'users:signup' %}" class="cr-btn cr-btn-secondary pr-cta">
+                {% trans "Открыть кабинет учителя" %}
+            </a>
+            {% endif %}
+
+            <div class="pr-divider"></div>
+
+            <p class="pr-includes-note">{% trans "Всё из Student Pro, плюс:" %}</p>
+            <div class="pr-tier-metric">
+                <div class="pr-tier-metric-val">{% trans "Безлимит" %}</div>
+                <div class="pr-tier-metric-sub">{% trans "Для репетиторов, курсов и школ" %}</div>
+            </div>
+
+            <div class="pr-group">
+                <div class="pr-group-title">{% trans "Классы и задания" %}</div>
+                <ul class="pr-list">
+                    <li><span class="pr-check">✓</span><span>{% trans "Безлимит классов и учеников" %}</span></li>
+                    <li><span class="pr-check">✓</span><span>{% trans "Авторские уроки и проверка письменных ДЗ" %}</span></li>
+                    <li><span class="pr-check">✓</span><span>{% trans "Email-уведомления ученикам о ДЗ и оценках" %}</span></li>
+                </ul>
+            </div>
+
+            <div class="pr-group">
+                <div class="pr-group-title">{% trans "Аналитика и отчёты" %}</div>
+                <ul class="pr-list">
+                    <li><span class="pr-check">✓</span><span>{% trans "Детальная аналитика каждого студента" %}</span></li>
+                    <li><span class="pr-check">✓</span><span>{% trans "Экспорт отчётов класса в CSV / Excel" %}</span></li>
+                    <li><span class="pr-check">✓</span><span>{% trans "Приоритетная поддержка для школ" %}</span></li>
+                </ul>
+            </div>
         </div>
-        {% if user.is_authenticated %}
-        <form method="post" action="{% url 'core:billing_checkout' plan='teacher_pro' %}" style="margin-top:20px;">
-            {% csrf_token %}
-            <button type="submit" class="cr-btn cr-btn-secondary" style="width:100%;">📚 {% trans "Подключить Teacher Pro" %}</button>
-        </form>
-        {% else %}
-        <a href="{% url 'users:signup' %}" class="cr-btn cr-btn-secondary" style="margin-top:20px; width:100%;">
-            📚 {% trans "Открыть кабинет учителя" %}
-        </a>
-        {% endif %}
     </div>
 </div>
+
+<p class="pr-footnote">
+    {% trans "Отмена подписки в любой момент в один клик. Все 90 уроков A1–A2 всегда остаются бесплатными." %}
+</p>
 {% endblock %}
