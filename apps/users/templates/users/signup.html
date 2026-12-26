@@ -6,38 +6,227 @@
 
 {% block auth_form %}
     <style>
-        .role-radio-group {
-            display: flex;
+        .auth-container {
+            padding: 16px 20px;
+        }
+        .auth-card {
+            max-width: 560px;
+            padding: 26px 32px 24px;
+        }
+        .auth-title {
+            font-size: 1.75rem;
+            margin-bottom: 4px;
+        }
+        .auth-subtitle {
+            font-size: 0.9rem;
+            margin: 0 0 12px;
+            text-align: center;
+        }
+        .auth-form {
             gap: 12px;
-            flex-wrap: wrap;
+        }
+        .auth-form label {
+            font-size: 0.8rem;
+            margin-left: 2px;
+        }
+        .auth-form input {
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.94rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .auth-btn {
             margin-top: 4px;
+            padding: 12px;
+            border-radius: 14px;
+            font-size: 1rem;
+        }
+        .auth-footer {
+            margin-top: 14px;
+            font-size: 0.88rem;
+        }
+        .auth-divider {
+            margin: 12px 0;
+            font-size: 0.8rem;
+        }
+        .google-btn {
+            margin-top: 0;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 0.92rem;
+        }
+
+        .signup-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        .signup-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0;
+        }
+        .signup-help {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            margin-left: 2px;
+            line-height: 1.25;
+        }
+        .signup-errors {
+            list-style: none;
+            padding: 0;
+            margin: 2px 0 0;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #EF4444;
+        }
+
+        .role-radio-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 2px;
         }
         .role-radio-group > div {
-            flex: 1;
-            min-width: 120px;
+            min-width: 0;
         }
         .role-radio-group label {
             display: flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
-            padding: 10px 14px;
+            padding: 9px 12px;
             border-radius: 12px;
             border: 1px solid var(--glass-border);
             background: #F5F5F7;
             cursor: pointer;
             margin: 0 !important;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: border-color 0.2s ease, background 0.2s ease;
         }
         [data-theme="dark"] .role-radio-group label {
             background: rgba(255, 255, 255, 0.05);
+        }
+        .role-radio-group label:has(input:checked) {
+            border-color: var(--accent-primary);
+            background: rgba(0, 122, 255, 0.1);
+        }
+        [data-theme="dark"] .role-radio-group label:has(input:checked) {
+            background: rgba(99, 102, 241, 0.2);
         }
         .role-radio-group input[type="radio"] {
             width: auto;
             padding: 0;
             margin: 0;
         }
+
+        @media (max-width: 560px) {
+            .auth-container {
+                padding: 10px 12px;
+                min-height: calc(100vh - var(--header-height, 64px));
+            }
+            .auth-card {
+                padding: 18px 16px 16px;
+                border-radius: 22px;
+            }
+            .auth-title {
+                font-size: 1.4rem;
+            }
+            .auth-subtitle {
+                font-size: 0.82rem;
+                margin-bottom: 8px;
+            }
+            .auth-form {
+                gap: 9px;
+            }
+            .signup-grid-2 {
+                gap: 8px;
+            }
+            .auth-form label {
+                font-size: 0.76rem;
+            }
+            .auth-form input {
+                padding: 9px 11px;
+                font-size: 0.9rem;
+                border-radius: 10px;
+            }
+            .role-radio-group label {
+                padding: 8px 10px;
+                font-size: 0.84rem;
+            }
+            .auth-btn {
+                padding: 11px;
+                font-size: 0.95rem;
+            }
+            .auth-divider {
+                margin: 9px 0;
+            }
+            .auth-footer {
+                margin-top: 10px;
+                font-size: 0.84rem;
+            }
+            .google-btn {
+                padding: 9px 12px;
+                font-size: 0.88rem;
+            }
+        }
     </style>
+
     <p class="auth-subtitle">{% trans "Присоединяйтесь к нам и начните учить французский сегодня!" %}</p>
-    {{ form.as_p }}
+
+    {% if form.non_field_errors %}
+    <ul class="signup-errors">
+        {% for err in form.non_field_errors %}<li>{{ err }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+
+    <div class="signup-grid-2">
+        <div class="signup-field">
+            <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+            {{ form.username }}
+            {% if form.username.errors %}
+            <ul class="signup-errors">{% for e in form.username.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+            {% endif %}
+        </div>
+        <div class="signup-field">
+            <label for="{{ form.email.id_for_label }}">{{ form.email.label }}</label>
+            {{ form.email }}
+            {% if form.email.errors %}
+            <ul class="signup-errors">{% for e in form.email.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="signup-field">
+        <label>{{ form.role.label }}</label>
+        {{ form.role }}
+        {% if form.role.errors %}
+        <ul class="signup-errors">{% for e in form.role.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+        {% endif %}
+    </div>
+
+    <div class="signup-grid-2">
+        <div class="signup-field">
+            <label for="{{ form.password1.id_for_label }}">{{ form.password1.label }}</label>
+            {{ form.password1 }}
+            {% if form.password1.help_text %}
+            <span class="signup-help">{{ form.password1.help_text }}</span>
+            {% endif %}
+            {% if form.password1.errors %}
+            <ul class="signup-errors">{% for e in form.password1.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+            {% endif %}
+        </div>
+        <div class="signup-field">
+            <label for="{{ form.password2.id_for_label }}">{{ form.password2.label }}</label>
+            {{ form.password2 }}
+            {% if form.password2.errors %}
+            <ul class="signup-errors">{% for e in form.password2.errors %}<li>{{ e }}</li>{% endfor %}</ul>
+            {% endif %}
+        </div>
+    </div>
 {% endblock %}
 
 {% block btn_text %}{% trans "Зарегистрироваться" %}{% endblock %}
