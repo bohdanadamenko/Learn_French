@@ -50,7 +50,7 @@
     --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
     
     /* Layout */
-    --sidebar-width: 320px;
+    --sidebar-width: 370px;
     --header-height: 70px;
 }
 
@@ -95,7 +95,7 @@
     --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
     
     /* Layout */
-    --sidebar-width: 320px;
+    --sidebar-width: 370px;
     --header-height: 70px;
 }
 
@@ -2456,7 +2456,7 @@ input:checked + .slider:before {
         bottom: 0;
         height: 100%;
         transform: translateX(-100%);
-        width: min(86vw, 330px);
+        width: min(88vw, 360px);
         border-radius: 0;
         padding-top: 80px;
     }
