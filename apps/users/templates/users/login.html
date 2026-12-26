@@ -7,6 +7,9 @@
 {% block auth_form %}
     <p class="auth-subtitle">{% trans "Войдите в свой аккаунт, чтобы продолжить обучение" %}</p>
     {{ form.as_p }}
+    <div style="text-align:right; margin-top:-10px;">
+        <a href="{% url 'users:password_reset' %}" style="font-size:0.86rem; color:var(--accent-primary); text-decoration:none; font-weight:600;">{% trans "Забыли пароль?" %}</a>
+    </div>
 {% endblock %}
 
 {% block btn_text %}{% trans "Войти в аккаунт" %}{% endblock %}

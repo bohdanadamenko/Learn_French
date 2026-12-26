@@ -42,6 +42,7 @@ class Topic(models.Model):
             (("belgian french", "life in belgium", "français belge"), "belgium"),
             (("conversation", "dialogues"), "conversation"),
             (("culture", "patrimoine"), "culture"),
+            (("b1", "intermédiaire", "intermediate"), "b1"),
         ]
         for keywords, target_slug in keyword_slugs:
             if any(kw in combined for kw in keywords):

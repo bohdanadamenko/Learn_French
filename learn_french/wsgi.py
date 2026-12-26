@@ -36,12 +36,12 @@ if os.environ.get('VERCEL') or os.environ.get('AWS_LAMBDA_FUNCTION_NAME'):
         from apps.lessons.models import Lesson
         force_reload = os.environ.get('FORCE_RELOAD_FIXTURES', '').lower() in ('1', 'true', 'yes')
         noel_lesson = Lesson.objects.filter(data_lesson_id='lesson-noel-decorations').first()
-        latest_a2_lesson = Lesson.objects.filter(data_lesson_id='lesson-reported-speech-a2').first()
+        latest_a2_lesson = Lesson.objects.filter(data_lesson_id='lesson-b1-pro-belgium').first()
         needs_curriculum_sync = (
             noel_lesson is None
             or 'referrerpolicy' not in (noel_lesson.content_html_uk or '')
             or latest_a2_lesson is None
-            or Lesson.objects.count() < 90
+            or Lesson.objects.count() < 96
         )
         if force_reload or needs_curriculum_sync:
             try:

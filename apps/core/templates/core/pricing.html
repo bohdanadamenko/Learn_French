@@ -45,9 +45,16 @@
                 <li>✅ {% trans "Ранний доступ к курсу B1" %}</li>
             </ul>
         </div>
-        <a href="{% if user.is_authenticated %}{% url 'users:profile' %}{% else %}{% url 'users:signup' %}{% endif %}" class="cr-btn cr-btn-primary" style="margin-top:20px; width:100%;">
+        {% if user.is_authenticated %}
+        <form method="post" action="{% url 'core:billing_checkout' plan='student_pro' %}" style="margin-top:20px;">
+            {% csrf_token %}
+            <button type="submit" class="cr-btn cr-btn-primary" style="width:100%;">🚀 {% trans "Попробовать Student Pro" %}</button>
+        </form>
+        {% else %}
+        <a href="{% url 'users:signup' %}" class="cr-btn cr-btn-primary" style="margin-top:20px; width:100%;">
             🚀 {% trans "Попробовать Student Pro" %}
         </a>
+        {% endif %}
     </div>
 
     <!-- TEACHER PRO -->
@@ -64,9 +71,16 @@
                 <li>✅ {% trans "Приоритетная поддержка для школ" %}</li>
             </ul>
         </div>
-        <a href="{% url 'classrooms:hub' %}" class="cr-btn cr-btn-secondary" style="margin-top:20px; width:100%;">
+        {% if user.is_authenticated %}
+        <form method="post" action="{% url 'core:billing_checkout' plan='teacher_pro' %}" style="margin-top:20px;">
+            {% csrf_token %}
+            <button type="submit" class="cr-btn cr-btn-secondary" style="width:100%;">📚 {% trans "Подключить Teacher Pro" %}</button>
+        </form>
+        {% else %}
+        <a href="{% url 'users:signup' %}" class="cr-btn cr-btn-secondary" style="margin-top:20px; width:100%;">
             📚 {% trans "Открыть кабинет учителя" %}
         </a>
+        {% endif %}
     </div>
 </div>
 {% endblock %}

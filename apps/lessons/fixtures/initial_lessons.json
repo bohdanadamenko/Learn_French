@@ -104,6 +104,19 @@
   }
 },
 {
+  "model": "lessons_app.topic",
+  "pk": 9,
+  "fields": {
+    "title": "Рівень B1: Впевнена французька",
+    "title_uk": "Рівень B1: Впевнена французька",
+    "title_ru": "Уровень B1: Уверенный французский",
+    "title_en": "Level B1: Intermediate French",
+    "title_fr": "Niveau B1 : Français intermédiaire",
+    "emoji": "🎯",
+    "order": 9
+  }
+},
+{
   "model": "lessons_app.lesson",
   "pk": 9,
   "fields": {
@@ -1901,6 +1914,126 @@
     "content_html_fr": "\n            <h2>Le discours rapporté au présent (A2)</h2>\n            <div class=\"conjugation-grid\">\n                <div><strong>Affirmation :</strong> dire <strong>que / qu'</strong></div>\n                <div><strong>Question oui/non :</strong> demander <strong>si</strong></div>\n                <div><strong>Qu'est-ce que :</strong> demander <strong>ce que</strong></div>\n                <div><strong>Impératif :</strong> dire / demander <strong>de</strong> + infinitif</div>\n            </div>\n            \n    <h3>🃏 Cartes mémoire : Le discours rapporté (A2)</h3>\n    <p>Cliquez sur une carte pour réviser :</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">💬 Phrase affirmative</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Il dit qu'il est fatigué</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Dire / expliquer / répondre + QUE</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">❓ Question fermée (oui/non)</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Elle demande si tu es libre</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Est-ce que ➔ SI</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">🔎 Question avec « Qu'est-ce que »</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Il demande ce que je fais</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Qu'est-ce que ➔ CE QUE</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">📍 Question avec où / quand / pourquoi</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Il demande où j'habite</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Le mot interrogatif reste identique</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">👉 Ordre / conseil (Impératif)</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">« Viens ! » ➔ Il me dit de venir</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Dire / demander + DE + infinitif</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">🔄 Changement de pronom</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">« Je viens » ➔ Il dit qu'il vient</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Je → il/elle, mon → son...</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
     "order": 42,
     "date_added": "2026-12-25T20:01:54.873Z"
+  }
+},
+{
+  "model": "lessons_app.lesson",
+  "pk": 99,
+  "fields": {
+    "topic": 9,
+    "title": "🎭 Умовний/суб'єктивний спосіб (Le Subjonctif Présent)",
+    "title_uk": "🎭 Умовний/суб'єктивний спосіб (Le Subjonctif Présent)",
+    "title_ru": "🎭 Сослагательное наклонение (Le Subjonctif Présent)",
+    "title_en": "🎭 The Subjunctive Mood (Le Subjonctif Présent)",
+    "title_fr": "🎭 Le Subjonctif Présent (Volonté, obligation, émotion)",
+    "data_lesson_id": "lesson-b1-subjonctif",
+    "content_html": "\n            <h2>Le Subjonctif — візитівка рівня B1</h2>\n            <p><strong>Subjonctif</strong> виражає <strong>необхідність, бажання, емоцію, сумнів або мету</strong> після <strong>que</strong>.</p>\n            <p><strong>Утворення:</strong> основа від <em>ils</em> (Présent) без <em>-ent</em> + <strong>-e, -es, -e, -ions, -iez, -ent</strong>.<br>\n            <strong>Винятки:</strong> <em>être → sois, avoir → aie, faire → fasse, aller → aille, pouvoir → puisse, savoir → sache</em>.</p>\n            \n    <h3>🃏 Картки: Le Subjonctif</h3>\n    <p>Натисніть для перевірки:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Потрібно, щоб ти прийшов</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Il faut que tu viennes</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">il faut que + Subjonctif</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Я хочу, щоб він знав</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Je veux qu'il sache</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">savoir ➔ sache</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Я радий, що ти тут</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Je suis content que tu sois là</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">être ➔ sois</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Хоча йде дощ</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Bien qu'il pleuve</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">bien que + Subjonctif</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Щоб ми могли працювати</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Pour que nous puissions travailler</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">pouvoir ➔ puissions</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Потрібно, щоб я зробив це</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Il faut que je fasse ça</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">faire ➔ fasse</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_uk": "\n            <h2>Le Subjonctif — візитівка рівня B1</h2>\n            <p><strong>Subjonctif</strong> виражає <strong>необхідність, бажання, емоцію, сумнів або мету</strong> після <strong>que</strong>.</p>\n            <p><strong>Утворення:</strong> основа від <em>ils</em> (Présent) без <em>-ent</em> + <strong>-e, -es, -e, -ions, -iez, -ent</strong>.<br>\n            <strong>Винятки:</strong> <em>être → sois, avoir → aie, faire → fasse, aller → aille, pouvoir → puisse, savoir → sache</em>.</p>\n            \n    <h3>🃏 Картки: Le Subjonctif</h3>\n    <p>Натисніть для перевірки:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Потрібно, щоб ти прийшов</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Il faut que tu viennes</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">il faut que + Subjonctif</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Я хочу, щоб він знав</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Je veux qu'il sache</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">savoir ➔ sache</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Я радий, що ти тут</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Je suis content que tu sois là</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">être ➔ sois</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Хоча йде дощ</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Bien qu'il pleuve</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">bien que + Subjonctif</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Щоб ми могли працювати</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Pour que nous puissions travailler</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">pouvoir ➔ puissions</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Потрібно, щоб я зробив це</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Il faut que je fasse ça</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">faire ➔ fasse</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_ru": "\n            <h2>Le Subjonctif — визитная карточка уровня B1</h2>\n            <p><strong>Subjonctif</strong> выражает не сухой факт, а <strong>необходимость, желание, эмоцию, сомнение или цель</strong> — почти всегда после союза <strong>que</strong>.</p>\n            <h3>1. 📐 Как образуется (95% глаголов)</h3>\n            <p>Берём основу 3-го лица мн. ч. (<strong>ils</strong>) в Présent, убираем <em>-ent</em> и добавляем: <strong>-e, -es, -e, -ions, -iez, -ent</strong>.<br>\n            <em>Ils parl-ent ➔ que je parl<strong>e</strong>, que tu parl<strong>es</strong>, que nous parl<strong>ions</strong>.</em></p>\n            <h3>2. ⭐ Главные триггеры и исключения</h3>\n            <div class=\"conjugation-grid\">\n                <div><strong>Триггеры:</strong><br><em>il faut que, je veux que, je suis content que, bien que, pour que, avant que</em></div>\n                <div><strong>Топ-5 исключений:</strong><br><em>être → sois/soit</em> · <em>avoir → aie/ait</em><br><em>faire → fasse</em> · <em>aller → aille</em> · <em>pouvoir → puisse</em> · <em>savoir → sache</em></div>\n            </div>\n            \n    <h3>🃏 Карточки: Le Subjonctif</h3>\n    <p>Нажмите для проверки:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Нужно, чтобы ты пришёл</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Il faut que tu viennes</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">il faut que + Subjonctif</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Я хочу, чтобы он знал</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Je veux qu'il sache</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">savoir ➔ sache (исключение!)</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Я рад, что ты здесь</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Je suis content que tu sois là</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">être ➔ sois, soit, soyons, soyez</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Хотя идёт дождь</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Bien qu'il pleuve</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">bien que + Subjonctif</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Чтобы мы могли работать</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Pour que nous puissions travailler</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">pouvoir ➔ puisse / puissions</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Нужно, чтобы я сделал это</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Il faut que je fasse ça</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">faire ➔ fasse</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_en": "\n            <h2>Le Subjonctif Présent — The Hallmark of B1 French</h2>\n            <p>Use the <strong>Subjunctive</strong> after expressions of <strong>necessity, wish, emotion, doubt, or concession</strong> + <strong>que</strong> (<em>il faut que, je veux que, bien que, pour que</em>).</p>\n            <p><strong>Formation:</strong> <em>ils</em>-stem + <strong>-e, -es, -e, -ions, -iez, -ent</strong>. Key irregulars: <em>sois, aie, fasse, aille, puisse, sache</em>.</p>\n            \n    <h3>🃏 Flashcards: Subjonctif Présent</h3>\n    <p>Click to flip:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">You have to come</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Il faut que tu viennes</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">il faut que + Subjunctive</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">I want him to know</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Je veux qu'il sache</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">savoir ➔ sache (irregular)</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">I'm glad you're here</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Je suis content que tu sois là</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">être ➔ sois</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Although it's raining</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Bien qu'il pleuve</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">bien que + Subjunctive</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">So that we can work</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Pour que nous puissions travailler</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">pouvoir ➔ puissions</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">I must do this</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Il faut que je fasse ça</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">faire ➔ fasse</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_fr": "\n            <h2>Le Subjonctif Présent (B1)</h2>\n            <p>On l'emploie après <em>il faut que, vouloir que, être content que, bien que, pour que</em>. Radical de « ils » + <strong>-e, -es, -e, -ions, -iez, -ent</strong>. Irréguliers : <em>sois, aie, fasse, aille, puisse, sache</em>.</p>\n            \n    <h3>🃏 Cartes mémoire : Le Subjonctif</h3>\n    <p>Cliquez pour retourner :</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">⚖️ Obligation</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Il faut que tu viennes</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Il faut que + subjonctif</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">🧠 Irrégulier SAVOIR</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Je veux qu'il sache</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">sache, sachions, sachent</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">😊 Émotion + ÊTRE</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Je suis content que tu sois là</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">sois, soit, soyons, soyez</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">🌧️ Concession</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Bien qu'il pleuve</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Bien que + subjonctif</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">🎯 But + POUVOIR</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Pour que nous puissions réussir</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">puisse, puissions</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">⚡ Irrégulier FAIRE</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Il faut que je fasse un effort</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">fasse, fassions</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "order": 91,
+    "date_added": "2026-12-26T05:43:25.750Z"
+  }
+},
+{
+  "model": "lessons_app.lesson",
+  "pk": 100,
+  "fields": {
+    "topic": 9,
+    "title": "🕰️ Передминулий час (Le Plus-que-parfait)",
+    "title_uk": "🕰️ Передминулий час (Le Plus-que-parfait)",
+    "title_ru": "🕰️ Предпрошедшее время (Le Plus-que-parfait)",
+    "title_en": "🕰️ The Pluperfect Tense (Le Plus-que-parfait)",
+    "title_fr": "🕰️ Le Plus-que-parfait (Antériorité dans le passé)",
+    "data_lesson_id": "lesson-b1-plus-que-parfait",
+    "content_html": "\n            <h2>Le Plus-que-parfait — дія, що відбулася РАНІШЕ іншої дії в минулому</h2>\n            <p><strong>Формула:</strong> <code>AVOIR / ÊTRE (в Imparfait) + Participe Passé</code>.<br>\n            <em>Quand je suis arrivé, le train <strong>était déjà parti</strong>.</em></p>\n            \n    <h3>🃏 Картки: Le Plus-que-parfait</h3>\n    <p>Натисніть для перевірки:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Я вже поїв, коли він прийшов</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">J'avais déjà mangé quand il est arrivé</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">avais + mangé</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Вона пішла до мого дзвінка</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Elle était partie avant mon appel</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">était + partie</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Ми купили квитки заздалегідь</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Nous avions acheté les billets</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">avions + acheté</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Вони забули ключі</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Ils avaient oublié leurs clés</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">avaient + oublié</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Я ніколи не бачив це місто раніше</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Je n'avais jamais vu cette ville</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">n'avais jamais vu</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Поїзд вже вирушив</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le train était déjà parti</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">était déjà parti</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_uk": "\n            <h2>Le Plus-que-parfait — дія, що відбулася РАНІШЕ іншої дії в минулому</h2>\n            <p><strong>Формула:</strong> <code>AVOIR / ÊTRE (в Imparfait) + Participe Passé</code>.<br>\n            <em>Quand je suis arrivé, le train <strong>était déjà parti</strong>.</em></p>\n            \n    <h3>🃏 Картки: Le Plus-que-parfait</h3>\n    <p>Натисніть для перевірки:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Я вже поїв, коли він прийшов</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">J'avais déjà mangé quand il est arrivé</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">avais + mangé</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Вона пішла до мого дзвінка</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Elle était partie avant mon appel</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">était + partie</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Ми купили квитки заздалегідь</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Nous avions acheté les billets</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">avions + acheté</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Вони забули ключі</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Ils avaient oublié leurs clés</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">avaient + oublié</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Я ніколи не бачив це місто раніше</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Je n'avais jamais vu cette ville</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">n'avais jamais vu</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Поїзд вже вирушив</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le train était déjà parti</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">était déjà parti</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_ru": "\n            <h2>Le Plus-que-parfait — событие, которое произошло РАНЬШЕ другого события в прошлом</h2>\n            <div style=\"background:rgba(59,130,246,0.08); padding:14px; border-radius:12px; text-align:center; margin:14px 0;\">\n                <strong>AVOIR / ÊTRE (в Imparfait) + Participe Passé</strong>\n            </div>\n            <p><em>Quand je suis arrivé à la gare (2-е действие), le train <strong>était déjà parti</strong> (1-е действие, раньше!).</em></p>\n            \n    <h3>🃏 Карточки: Le Plus-que-parfait</h3>\n    <p>Нажмите для проверки:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Я уже поел, когда он пришёл</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">J'avais déjà mangé quand il est arrivé</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">avais + mangé (до прихода!)</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Она ушла до моего звонка</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Elle était partie avant mon appel</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">être в Imparfait + согласование -e</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Мы купили билеты заранее</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Nous avions acheté les billets à l'avance</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">avions + acheté</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Они забыли ключи дома</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Ils avaient oublié leurs clés</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">avaient + oublié</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Я никогда не видел этот город раньше</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Je n'avais jamais vu cette ville</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">jamais между avaient и vu</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Поезд уже ушёл</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le train était déjà parti</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">partir ➔ être (était parti)</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_en": "\n            <h2>Le Plus-que-parfait (\"had done\")</h2>\n            <p><strong>Formula:</strong> <code>AVOIR / ÊTRE (Imparfait) + Participe Passé</code>. Describes an action completed <strong>before</strong> another past event.</p>\n            \n    <h3>🃏 Flashcards: Plus-que-parfait</h3>\n    <p>Click to flip:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">I had already eaten</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">J'avais déjà mangé</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Imparfait of avoir + past participle</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">She had left before I called</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Elle était partie avant mon appel</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Imparfait of être + agreement</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">We had bought the tickets</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Nous avions acheté les billets</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">avions + acheté</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">They had forgotten the keys</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Ils avaient oublié leurs clés</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">avaient + oublié</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">I had never seen this city</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Je n'avais jamais vu cette ville</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">jamais before participle</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">The train had already left</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le train était déjà parti</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">partir uses être</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_fr": "\n            <h2>Le Plus-que-parfait (B1)</h2>\n            <p><strong>Formation :</strong> auxiliaire <em>avoir</em> ou <em>être</em> à l'imparfait + participe passé. Exprime une action antérieure à une autre action passée.</p>\n            \n    <h3>🃏 Cartes mémoire : Le Plus-que-parfait</h3>\n    <p>Cliquez pour retourner :</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">⏪ Action antérieure à une autre au passé</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">J'avais déjà mangé quand il est arrivé</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Imparfait d'avoir/être + participe passé</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">🚶 Avec ÊTRE (accord !)</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Elle était partie</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Accord féminin : partie</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">🎟️ Avant le voyage</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Nous avions réservé l'hôtel</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">avions + réservé</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">🔑 Oubli antérieur</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Ils avaient oublié leurs clés</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">avaient + oublié</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">🚫 Négation complexe</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Je n'avais jamais vu Bruges</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">jamais avant le participe</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">🚆 Transport</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le train était déjà parti</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">était + parti</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "order": 92,
+    "date_added": "2026-12-26T05:43:25.778Z"
+  }
+},
+{
+  "model": "lessons_app.lesson",
+  "pk": 101,
+  "fields": {
+    "topic": 9,
+    "title": "💭 Жалі та гіпотези (Le Conditionnel Passé та Si)",
+    "title_uk": "💭 Жалі та гіпотези (Le Conditionnel Passé та Si)",
+    "title_ru": "💭 Сожаления и гипотезы (Le Conditionnel Passé и Si)",
+    "title_en": "💭 Regrets & Hypotheses (Le Conditionnel Passé & Si)",
+    "title_fr": "💭 Le Conditionnel Passé et les hypothèses avec « Si »",
+    "data_lesson_id": "lesson-b1-conditionnel-passe",
+    "content_html": "\n            <h2>Як висловити жаль про минуле та гіпотезу (B1)</h2>\n            <p>• <strong>Теперішнє:</strong> <em>Si + Imparfait ➔ Conditionnel Présent</em>.<br>\n            • <strong>Минуле:</strong> <em>Si + Plus-que-parfait ➔ Conditionnel Passé</em> (<em>aurais/serais + participe passé</em>).</p>\n            \n    <h3>🃏 Картки: Conditionnel Passé та Si</h3>\n    <p>Натисніть для перевірки:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Якби я мав час, я б подорожував</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Si j'avais le temps, je voyagerais</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Si + Imparfait ➔ Cond. Présent</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">На твоєму місці я б погодився</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">À ta place, j'accepterais</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Порада B1</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Мені варто було зателефонувати</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">J'aurais dû appeler</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Жаль про минуле</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Я б хотів піти туди вчора</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">J'aurais aimé y aller hier</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">aurais + aimé</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Якби я знав, я б прийшов!</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Si j'avais su, je serais venu !</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Si + PQP ➔ Cond. Passé</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Ти міг би мене попередити</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Tu aurais pu me prévenir</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">aurais + pu</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_uk": "\n            <h2>Як висловити жаль про минуле та гіпотезу (B1)</h2>\n            <p>• <strong>Теперішнє:</strong> <em>Si + Imparfait ➔ Conditionnel Présent</em>.<br>\n            • <strong>Минуле:</strong> <em>Si + Plus-que-parfait ➔ Conditionnel Passé</em> (<em>aurais/serais + participe passé</em>).</p>\n            \n    <h3>🃏 Картки: Conditionnel Passé та Si</h3>\n    <p>Натисніть для перевірки:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Якби я мав час, я б подорожував</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Si j'avais le temps, je voyagerais</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Si + Imparfait ➔ Cond. Présent</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">На твоєму місці я б погодився</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">À ta place, j'accepterais</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Порада B1</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Мені варто було зателефонувати</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">J'aurais dû appeler</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Жаль про минуле</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Я б хотів піти туди вчора</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">J'aurais aimé y aller hier</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">aurais + aimé</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Якби я знав, я б прийшов!</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Si j'avais su, je serais venu !</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Si + PQP ➔ Cond. Passé</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Ти міг би мене попередити</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Tu aurais pu me prévenir</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">aurais + pu</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_ru": "\n            <h2>Как выразить сожаление о прошлом и нереальную гипотезу (B1)</h2>\n            <div class=\"conjugation-grid\">\n                <div><strong>Гипотеза о настоящем:</strong><br><em>Si + Imparfait ➔ Conditionnel Présent</em><br>Si j'avais le temps, je voyagerais.</div>\n                <div><strong>Гипотеза о прошлом (уже не изменить):</strong><br><em>Si + Plus-que-parfait ➔ Conditionnel Passé</em><br>Si j'avais su, je serais venu !</div>\n            </div>\n            <p><strong>Формула Conditionnel Passé:</strong> <em>avoir / être в Conditionnel Présent (aurais / serais...) + Participe Passé</em>. Незаменимо для сожалений: <em>J'aurais dû...</em> (Мне следовало бы...), <em>J'aurais aimé...</em> (Я бы хотел...).</p>\n            \n    <h3>🃏 Карточки: Conditionnel Passé & Si</h3>\n    <p>Нажмите для проверки:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Если бы у меня было время, я бы поехал</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Si j'avais le temps, je voyagerais</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Si + Imparfait ➔ Conditionnel Présent</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">На твоём месте я бы принял предложение</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">À ta place, j'accepterais l'offre</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Вежливый совет B1</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Мне следовало бы позвонить (сожаление)</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">J'aurais dû appeler</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Conditionnel Passé от devoir</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Я бы хотел пойти туда вчера</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">J'aurais aimé y aller hier</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Conditionnel Passé от aimer</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Если бы я знал, я бы пришёл!</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Si j'avais su, je serais venu !</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Si + Plus-que-parfait ➔ Cond. Passé</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Ты мог бы меня предупредить</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Tu aurais pu me prévenir</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Conditionnel Passé от pouvoir</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_en": "\n            <h2>Regrets & Hypothetical Si-Clauses (B1)</h2>\n            <p>• Present hypothetical: <em>Si + Imparfait ➔ Conditionnel Présent</em>.<br>\n            • Past hypothetical / regret: <em>Si + Plus-que-parfait ➔ Conditionnel Passé</em> (<em>J'aurais dû, Si j'avais su, je serais venu</em>).</p>\n            \n    <h3>🃏 Flashcards: Conditionnel Passé & Hypotheses</h3>\n    <p>Click to flip:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">If I had time, I would travel</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Si j'avais le temps, je voyagerais</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Si + Imparfait ➔ Cond. Présent</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">In your place, I would accept</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">À ta place, j'accepterais</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Advice</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">I should have called</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">J'aurais dû appeler</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Regret (devoir)</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">I would have liked to go</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">J'aurais aimé y aller</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Unfulfilled wish</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">If I had known, I would have come!</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Si j'avais su, je serais venu !</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Si + PQP ➔ Cond. Passé</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">You could have warned me</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Tu aurais pu me prévenir</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Reproach (pouvoir)</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_fr": "\n            <h2>Le Conditionnel Passé et les hypothèses avec « Si »</h2>\n            <p><strong>Conditionnel passé :</strong> <em>aurais / serais + participe passé</em> (regret, reproche, hypothèse non réalisée dans le passé).</p>\n            \n    <h3>🃏 Cartes mémoire : Hypothèses et regrets</h3>\n    <p>Cliquez pour retourner :</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">💭 Hypothèse sur le présent</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Si j'avais le temps, je voyagerais</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Si + Imparfait ➔ Conditionnel présent</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">😔 Regret (devoir)</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">J'aurais dû appeler</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Conditionnel passé : aurais + dû</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">💔 Souhait non réalisé</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">J'aurais aimé venir</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">aurais + aimé</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">⏪ Hypothèse sur le passé</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Si j'avais su, je serais venu</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Si + Plus-que-parfait ➔ Cond. passé</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">🗣️ Reproche (pouvoir)</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Tu aurais pu me prévenir</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">aurais + pu</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">💡 Conseil</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">À ta place, j'accepterais</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Conditionnel présent</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "order": 93,
+    "date_added": "2026-12-26T05:43:25.797Z"
+  }
+},
+{
+  "model": "lessons_app.lesson",
+  "pk": 102,
+  "fields": {
+    "topic": 9,
+    "title": "🔗 Складні відносні займенники (Dont, Lequel, Ce qui / Ce que)",
+    "title_uk": "🔗 Складні відносні займенники (Dont, Lequel, Ce qui / Ce que)",
+    "title_ru": "🔗 Сложные относительные местоимения (Dont, Lequel, Ce qui / Ce que)",
+    "title_en": "🔗 Advanced Relative Pronouns (Dont, Lequel, Ce qui / Ce que)",
+    "title_fr": "🔗 Les pronoms relatifs B1 (Dont, Lequel, Ce qui / Ce que)",
+    "data_lesson_id": "lesson-b1-relatifs-dont-lequel",
+    "content_html": "\n            <h2>DONT, LEQUEL та CE QUI / CE QUE (рівень B1)</h2>\n            <p><strong>DONT</strong> замінює <em>DE + іменник</em>; <strong>CE QUI/QUE/DONT</strong> = «те, що...»; <strong>LEQUEL/LAQUELLE</strong> — після прийменників (<em>pour laquelle, sur lequel</em>).</p>\n            \n    <h3>🃏 Картки: Dont, Lequel, Ce qui/que</h3>\n    <p>Натисніть для перевірки:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Фільм, про який я говорю</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le film dont je parle</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">parler DE ➔ dont</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Книга, яка мені потрібна</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le livre dont j'ai besoin</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">avoir besoin DE ➔ dont</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Те, що мене цікавить</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Ce qui m'intéresse</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">CE QUI + дієслово</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Те, що я хочу сказати</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Ce que je veux dire</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">CE QUE + підмет + дієслово</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Причина, через яку я тут</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La raison pour laquelle je suis ici</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">pour laquelle (жін. р.)</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Те, про що я мрію</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Ce dont je rêve</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">rêver DE ➔ ce dont</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_uk": "\n            <h2>DONT, LEQUEL та CE QUI / CE QUE (рівень B1)</h2>\n            <p><strong>DONT</strong> замінює <em>DE + іменник</em>; <strong>CE QUI/QUE/DONT</strong> = «те, що...»; <strong>LEQUEL/LAQUELLE</strong> — після прийменників (<em>pour laquelle, sur lequel</em>).</p>\n            \n    <h3>🃏 Картки: Dont, Lequel, Ce qui/que</h3>\n    <p>Натисніть для перевірки:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Фільм, про який я говорю</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le film dont je parle</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">parler DE ➔ dont</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Книга, яка мені потрібна</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le livre dont j'ai besoin</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">avoir besoin DE ➔ dont</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Те, що мене цікавить</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Ce qui m'intéresse</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">CE QUI + дієслово</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Те, що я хочу сказати</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Ce que je veux dire</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">CE QUE + підмет + дієслово</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Причина, через яку я тут</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La raison pour laquelle je suis ici</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">pour laquelle (жін. р.)</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Те, про що я мрію</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Ce dont je rêve</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">rêver DE ➔ ce dont</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_ru": "\n            <h2>DONT, LEQUEL и CE QUI / CE QUE — свободная связанная речь B1</h2>\n            <div class=\"conjugation-grid\">\n                <div><strong>DONT</strong> = заменяет <strong>DE + сущ.</strong><br><em>parler de, avoir besoin de, être fier de, rêver de</em><br>Le film <strong>dont</strong> je parle.</div>\n                <div><strong>CE QUI / CE QUE / CE DONT</strong> = «то, что...»<br><em><strong>Ce qui</strong> m'intéresse, c'est...</em><br><em><strong>Ce que</strong> je veux, c'est...</em></div>\n                <div><strong>LEQUEL / LAQUELLE</strong> (после предлога)<br><em>La raison <strong>pour laquelle</strong> je suis ici.</em></div>\n            </div>\n            \n    <h3>🃏 Карточки: Dont, Lequel, Ce qui/que</h3>\n    <p>Нажмите для проверки:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Фильм, о котором я говорю (parler DE)</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le film dont je parle</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">DONT заменяет DE + сущ.!</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Книга, которая мне нужна (avoir besoin DE)</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le livre dont j'ai besoin</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">avoir besoin DE ➔ dont</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">То, что меня интересует (подлежащее)</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Ce qui m'intéresse</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">CE QUI + глагол</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">То, что я хочу сказать (дополнение)</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Ce que je veux dire</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">CE QUE + подлежащее + глагол</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Причина, по которой я здесь</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La raison pour laquelle je suis ici</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">lequel / laquelle согласуется!</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">То, о чём я мечтаю (rêver DE)</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Ce dont je rêve</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">CE DONT + глагол с предлогом DE</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_en": "\n            <h2>Dont, Lequel & Ce qui / Ce que (B1)</h2>\n            <p><strong>DONT</strong> replaces <em>de + noun</em>; <strong>CE QUI/QUE/DONT</strong> = \"what / that which\"; <strong>LEQUEL/LAQUELLE</strong> follows prepositions (<em>pour laquelle</em>).</p>\n            \n    <h3>🃏 Flashcards: Dont, Lequel, Ce qui/que</h3>\n    <p>Click to flip:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">The movie I'm talking about</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le film dont je parle</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">DONT replaces DE + noun</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">The book I need</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le livre dont j'ai besoin</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">avoir besoin DE ➔ dont</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">What interests me (subject)</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Ce qui m'intéresse</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">CE QUI + verb</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">What I want to say (object)</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Ce que je veux dire</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">CE QUE + subject + verb</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">The reason why I'm here</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La raison pour laquelle je suis ici</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">laquelle agrees with raison</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">What I dream of</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Ce dont je rêve</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">rêver DE ➔ ce dont</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_fr": "\n            <h2>Dont, Lequel et Ce qui / Ce que (B1)</h2>\n            <p><strong>DONT</strong> remplace un complément introduit par <em>de</em>. <strong>CE QUI / CE QUE / CE DONT</strong> mettent en relief une idée.</p>\n            \n    <h3>🃏 Cartes mémoire : Pronoms relatifs B1</h3>\n    <p>Cliquez pour retourner :</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">🔗 Remplace DE + nom</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le film dont je parle</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">parler de, avoir besoin de, être fier de</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">📌 Ce + sujet</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Ce qui m'intéresse, c'est...</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">CE QUI + verbe</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">📌 Ce + COD</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Ce que je préfère, c'est...</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">CE QUE + sujet + verbe</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">📌 Ce + DE</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Ce dont j'ai besoin, c'est...</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">CE DONT + verbe avec DE</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">🎯 Préposition + chose</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La raison pour laquelle...</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">lequel / laquelle / lesquels / lesquelles</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">🪑 Sur lequel</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La chaise sur laquelle je suis assis</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Accord féminin singulier</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "order": 94,
+    "date_added": "2026-12-26T05:43:25.815Z"
+  }
+},
+{
+  "model": "lessons_app.lesson",
+  "pk": 103,
+  "fields": {
+    "topic": 9,
+    "title": "🔄 Пасивний стан (La Voix Passive)",
+    "title_uk": "🔄 Пасивний стан (La Voix Passive)",
+    "title_ru": "🔄 Пассивный залог (La Voix Passive)",
+    "title_en": "🔄 The Passive Voice (La Voix Passive)",
+    "title_fr": "🔄 La Voix Passive (Être + participe passé)",
+    "data_lesson_id": "lesson-b1-voix-passive",
+    "content_html": "\n            <h2>La Voix Passive (рівень B1)</h2>\n            <p><strong>Формула:</strong> <em>ÊTRE (у потрібному часі) + Participe Passé</em> (обов'язкове узгодження!) + <em>par</em>. В усному мовленні часто замінюється на <strong>on</strong>.</p>\n            \n    <h3>🃏 Картки: La Voix Passive</h3>\n    <p>Натисніть для перевірки:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Лист надіслано</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La lettre est envoyée</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">est + envoyée (узгодження!)</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Музей був відкритий у 1990 р.</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le musée a été ouvert en 1990</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">a été + ouvert</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Рішення буде прийнято завтра</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La décision sera prise demain</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">sera + prise</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Книга написана цим автором</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le livre est écrit par cet auteur</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Виконавець через PAR</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Його люблять усі</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Il est aimé de tous</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">З почуттями часто DE</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">У Бельгії розмовляють 3 мовами</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">En Belgique, on parle trois langues</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">У розмовній мові частіше ON</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_uk": "\n            <h2>La Voix Passive (рівень B1)</h2>\n            <p><strong>Формула:</strong> <em>ÊTRE (у потрібному часі) + Participe Passé</em> (обов'язкове узгодження!) + <em>par</em>. В усному мовленні часто замінюється на <strong>on</strong>.</p>\n            \n    <h3>🃏 Картки: La Voix Passive</h3>\n    <p>Натисніть для перевірки:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Лист надіслано</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La lettre est envoyée</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">est + envoyée (узгодження!)</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Музей був відкритий у 1990 р.</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le musée a été ouvert en 1990</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">a été + ouvert</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Рішення буде прийнято завтра</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La décision sera prise demain</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">sera + prise</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Книга написана цим автором</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le livre est écrit par cet auteur</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Виконавець через PAR</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Його люблять усі</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Il est aimé de tous</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">З почуттями часто DE</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">У Бельгії розмовляють 3 мовами</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">En Belgique, on parle trois langues</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">У розмовній мові частіше ON</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_ru": "\n            <h2>La Voix Passive — новости, официальные тексты и отчёты (B1)</h2>\n            <p><strong>Формула:</strong> <strong>ÊTRE (в нужном времени) + Participe Passé</strong> (всегда согласуется с подлежащим в роде и числе!) + <strong>par</strong> (кем выполнено).</p>\n            <p><strong>Совет для живой речи:</strong> если исполнитель не важен, французы часто заменяют пассив на <strong>ON</strong>: <em>En Belgique, on parle français, néerlandais et allemand.</em></p>\n            \n    <h3>🃏 Карточки: La Voix Passive</h3>\n    <p>Нажмите для проверки:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Письмо отправлено (наст.)</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La lettre est envoyée</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">être + согласованное причастие (-ée)</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Музей был открыт в 1990 г.</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le musée a été ouvert en 1990</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Passé Composé от être: a été</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Решение будет принято завтра</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La décision sera prise demain</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Futur от être: sera + prise</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Книга написана этим автором</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le livre est écrit par cet auteur</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Исполнитель вводится через PAR</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Он любим всеми (чувства ➔ DE)</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Il est aimé de tous</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">С глаголами чувств часто DE</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">В Бельгии говорят на 3 языках (живой аналог)</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">En Belgique, on parle trois langues</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">В устной речи вместо пассива часто ON!</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_en": "\n            <h2>The Passive Voice (La Voix Passive)</h2>\n            <p><strong>Formula:</strong> <code>ÊTRE (in target tense) + Past Participle (agrees with subject) + par</code>. In everyday speech, French often uses <strong>on</strong> instead.</p>\n            \n    <h3>🃏 Flashcards: Passive Voice</h3>\n    <p>Click to flip:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">The letter is sent</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La lettre est envoyée</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">être + past participle (agrees!)</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">The museum was opened in 1990</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le musée a été ouvert en 1990</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Passé Composé passive: a été</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">The decision will be made tomorrow</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La décision sera prise demain</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Future passive: sera + prise</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Written by this author</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Écrit par cet auteur</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Agent introduced by PAR</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Loved by everyone</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Aimé de tous</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">DE with verbs of feeling</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Three languages are spoken (natural)</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">On parle trois langues</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">French prefers ON in speech</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_fr": "\n            <h2>La Voix Passive (B1)</h2>\n            <p><strong>Formation :</strong> <em>être + participe passé</em> (accord obligatoire avec le sujet). À l'oral, on privilégie souvent le pronom <strong>on</strong>.</p>\n            \n    <h3>🃏 Cartes mémoire : La Voix Passive</h3>\n    <p>Cliquez pour retourner :</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">🔄 Présent passif</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La lettre est envoyée</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Accord obligatoire avec le sujet !</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">🕰️ Passé composé passif</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le musée a été ouvert en 1990</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">a été + participe passé</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">🔮 Futur passif</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">La décision sera prise demain</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">sera + participe passé</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">👤 Complément d'agent</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Écrit par cet auteur</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Généralement introduit par PAR</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">❤️ Verbes de sentiment</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Il est respecté de tous</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Souvent introduit par DE</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">🗣️ Alternative naturelle</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">On parle trois langues en Belgique</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Très fréquent à l'oral</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "order": 95,
+    "date_added": "2026-12-26T05:43:25.836Z"
+  }
+},
+{
+  "model": "lessons_app.lesson",
+  "pk": 104,
+  "fields": {
+    "topic": 9,
+    "title": "💼 Ділова французька та співбесіда в Бельгії (B1)",
+    "title_uk": "💼 Ділова французька та співбесіда в Бельгії (B1)",
+    "title_ru": "💼 Деловой французский и собеседование в Бельгии (B1)",
+    "title_en": "💼 Business French & Job Interviews in Belgium (B1)",
+    "title_fr": "💼 Français professionnel et entretien d'embauche en Belgique (B1)",
+    "data_lesson_id": "lesson-b1-pro-belgium",
+    "content_html": "\n            <h2>Як впевнено пройти співбесіду в Бельгії на рівні B1</h2>\n            <p><strong>Досвід:</strong> <em>J'ai travaillé pendant 3 ans comme...</em> · <strong>Умови в Бельгії 🇧🇪:</strong> <em>CDI/CDD, télétravail, chèques-repas, abonnement STIB/SNCB</em>.</p>\n            \n    <h3>🃏 Картки: Співбесіда в Бельгії</h3>\n    <p>Натисніть для перевірки:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Співбесіда при прийомі на роботу</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Un entretien d'embauche</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[антрьотьєн дамбош]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Мотиваційний лист і резюме</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Une lettre de motivation et un CV</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Стандартний пакет у Бельгії</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Безстроковий / строковий контракт</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Un CDI / Un CDD</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">CDI — найбажаніший контракт</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Дистанційна робота</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le télétravail</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Дуже популярно в Брюсселі</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Талони на харчування 🇧🇪</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les chèques-repas</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Частина соцпакета в Бельгії</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Мої сильні сторони</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Mes points forts / Mes compétences</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Ключова фраза на співбесіді</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_uk": "\n            <h2>Як впевнено пройти співбесіду в Бельгії на рівні B1</h2>\n            <p><strong>Досвід:</strong> <em>J'ai travaillé pendant 3 ans comme...</em> · <strong>Умови в Бельгії 🇧🇪:</strong> <em>CDI/CDD, télétravail, chèques-repas, abonnement STIB/SNCB</em>.</p>\n            \n    <h3>🃏 Картки: Співбесіда в Бельгії</h3>\n    <p>Натисніть для перевірки:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Співбесіда при прийомі на роботу</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Un entretien d'embauche</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[антрьотьєн дамбош]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Мотиваційний лист і резюме</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Une lettre de motivation et un CV</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Стандартний пакет у Бельгії</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Безстроковий / строковий контракт</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Un CDI / Un CDD</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">CDI — найбажаніший контракт</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Дистанційна робота</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le télétravail</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Дуже популярно в Брюсселі</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Талони на харчування 🇧🇪</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les chèques-repas</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Частина соцпакета в Бельгії</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Мої сильні сторони</strong>\n                    <span class=\"flip-hint\">Натисніть для перекладу</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Mes points forts / Mes compétences</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Ключова фраза на співбесіді</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_ru": "\n            <h2>Как уверенно пройти собеседование в Бельгии на уровне B1</h2>\n            <div class=\"conjugation-grid\">\n                <div><strong>Представить опыт:</strong><br><em>J'ai travaillé pendant 3 ans comme... Je suis spécialisé(e) dans...</em></div>\n                <div><strong>Сильные стороны:</strong><br><em>Je suis rigoureux(se), autonome, organisé(e) et j'aime travailler en équipe.</em></div>\n                <div><strong>Условия в Бельгии 🇧🇪:</strong><br><em>CDI / CDD, télétravail, chèques-repas, abonnement STIB/SNCB, assurance hospitalisation</em></div>\n            </div>\n            \n    <h3>🃏 Карточки: Собеседование в Бельгии</h3>\n    <p>Нажмите для проверки:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Собеседование при приёме на работу</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Un entretien d'embauche</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">[антрётьен дамбош]</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Мотивационное письмо и резюме</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Une lettre de motivation et un CV</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Стандартный пакет в Бельгии</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Бессрочный / срочный контракт</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Un CDI / Un CDD</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Contrat à durée indéterminée / déterminée</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Удалённая работа</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le télétravail</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Очень распространено в Брюсселе</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Талоны на питание (бельг. бонус 🇧🇪)</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les chèques-repas</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Обычная часть соцпакета в Бельгии</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Мои сильные стороны</strong>\n                    <span class=\"flip-hint\">Нажмите для перевода</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Mes points forts / Mes compétences</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Ключевая фраза на собеседовании</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_en": "\n            <h2>Acing a Job Interview in Belgium (B1)</h2>\n            <p>Key Belgian workplace terms: <em>entretien d'embauche, CDI/CDD, télétravail, chèques-repas, écochèques, assurance hospitalisation</em>.</p>\n            \n    <h3>🃏 Flashcards: Job Interview in Belgium</h3>\n    <p>Click to flip:</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Job interview</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Un entretien d'embauche</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Key career vocabulary</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Cover letter and CV</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Une lettre de motivation et un CV</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Standard application</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Permanent / Fixed-term contract</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Un CDI / Un CDD</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Employment contracts</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Remote work</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le télétravail</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Very common in Brussels</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">Meal vouchers (Belgian perk 🇧🇪)</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les chèques-repas</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Standard Belgian benefit</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">My strengths / skills</strong>\n                    <span class=\"flip-hint\">Click to flip</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Mes points forts / Mes compétences</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Interview staple</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "content_html_fr": "\n            <h2>Réussir un entretien d'embauche en Belgique (B1)</h2>\n            <p>Présenter son parcours, ses points forts (<em>autonome, rigoureux, polyvalent</em>) et négocier le package salarial belge (<em>CDI, télétravail, chèques-repas</em>).</p>\n            \n    <h3>🃏 Cartes mémoire : Entretien en Belgique</h3>\n    <p>Cliquez pour retourner :</p>\n    <div class=\"flip-grid\">\n        \n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">🤝 Rencontre avec le recruteur</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Un entretien d'embauche</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Préparer sa présentation en 2 min</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">📄 Candidature</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Un CV et une lettre de motivation</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Postuler à une offre d'emploi</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">📑 Types de contrats</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Un CDI / Un CDD</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Indéterminée / Déterminée</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">🏠 Travailler de chez soi</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Le télétravail</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Souvent 2 à 3 jours par semaine</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">🍽️ Avantage extra-légal 🇧🇪</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Les chèques-repas / écochèques</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Très courants en Belgique</span>\n                </div>\n            </div>\n        </div>\n        <div class=\"flip-card\">\n            <div class=\"flip-card-inner\">\n                <div class=\"flip-card-front\">\n                    <strong style=\"font-size:1.15rem; color:var(--accent-blue);\">⭐ Se mettre en valeur</strong>\n                    <span class=\"flip-hint\">Cliquer pour retourner</span>\n                </div>\n                <div class=\"flip-card-back\">\n                    <strong style=\"font-size:1.05rem;\">Mes points forts et mes compétences</strong>\n                    <span style=\"font-size:0.82rem; margin-top:4px;\">Autonome, rigoureux, polyvalent</span>\n                </div>\n            </div>\n        </div>\n    </div>\n    \n            ",
+    "order": 96,
+    "date_added": "2026-12-26T05:43:25.858Z"
   }
 },
 {
@@ -4578,6 +4711,318 @@
     "text_ru": "Заполните пропуск: « Paul dit ___ il habite à Gand. »",
     "text_en": "Fill in the blank: 'Paul dit ___ il habite à Gand.'",
     "text_fr": "Complétez : « Paul dit ___ il habite à Gand. »",
+    "order": 4
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 244,
+  "fields": {
+    "lesson": 99,
+    "text": "Оберіть правильну форму: « Il faut que tu ___ à l'heure. » (être)",
+    "text_uk": "Оберіть правильну форму: « Il faut que tu ___ à l'heure. » (être)",
+    "text_ru": "Выберите правильную форму: « Il faut que tu ___ à l'heure. » (être)",
+    "text_en": "Choose the right form: 'Il faut que tu ___ à l'heure.' (être)",
+    "text_fr": "Complétez au subjonctif : « Il faut que tu ___ à l'heure. »",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 245,
+  "fields": {
+    "lesson": 99,
+    "text": "Заповніть пропуск (faire): « Je veux qu'il ___ attention. »",
+    "text_uk": "Заповніть пропуск (faire): « Je veux qu'il ___ attention. »",
+    "text_ru": "Заполните пропуск (faire): « Je veux qu'il ___ attention. »",
+    "text_en": "Fill in the blank (faire): 'Je veux qu'il ___ attention.'",
+    "text_fr": "Complétez : « Je veux qu'il ___ attention. »",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 246,
+  "fields": {
+    "lesson": 99,
+    "text": "Який сполучник ЗАВЖДИ вимагає Subjonctif?",
+    "text_uk": "Який сполучник ЗАВЖДИ вимагає Subjonctif?",
+    "text_ru": "Какой союз ВСЕГДА требует Subjonctif?",
+    "text_en": "Which conjunction ALWAYS triggers the Subjunctive?",
+    "text_fr": "Quelle conjonction est toujours suivie du subjonctif ?",
+    "order": 3
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 247,
+  "fields": {
+    "lesson": 99,
+    "text": "Заповніть пропуск (pouvoir): « Pour que nous ___ réussir... »",
+    "text_uk": "Заповніть пропуск (pouvoir): « Pour que nous ___ réussir... »",
+    "text_ru": "Заполните пропуск (pouvoir): « Pour que nous ___ réussir... »",
+    "text_en": "Fill in the blank (pouvoir): 'Pour que nous ___ réussir...'",
+    "text_fr": "Complétez : « Pour que nous ___ réussir... »",
+    "order": 4
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 248,
+  "fields": {
+    "lesson": 100,
+    "text": "Заповніть пропуск: « Quand je suis arrivé, Marie ___ déjà partie. »",
+    "text_uk": "Заповніть пропуск: « Quand je suis arrivé, Marie ___ déjà partie. »",
+    "text_ru": "Заполните пропуск: « Quand je suis arrivé, Marie ___ déjà partie. »",
+    "text_en": "Fill in the blank: 'Quand je suis arrivé, Marie ___ déjà partie.'",
+    "text_fr": "Complétez au plus-que-parfait : « Marie ___ déjà partie. »",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 249,
+  "fields": {
+    "lesson": 100,
+    "text": "Заповніть пропуск (manger): « Il n'avait pas faim parce qu'il ___ déjà ___. »",
+    "text_uk": "Заповніть пропуск (manger): « Il n'avait pas faim parce qu'il ___ déjà ___. »",
+    "text_ru": "Заполните пропуск (manger): « Il n'avait pas faim parce qu'il ___ déjà ___. »",
+    "text_en": "Fill in the blank: 'Il n'avait pas faim parce qu'il ___ déjà ___.'",
+    "text_fr": "Complétez : « Il n'avait pas faim parce qu'il ___ déjà ___. »",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 250,
+  "fields": {
+    "lesson": 100,
+    "text": "Для чого вживається Plus-que-parfait?",
+    "text_uk": "Для чого вживається Plus-que-parfait?",
+    "text_ru": "Для чего используется Plus-que-parfait?",
+    "text_en": "When do we use the Plus-que-parfait?",
+    "text_fr": "Quel est le rôle principal du plus-que-parfait ?",
+    "order": 3
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 251,
+  "fields": {
+    "lesson": 100,
+    "text": "Оберіть правильну форму (oublier): « Nous ___ nos billets à la maison. »",
+    "text_uk": "Оберіть правильну форму (oublier): « Nous ___ nos billets à la maison. »",
+    "text_ru": "Выберите правильную форму (oublier): « Nous ___ nos billets à la maison. »",
+    "text_en": "Choose the right form: 'Nous ___ nos billets à la maison.'",
+    "text_fr": "Complétez au plus-que-parfait : « Nous ___ nos billets. »",
+    "order": 4
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 252,
+  "fields": {
+    "lesson": 101,
+    "text": "Оберіть правильну пару часів: « Si j'___ riche, j'___ une maison à Bruges. »",
+    "text_uk": "Оберіть правильну пару часів: « Si j'___ riche, j'___ une maison à Bruges. »",
+    "text_ru": "Выберите правильную пару времён: « Si j'___ riche, j'___ une maison à Bruges. »",
+    "text_en": "Choose the right tense pair: 'Si j'___ riche, j'___ une maison à Bruges.'",
+    "text_fr": "Complétez : « Si j'___ riche, j'___ une maison à Bruges. »",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 253,
+  "fields": {
+    "lesson": 101,
+    "text": "Як сказати «Мені варто було зателефонувати раніше»?",
+    "text_uk": "Як сказати «Мені варто було зателефонувати раніше»?",
+    "text_ru": "Как сказать «Мне следовало бы позвонить раньше» (сожаление)?",
+    "text_en": "How do you say 'I should have called earlier'?",
+    "text_fr": "Comment exprimer un regret avec « devoir » ?",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 254,
+  "fields": {
+    "lesson": 101,
+    "text": "Заповніть пропуск: « Si j'avais su, je ___ venu ! »",
+    "text_uk": "Заповніть пропуск: « Si j'avais su, je ___ venu ! »",
+    "text_ru": "Заполните пропуск: « Si j'avais su, je ___ venu ! »",
+    "text_en": "Fill in the blank: 'Si j'avais su, je ___ venu !'",
+    "text_fr": "Complétez : « Si j'avais su, je ___ venu ! »",
+    "order": 3
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 255,
+  "fields": {
+    "lesson": 101,
+    "text": "Чи можна ставити Conditionnel одразу після « Si » (*Si j'aurais su)?",
+    "text_uk": "Чи можна ставити Conditionnel одразу після « Si » (*Si j'aurais su)?",
+    "text_ru": "После « Si » можно ли ставить Conditionnel (например, *Si j'aurais su)?",
+    "text_en": "Can you put Conditionnel directly after 'Si' (*Si j'aurais su)?",
+    "text_fr": "Peut-on mettre le conditionnel juste après « si » d'hypothèse ?",
+    "order": 4
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 256,
+  "fields": {
+    "lesson": 102,
+    "text": "Заповніть пропуск (avoir besoin DE): « Voici le dictionnaire ___ j'ai besoin. »",
+    "text_uk": "Заповніть пропуск (avoir besoin DE): « Voici le dictionnaire ___ j'ai besoin. »",
+    "text_ru": "Заполните пропуск (avoir besoin DE): « Voici le dictionnaire ___ j'ai besoin. »",
+    "text_en": "Fill in the blank: 'Voici le dictionnaire ___ j'ai besoin.'",
+    "text_fr": "Complétez : « Voici le dictionnaire ___ j'ai besoin. »",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 257,
+  "fields": {
+    "lesson": 102,
+    "text": "Заповніть пропуск: « ___ me plaît à Bruxelles, c'est l'architecture. »",
+    "text_uk": "Заповніть пропуск: « ___ me plaît à Bruxelles, c'est l'architecture. »",
+    "text_ru": "Заполните пропуск: « ___ me plaît à Bruxelles, c'est l'architecture. »",
+    "text_en": "Fill in the blank: '___ me plaît à Bruxelles, c'est l'architecture.'",
+    "text_fr": "Complétez : « ___ me plaît à Bruxelles, c'est l'architecture. »",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 258,
+  "fields": {
+    "lesson": 102,
+    "text": "Заповніть пропуск (la raison — жін. рід): « C'est la raison pour ___ j'apprends le français. »",
+    "text_uk": "Заповніть пропуск (la raison — жін. рід): « C'est la raison pour ___ j'apprends le français. »",
+    "text_ru": "Заполните пропуск (la raison — жен. род): « C'est la raison pour ___ j'apprends le français. »",
+    "text_en": "Fill in the blank: 'C'est la raison pour ___ j'apprends le français.'",
+    "text_fr": "Complétez : « C'est la raison pour ___ j'apprends le français. »",
+    "order": 3
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 259,
+  "fields": {
+    "lesson": 102,
+    "text": "Заповніть пропуск: « Dis-moi ___ tu veux faire ce week-end. »",
+    "text_uk": "Заповніть пропуск: « Dis-moi ___ tu veux faire ce week-end. »",
+    "text_ru": "Заполните пропуск: « Dis-moi ___ tu veux faire ce week-end. »",
+    "text_en": "Fill in the blank: 'Dis-moi ___ tu veux faire ce week-end.'",
+    "text_fr": "Complétez : « Dis-moi ___ tu veux faire ce week-end. »",
+    "order": 4
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 260,
+  "fields": {
+    "lesson": 103,
+    "text": "Оберіть правильне узгодження: « Les lettres ont été ___ ce matin. »",
+    "text_uk": "Оберіть правильне узгодження: « Les lettres ont été ___ ce matin. »",
+    "text_ru": "Выберите правильное согласование: « Les lettres ont été ___ ce matin. » (envoyer)",
+    "text_en": "Choose the right agreement: 'Les lettres ont été ___ ce matin.'",
+    "text_fr": "Accordez le participe passé : « Les lettres ont été ___ ce matin. »",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 261,
+  "fields": {
+    "lesson": 103,
+    "text": "Заповніть пропуск: « Ce pont ___ construit en 1880. »",
+    "text_uk": "Заповніть пропуск: « Ce pont ___ construit en 1880. »",
+    "text_ru": "Заполните пропуск (Passé Composé пассива): « Ce pont ___ construit en 1880. »",
+    "text_en": "Fill in the blank: 'Ce pont ___ construit en 1880.'",
+    "text_fr": "Complétez au passé composé passif : « Ce pont ___ construit en 1880. »",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 262,
+  "fields": {
+    "lesson": 103,
+    "text": "Який прийменник зазвичай вводить виконавця дії в пасиві?",
+    "text_uk": "Який прийменник зазвичай вводить виконавця дії в пасиві?",
+    "text_ru": "Какой предлог обычно вводит исполнителя действия в пассиве?",
+    "text_en": "Which preposition usually introduces the agent in passive voice?",
+    "text_fr": "Quelle préposition introduit généralement le complément d'agent ?",
+    "order": 3
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 263,
+  "fields": {
+    "lesson": 103,
+    "text": "Як звучить природна усна заміна для « Le français est parlé ici »?",
+    "text_uk": "Як звучить природна усна заміна для « Le français est parlé ici »?",
+    "text_ru": "Как звучит естественная устная замена для « Le français est parlé ici »?",
+    "text_en": "What is the natural spoken alternative to 'Le français est parlé ici'?",
+    "text_fr": "Quelle est l'alternative naturelle à l'oral ?",
+    "order": 4
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 264,
+  "fields": {
+    "lesson": 104,
+    "text": "Що означає « un CDI » у Бельгії та Франції?",
+    "text_uk": "Що означає « un CDI » у Бельгії та Франції?",
+    "text_ru": "Что означает « un CDI » в Бельгии и Франции?",
+    "text_en": "What does 'un CDI' stand for?",
+    "text_fr": "Que signifie « un CDI » ?",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 265,
+  "fields": {
+    "lesson": 104,
+    "text": "Що таке « les chèques-repas » у бельгійському соцпакеті?",
+    "text_uk": "Що таке « les chèques-repas » у бельгійському соцпакеті?",
+    "text_ru": "Что такое « les chèques-repas » в бельгийском соцпакете?",
+    "text_en": "What are 'les chèques-repas' in Belgium?",
+    "text_fr": "Que sont « les chèques-repas » en Belgique ?",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 266,
+  "fields": {
+    "lesson": 104,
+    "text": "Як сказати «дистанційна робота» французькою?",
+    "text_uk": "Як сказати «дистанційна робота» французькою?",
+    "text_ru": "Как сказать «удалённая работа» по-французски?",
+    "text_en": "How do you say 'remote work' in French?",
+    "text_fr": "Quel mot désigne le travail à distance depuis chez soi ?",
+    "order": 3
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 267,
+  "fields": {
+    "lesson": 104,
+    "text": "Як французькою «співбесіда при прийомі на роботу»?",
+    "text_uk": "Як французькою «співбесіда при прийомі на роботу»?",
+    "text_ru": "Как по-французски «собеседование при приёме на работу»?",
+    "text_en": "How do you say 'job interview' in French?",
+    "text_fr": "Comment appelle-t-on la rencontre avec un recruteur ?",
     "order": 4
   }
 },
@@ -14146,6 +14591,1254 @@
     "text_ru": "ce qu' (ce qu'il habite)",
     "text_en": "ce qu' (ce qu'il habite)",
     "text_fr": "ce qu' (ce qu'il habite)",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 864,
+  "fields": {
+    "question": 244,
+    "text": "sois",
+    "text_uk": "sois",
+    "text_ru": "sois",
+    "text_en": "sois",
+    "text_fr": "sois",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 865,
+  "fields": {
+    "question": 244,
+    "text": "es",
+    "text_uk": "es",
+    "text_ru": "es",
+    "text_en": "es",
+    "text_fr": "es",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 866,
+  "fields": {
+    "question": 244,
+    "text": "seras",
+    "text_uk": "seras",
+    "text_ru": "seras",
+    "text_en": "seras",
+    "text_fr": "seras",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 867,
+  "fields": {
+    "question": 244,
+    "text": "étais",
+    "text_uk": "étais",
+    "text_ru": "étais",
+    "text_en": "étais",
+    "text_fr": "étais",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 868,
+  "fields": {
+    "question": 245,
+    "text": "fasse",
+    "text_uk": "fasse",
+    "text_ru": "fasse",
+    "text_en": "fasse",
+    "text_fr": "fasse",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 869,
+  "fields": {
+    "question": 245,
+    "text": "fait",
+    "text_uk": "fait",
+    "text_ru": "fait",
+    "text_en": "fait",
+    "text_fr": "fait",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 870,
+  "fields": {
+    "question": 245,
+    "text": "fera",
+    "text_uk": "fera",
+    "text_ru": "fera",
+    "text_en": "fera",
+    "text_fr": "fera",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 871,
+  "fields": {
+    "question": 245,
+    "text": "faisait",
+    "text_uk": "faisait",
+    "text_ru": "faisait",
+    "text_en": "faisait",
+    "text_fr": "faisait",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 872,
+  "fields": {
+    "question": 246,
+    "text": "bien que",
+    "text_uk": "bien que",
+    "text_ru": "bien que",
+    "text_en": "bien que",
+    "text_fr": "bien que",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 873,
+  "fields": {
+    "question": 246,
+    "text": "parce que",
+    "text_uk": "parce que",
+    "text_ru": "parce que",
+    "text_en": "parce que",
+    "text_fr": "parce que",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 874,
+  "fields": {
+    "question": 246,
+    "text": "pendant que",
+    "text_uk": "pendant que",
+    "text_ru": "pendant que",
+    "text_en": "pendant que",
+    "text_fr": "pendant que",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 875,
+  "fields": {
+    "question": 246,
+    "text": "je pense que",
+    "text_uk": "je pense que",
+    "text_ru": "je pense que",
+    "text_en": "je pense que",
+    "text_fr": "je pense que",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 876,
+  "fields": {
+    "question": 247,
+    "text": "puissions",
+    "text_uk": "puissions",
+    "text_ru": "puissions",
+    "text_en": "puissions",
+    "text_fr": "puissions",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 877,
+  "fields": {
+    "question": 247,
+    "text": "pouvons",
+    "text_uk": "pouvons",
+    "text_ru": "pouvons",
+    "text_en": "pouvons",
+    "text_fr": "pouvons",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 878,
+  "fields": {
+    "question": 247,
+    "text": "pourrons",
+    "text_uk": "pourrons",
+    "text_ru": "pourrons",
+    "text_en": "pourrons",
+    "text_fr": "pourrons",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 879,
+  "fields": {
+    "question": 247,
+    "text": "pouvions",
+    "text_uk": "pouvions",
+    "text_ru": "pouvions",
+    "text_en": "pouvions",
+    "text_fr": "pouvions",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 880,
+  "fields": {
+    "question": 248,
+    "text": "était",
+    "text_uk": "était",
+    "text_ru": "était",
+    "text_en": "était",
+    "text_fr": "était",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 881,
+  "fields": {
+    "question": 248,
+    "text": "avait",
+    "text_uk": "avait",
+    "text_ru": "avait",
+    "text_en": "avait",
+    "text_fr": "avait",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 882,
+  "fields": {
+    "question": 248,
+    "text": "est",
+    "text_uk": "est",
+    "text_ru": "est",
+    "text_en": "est",
+    "text_fr": "est",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 883,
+  "fields": {
+    "question": 248,
+    "text": "a",
+    "text_uk": "a",
+    "text_ru": "a",
+    "text_en": "a",
+    "text_fr": "a",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 884,
+  "fields": {
+    "question": 249,
+    "text": "avait / mangé",
+    "text_uk": "avait / mangé",
+    "text_ru": "avait / mangé",
+    "text_en": "avait / mangé",
+    "text_fr": "avait / mangé",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 885,
+  "fields": {
+    "question": 249,
+    "text": "a / mangé",
+    "text_uk": "a / mangé",
+    "text_ru": "a / mangé",
+    "text_en": "a / mangé",
+    "text_fr": "a / mangé",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 886,
+  "fields": {
+    "question": 249,
+    "text": "était / mangé",
+    "text_uk": "était / mangé",
+    "text_ru": "était / mangé",
+    "text_en": "était / mangé",
+    "text_fr": "était / mangé",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 887,
+  "fields": {
+    "question": 249,
+    "text": "aurait / mangé",
+    "text_uk": "aurait / mangé",
+    "text_ru": "aurait / mangé",
+    "text_en": "aurait / mangé",
+    "text_fr": "aurait / mangé",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 888,
+  "fields": {
+    "question": 250,
+    "text": "Для дії, що сталася РАНІШЕ іншої дії в минулому",
+    "text_uk": "Для дії, що сталася РАНІШЕ іншої дії в минулому",
+    "text_ru": "Для действия, случившегося РАНЬШЕ другого действия в прошлом",
+    "text_en": "For an action that happened BEFORE another past action",
+    "text_fr": "Pour exprimer une action antérieure à une autre au passé",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 889,
+  "fields": {
+    "question": 250,
+    "text": "Для найближчого майбутнього",
+    "text_uk": "Для найближчого майбутнього",
+    "text_ru": "Для ближайшего будущего",
+    "text_en": "For near future",
+    "text_fr": "Pour le futur proche",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 890,
+  "fields": {
+    "question": 250,
+    "text": "Для наказів і порад",
+    "text_uk": "Для наказів і порад",
+    "text_ru": "Для приказов и советов",
+    "text_en": "For orders and advice",
+    "text_fr": "Pour donner un ordre",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 891,
+  "fields": {
+    "question": 250,
+    "text": "Для дій прямо зараз",
+    "text_uk": "Для дій прямо зараз",
+    "text_ru": "Для действий прямо сейчас",
+    "text_en": "For actions right now",
+    "text_fr": "Pour le présent continu",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 892,
+  "fields": {
+    "question": 251,
+    "text": "avions oublié",
+    "text_uk": "avions oublié",
+    "text_ru": "avions oublié",
+    "text_en": "avions oublié",
+    "text_fr": "avions oublié",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 893,
+  "fields": {
+    "question": 251,
+    "text": "avons oublié",
+    "text_uk": "avons oublié",
+    "text_ru": "avons oublié",
+    "text_en": "avons oublié",
+    "text_fr": "avons oublié",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 894,
+  "fields": {
+    "question": 251,
+    "text": "étions oublié",
+    "text_uk": "étions oublié",
+    "text_ru": "étions oublié",
+    "text_en": "étions oublié",
+    "text_fr": "étions oublié",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 895,
+  "fields": {
+    "question": 251,
+    "text": "aurions oublié",
+    "text_uk": "aurions oublié",
+    "text_ru": "aurions oublié",
+    "text_en": "aurions oublié",
+    "text_fr": "aurions oublié",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 896,
+  "fields": {
+    "question": 252,
+    "text": "étais / achèterais",
+    "text_uk": "étais / achèterais",
+    "text_ru": "étais / achèterais",
+    "text_en": "étais / achèterais",
+    "text_fr": "étais / achèterais",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 897,
+  "fields": {
+    "question": 252,
+    "text": "serais / achèterais",
+    "text_uk": "serais / achèterais",
+    "text_ru": "serais / achèterais",
+    "text_en": "serais / achèterais",
+    "text_fr": "serais / achèterais",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 898,
+  "fields": {
+    "question": 252,
+    "text": "suis / achèterais",
+    "text_uk": "suis / achèterais",
+    "text_ru": "suis / achèterais",
+    "text_en": "suis / achèterais",
+    "text_fr": "suis / achèterais",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 899,
+  "fields": {
+    "question": 252,
+    "text": "étais / achète",
+    "text_uk": "étais / achète",
+    "text_ru": "étais / achète",
+    "text_en": "étais / achète",
+    "text_fr": "étais / achète",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 900,
+  "fields": {
+    "question": 253,
+    "text": "J'aurais dû appeler plus tôt.",
+    "text_uk": "J'aurais dû appeler plus tôt.",
+    "text_ru": "J'aurais dû appeler plus tôt.",
+    "text_en": "J'aurais dû appeler plus tôt.",
+    "text_fr": "J'aurais dû appeler plus tôt.",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 901,
+  "fields": {
+    "question": 253,
+    "text": "Je devais appeler plus tôt.",
+    "text_uk": "Je devais appeler plus tôt.",
+    "text_ru": "Je devais appeler plus tôt.",
+    "text_en": "Je devais appeler plus tôt.",
+    "text_fr": "Je devais appeler plus tôt.",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 902,
+  "fields": {
+    "question": 253,
+    "text": "J'avais dû appeler plus tôt.",
+    "text_uk": "J'avais dû appeler plus tôt.",
+    "text_ru": "J'avais dû appeler plus tôt.",
+    "text_en": "J'avais dû appeler plus tôt.",
+    "text_fr": "J'avais dû appeler plus tôt.",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 903,
+  "fields": {
+    "question": 253,
+    "text": "Je serais dû appeler plus tôt.",
+    "text_uk": "Je serais dû appeler plus tôt.",
+    "text_ru": "Je serais dû appeler plus tôt.",
+    "text_en": "Je serais dû appeler plus tôt.",
+    "text_fr": "Je serais dû appeler plus tôt.",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 904,
+  "fields": {
+    "question": 254,
+    "text": "serais",
+    "text_uk": "serais",
+    "text_ru": "serais",
+    "text_en": "serais",
+    "text_fr": "serais",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 905,
+  "fields": {
+    "question": 254,
+    "text": "aurais",
+    "text_uk": "aurais",
+    "text_ru": "aurais",
+    "text_en": "aurais",
+    "text_fr": "aurais",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 906,
+  "fields": {
+    "question": 254,
+    "text": "étais",
+    "text_uk": "étais",
+    "text_ru": "étais",
+    "text_en": "étais",
+    "text_fr": "étais",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 907,
+  "fields": {
+    "question": 254,
+    "text": "suis",
+    "text_uk": "suis",
+    "text_ru": "suis",
+    "text_en": "suis",
+    "text_fr": "suis",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 908,
+  "fields": {
+    "question": 255,
+    "text": "Ні, ніколи! (« Les si n'aiment pas les -rais »)",
+    "text_uk": "Ні, ніколи! (« Les si n'aiment pas les -rais »)",
+    "text_ru": "Нет, никогда! (« Les si n'aiment pas les -rais »)",
+    "text_en": "No, never! (Use Imparfait or Plus-que-parfait)",
+    "text_fr": "Non, jamais ! (Imparfait ou Plus-que-parfait)",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 909,
+  "fields": {
+    "question": 255,
+    "text": "Так, завжди",
+    "text_uk": "Так, завжди",
+    "text_ru": "Да, всегда",
+    "text_en": "Yes, always",
+    "text_fr": "Oui, toujours",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 910,
+  "fields": {
+    "question": 255,
+    "text": "Лише з дієсловом être",
+    "text_uk": "Лише з дієсловом être",
+    "text_ru": "Только с глаголом être",
+    "text_en": "Only with être",
+    "text_fr": "Seulement avec être",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 911,
+  "fields": {
+    "question": 255,
+    "text": "Лише в Бельгії",
+    "text_uk": "Лише в Бельгії",
+    "text_ru": "Только в Бельгии",
+    "text_en": "Only in Belgium",
+    "text_fr": "Seulement en Belgique",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 912,
+  "fields": {
+    "question": 256,
+    "text": "dont",
+    "text_uk": "dont",
+    "text_ru": "dont",
+    "text_en": "dont",
+    "text_fr": "dont",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 913,
+  "fields": {
+    "question": 256,
+    "text": "que",
+    "text_uk": "que",
+    "text_ru": "que",
+    "text_en": "que",
+    "text_fr": "que",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 914,
+  "fields": {
+    "question": 256,
+    "text": "qui",
+    "text_uk": "qui",
+    "text_ru": "qui",
+    "text_en": "qui",
+    "text_fr": "qui",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 915,
+  "fields": {
+    "question": 256,
+    "text": "où",
+    "text_uk": "où",
+    "text_ru": "où",
+    "text_en": "où",
+    "text_fr": "où",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 916,
+  "fields": {
+    "question": 257,
+    "text": "Ce qui",
+    "text_uk": "Ce qui",
+    "text_ru": "Ce qui",
+    "text_en": "Ce qui",
+    "text_fr": "Ce qui",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 917,
+  "fields": {
+    "question": 257,
+    "text": "Ce que",
+    "text_uk": "Ce que",
+    "text_ru": "Ce que",
+    "text_en": "Ce que",
+    "text_fr": "Ce que",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 918,
+  "fields": {
+    "question": 257,
+    "text": "Ce dont",
+    "text_uk": "Ce dont",
+    "text_ru": "Ce dont",
+    "text_en": "Ce dont",
+    "text_fr": "Ce dont",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 919,
+  "fields": {
+    "question": 257,
+    "text": "Lequel",
+    "text_uk": "Lequel",
+    "text_ru": "Lequel",
+    "text_en": "Lequel",
+    "text_fr": "Lequel",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 920,
+  "fields": {
+    "question": 258,
+    "text": "laquelle",
+    "text_uk": "laquelle",
+    "text_ru": "laquelle",
+    "text_en": "laquelle",
+    "text_fr": "laquelle",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 921,
+  "fields": {
+    "question": 258,
+    "text": "lequel",
+    "text_uk": "lequel",
+    "text_ru": "lequel",
+    "text_en": "lequel",
+    "text_fr": "lequel",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 922,
+  "fields": {
+    "question": 258,
+    "text": "lesquelles",
+    "text_uk": "lesquelles",
+    "text_ru": "lesquelles",
+    "text_en": "lesquelles",
+    "text_fr": "lesquelles",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 923,
+  "fields": {
+    "question": 258,
+    "text": "dont",
+    "text_uk": "dont",
+    "text_ru": "dont",
+    "text_en": "dont",
+    "text_fr": "dont",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 924,
+  "fields": {
+    "question": 259,
+    "text": "ce que",
+    "text_uk": "ce que",
+    "text_ru": "ce que",
+    "text_en": "ce que",
+    "text_fr": "ce que",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 925,
+  "fields": {
+    "question": 259,
+    "text": "ce qui",
+    "text_uk": "ce qui",
+    "text_ru": "ce qui",
+    "text_en": "ce qui",
+    "text_fr": "ce qui",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 926,
+  "fields": {
+    "question": 259,
+    "text": "ce dont",
+    "text_uk": "ce dont",
+    "text_ru": "ce dont",
+    "text_en": "ce dont",
+    "text_fr": "ce dont",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 927,
+  "fields": {
+    "question": 259,
+    "text": "dont",
+    "text_uk": "dont",
+    "text_ru": "dont",
+    "text_en": "dont",
+    "text_fr": "dont",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 928,
+  "fields": {
+    "question": 260,
+    "text": "envoyées",
+    "text_uk": "envoyées",
+    "text_ru": "envoyées",
+    "text_en": "envoyées",
+    "text_fr": "envoyées",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 929,
+  "fields": {
+    "question": 260,
+    "text": "envoyé",
+    "text_uk": "envoyé",
+    "text_ru": "envoyé",
+    "text_en": "envoyé",
+    "text_fr": "envoyé",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 930,
+  "fields": {
+    "question": 260,
+    "text": "envoyés",
+    "text_uk": "envoyés",
+    "text_ru": "envoyés",
+    "text_en": "envoyés",
+    "text_fr": "envoyés",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 931,
+  "fields": {
+    "question": 260,
+    "text": "envoyée",
+    "text_uk": "envoyée",
+    "text_ru": "envoyée",
+    "text_en": "envoyée",
+    "text_fr": "envoyée",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 932,
+  "fields": {
+    "question": 261,
+    "text": "a été",
+    "text_uk": "a été",
+    "text_ru": "a été",
+    "text_en": "a été",
+    "text_fr": "a été",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 933,
+  "fields": {
+    "question": 261,
+    "text": "est été",
+    "text_uk": "est été",
+    "text_ru": "est été",
+    "text_en": "est été",
+    "text_fr": "est été",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 934,
+  "fields": {
+    "question": 261,
+    "text": "sera",
+    "text_uk": "sera",
+    "text_ru": "sera",
+    "text_en": "sera",
+    "text_fr": "sera",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 935,
+  "fields": {
+    "question": 261,
+    "text": "avait",
+    "text_uk": "avait",
+    "text_ru": "avait",
+    "text_en": "avait",
+    "text_fr": "avait",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 936,
+  "fields": {
+    "question": 262,
+    "text": "par",
+    "text_uk": "par",
+    "text_ru": "par",
+    "text_en": "par",
+    "text_fr": "par",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 937,
+  "fields": {
+    "question": 262,
+    "text": "avec",
+    "text_uk": "avec",
+    "text_ru": "avec",
+    "text_en": "avec",
+    "text_fr": "avec",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 938,
+  "fields": {
+    "question": 262,
+    "text": "chez",
+    "text_uk": "chez",
+    "text_ru": "chez",
+    "text_en": "chez",
+    "text_fr": "chez",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 939,
+  "fields": {
+    "question": 262,
+    "text": "dans",
+    "text_uk": "dans",
+    "text_ru": "dans",
+    "text_en": "dans",
+    "text_fr": "dans",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 940,
+  "fields": {
+    "question": 263,
+    "text": "On parle français ici.",
+    "text_uk": "On parle français ici.",
+    "text_ru": "On parle français ici.",
+    "text_en": "On parle français ici.",
+    "text_fr": "On parle français ici.",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 941,
+  "fields": {
+    "question": 263,
+    "text": "Il parle français ici.",
+    "text_uk": "Il parle français ici.",
+    "text_ru": "Il parle français ici.",
+    "text_en": "Il parle français ici.",
+    "text_fr": "Il parle français ici.",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 942,
+  "fields": {
+    "question": 263,
+    "text": "Nous parlons été français.",
+    "text_uk": "Nous parlons été français.",
+    "text_ru": "Nous parlons été français.",
+    "text_en": "Nous parlons été français.",
+    "text_fr": "Nous parlons été français.",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 943,
+  "fields": {
+    "question": 263,
+    "text": "C'est parlé français ici.",
+    "text_uk": "C'est parlé français ici.",
+    "text_ru": "C'est parlé français ici.",
+    "text_en": "C'est parlé français ici.",
+    "text_fr": "C'est parlé français ici.",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 944,
+  "fields": {
+    "question": 264,
+    "text": "Безстроковий трудовий контракт",
+    "text_uk": "Безстроковий трудовий контракт",
+    "text_ru": "Бессрочный трудовой контракт",
+    "text_en": "Permanent employment contract",
+    "text_fr": "Contrat à durée indéterminée",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 945,
+  "fields": {
+    "question": 264,
+    "text": "Стажування на 1 місяць",
+    "text_uk": "Стажування на 1 місяць",
+    "text_ru": "Стажировка на 1 месяц",
+    "text_en": "1-month internship",
+    "text_fr": "Stage d'un mois",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 946,
+  "fields": {
+    "question": 264,
+    "text": "Резюме",
+    "text_uk": "Резюме",
+    "text_ru": "Резюме",
+    "text_en": "Resume / CV",
+    "text_fr": "Curriculum vitae",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 947,
+  "fields": {
+    "question": 264,
+    "text": "Лікарняний",
+    "text_uk": "Лікарняний",
+    "text_ru": "Отпуск по болезни",
+    "text_en": "Sick leave",
+    "text_fr": "Congé maladie",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 948,
+  "fields": {
+    "question": 265,
+    "text": "Талони/картка на харчування від роботодавця",
+    "text_uk": "Талони/картка на харчування від роботодавця",
+    "text_ru": "Талоны/карта на питание от работодателя",
+    "text_en": "Meal vouchers provided by the employer",
+    "text_fr": "Un avantage extra-légal pour payer ses repas/courses",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 949,
+  "fields": {
+    "question": 265,
+    "text": "Квиток на поїзд SNCB",
+    "text_uk": "Квиток на поїзд SNCB",
+    "text_ru": "Билет на поезд SNCB",
+    "text_en": "SNCB train ticket",
+    "text_fr": "Un titre de transport",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 950,
+  "fields": {
+    "question": 265,
+    "text": "Податкова декларація",
+    "text_uk": "Податкова декларація",
+    "text_ru": "Налоговая декларация",
+    "text_en": "Tax declaration",
+    "text_fr": "Une déclaration fiscale",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 951,
+  "fields": {
+    "question": 265,
+    "text": "Співбесіда",
+    "text_uk": "Співбесіда",
+    "text_ru": "Собеседование",
+    "text_en": "Job interview",
+    "text_fr": "Un entretien d'embauche",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 952,
+  "fields": {
+    "question": 266,
+    "text": "Le télétravail",
+    "text_uk": "Le télétravail",
+    "text_ru": "Le télétravail",
+    "text_en": "Le télétravail",
+    "text_fr": "Le télétravail",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 953,
+  "fields": {
+    "question": 266,
+    "text": "Le chômage",
+    "text_uk": "Le chômage",
+    "text_ru": "Le chômage",
+    "text_en": "Le chômage",
+    "text_fr": "Le chômage",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 954,
+  "fields": {
+    "question": 266,
+    "text": "Le stage",
+    "text_uk": "Le stage",
+    "text_ru": "Le stage",
+    "text_en": "Le stage",
+    "text_fr": "Le stage",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 955,
+  "fields": {
+    "question": 266,
+    "text": "La retraite",
+    "text_uk": "La retraite",
+    "text_ru": "La retraite",
+    "text_en": "La retraite",
+    "text_fr": "La retraite",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 956,
+  "fields": {
+    "question": 267,
+    "text": "Un entretien d'embauche",
+    "text_uk": "Un entretien d'embauche",
+    "text_ru": "Un entretien d'embauche",
+    "text_en": "Un entretien d'embauche",
+    "text_fr": "Un entretien d'embauche",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 957,
+  "fields": {
+    "question": 267,
+    "text": "Une lettre de motivation",
+    "text_uk": "Une lettre de motivation",
+    "text_ru": "Une lettre de motivation",
+    "text_en": "Une lettre de motivation",
+    "text_fr": "Une lettre de motivation",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 958,
+  "fields": {
+    "question": 267,
+    "text": "Un congé payé",
+    "text_uk": "Un congé payé",
+    "text_ru": "Un congé payé",
+    "text_en": "Un congé payé",
+    "text_fr": "Un congé payé",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 959,
+  "fields": {
+    "question": 267,
+    "text": "Un bilan de santé",
+    "text_uk": "Un bilan de santé",
+    "text_ru": "Un bilan de santé",
+    "text_en": "Un bilan de santé",
+    "text_fr": "Un bilan de santé",
     "is_correct": false
   }
 }
