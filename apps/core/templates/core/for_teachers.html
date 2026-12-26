@@ -14,9 +14,9 @@
     </p>
     <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
         {% if user.is_authenticated %}
-        <a href="{% url 'classrooms:hub' %}" class="cr-btn cr-btn-primary">🚀 {% trans "Открыть кабинет учителя" %}</a>
+        <a href="{% url 'classrooms:hub' %}" class="cr-btn cr-btn-primary">{% trans "Открыть кабинет учителя" %}</a>
         {% else %}
-        <a href="{% url 'users:signup' %}" class="cr-btn cr-btn-primary">🚀 {% trans "Создать класс бесплатно" %}</a>
+        <a href="{% url 'users:signup' %}" class="cr-btn cr-btn-primary">{% trans "Создать класс бесплатно" %}</a>
         {% endif %}
         <a href="{% url 'core:pricing' %}" class="cr-btn cr-btn-secondary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>{% trans "Подписка" %}</a>
     </div>
@@ -24,21 +24,21 @@
 
 <div class="cr-grid-3" style="margin-bottom:22px;">
     <div class="cr-card cr-card-lesson" style="margin-bottom:0;">
-        <div style="font-size:1.9rem; margin-bottom:8px;">📚</div>
+        <div class="cr-icon-badge" style="margin-bottom:12px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></div>
         <h3 style="margin:0 0 8px;">{{ total_lessons }} {% trans "готовых уроков A1–A2" %}</h3>
         <p class="cr-subtitle" style="line-height:1.55;">
             {% trans "Полная грамматика, лексика, бельгийские реалии (STIB, Mutuelle, Bail, коммуна), флеш-карточки с озвучкой и квизы на 4 языках." %}
         </p>
     </div>
     <div class="cr-card cr-card-lesson" style="margin-bottom:0;">
-        <div style="font-size:1.9rem; margin-bottom:8px;">📊</div>
+        <div class="cr-icon-badge" style="margin-bottom:12px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></div>
         <h3 style="margin:0 0 8px;">{% trans "Мониторинг и экспорт CSV" %}</h3>
         <p class="cr-subtitle" style="line-height:1.55;">
             {% trans "Видите прогресс каждого ученика: XP, регулярность, средний балл квизов, выполнение ДЗ и выгрузку отчёта в Excel в один клик." %}
         </p>
     </div>
     <div class="cr-card cr-card-lesson" style="margin-bottom:0;">
-        <div style="font-size:1.9rem; margin-bottom:8px;">✍️</div>
+        <div class="cr-icon-badge" style="margin-bottom:12px;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></div>
         <h3 style="margin:0 0 8px;">{% trans "Авторские задания и оценки" %}</h3>
         <p class="cr-subtitle" style="line-height:1.55;">
             {% trans "Публикуйте свои упражнения и сочинения для класса, проверяйте письменные ответы учеников и оставляйте обратную связь." %}
@@ -47,7 +47,7 @@
 </div>
 
 <div class="cr-card cr-card-lesson">
-    <h2 class="cr-card-title" style="margin-bottom:16px;">⚡ {% trans "Как начать за 3 шага" %}</h2>
+    <h2 class="cr-card-title" style="margin-bottom:16px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cr-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>{% trans "Как начать за 3 шага" %}</h2>
     <div class="cr-grid-3">
         <div style="padding:16px; border-radius:16px; border:1px solid var(--glass-border, var(--cr-border)); background:var(--cr-bg-soft);">
             <span class="cr-badge" style="margin-bottom:8px;">1</span>

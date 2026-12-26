@@ -729,16 +729,39 @@ body {
 }
 
 .topic-header {
+    position: relative;
+    overflow: hidden;
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 12px;
+    padding: 10px 12px 12px;
     border-radius: 12px;
     background: rgba(0, 0, 0, 0.02);
     border: 1px solid rgba(0, 0, 0, 0.04);
     cursor: pointer;
     user-select: none;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.topic-mini-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: rgba(128, 128, 128, 0.12);
+}
+
+.topic-mini-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-blue, #007AFF), var(--accent-green, #10B981));
+    transition: width 0.35s ease;
+}
+
+.topic-badge.is-complete {
+    background: rgba(16, 185, 129, 0.16);
+    color: #10B981;
 }
 
 .topic-header:hover {
@@ -2637,6 +2660,116 @@ input:checked + .slider:before {
         width: 100%;
         max-width: 100%;
     }
+}
+
+/* Lesson CEFR metadata pill */
+.lesson-meta-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.lesson-cefr-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.lesson-cefr-pill.cefr-a1 {
+    background: rgba(16, 185, 129, 0.14);
+    color: #059669;
+}
+
+[data-theme="dark"] .lesson-cefr-pill.cefr-a1 {
+    background: rgba(16, 185, 129, 0.18);
+    color: #34D399;
+}
+
+.lesson-cefr-pill.cefr-a2 {
+    background: rgba(0, 122, 255, 0.13);
+    color: #007AFF;
+}
+
+[data-theme="dark"] .lesson-cefr-pill.cefr-a2 {
+    background: rgba(59, 130, 246, 0.2);
+    color: #60A5FA;
+}
+
+.lesson-cefr-pill.cefr-b1 {
+    background: linear-gradient(135deg, rgba(0, 122, 255, 0.18), rgba(175, 82, 222, 0.22));
+    color: #7C3AED;
+}
+
+[data-theme="dark"] .lesson-cefr-pill.cefr-b1 {
+    color: #C084FC;
+}
+
+.lesson-meta-index {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+/* Quiz UX & Retake button */
+@keyframes quizCardFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.quiz-question-card.active {
+    animation: quizCardFadeIn 0.28s ease;
+}
+
+.quiz-results-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.btn-retake-quiz {
+    padding: 14px 24px;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.btn-retake-quiz:hover {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+    transform: translateY(-2px);
+}
+
+/* Dark Mode Content Polish */
+[data-theme="dark"] [data-quiz-prep="v1"] {
+    background: rgba(99, 102, 241, 0.1) !important;
+    border-color: rgba(129, 140, 248, 0.32) !important;
+}
+
+[data-theme="dark"] [data-quiz-prep="v1"] strong {
+    color: #93C5FD !important;
+}
+
+[data-theme="dark"] .lesson-body table th {
+    background: rgba(99, 102, 241, 0.16);
+    color: #F8FAFC;
+}
+
+[data-theme="dark"] .lesson-body table td {
+    border-color: rgba(255, 255, 255, 0.09);
 }
 
 /* Header hamburger button (for light theme) */

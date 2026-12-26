@@ -53,8 +53,64 @@
             background: rgba(255, 255, 255, 0.04);
         }
 
+        .profile-hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+
+        .profile-ring-wrap {
+            position: relative;
+            width: 88px;
+            height: 88px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-ring-wrap svg {
+            transform: rotate(-90deg);
+        }
+
+        .profile-ring-text {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.1;
+        }
+
+        .profile-ring-pct {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .profile-ring-sub {
+            font-size: 0.66rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
         .stat-icon {
-            font-size: 1.35rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            margin: 0 auto 2px;
+            background: rgba(0, 122, 255, 0.1);
+            color: var(--accent-primary);
+        }
+
+        [data-theme="dark"] .stat-icon {
+            background: rgba(99, 102, 241, 0.18);
+            color: #818CF8;
         }
 
         .stat-val {
@@ -284,27 +340,57 @@
         }
     </style>
     
-    <div class="profile-avatar">{{ initials }}</div>
+    <div class="profile-hero">
+        <div class="profile-avatar" style="margin:0;">{{ initials }}</div>
+        <div class="profile-ring-wrap" title="{% trans 'Прогресс курса' %}: {{ overall_percent }}%">
+            <svg width="88" height="88" viewBox="0 0 88 88" aria-hidden="true">
+                <circle cx="44" cy="44" r="36" fill="none" stroke="rgba(128,128,128,0.18)" stroke-width="7"></circle>
+                <circle cx="44" cy="44" r="36" fill="none" stroke="url(#profRingGrad)" stroke-width="7" stroke-linecap="round"
+                        stroke-dasharray="226.2"
+                        stroke-dashoffset="{{ overall_percent|default:0 }}"
+                        id="profileRingCircle"
+                        data-pct="{{ overall_percent|default:0 }}"></circle>
+                <defs>
+                    <linearGradient id="profRingGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#007AFF"></stop>
+                        <stop offset="100%" stop-color="#10B981"></stop>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <div class="profile-ring-text">
+                <span class="profile-ring-pct">{{ overall_percent }}%</span>
+                <span class="profile-ring-sub">A1–B1</span>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function() {
+            const c = document.getElementById('profileRingCircle');
+            if (!c) return;
+            const pct = Math.max(0, Math.min(100, parseFloat(c.dataset.pct || '0')));
+            c.style.strokeDashoffset = String(226.2 * (1 - pct / 100));
+        })();
+    </script>
 
     <!-- Learning Statistics Dashboard -->
     <div class="stats-grid">
         <div class="stat-card">
-            <span class="stat-icon">⚡</span>
+            <span class="stat-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
             <span class="stat-val">{{ stats.xp }}</span>
             <span class="stat-lbl">XP</span>
         </div>
         <div class="stat-card">
-            <span class="stat-icon">🔥</span>
+            <span class="stat-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg></span>
             <span class="stat-val">{{ stats.streak }}</span>
             <span class="stat-lbl">{% trans "Дней подряд" %}</span>
         </div>
         <div class="stat-card">
-            <span class="stat-icon">📚</span>
+            <span class="stat-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></span>
             <span class="stat-val">{{ completed_count }}/{{ total_lessons }}</span>
             <span class="stat-lbl">{% trans "Уроков" %}</span>
         </div>
         <div class="stat-card">
-            <span class="stat-icon">🏆</span>
+            <span class="stat-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path></svg></span>
             <span class="stat-val">{{ stats.quizzes_completed }}</span>
             <span class="stat-lbl">{% trans "Квизов" %}</span>
         </div>

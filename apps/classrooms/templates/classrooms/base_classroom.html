@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}{% trans "Классы" %} — FrenchLessons{% endblock %}</title>
     <link rel="icon" type="image/png" href="{% static 'favicon.ico' %}">
-    <link rel="stylesheet" href="{% static 'core/css/styles_unified.css' %}?v=36">
+    <link rel="stylesheet" href="{% static 'core/css/styles_unified.css' %}?v=37">
     <script>
         const savedTheme = localStorage.getItem('preferredTheme') || 'light';
         document.documentElement.setAttribute('data-theme', savedTheme);
@@ -126,48 +126,58 @@
         .cr-alert-info { border-color: rgba(0, 122, 255, 0.35); color: var(--cr-primary); }
 
         .cr-card {
-            background: var(--cr-bg);
+            background: var(--bg-card, var(--cr-bg));
             backdrop-filter: blur(18px) saturate(160%);
             -webkit-backdrop-filter: blur(18px) saturate(160%);
-            border: 1px solid var(--cr-border);
+            border: 1px solid var(--glass-border, var(--cr-border));
             border-radius: 24px;
             padding: 24px;
-            box-shadow: var(--cr-shadow);
-            margin-bottom: 22px;
-        }
-
-        .cr-card-lesson {
-            background: var(--bg-card, var(--cr-bg));
-            border: 1px solid var(--glass-border, var(--cr-border));
             box-shadow: var(--shadow-card, var(--cr-shadow));
+            margin-bottom: 22px;
             position: relative;
             overflow: hidden;
             transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
-        .cr-card-lesson::before {
+        .cr-card::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
-            height: 6px;
+            height: 5px;
             background: linear-gradient(90deg, var(--accent-blue, #007AFF), var(--accent-green, #34C759));
         }
 
-        [data-theme="dark"] .cr-card-lesson {
+        [data-theme="dark"] .cr-card {
             border-color: rgba(129, 140, 248, 0.28);
             box-shadow: 0 14px 36px -6px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(139, 92, 246, 0.16);
         }
 
-        [data-theme="dark"] .cr-card-lesson:hover {
-            border-color: rgba(129, 140, 248, 0.52);
-            box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(59, 130, 246, 0.35);
+        [data-theme="dark"] .cr-card:hover {
+            border-color: rgba(129, 140, 248, 0.48);
         }
 
-        [data-theme="dark"] .cr-card-lesson::before {
+        [data-theme="dark"] .cr-card::before {
             height: 4px;
             background: linear-gradient(90deg, var(--accent-blue, #3B82F6), var(--accent-purple, #8B5CF6), var(--accent-cyan, #06B6D4));
+        }
+
+        .cr-icon-badge {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 122, 255, 0.1);
+            color: var(--cr-primary);
+            border: 1px solid rgba(0, 122, 255, 0.18);
+        }
+
+        [data-theme="dark"] .cr-icon-badge {
+            background: rgba(99, 102, 241, 0.16);
+            border-color: rgba(129, 140, 248, 0.3);
         }
 
         .cr-card-header {
@@ -492,7 +502,7 @@
         {% block content %}{% endblock %}
     </main>
 
-    <script src="{% static 'core/js/script_unified.js' %}?v=31"></script>
+    <script src="{% static 'core/js/script_unified.js' %}?v=32"></script>
     <script defer src="/_vercel/insights/script.js"></script>
     <script>
         const CR_COPIED_TEXT = "{% trans '✓ Скопировано!' %}";

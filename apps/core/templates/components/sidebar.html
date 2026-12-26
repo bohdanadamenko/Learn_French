@@ -42,10 +42,11 @@
                                onclick="navigateToTopicHash(event, '{{ topic.slug }}')"
                                title="/{{ LANGUAGE_CODE }}/sections/{{ topic.slug }}/"
                                aria-label="Link to section {{ topic.slug }}">#</a>
-                            <span class="topic-badge">{{ topic.lessons.all|length }}</span>
+                            <span class="topic-badge" data-total="{{ topic.lessons.all|length }}">{{ topic.lessons.all|length }}</span>
                             <svg class="topic-chevron" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
                                 <polyline points="6 9 12 15 18 9"></polyline>
                             </svg>
+                            <div class="topic-mini-track" aria-hidden="true"><div class="topic-mini-fill"></div></div>
                         </div>
                         <div class="topic-lessons">
                             {% for lesson in topic.lessons.all %}

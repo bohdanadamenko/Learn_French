@@ -7,6 +7,13 @@
                             <div class="reading-progress-bar"></div>
                         </div>
 
+                        <div class="lesson-meta-bar">
+                            <span class="lesson-cefr-pill {% if lesson.topic and lesson.topic.slug == 'b1' %}cefr-b1{% elif lesson.order > 50 %}cefr-a2{% else %}cefr-a1{% endif %}">
+                                {% if lesson.topic and lesson.topic.slug == 'b1' %}CEFR B1 · PRO{% elif lesson.order > 50 %}CEFR A2{% else %}CEFR A1{% endif %}
+                            </span>
+                            <span class="lesson-meta-index">{% trans "Урок" %} #{{ lesson.order }}</span>
+                        </div>
+
                         <!-- Localized Title in Content -->
                         <h2 class="lesson-title">
                             <span class="lesson-title-emoji">{{ loc_title|get_emoji }}</span>
@@ -92,14 +99,22 @@
                                     <p class="results-score">0 / 0</p>
                                 </div>
                                 <div class="xp-reward-pill">
-                                    <span>⚡ +50 XP заработано</span>
+                                    <span>⚡ +50 XP</span>
                                 </div>
-                                <button class="btn-next-lesson tactile-btn" onclick="confirmNextLesson()">
-                                    <span class="lang-content lang-ru">Следующий урок →</span>
-                                    <span class="lang-content lang-uk">Наступний урок →</span>
-                                    <span class="lang-content lang-en">Next Lesson →</span>
-                                    <span class="lang-content lang-fr">Leçon suivante →</span>
-                                </button>
+                                <div class="quiz-results-actions">
+                                    <button type="button" class="btn-retake-quiz tactile-btn" onclick="startQuiz()">
+                                        <span class="lang-content lang-ru">↻ Новые 5 вопросов</span>
+                                        <span class="lang-content lang-uk">↻ Нові 5 запитань</span>
+                                        <span class="lang-content lang-en">↻ 5 New Questions</span>
+                                        <span class="lang-content lang-fr">↻ 5 nouvelles questions</span>
+                                    </button>
+                                    <button class="btn-next-lesson tactile-btn" onclick="confirmNextLesson()">
+                                        <span class="lang-content lang-ru">Следующий урок →</span>
+                                        <span class="lang-content lang-uk">Наступний урок →</span>
+                                        <span class="lang-content lang-en">Next Lesson →</span>
+                                        <span class="lang-content lang-fr">Leçon suivante →</span>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                         {% endif %}

@@ -650,6 +650,24 @@ function syncInitialProgressWithServer() {
     });
 }
 
+function updateSidebarTopicProgress() {
+    const authed = isUserAuthenticated();
+    document.querySelectorAll('.topic-group').forEach(group => {
+        const items = group.querySelectorAll('.nav-item');
+        const total = items.length;
+        const done = authed ? group.querySelectorAll('.nav-item.completed').length : 0;
+        const badge = group.querySelector('.topic-badge');
+        const fill = group.querySelector('.topic-mini-fill');
+        if (badge) {
+            badge.textContent = authed && done > 0 ? `${done}/${total}` : String(total);
+            badge.classList.toggle('is-complete', authed && total > 0 && done === total);
+        }
+        if (fill) {
+            fill.style.width = total > 0 ? `${Math.round((done / total) * 100)}%` : '0%';
+        }
+    });
+}
+
 function loadProgress() {
     if (!isUserAuthenticated()) {
         // Guests never inherit cached progress from a previously logged-in account
@@ -659,6 +677,7 @@ function loadProgress() {
             item.classList.remove('completed');
             item.querySelector('.progress-indicator')?.setAttribute('aria-checked', 'false');
         });
+        updateSidebarTopicProgress();
         return;
     }
 
@@ -670,6 +689,7 @@ function loadProgress() {
         item.classList.toggle('completed', isDone);
         indicator?.setAttribute('aria-checked', isDone ? 'true' : 'false');
     });
+    updateSidebarTopicProgress();
 }
 
 function markLessonCompleted(lessonId) {
@@ -681,6 +701,7 @@ function markLessonCompleted(lessonId) {
         navItem.classList.add('completed');
         navItem.querySelector('.progress-indicator')?.setAttribute('aria-checked', 'true');
     }
+    updateSidebarTopicProgress();
 }
 
 function bumpGuestDailyStreak() {
@@ -702,6 +723,7 @@ function toggleProgress(navItem) {
     } else {
         delete serverCompletedMap[lessonId];
     }
+    updateSidebarTopicProgress();
     
     postProgressApi({
         action: 'toggle',

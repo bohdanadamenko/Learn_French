@@ -119,50 +119,46 @@
                     
                     <div class="user-profile-dropdown" id="userMenuDropdown">
                         <div class="settings-section">
-                            <a href="{% url 'users:profile' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: center;">
-                                {% trans "Мой профиль" %}
+                            <a href="{% url 'users:profile' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: flex-start; gap: 9px; padding-left: 12px;">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>{% trans "Мой профиль" %}
                             </a>
                             <div class="settings-divider"></div>
-                            <a href="{% url 'classrooms:hub' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: center;">
-                                🎓 {% trans "Классы" %}
+                            <a href="{% url 'classrooms:hub' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: flex-start; gap: 9px; padding-left: 12px;">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>{% trans "Классы" %}
                             </a>
                             <div class="settings-divider"></div>
-                            <a href="{% url 'users:flashcards_srs' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: center;">
-                                🃏 {% trans "Карточки SRS" %}
+                            <a href="{% url 'users:flashcards_srs' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: flex-start; gap: 9px; padding-left: 12px;">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="16" height="16" rx="2"></rect><path d="M6 2h12a2 2 0 0 1 2 2v12"></path></svg>{% trans "Карточки SRS" %}
                             </a>
                             <div class="settings-divider"></div>
-                            <a href="{% url 'core:dialogue_trainer' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: center;">
-                                🗣️ {% trans "Диалоги" %}
+                            <a href="{% url 'core:dialogue_trainer' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: flex-start; gap: 9px; padding-left: 12px;">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>{% trans "Диалоги" %}
                             </a>
                             <div class="settings-divider"></div>
-                            <a href="{% url 'core:speech_trainer' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: center;">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line></svg>{% trans "Произношение" %}
+                            <a href="{% url 'core:speech_trainer' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: flex-start; gap: 9px; padding-left: 12px;">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line></svg>{% trans "Произношение" %}
                             </a>
                             <div class="settings-divider"></div>
-                            <a href="{% url 'core:placement_test' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: center;">
-                                🧭 {% trans "Тест уровня" %}
+                            <a href="{% url 'core:placement_test' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: flex-start; gap: 9px; padding-left: 12px;">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>{% trans "Тест уровня" %}
                             </a>
                             <div class="settings-divider"></div>
-                            <a href="{% url 'core:speech_trainer' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: center;">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line></svg>{% trans "Произношение" %}
+                            <a href="{% url 'core:delf_mock' level='a1' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: flex-start; gap: 9px; padding-left: 12px;">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"></path></svg>{% trans "Пробник DELF" %}
                             </a>
                             <div class="settings-divider"></div>
-                            <a href="{% url 'core:delf_mock' level='a1' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: center;">
-                                🏅 {% trans "Пробник DELF" %}
+                            <a href="{% url 'core:for_teachers' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: flex-start; gap: 9px; padding-left: 12px;">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>{% trans "Для учителей" %}
                             </a>
                             <div class="settings-divider"></div>
-                            <a href="{% url 'core:for_teachers' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: center;">
-                                📚 {% trans "Для учителей" %}
-                            </a>
-                            <div class="settings-divider"></div>
-                            <a href="{% url 'core:pricing' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: center;">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>{% trans "Подписка" %}
+                            <a href="{% url 'core:pricing' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: flex-start; gap: 9px; padding-left: 12px;">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>{% trans "Подписка" %}
                             </a>
                             <div class="settings-divider"></div>
                             <form action="{% url 'users:logout' %}" method="post" style="width: 100%;" onsubmit="try { localStorage.removeItem('lessonProgress'); localStorage.removeItem('lessonRewarded'); localStorage.removeItem('userXP'); localStorage.removeItem('userStreak'); localStorage.removeItem('lastActivityDate'); localStorage.removeItem('completedLessons'); } catch(e) {}">
                                 {% csrf_token %}
-                                <button type="submit" class="option-btn" style="width: 100%; justify-content: center; color: #ff4b4b;">
-                                    {% trans "Выйти" %}
+                                <button type="submit" class="option-btn" style="width: 100%; justify-content: flex-start; gap: 9px; padding-left: 12px; color: #ff4b4b;">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>{% trans "Выйти" %}
                                 </button>
                             </form>
                         </div>
@@ -187,28 +183,28 @@
                     
                     <div class="user-profile-dropdown" id="userMenuDropdown">
                         <div class="settings-section">
-                            <a href="{% url 'users:login' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: center;">
-                                {% trans "Вход" %}
+                            <a href="{% url 'users:login' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: flex-start; gap: 9px; padding-left: 12px;">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>{% trans "Вход" %}
                             </a>
                             <div class="settings-divider"></div>
-                            <a href="{% url 'users:signup' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: center;">
-                                {% trans "Регистрация" %}
+                            <a href="{% url 'users:signup' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: flex-start; gap: 9px; padding-left: 12px;">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>{% trans "Регистрация" %}
                             </a>
                             <div class="settings-divider"></div>
-                            <a href="{% url 'core:placement_test' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: center;">
-                                🧭 {% trans "Тест уровня" %}
+                            <a href="{% url 'core:placement_test' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: flex-start; gap: 9px; padding-left: 12px;">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>{% trans "Тест уровня" %}
                             </a>
                             <div class="settings-divider"></div>
-                            <a href="{% url 'core:speech_trainer' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: center;">
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line></svg>{% trans "Произношение" %}
+                            <a href="{% url 'core:speech_trainer' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: flex-start; gap: 9px; padding-left: 12px;">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line></svg>{% trans "Произношение" %}
                             </a>
                             <div class="settings-divider"></div>
-                            <a href="{% url 'core:for_teachers' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: center;">
-                                📚 {% trans "Для учителей" %}
+                            <a href="{% url 'core:for_teachers' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: flex-start; gap: 9px; padding-left: 12px;">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>{% trans "Для учителей" %}
                             </a>
                             <div class="settings-divider"></div>
-                            <a href="{% url 'core:pricing' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: center;">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>{% trans "Подписка" %}
+                            <a href="{% url 'core:pricing' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: flex-start; gap: 9px; padding-left: 12px;">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>{% trans "Подписка" %}
                             </a>
                         </div>
                     </div>
