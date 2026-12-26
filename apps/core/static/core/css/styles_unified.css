@@ -2520,22 +2520,22 @@ input:checked + .slider:before {
         padding: 0 20px;
     }
     
-    /* Dark theme: show floating hamburger, hide header one */
+    /* Dark theme: show floating hamburger only when present, otherwise keep header hamburger */
     .hamburglar {
         display: block;
     }
     
-    [data-theme="dark"] .header-hamburger {
+    .header-hamburger {
+        display: flex;
+    }
+
+    [data-theme="dark"] body:has(.hamburglar) .header-hamburger {
         display: none;
     }
     
     /* Light theme: show header hamburger, hide floating one */
     [data-theme="light"] .hamburglar {
         display: none;
-    }
-    
-    [data-theme="light"] .header-hamburger {
-        display: flex;
     }
     
     /* Hide brand text on mobile */
@@ -2970,8 +2970,8 @@ input:checked + .slider:before {
     transform: translateY(-1px);
 }
 
-/* Dark theme: always hide header hamburger */
-[data-theme="dark"] .header-hamburger {
+/* Dark theme: hide header hamburger only on pages that have the floating .hamburglar */
+[data-theme="dark"] body:has(.hamburglar) .header-hamburger {
     display: none !important;
 }
 

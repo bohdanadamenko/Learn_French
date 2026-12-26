@@ -11,7 +11,7 @@
     <meta name="theme-color" content="#007AFF">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="FrenchLessons">
-    <link rel="stylesheet" href="{% static 'core/css/styles_unified.css' %}?v=40">
+    <link rel="stylesheet" href="{% static 'core/css/styles_unified.css' %}?v=41">
     <script>
         const savedTheme = localStorage.getItem('preferredTheme') || 'light';
         document.documentElement.setAttribute('data-theme', savedTheme);
@@ -508,7 +508,7 @@
         {% block content %}{% endblock %}
     </main>
 
-    <script src="{% static 'core/js/script_unified.js' %}?v=34"></script>
+    <script src="{% static 'core/js/script_unified.js' %}?v=35"></script>
     <script defer src="/_vercel/insights/script.js"></script>
     <script>
         const CR_COPIED_TEXT = "{% trans '✓ Скопировано!' %}";

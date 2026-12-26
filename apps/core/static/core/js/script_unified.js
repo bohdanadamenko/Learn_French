@@ -479,7 +479,14 @@ function toggleSidebar() {
     const overlay = document.getElementById('sidebarOverlay');
     const hamburger = document.getElementById('hamburger');
     
-    if (!sidebar) return;
+    if (!sidebar) {
+        if (typeof toggleUserMenu === 'function') {
+            toggleUserMenu();
+        } else {
+            window.location.href = '/';
+        }
+        return;
+    }
 
     const isOpening = !sidebar.classList.contains('active');
     
