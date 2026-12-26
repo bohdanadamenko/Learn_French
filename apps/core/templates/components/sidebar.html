@@ -30,8 +30,8 @@
                 
                 {% if topics %}
                     {% for topic in topics %}
-                    <div class="topic-group" id="section-{{ topic.slug }}" data-topic-id="{{ topic.id }}" data-topic-slug="{{ topic.slug }}" data-topic-order="{{ topic.order }}">
-                        <div class="topic-header" onclick="toggleTopic(this)" role="button" tabindex="0" aria-expanded="true">
+                    <div class="topic-group {% if not forloop.first %}collapsed{% endif %}" id="section-{{ topic.slug }}" data-topic-id="{{ topic.id }}" data-topic-slug="{{ topic.slug }}" data-topic-order="{{ topic.order }}">
+                        <div class="topic-header" onclick="toggleTopic(this)" role="button" tabindex="0" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}">
                             <span class="topic-emoji">{{ topic.emoji }}</span>
                             <span class="topic-title">{{ topic|localized:"title" }}</span>
                             {% if topic.slug == 'b1' %}

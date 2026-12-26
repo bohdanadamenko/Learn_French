@@ -196,6 +196,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
+    initSidebarTopicsState();
     loadHeaderStats();
     loadProgress();
     syncInitialProgressWithServer();
@@ -266,11 +267,55 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ========================================
+function saveSidebarTopicsState() {
+    try {
+        const expanded = Array.from(document.querySelectorAll('.topic-group:not(.collapsed)'))
+            .map(g => g.dataset.topicSlug)
+            .filter(Boolean);
+        localStorage.setItem('expandedTopics', JSON.stringify(expanded));
+    } catch (_) {}
+}
+
+function initSidebarTopicsState() {
+    const groups = Array.from(document.querySelectorAll('.topic-group'));
+    if (!groups.length) return;
+
+    let saved = null;
+    try {
+        const raw = localStorage.getItem('expandedTopics');
+        if (raw) saved = JSON.parse(raw);
+    } catch (_) {}
+
+    if (Array.isArray(saved)) {
+        const savedSet = new Set(saved);
+        groups.forEach(g => {
+            const isOpen = savedSet.has(g.dataset.topicSlug);
+            g.classList.toggle('collapsed', !isOpen);
+            g.querySelector('.topic-header')?.setAttribute('aria-expanded', String(isOpen));
+        });
+    } else {
+        // New users: only the first topic is expanded; all others start collapsed
+        groups.forEach((g, idx) => {
+            const isOpen = idx === 0;
+            g.classList.toggle('collapsed', !isOpen);
+            g.querySelector('.topic-header')?.setAttribute('aria-expanded', String(isOpen));
+        });
+    }
+
+    // Always ensure the active lesson's topic is expanded (e.g. direct lesson link)
+    const activeParent = document.querySelector('.nav-item.active')?.closest('.topic-group');
+    if (activeParent) {
+        activeParent.classList.remove('collapsed');
+        activeParent.querySelector('.topic-header')?.setAttribute('aria-expanded', 'true');
+    }
+}
+
 function toggleTopic(header) {
     const topicGroup = header.closest('.topic-group');
     if (!topicGroup) return;
     const isCollapsed = topicGroup.classList.toggle('collapsed');
     header.setAttribute('aria-expanded', !isCollapsed);
+    saveSidebarTopicsState();
 }
 
 function switchLesson(lessonId, element, options = {}) {
