@@ -142,6 +142,7 @@
             box-shadow: var(--shadow-card, var(--cr-shadow));
             position: relative;
             overflow: hidden;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
         }
 
         .cr-card-lesson::before {
@@ -154,9 +155,19 @@
             background: linear-gradient(90deg, var(--accent-blue, #007AFF), var(--accent-green, #34C759));
         }
 
+        [data-theme="dark"] .cr-card-lesson {
+            border-color: rgba(129, 140, 248, 0.28);
+            box-shadow: 0 14px 36px -6px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(139, 92, 246, 0.16);
+        }
+
+        [data-theme="dark"] .cr-card-lesson:hover {
+            border-color: rgba(129, 140, 248, 0.52);
+            box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(59, 130, 246, 0.35);
+        }
+
         [data-theme="dark"] .cr-card-lesson::before {
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--glass-highlight, rgba(255, 255, 255, 0.25)), transparent);
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue, #3B82F6), var(--accent-purple, #8B5CF6), var(--accent-cyan, #06B6D4));
         }
 
         .cr-card-header {
