@@ -396,6 +396,8 @@
     <div class="profile-actions">
         <a href="{% url 'classrooms:hub' %}" class="btn-secondary">🎓 {% trans "Мои классы" %}</a>
         <a href="{% url 'users:flashcards_srs' %}" class="btn-secondary">🃏 {% trans "Карточки SRS" %}</a>
+        <a href="{% url 'core:delf_mock' level='a1' %}" class="btn-secondary">🏅 {% trans "Пробник DELF" %}</a>
+        <a href="{% url 'core:certificate' level='a1' %}" class="btn-secondary">📄 {% trans "Сертификат" %}</a>
         {% if not user.is_teacher %}
         <form action="{% url 'users:become_teacher' %}" method="post" style="margin: 0;">
             {% csrf_token %}

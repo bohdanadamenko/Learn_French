@@ -1,9 +1,10 @@
+import csv
 from datetime import timedelta
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Count
-from django.http import Http404
+from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse, reverse_lazy
 from django.utils import timezone
@@ -674,3 +675,57 @@ class CustomLessonDeleteView(LoginRequiredMixin, View):
         CustomClassroomLesson.objects.filter(classroom=classroom, pk=custom_id).delete()
         messages.info(request, _('Авторский урок удалён.'))
         return redirect('classrooms:detail', pk=classroom.pk)
+
+
+class ClassroomExportCSVView(LoginRequiredMixin, View):
+    """Export classroom student progress report as UTF-8 BOM CSV (Excel/Sheets ready)."""
+    login_url = reverse_lazy('users:login')
+
+    def get(self, request, pk):
+        classroom = get_object_or_404(Classroom, pk=pk, teacher=request.user)
+        memberships = list(classroom.memberships.select_related('student').order_by('joined_at'))
+        student_ids = [m.student_id for m in memberships]
+        total_lessons = Lesson.objects.count()
+        assignment_lesson_ids = list(classroom.assignments.values_list('lesson_id', flat=True))
+
+        stats_map = {s.user_id: s for s in UserLearningStats.objects.filter(user_id__in=student_ids)}
+        progress_by_student = {sid: [] for sid in student_ids}
+        completed_by_student = {sid: set() for sid in student_ids}
+        for p in UserLessonProgress.objects.filter(user_id__in=student_ids):
+            progress_by_student[p.user_id].append(p)
+            if p.is_completed:
+                completed_by_student[p.user_id].add(p.lesson_id)
+
+        response = HttpResponse(content_type='text/csv; charset=utf-8-sig')
+        safe_code = classroom.invite_code.replace('-', '_')
+        response['Content-Disposition'] = f'attachment; filename="class_{safe_code}_report.csv"'
+        writer = csv.writer(response)
+        writer.writerow([
+            'Student', 'Username', 'Email', 'XP', 'Streak (days)',
+            'Completed Lessons', 'Total Lessons', 'Course %',
+            'Avg Quiz %', 'Homework Done', 'Homework Total', 'Last Active',
+        ])
+
+        for m in memberships:
+            st = stats_map.get(m.student_id)
+            comp = len(completed_by_student[m.student_id])
+            pct = round((comp / total_lessons) * 100) if total_lessons else 0
+            attempts = [p for p in progress_by_student[m.student_id] if p.total_questions > 0]
+            avg_q = round(sum((p.best_score / p.total_questions) * 100 for p in attempts) / len(attempts)) if attempts else ''
+            hw_done = sum(1 for lid in assignment_lesson_ids if lid in completed_by_student[m.student_id])
+            writer.writerow([
+                _get_student_display_name(m.student),
+                m.student.username,
+                m.student.email,
+                st.xp if st else 0,
+                st.streak if st else 0,
+                comp,
+                total_lessons,
+                f'{pct}%',
+                f'{avg_q}%' if avg_q != '' else '',
+                hw_done,
+                len(assignment_lesson_ids),
+                st.last_activity_date.isoformat() if (st and st.last_activity_date) else '',
+            ])
+
+        return response

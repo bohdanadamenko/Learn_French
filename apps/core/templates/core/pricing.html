@@ -1,0 +1,72 @@
+{% extends "classrooms/base_classroom.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Тарифы" %} — FrenchLessons{% endblock %}
+
+{% block content %}
+<div style="text-align:center; margin-bottom:28px;">
+    <h1 class="cr-title" style="font-size:2.1rem;">💎 {% trans "Прозрачные тарифы" %}</h1>
+    <p class="cr-subtitle" style="max-width:580px; margin:6px auto 0;">
+        {% trans "Вся база из 90 уроков A1–A2 открыта бесплатно. Pro-тарифы ускоряют подготовку к DELF и дают расширенные инструменты для учителей." %}
+    </p>
+</div>
+
+<div class="cr-grid-3">
+    <!-- FREE -->
+    <div class="cr-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+            <span class="cr-badge">Free</span>
+            <h2 style="margin:12px 0 4px;">{% trans "Базовый" %}</h2>
+            <div style="font-size:2rem; font-weight:800; margin-bottom:16px;">€0 <span style="font-size:0.9rem; font-weight:600; color:var(--cr-muted);">/ {% trans "навсегда" %}</span></div>
+            <ul style="padding-left:18px; line-height:1.85; color:var(--cr-text); font-size:0.94rem;">
+                <li>✅ {{ total_lessons }} {% trans "уроков A1–A2 на 4 языках" %}</li>
+                <li>✅ {% trans "Интерактивные карточки и квизы" %}</li>
+                <li>✅ {% trans "Тест определения уровня" %}</li>
+                <li>✅ {% trans "Участие в классах учителей" %}</li>
+                <li>✅ {% trans "1 класс для учителя (до 10 учеников)" %}</li>
+            </ul>
+        </div>
+        <a href="{% if user.is_authenticated %}{% url 'core:index' %}{% else %}{% url 'users:signup' %}{% endif %}" class="cr-btn cr-btn-secondary" style="margin-top:20px; width:100%;">
+            {% trans "Начать бесплатно" %}
+        </a>
+    </div>
+
+    <!-- STUDENT PRO -->
+    <div class="cr-card" style="display:flex; flex-direction:column; justify-content:space-between; border-color:var(--cr-primary); box-shadow:0 18px 40px rgba(0,122,255,0.16);">
+        <div>
+            <span class="cr-badge cr-badge-green">⭐ {% trans "Популярный" %}</span>
+            <h2 style="margin:12px 0 4px;">Student Pro</h2>
+            <div style="font-size:2rem; font-weight:800; margin-bottom:16px;">€7 <span style="font-size:0.9rem; font-weight:600; color:var(--cr-muted);">/ {% trans "мес" %}</span></div>
+            <ul style="padding-left:18px; line-height:1.85; color:var(--cr-text); font-size:0.94rem;">
+                <li>✅ {% trans "Всё из тарифа «Базовый»" %}</li>
+                <li>✅ {% trans "Безлимитный SRS-тренажёр карточек" %}</li>
+                <li>✅ {% trans "Пробные экзамены DELF A1 и A2" %}</li>
+                <li>✅ {% trans "Именные PDF-сертификаты A1 / A2" %}</li>
+                <li>✅ {% trans "Ранний доступ к курсу B1" %}</li>
+            </ul>
+        </div>
+        <a href="{% if user.is_authenticated %}{% url 'users:profile' %}{% else %}{% url 'users:signup' %}{% endif %}" class="cr-btn cr-btn-primary" style="margin-top:20px; width:100%;">
+            🚀 {% trans "Попробовать Student Pro" %}
+        </a>
+    </div>
+
+    <!-- TEACHER PRO -->
+    <div class="cr-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+        <div>
+            <span class="cr-badge cr-badge-code">B2B / {% trans "Школы" %}</span>
+            <h2 style="margin:12px 0 4px;">Teacher Pro</h2>
+            <div style="font-size:2rem; font-weight:800; margin-bottom:16px;">€19 <span style="font-size:0.9rem; font-weight:600; color:var(--cr-muted);">/ {% trans "мес" %}</span></div>
+            <ul style="padding-left:18px; line-height:1.85; color:var(--cr-text); font-size:0.94rem;">
+                <li>✅ {% trans "Безлимит классов и учеников" %}</li>
+                <li>✅ {% trans "Авторские уроки и проверка письменных ДЗ" %}</li>
+                <li>✅ {% trans "Детальная аналитика каждого студента" %}</li>
+                <li>✅ {% trans "Экспорт отчётов класса в CSV / Excel" %}</li>
+                <li>✅ {% trans "Приоритетная поддержка для школ" %}</li>
+            </ul>
+        </div>
+        <a href="{% url 'classrooms:hub' %}" class="cr-btn cr-btn-secondary" style="margin-top:20px; width:100%;">
+            📚 {% trans "Открыть кабинет учителя" %}
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,159 @@
+{% extends "classrooms/base_classroom.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Тест определения уровня (A1–A2)" %} — FrenchLessons{% endblock %}
+
+{% block content %}
+<div class="cr-top-nav">
+    <div>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+            <span style="font-size:1.9rem; line-height:1;" aria-hidden="true">🧭</span>
+            <h1 class="cr-title" style="margin:0;">{% trans "Тест определения уровня (A1–A2)" %}</h1>
+        </div>
+        <p class="cr-subtitle">{% trans "12 быстрых вопросов за 3 минуты — узнайте свой уровень и получите персональный список уроков." %}</p>
+    </div>
+    <a href="{% url 'core:index' %}" class="cr-btn cr-btn-secondary">← {% trans "К урокам" %}</a>
+</div>
+
+<div style="max-width:680px; margin:0 auto;">
+    <div class="cr-card" id="ptQuizBox">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-weight:700; font-size:0.88rem; color:var(--cr-muted);">
+            <span class="cr-badge" id="ptLevelBadge">A1</span>
+            <span id="ptCounter">1 / {{ total_questions }}</span>
+        </div>
+        <div class="cr-progress-track" style="margin-bottom:22px;">
+            <div class="cr-progress-fill" id="ptBar" style="width:0%;"></div>
+        </div>
+
+        <h2 id="ptPrompt" style="font-size:1.3rem; line-height:1.45; margin:0 0 20px;"></h2>
+        <div id="ptChoices" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+
+    <div class="cr-card" id="ptResultBox" style="display:none;">
+        <div style="text-align:center; margin-bottom:22px;">
+            <div style="font-size:3rem; margin-bottom:8px;">🎯</div>
+            <span class="cr-badge cr-badge-green" style="font-size:1rem; padding:6px 16px;" id="ptResultLevel">CEFR A1</span>
+            <h2 class="cr-title" style="font-size:1.65rem; margin-top:10px;" id="ptResultHeading"></h2>
+            <p class="cr-subtitle" id="ptResultSummary" style="margin-top:6px;"></p>
+        </div>
+
+        <div id="ptRecsSection" style="margin-bottom:22px;">
+            <h3 class="cr-card-title" style="margin-bottom:12px;">📌 {% trans "Рекомендуемые уроки для вас" %}</h3>
+            <div id="ptRecsList" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; padding-top:16px; border-top:1px solid var(--cr-border);">
+            {% if not user.is_authenticated %}
+            <a href="{% url 'users:signup' %}" class="cr-btn cr-btn-primary">🚀 {% trans "Сохранить прогресс (Бесплатно)" %}</a>
+            {% else %}
+            <a href="{% url 'users:flashcards_srs' %}" class="cr-btn cr-btn-primary">🃏 {% trans "Тренажёр карточек (SRS)" %}</a>
+            {% endif %}
+            <a href="{% url 'core:delf_mock' level='a1' %}" class="cr-btn cr-btn-secondary">🎓 {% trans "Пробник DELF A1" %}</a>
+            <a href="{% url 'core:placement_test' %}" class="cr-btn cr-btn-secondary">🔄 {% trans "Пройти ещё раз" %}</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const PT_QUESTIONS = {{ questions_json|safe }};
+    const PT_OPEN_LABEL = "{% trans 'Открыть урок' %}";
+    const PT_SCORE_LABEL = "{% trans 'Правильных ответов' %}";
+    const PT_A0_TITLE = "{% trans 'Начальный уровень (A0 — старт с нуля)' %}";
+    const PT_A1_TITLE = "{% trans 'Базовый уровень (CEFR A1)' %}";
+    const PT_A2_TITLE = "{% trans 'Элементарный уровень (CEFR A2 — уверенный старт!)' %}";
+
+    let ptIdx = 0;
+    let ptScore = 0;
+    const ptMissed = [];
+
+    function renderPtQuestion() {
+        if (ptIdx >= PT_QUESTIONS.length) {
+            showPtResult();
+            return;
+        }
+        const q = PT_QUESTIONS[ptIdx];
+        document.getElementById('ptLevelBadge').textContent = q.level;
+        document.getElementById('ptCounter').textContent = `${ptIdx + 1} / ${PT_QUESTIONS.length}`;
+        document.getElementById('ptBar').style.width = `${Math.round((ptIdx / PT_QUESTIONS.length) * 100)}%`;
+        document.getElementById('ptPrompt').textContent = q.prompt;
+
+        const container = document.getElementById('ptChoices');
+        container.innerHTML = '';
+        q.choices.forEach((choiceText, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cr-btn cr-btn-secondary';
+            btn.style.justifyContent = 'flex-start';
+            btn.style.padding = '14px 16px';
+            btn.style.textAlign = 'left';
+            btn.textContent = choiceText;
+            btn.onclick = () => selectPtAnswer(idx, btn);
+            container.appendChild(btn);
+        });
+    }
+
+    function selectPtAnswer(choiceIdx, clickedBtn) {
+        const q = PT_QUESTIONS[ptIdx];
+        const btns = document.querySelectorAll('#ptChoices button');
+        btns.forEach(b => b.disabled = true);
+
+        if (choiceIdx === q.correct) {
+            ptScore += 1;
+            clickedBtn.style.borderColor = '#10B981';
+            clickedBtn.style.background = 'rgba(16,185,129,0.14)';
+        } else {
+            ptMissed.push(q);
+            clickedBtn.style.borderColor = '#EF4444';
+            clickedBtn.style.background = 'rgba(239,68,68,0.12)';
+            if (btns[q.correct]) {
+                btns[q.correct].style.borderColor = '#10B981';
+                btns[q.correct].style.background = 'rgba(16,185,129,0.14)';
+            }
+        }
+        setTimeout(() => {
+            ptIdx += 1;
+            renderPtQuestion();
+        }, 550);
+    }
+
+    function showPtResult() {
+        document.getElementById('ptQuizBox').style.display = 'none';
+        document.getElementById('ptResultBox').style.display = 'block';
+
+        let levelCode = 'CEFR A0';
+        let heading = PT_A0_TITLE;
+        if (ptScore >= 10) {
+            levelCode = 'CEFR A2';
+            heading = PT_A2_TITLE;
+        } else if (ptScore >= 5) {
+            levelCode = 'CEFR A1';
+            heading = PT_A1_TITLE;
+        }
+        document.getElementById('ptResultLevel').textContent = levelCode;
+        document.getElementById('ptResultHeading').textContent = heading;
+        document.getElementById('ptResultSummary').textContent = `${PT_SCORE_LABEL}: ${ptScore} / ${PT_QUESTIONS.length}`;
+
+        const list = document.getElementById('ptRecsList');
+        const seen = new Set();
+        const recs = ptMissed.filter(item => {
+            if (seen.has(item.lesson_id)) return false;
+            seen.add(item.lesson_id);
+            return true;
+        });
+
+        if (!recs.length) {
+            document.getElementById('ptRecsSection').style.display = 'none';
+        } else {
+            list.innerHTML = '';
+            recs.forEach(item => {
+                const row = document.createElement('div');
+                row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 14px; border-radius:14px; border:1px solid var(--cr-border); background:var(--cr-bg-soft); flex-wrap:wrap;';
+                row.innerHTML = `<div><span class="cr-badge" style="margin-right:8px;">${item.level}</span><strong>${item.lesson_title}</strong></div><a href="/lessons/${item.lesson_id}/" class="cr-btn cr-btn-primary cr-btn-sm">${PT_OPEN_LABEL} →</a>`;
+                list.appendChild(row);
+            });
+        }
+    }
+
+    renderPtQuestion();
+</script>
+{% endblock %}

@@ -36,9 +36,30 @@ class User(AbstractUser):
         verbose_name=_('Роль'),
     )
 
+    class Plan(models.TextChoices):
+        FREE = 'free', _('Бесплатный')
+        STUDENT_PRO = 'student_pro', 'Student Pro'
+        TEACHER_PRO = 'teacher_pro', 'Teacher Pro'
+
+    plan = models.CharField(
+        max_length=20,
+        choices=Plan.choices,
+        default=Plan.FREE,
+        verbose_name=_('Тариф'),
+    )
+    stripe_customer_id = models.CharField(
+        max_length=120,
+        blank=True,
+        verbose_name='Stripe Customer ID',
+    )
+
     @property
     def is_teacher(self) -> bool:
         return self.role == self.Role.TEACHER or self.is_staff
+
+    @property
+    def is_pro(self) -> bool:
+        return self.plan in (self.Plan.STUDENT_PRO, self.Plan.TEACHER_PRO) or self.is_staff
 
     def __str__(self):
         return self.username

@@ -74,7 +74,10 @@
 <div class="cr-card">
     <div class="cr-card-header">
         <h2 class="cr-card-title">📊 {% trans "Прогресс учеников" %}</h2>
-        <span class="cr-badge">{{ students_count }}</span>
+        <div style="display:flex; align-items:center; gap:8px;">
+            <span class="cr-badge">{{ students_count }}</span>
+            <a href="{% url 'classrooms:export_csv' pk=classroom.pk %}" class="cr-btn cr-btn-secondary cr-btn-sm">⬇️ CSV</a>
+        </div>
     </div>
 
     {% if student_rows %}

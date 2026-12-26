@@ -1,5 +1,5 @@
 from django.urls import path, register_converter
-from . import views
+from . import views, growth_views
 
 
 class LangCodeConverter:
@@ -27,4 +27,10 @@ urlpatterns = [
     path('<lang:lang_code>/lessons/<str:lesson_slug>/', views.index, name='lesson_detail_lang'),
     path('robots.txt', views.robots_txt, name='robots_txt'),
     path('sitemap.xml', views.sitemap_xml, name='sitemap_xml'),
+    path('placement-test/', growth_views.placement_test, name='placement_test'),
+    path('delf-mock/<str:level>/', growth_views.delf_mock_exam, name='delf_mock'),
+    path('api/delf-mock/complete/', growth_views.delf_mock_complete, name='api_delf_complete'),
+    path('for-teachers/', growth_views.for_teachers_landing, name='for_teachers'),
+    path('pricing/', growth_views.pricing_page, name='pricing'),
+    path('certificate/<str:level>/', growth_views.certificate_view, name='certificate'),
 ]

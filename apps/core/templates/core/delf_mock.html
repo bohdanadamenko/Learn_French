@@ -1,0 +1,163 @@
+{% extends "classrooms/base_classroom.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Пробный экзамен" %} DELF {{ level }} — FrenchLessons{% endblock %}
+
+{% block content %}
+<div class="cr-top-nav">
+    <div>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+            <span style="font-size:1.9rem; line-height:1;" aria-hidden="true">🎓</span>
+            <h1 class="cr-title" style="margin:0;">{% trans "Пробный экзамен" %} DELF {{ level }}</h1>
+        </div>
+        <p class="cr-subtitle">{% trans "Официальный порог сдачи DELF — 50%. За успешную сдачу вы получите +100 XP и доступ к сертификату." %}</p>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="{% url 'core:delf_mock' level='a1' %}" class="cr-btn {% if level_slug == 'a1' %}cr-btn-primary{% else %}cr-btn-secondary{% endif %} cr-btn-sm">DELF A1</a>
+        <a href="{% url 'core:delf_mock' level='a2' %}" class="cr-btn {% if level_slug == 'a2' %}cr-btn-primary{% else %}cr-btn-secondary{% endif %} cr-btn-sm">DELF A2</a>
+    </div>
+</div>
+
+<div style="max-width:720px; margin:0 auto;">
+    <div class="cr-card" id="delfBox">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; font-weight:800;">
+            <span class="cr-badge" id="delfCounter">1 / {{ total_questions }}</span>
+            <span class="cr-badge cr-badge-amber" id="delfTimer">⏱️ {{ duration_minutes }}:00</span>
+        </div>
+        <div class="cr-progress-track" style="margin-bottom:22px;">
+            <div class="cr-progress-fill" id="delfBar" style="width:0%;"></div>
+        </div>
+
+        <div class="cr-subtitle" id="delfTopicLabel" style="font-size:0.84rem; margin-bottom:6px;"></div>
+        <h2 id="delfText" style="font-size:1.22rem; line-height:1.45; margin:0 0 18px;"></h2>
+        <div id="delfChoices" style="display:flex; flex-direction:column; gap:10px;"></div>
+    </div>
+
+    <div class="cr-card" id="delfResult" style="display:none;">
+        <div style="text-align:center; margin-bottom:22px;">
+            <div id="delfResIcon" style="font-size:3rem; margin-bottom:8px;">🏆</div>
+            <h2 class="cr-title" style="font-size:1.65rem;" id="delfResTitle"></h2>
+            <p class="cr-subtitle" id="delfResScore" style="font-size:1.05rem; margin-top:6px;"></p>
+        </div>
+
+        <div id="delfMistakesWrap" style="margin-bottom:22px; display:none;">
+            <h3 class="cr-card-title" style="margin-bottom:10px;">🔎 {% trans "Разбор ошибок" %}</h3>
+            <div id="delfMistakesList" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; padding-top:16px; border-top:1px solid var(--cr-border);">
+            {% if user.is_authenticated %}
+            <a href="{% url 'core:certificate' level=level_slug %}" id="delfCertBtn" class="cr-btn cr-btn-primary" style="display:none;">🏅 {% trans "Получить сертификат" %} {{ level }}</a>
+            {% else %}
+            <a href="{% url 'users:signup' %}" class="cr-btn cr-btn-primary">🚀 {% trans "Зарегистрироваться и получить сертификат" %}</a>
+            {% endif %}
+            <a href="{% url 'core:delf_mock' level=level_slug %}" class="cr-btn cr-btn-secondary">🔄 {% trans "Попробовать снова" %}</a>
+            <a href="{% url 'core:index' %}" class="cr-btn cr-btn-secondary">📚 {% trans "К урокам" %}</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const DELF_QUESTIONS = {{ questions_json|safe }};
+    const DELF_COMPLETE_URL = "{% url 'core:api_delf_complete' %}";
+    const DELF_CSRF = "{{ csrf_token }}";
+    const DELF_PASSED_TXT = "{% trans 'Экзамен DELF успешно сдан!' %}";
+    const DELF_FAILED_TXT = "{% trans 'Нужно ещё немного практики' %}";
+    const DELF_OPEN_TXT = "{% trans 'Повторить урок' %}";
+    const DELF_CORRECT_TXT = "{% trans 'Правильный ответ' %}";
+
+    let dIdx = 0;
+    let dScore = 0;
+    const dMistakes = [];
+    let secondsLeft = {{ duration_minutes }} * 60;
+    let timerId = null;
+
+    function tickTimer() {
+        secondsLeft -= 1;
+        if (secondsLeft <= 0) {
+            clearInterval(timerId);
+            finishDelf();
+            return;
+        }
+        const m = Math.floor(secondsLeft / 60);
+        const s = String(secondsLeft % 60).padStart(2, '0');
+        document.getElementById('delfTimer').textContent = `⏱️ ${m}:${s}`;
+    }
+
+    function renderDelfQuestion() {
+        if (dIdx >= DELF_QUESTIONS.length) {
+            finishDelf();
+            return;
+        }
+        const q = DELF_QUESTIONS[dIdx];
+        document.getElementById('delfCounter').textContent = `${dIdx + 1} / ${DELF_QUESTIONS.length}`;
+        document.getElementById('delfBar').style.width = `${Math.round((dIdx / DELF_QUESTIONS.length) * 100)}%`;
+        document.getElementById('delfTopicLabel').textContent = q.lesson_title;
+        document.getElementById('delfText').textContent = q.text;
+
+        const box = document.getElementById('delfChoices');
+        box.innerHTML = '';
+        q.choices.forEach((txt, i) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cr-btn cr-btn-secondary';
+            btn.style.justifyContent = 'flex-start';
+            btn.style.padding = '13px 16px';
+            btn.style.textAlign = 'left';
+            btn.textContent = txt;
+            btn.onclick = () => {
+                if (i === q.correct) {
+                    dScore += 1;
+                } else {
+                    dMistakes.push({ q, chosen: txt, correctText: q.choices[q.correct] });
+                }
+                dIdx += 1;
+                renderDelfQuestion();
+            };
+            box.appendChild(btn);
+        });
+    }
+
+    async function finishDelf() {
+        if (timerId) clearInterval(timerId);
+        document.getElementById('delfBox').style.display = 'none';
+        document.getElementById('delfResult').style.display = 'block';
+
+        const total = DELF_QUESTIONS.length || 1;
+        const pct = Math.round((dScore / total) * 100);
+        const passed = pct >= 50;
+
+        document.getElementById('delfResIcon').textContent = passed ? '🏆' : '📘';
+        document.getElementById('delfResTitle').textContent = passed ? DELF_PASSED_TXT : DELF_FAILED_TXT;
+        document.getElementById('delfResScore').textContent = `${dScore} / ${total} (${pct}%)`;
+
+        const certBtn = document.getElementById('delfCertBtn');
+        if (certBtn && passed) certBtn.style.display = 'inline-flex';
+
+        if (dMistakes.length) {
+            document.getElementById('delfMistakesWrap').style.display = 'block';
+            const list = document.getElementById('delfMistakesList');
+            list.innerHTML = '';
+            dMistakes.forEach(m => {
+                const el = document.createElement('div');
+                el.style.cssText = 'padding:12px 14px; border-radius:14px; border:1px solid var(--cr-border); background:var(--cr-bg-soft);';
+                el.innerHTML = `<div style="font-weight:700; margin-bottom:4px;">${m.q.text}</div><div style="font-size:0.86rem; color:#059669; margin-bottom:8px;">✅ ${DELF_CORRECT_TXT}: <strong>${m.correctText}</strong></div><a href="/lessons/${m.q.lesson_id}/" class="cr-btn cr-btn-secondary cr-btn-sm">${DELF_OPEN_TXT} →</a>`;
+                list.appendChild(el);
+            });
+        }
+
+        try {
+            await fetch(DELF_COMPLETE_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'X-CSRFToken': DELF_CSRF },
+                body: JSON.stringify({ passed }),
+            });
+        } catch (_) {}
+    }
+
+    if (DELF_QUESTIONS.length) {
+        timerId = setInterval(tickTimer, 1000);
+        renderDelfQuestion();
+    }
+</script>
+{% endblock %}
