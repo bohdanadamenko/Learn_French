@@ -139,3 +139,66 @@ class ClassroomAssignment(models.Model):
 
     def __str__(self):
         return f"{self.classroom.name}: {self.lesson.data_lesson_id}"
+
+
+class CustomClassroomLesson(models.Model):
+    """A custom lesson or written assignment authored by a teacher for a specific classroom."""
+
+    classroom = models.ForeignKey(
+        Classroom,
+        on_delete=models.CASCADE,
+        related_name='custom_lessons',
+        verbose_name=_('Класс'),
+    )
+    title = models.CharField(
+        max_length=200,
+        verbose_name=_('Заголовок задания / урока'),
+    )
+    content = models.TextField(
+        verbose_name=_('Текст материала или задания'),
+    )
+    due_date = models.DateField(
+        null=True,
+        blank=True,
+        verbose_name=_('Срок сдачи'),
+    )
+    created_at = models.DateTimeField(auto_now_add=True, verbose_name=_('Создано'))
+
+    class Meta:
+        verbose_name = _('Авторский урок класса')
+        verbose_name_plural = _('Авторские уроки классов')
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"{self.classroom.name} — {self.title}"
+
+
+class CustomLessonSubmission(models.Model):
+    """A student's written answer to a teacher's custom lesson, with teacher feedback & grade."""
+
+    custom_lesson = models.ForeignKey(
+        CustomClassroomLesson,
+        on_delete=models.CASCADE,
+        related_name='submissions',
+        verbose_name=_('Авторский урок'),
+    )
+    student = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='custom_lesson_submissions',
+        verbose_name=_('Ученик'),
+    )
+    answer_text = models.TextField(verbose_name=_('Ответ ученика'))
+    teacher_feedback = models.TextField(blank=True, verbose_name=_('Комментарий учителя'))
+    grade = models.CharField(max_length=24, blank=True, verbose_name=_('Оценка'))
+    submitted_at = models.DateTimeField(auto_now=True, verbose_name=_('Отправлено'))
+    reviewed_at = models.DateTimeField(null=True, blank=True, verbose_name=_('Проверено'))
+
+    class Meta:
+        verbose_name = _('Ответ ученика')
+        verbose_name_plural = _('Ответы учеников')
+        unique_together = ('custom_lesson', 'student')
+        ordering = ['-submitted_at']
+
+    def __str__(self):
+        return f"{self.student.username} -> {self.custom_lesson.title}"

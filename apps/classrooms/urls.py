@@ -16,4 +16,8 @@ urlpatterns = [
     path('<int:pk>/leave/', views.ClassroomLeaveView.as_view(), name='leave'),
     path('<int:pk>/regenerate-code/', views.ClassroomRegenerateCodeView.as_view(), name='regenerate_code'),
     path('<int:pk>/delete/', views.ClassroomDeleteView.as_view(), name='delete'),
+    path('<int:pk>/custom/add/', views.CustomLessonCreateView.as_view(), name='custom_lesson_add'),
+    path('<int:pk>/custom/<int:custom_id>/', views.CustomLessonDetailView.as_view(), name='custom_lesson_detail'),
+    path('<int:pk>/custom/<int:custom_id>/review/<int:submission_id>/', views.CustomLessonReviewView.as_view(), name='custom_lesson_review'),
+    path('<int:pk>/custom/<int:custom_id>/delete/', views.CustomLessonDeleteView.as_view(), name='custom_lesson_delete'),
 ]

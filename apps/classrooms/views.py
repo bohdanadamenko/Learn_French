@@ -14,8 +14,21 @@ from apps.lessons.models import Lesson
 from apps.lessons.selectors import get_topics_with_lessons
 from apps.lessons.templatetags.lesson_filters import localized
 from apps.users.models import UserLearningStats, UserLessonProgress
-from .forms import ClassroomAssignmentForm, ClassroomCreateForm, JoinClassroomForm
-from .models import Classroom, ClassroomAssignment, ClassroomMembership
+from .forms import (
+    ClassroomAssignmentForm,
+    ClassroomCreateForm,
+    CustomClassroomLessonForm,
+    CustomLessonSubmissionForm,
+    JoinClassroomForm,
+    SubmissionReviewForm,
+)
+from .models import (
+    Classroom,
+    ClassroomAssignment,
+    ClassroomMembership,
+    CustomClassroomLesson,
+    CustomLessonSubmission,
+)
 
 User = get_user_model()
 
@@ -317,6 +330,11 @@ class ClassroomDetailView(LoginRequiredMixin, View):
                     'lessons': t_lessons,
                 })
 
+        custom_lessons = list(
+            classroom.custom_lessons.annotate(submissions_count=Count('submissions', distinct=True))
+            .order_by('-created_at')
+        )
+
         return render(request, 'classrooms/teacher_detail.html', {
             'classroom': classroom,
             'invite_url': invite_url,
@@ -324,6 +342,8 @@ class ClassroomDetailView(LoginRequiredMixin, View):
             'assignment_rows': assignment_rows,
             'topics_with_lessons': topics_with_lessons,
             'assignment_form': ClassroomAssignmentForm(),
+            'custom_lessons': custom_lessons,
+            'custom_lesson_form': CustomClassroomLessonForm(),
             'students_count': students_count,
             'active_last_7d': active_last_7d,
             'avg_class_progress': avg_class_progress,
@@ -357,10 +377,27 @@ class ClassroomDetailView(LoginRequiredMixin, View):
         total_hw = len(assignments)
         hw_percent = round((done_count / total_hw) * 100) if total_hw else 0
 
+        submissions_map = {
+            s.custom_lesson_id: s
+            for s in CustomLessonSubmission.objects.filter(
+                student=user,
+                custom_lesson__classroom=classroom,
+            )
+        }
+        custom_lesson_rows = []
+        for cl in classroom.custom_lessons.all().order_by('-created_at'):
+            sub = submissions_map.get(cl.id)
+            custom_lesson_rows.append({
+                'custom_lesson': cl,
+                'submission': sub,
+                'is_overdue': bool(cl.due_date and cl.due_date < today and not sub),
+            })
+
         return render(request, 'classrooms/student_detail.html', {
             'classroom': classroom,
             'teacher_name': _get_student_display_name(classroom.teacher),
             'assignment_rows': assignment_rows,
+            'custom_lesson_rows': custom_lesson_rows,
             'done_count': done_count,
             'total_hw': total_hw,
             'hw_percent': hw_percent,
@@ -524,3 +561,116 @@ class ClassroomDeleteView(LoginRequiredMixin, View):
         classroom.delete()
         messages.info(request, _('Класс «%(name)s» удалён.') % {'name': name})
         return redirect('classrooms:hub')
+
+
+class CustomLessonCreateView(LoginRequiredMixin, View):
+    """Teacher creates a custom lesson or written assignment for a classroom."""
+    login_url = reverse_lazy('users:login')
+
+    def post(self, request, pk):
+        classroom = get_object_or_404(Classroom, pk=pk, teacher=request.user)
+        form = CustomClassroomLessonForm(request.POST)
+        if form.is_valid():
+            custom_lesson = form.save(commit=False)
+            custom_lesson.classroom = classroom
+            custom_lesson.save()
+            messages.success(request, _('Авторский урок опубликован для класса!'))
+            return redirect('classrooms:custom_lesson_detail', pk=classroom.pk, custom_id=custom_lesson.pk)
+        messages.error(request, _('Заполните заголовок и текст материала.'))
+        return redirect('classrooms:detail', pk=classroom.pk)
+
+
+class CustomLessonDetailView(LoginRequiredMixin, View):
+    """View custom lesson: teacher reviews all student submissions; student reads & submits answer."""
+    login_url = reverse_lazy('users:login')
+
+    def get(self, request, pk, custom_id):
+        classroom = get_object_or_404(Classroom.objects.select_related('teacher'), pk=pk)
+        custom_lesson = get_object_or_404(CustomClassroomLesson, pk=custom_id, classroom=classroom)
+        is_teacher_owner = classroom.teacher_id == request.user.id
+        is_member = ClassroomMembership.objects.filter(classroom=classroom, student=request.user).exists()
+
+        if not is_teacher_owner and not is_member:
+            raise Http404("Custom lesson not found")
+
+        if is_teacher_owner:
+            submissions = list(
+                custom_lesson.submissions.select_related('student').order_by('-submitted_at')
+            )
+            submitted_ids = {s.student_id for s in submissions}
+            pending_students = list(
+                classroom.memberships.exclude(student_id__in=submitted_ids)
+                .select_related('student')
+                .order_by('joined_at')
+            )
+            return render(request, 'classrooms/custom_lesson_detail.html', {
+                'classroom': classroom,
+                'custom_lesson': custom_lesson,
+                'is_teacher_owner': True,
+                'submissions': submissions,
+                'pending_students': pending_students,
+            })
+
+        existing_sub = CustomLessonSubmission.objects.filter(
+            custom_lesson=custom_lesson,
+            student=request.user,
+        ).first()
+        form = CustomLessonSubmissionForm(instance=existing_sub)
+        return render(request, 'classrooms/custom_lesson_detail.html', {
+            'classroom': classroom,
+            'custom_lesson': custom_lesson,
+            'is_teacher_owner': False,
+            'submission': existing_sub,
+            'submission_form': form,
+        })
+
+    def post(self, request, pk, custom_id):
+        """Student submits or updates their written answer."""
+        classroom = get_object_or_404(Classroom, pk=pk)
+        custom_lesson = get_object_or_404(CustomClassroomLesson, pk=custom_id, classroom=classroom)
+        if not ClassroomMembership.objects.filter(classroom=classroom, student=request.user).exists():
+            raise Http404("Custom lesson not found")
+
+        existing_sub = CustomLessonSubmission.objects.filter(
+            custom_lesson=custom_lesson,
+            student=request.user,
+        ).first()
+        form = CustomLessonSubmissionForm(request.POST, instance=existing_sub)
+        if form.is_valid():
+            sub = form.save(commit=False)
+            sub.custom_lesson = custom_lesson
+            sub.student = request.user
+            sub.save()
+            stats, _created = UserLearningStats.objects.get_or_create(user=request.user)
+            stats.record_activity(xp_gain=20 if not existing_sub else 0)
+            messages.success(request, _('Ваш ответ отправлен учителю!'))
+        else:
+            messages.error(request, _('Напишите текст ответа перед отправкой.'))
+        return redirect('classrooms:custom_lesson_detail', pk=classroom.pk, custom_id=custom_lesson.pk)
+
+
+class CustomLessonReviewView(LoginRequiredMixin, View):
+    """Teacher grades and leaves feedback on a student's submission."""
+    login_url = reverse_lazy('users:login')
+
+    def post(self, request, pk, custom_id, submission_id):
+        classroom = get_object_or_404(Classroom, pk=pk, teacher=request.user)
+        custom_lesson = get_object_or_404(CustomClassroomLesson, pk=custom_id, classroom=classroom)
+        submission = get_object_or_404(CustomLessonSubmission, pk=submission_id, custom_lesson=custom_lesson)
+        form = SubmissionReviewForm(request.POST, instance=submission)
+        if form.is_valid():
+            sub = form.save(commit=False)
+            sub.reviewed_at = timezone.now()
+            sub.save()
+            messages.success(request, _('Оценка и комментарий сохранены!'))
+        return redirect('classrooms:custom_lesson_detail', pk=classroom.pk, custom_id=custom_lesson.pk)
+
+
+class CustomLessonDeleteView(LoginRequiredMixin, View):
+    login_url = reverse_lazy('users:login')
+
+    def post(self, request, pk, custom_id):
+        classroom = get_object_or_404(Classroom, pk=pk, teacher=request.user)
+        CustomClassroomLesson.objects.filter(classroom=classroom, pk=custom_id).delete()
+        messages.info(request, _('Авторский урок удалён.'))
+        return redirect('classrooms:detail', pk=classroom.pk)

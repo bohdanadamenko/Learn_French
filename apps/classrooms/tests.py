@@ -1,11 +1,18 @@
+import json
 from datetime import date, timedelta
 from django.contrib.auth import get_user_model
 from django.test import Client, TestCase
 from django.urls import reverse
 
 from apps.lessons.models import Lesson, Topic
-from apps.users.models import UserLearningStats, UserLessonProgress
-from .models import Classroom, ClassroomAssignment, ClassroomMembership
+from apps.users.models import UserFlashcardSRS, UserLearningStats, UserLessonProgress
+from .models import (
+    Classroom,
+    ClassroomAssignment,
+    ClassroomMembership,
+    CustomClassroomLesson,
+    CustomLessonSubmission,
+)
 
 User = get_user_model()
 
@@ -163,3 +170,76 @@ class ClassroomFlowTests(TestCase):
         self.assertFalse(
             ClassroomMembership.objects.filter(classroom=classroom, student=self.student).exists()
         )
+
+    def test_custom_teacher_lesson_submission_and_review(self):
+        classroom = Classroom.objects.create(teacher=self.teacher, name='Writing A2')
+        ClassroomMembership.objects.create(classroom=classroom, student=self.student)
+
+        # Teacher creates a custom lesson
+        self.client.force_login(self.teacher)
+        resp = self.client.post(
+            reverse('classrooms:custom_lesson_add', kwargs={'pk': classroom.pk}),
+            {'title': 'Сочинение: Мой день', 'content': 'Напишите 5 предложений о вашем дне.'},
+        )
+        self.assertEqual(resp.status_code, 302)
+        cl = CustomClassroomLesson.objects.get(classroom=classroom, title='Сочинение: Мой день')
+
+        # Student reads & submits answer
+        self.client.force_login(self.student)
+        detail_url = reverse('classrooms:custom_lesson_detail', kwargs={'pk': classroom.pk, 'custom_id': cl.pk})
+        self.assertEqual(self.client.get(detail_url).status_code, 200)
+        self.assertEqual(
+            self.client.post(detail_url, {'answer_text': 'Je me lève à 7h et je prends un café.'}).status_code,
+            302,
+        )
+        sub = CustomLessonSubmission.objects.get(custom_lesson=cl, student=self.student)
+
+        # Teacher reviews and grades submission
+        self.client.force_login(self.teacher)
+        review_url = reverse(
+            'classrooms:custom_lesson_review',
+            kwargs={'pk': classroom.pk, 'custom_id': cl.pk, 'submission_id': sub.pk},
+        )
+        self.assertEqual(
+            self.client.post(review_url, {'grade': '10/10', 'teacher_feedback': 'Très bien !'}).status_code,
+            302,
+        )
+        sub.refresh_from_db()
+        self.assertEqual(sub.grade, '10/10')
+        self.assertEqual(sub.teacher_feedback, 'Très bien !')
+        self.assertIsNotNone(sub.reviewed_at)
+
+    def test_srs_flashcard_trainer_and_sm2_review(self):
+        self.lesson.content_html = (
+            '<div class="flip-card"><div class="flip-card-inner">'
+            '<div class="flip-card-front"><strong>Привет</strong></div>'
+            '<div class="flip-card-back"><strong>Bonjour</strong><span>[бонжур]</span></div>'
+            '</div></div>'
+        )
+        self.lesson.content_html_uk = self.lesson.content_html
+        self.lesson.save()
+
+        self.client.force_login(self.student)
+        resp = self.client.get(reverse('users:flashcards_srs'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, 'Bonjour')
+
+        # Submit an 'easy' review
+        review_resp = self.client.post(
+            reverse('users:api_flashcard_review'),
+            data=json.dumps({
+                'lesson_id': self.lesson.data_lesson_id,
+                'card_key': 'test-key-bonjour',
+                'front_text': 'Привет',
+                'back_fr': 'Bonjour',
+                'back_note': '[бонжур]',
+                'rating': 'easy',
+            }),
+            content_type='application/json',
+        )
+        self.assertEqual(review_resp.status_code, 200)
+        payload = review_resp.json()
+        self.assertTrue(payload['ok'])
+        self.assertEqual(payload['interval_days'], 4)
+        self.assertEqual(payload['xp'], 5)
+        self.assertEqual(UserFlashcardSRS.objects.filter(user=self.student).count(), 1)

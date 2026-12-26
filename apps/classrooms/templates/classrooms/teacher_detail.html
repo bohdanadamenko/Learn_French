@@ -233,4 +233,62 @@
         <button type="submit" class="cr-btn cr-btn-primary">📌 {% trans "Назначить ДЗ" %}</button>
     </form>
 </div>
+
+<!-- CUSTOM TEACHER LESSONS & WRITTEN ASSIGNMENTS -->
+<div class="cr-card">
+    <div class="cr-card-header">
+        <h2 class="cr-card-title">✍️ {% trans "Авторские уроки и письменные задания" %}</h2>
+        <span class="cr-badge">{{ custom_lessons|length }}</span>
+    </div>
+
+    {% if custom_lessons %}
+    <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:22px;">
+        {% for cl in custom_lessons %}
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:14px 16px; border-radius:16px; border:1px solid var(--cr-border); background:var(--cr-bg-soft);">
+            <div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:4px;">
+                    <strong>{{ cl.title }}</strong>
+                    <span class="cr-badge cr-badge-green">📬 {{ cl.submissions_count }}/{{ students_count }}</span>
+                    {% if cl.due_date %}
+                    <span class="cr-badge">📅 {{ cl.due_date|date:"d.m.Y" }}</span>
+                    {% endif %}
+                </div>
+                <div class="cr-subtitle" style="font-size:0.85rem;">{{ cl.content|truncatechars:110 }}</div>
+            </div>
+            <a href="{% url 'classrooms:custom_lesson_detail' pk=classroom.pk custom_id=cl.pk %}" class="cr-btn cr-btn-secondary cr-btn-sm">
+                {% trans "Проверить ответы" %} →
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="cr-empty" style="padding-top:4px; padding-bottom:18px;">
+        {% trans "Создайте собственный урок, упражнение или письменное задание специально для этого класса." %}
+    </div>
+    {% endif %}
+
+    <details {% if not custom_lessons %}open{% endif %} style="border-top:1px solid var(--cr-border); padding-top:18px;">
+        <summary style="cursor:pointer; font-weight:800; color:var(--cr-primary); list-style:none; display:inline-flex; align-items:center; gap:6px;">
+            ➕ {% trans "Создать авторский урок / задание" %}
+        </summary>
+        <form method="post" action="{% url 'classrooms:custom_lesson_add' pk=classroom.pk %}" style="margin-top:16px;">
+            {% csrf_token %}
+            <div class="cr-grid-2">
+                <div class="cr-form-group">
+                    <label for="id_custom_title">{{ custom_lesson_form.title.label }}</label>
+                    {{ custom_lesson_form.title }}
+                </div>
+                <div class="cr-form-group">
+                    <label for="id_custom_due">{{ custom_lesson_form.due_date.label }}</label>
+                    {{ custom_lesson_form.due_date }}
+                </div>
+            </div>
+            <div class="cr-form-group">
+                <label for="id_custom_content">{{ custom_lesson_form.content.label }}</label>
+                {{ custom_lesson_form.content }}
+            </div>
+            <button type="submit" class="cr-btn cr-btn-primary">✨ {% trans "Опубликовать для класса" %}</button>
+        </form>
+    </details>
+</div>
 {% endblock %}

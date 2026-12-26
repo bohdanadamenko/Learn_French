@@ -395,6 +395,7 @@
     </script>
     <div class="profile-actions">
         <a href="{% url 'classrooms:hub' %}" class="btn-secondary">🎓 {% trans "Мои классы" %}</a>
+        <a href="{% url 'users:flashcards_srs' %}" class="btn-secondary">🃏 {% trans "Карточки SRS" %}</a>
         {% if not user.is_teacher %}
         <form action="{% url 'users:become_teacher' %}" method="post" style="margin: 0;">
             {% csrf_token %}

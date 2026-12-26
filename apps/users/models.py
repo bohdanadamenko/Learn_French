@@ -106,3 +106,62 @@ class UserLessonProgress(models.Model):
 
     def __str__(self):
         return f"{self.user.username} -> {self.lesson.data_lesson_id}"
+
+
+class UserFlashcardSRS(models.Model):
+    """Spaced Repetition (SM-2 light) state for a single flashcard per user."""
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='srs_cards',
+        verbose_name=_('Пользователь'),
+    )
+    lesson = models.ForeignKey(
+        'lessons_app.Lesson',
+        on_delete=models.CASCADE,
+        related_name='srs_reviews',
+        verbose_name=_('Урок'),
+    )
+    card_key = models.CharField(max_length=64, verbose_name=_('Ключ карточки'))
+    front_text = models.CharField(max_length=255, verbose_name=_('Лицевая сторона'))
+    back_fr = models.CharField(max_length=255, verbose_name=_('Французский перевод'))
+    back_note = models.CharField(max_length=255, blank=True, verbose_name=_('Подсказка'))
+    interval_days = models.PositiveIntegerField(default=1, verbose_name=_('Интервал (дни)'))
+    ease_factor = models.FloatField(default=2.5, verbose_name=_('Коэффициент лёгкости'))
+    repetitions = models.PositiveIntegerField(default=0, verbose_name=_('Повторений подряд'))
+    next_review_date = models.DateField(db_index=True, verbose_name=_('Следующее повторение'))
+    last_reviewed_at = models.DateTimeField(auto_now=True, verbose_name=_('Последнее повторение'))
+
+    class Meta:
+        verbose_name = _('Карточка SRS')
+        verbose_name_plural = _('Карточки SRS')
+        unique_together = ('user', 'card_key')
+        ordering = ['next_review_date', 'id']
+
+    def apply_review(self, rating: str):
+        today = timezone.localdate()
+        if rating == 'again':
+            self.repetitions = 0
+            self.interval_days = 1
+            self.ease_factor = max(1.3, round(self.ease_factor - 0.2, 2))
+        elif rating == 'easy':
+            self.repetitions += 1
+            self.ease_factor = min(3.0, round(self.ease_factor + 0.15, 2))
+            if self.repetitions == 1:
+                self.interval_days = 4
+            else:
+                self.interval_days = max(4, round(self.interval_days * self.ease_factor * 1.3))
+        else:  # 'good'
+            self.repetitions += 1
+            if self.repetitions == 1:
+                self.interval_days = 1
+            elif self.repetitions == 2:
+                self.interval_days = 4
+            else:
+                self.interval_days = max(2, round(self.interval_days * self.ease_factor))
+
+        self.next_review_date = today + timedelta(days=self.interval_days)
+        self.save()
+
+    def __str__(self):
+        return f"{self.user.username}: {self.back_fr} ({self.next_review_date})"

@@ -1,0 +1,125 @@
+{% extends "classrooms/base_classroom.html" %}
+{% load i18n %}
+
+{% block title %}{{ custom_lesson.title }} — {{ classroom.name }}{% endblock %}
+
+{% block content %}
+<div class="cr-top-nav">
+    <div>
+        <a href="{% url 'classrooms:detail' pk=classroom.pk %}" class="cr-breadcrumb">← {{ classroom.name }}</a>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:6px;">
+            <h1 class="cr-title" style="margin:0; font-size:1.7rem;">{{ custom_lesson.title }}</h1>
+            {% if custom_lesson.due_date %}
+            <span class="cr-badge">📅 {% trans "Срок" %}: {{ custom_lesson.due_date|date:"d.m.Y" }}</span>
+            {% endif %}
+        </div>
+    </div>
+    {% if is_teacher_owner %}
+    <form method="post" action="{% url 'classrooms:custom_lesson_delete' pk=classroom.pk custom_id=custom_lesson.pk %}" onsubmit="return confirm('{% trans "Удалить этот авторский урок?" %}');">
+        {% csrf_token %}
+        <button type="submit" class="cr-btn cr-btn-danger cr-btn-sm">🗑️ {% trans "Удалить" %}</button>
+    </form>
+    {% endif %}
+</div>
+
+<!-- MATERIAL / PROMPT -->
+<div class="cr-card">
+    <div class="cr-card-header">
+        <h2 class="cr-card-title">📖 {% trans "Материал и задание" %}</h2>
+        <span class="cr-subtitle" style="font-size:0.84rem;">{{ custom_lesson.created_at|date:"d.m.Y" }}</span>
+    </div>
+    <div style="line-height:1.7; font-size:1rem; white-space:pre-line;">{{ custom_lesson.content }}</div>
+</div>
+
+{% if is_teacher_owner %}
+<!-- TEACHER REVIEW VIEW -->
+<div class="cr-card">
+    <div class="cr-card-header">
+        <h2 class="cr-card-title">📬 {% trans "Ответы учеников" %}</h2>
+        <span class="cr-badge">{{ submissions|length }}</span>
+    </div>
+
+    {% if submissions %}
+    <div style="display:flex; flex-direction:column; gap:16px;">
+        {% for sub in submissions %}
+        <div style="padding:18px; border-radius:16px; border:1px solid var(--cr-border); background:var(--cr-bg-soft);">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                <div>
+                    <strong>{{ sub.student.username }}</strong>
+                    <span class="cr-subtitle" style="font-size:0.82rem;"> · {{ sub.submitted_at|date:"d.m.Y H:i" }}</span>
+                </div>
+                {% if sub.grade %}
+                    <span class="cr-badge cr-badge-green">⭐ {{ sub.grade }}</span>
+                {% else %}
+                    <span class="cr-badge cr-badge-amber">⏳ {% trans "Ждёт проверки" %}</span>
+                {% endif %}
+            </div>
+
+            <div style="padding:12px 14px; border-radius:12px; background:var(--cr-bg); border:1px solid var(--cr-border); margin-bottom:14px; white-space:pre-line; line-height:1.6;">{{ sub.answer_text }}</div>
+
+            <form method="post" action="{% url 'classrooms:custom_lesson_review' pk=classroom.pk custom_id=custom_lesson.pk submission_id=sub.pk %}">
+                {% csrf_token %}
+                <div class="cr-grid-2">
+                    <div class="cr-form-group" style="margin-bottom:8px;">
+                        <label>{% trans "Оценка" %}</label>
+                        <input type="text" name="grade" value="{{ sub.grade }}" class="cr-input" placeholder="{% trans 'Напр., 10/10 или Отлично' %}">
+                    </div>
+                    <div class="cr-form-group" style="margin-bottom:8px;">
+                        <label>{% trans "Комментарий учителя" %}</label>
+                        <input type="text" name="teacher_feedback" value="{{ sub.teacher_feedback }}" class="cr-input" placeholder="{% trans 'Комментарий и разбор ошибок...' %}">
+                    </div>
+                </div>
+                <button type="submit" class="cr-btn cr-btn-primary cr-btn-sm">✅ {% trans "Сохранить проверку" %}</button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="cr-empty">{% trans "Ученики ещё не отправили ответы на это задание." %}</div>
+    {% endif %}
+
+    {% if pending_students %}
+    <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--cr-border);">
+        <span class="cr-subtitle" style="font-size:0.86rem; font-weight:700;">{% trans "Ещё не сдали" %}:</span>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+            {% for m in pending_students %}
+            <span class="cr-badge cr-badge-amber">{{ m.student.username }}</span>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+{% else %}
+<!-- STUDENT ANSWER VIEW -->
+<div class="cr-card">
+    <div class="cr-card-header">
+        <h2 class="cr-card-title">✍️ {% trans "Ваш ответ" %}</h2>
+        {% if submission %}
+            {% if submission.grade %}
+                <span class="cr-badge cr-badge-green">⭐ {% trans "Оценка" %}: {{ submission.grade }}</span>
+            {% else %}
+                <span class="cr-badge cr-badge-green">✅ {% trans "Отправлено" %}</span>
+            {% endif %}
+        {% endif %}
+    </div>
+
+    {% if submission and submission.teacher_feedback %}
+    <div class="cr-alert cr-alert-info" style="margin-bottom:16px;">
+        <strong>💬 {% trans "Комментарий учителя" %}:</strong> {{ submission.teacher_feedback }}
+    </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="cr-form-group">
+            <label for="id_answer_text">{% trans "Текст ответа" %}</label>
+            {{ submission_form.answer_text }}
+        </div>
+        <button type="submit" class="cr-btn cr-btn-primary">
+            {% if submission %}🔄 {% trans "Обновить ответ" %}{% else %}📤 {% trans "Отправить учителю" %}{% endif %}
+        </button>
+    </form>
+</div>
+{% endif %}
+{% endblock %}

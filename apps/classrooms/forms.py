@@ -1,7 +1,64 @@
 from django import forms
 from django.utils.translation import gettext_lazy as _
 from apps.lessons.models import Lesson
-from .models import Classroom, ClassroomAssignment
+from .models import Classroom, ClassroomAssignment, CustomClassroomLesson, CustomLessonSubmission
+
+
+class CustomClassroomLessonForm(forms.ModelForm):
+    class Meta:
+        model = CustomClassroomLesson
+        fields = ('title', 'due_date', 'content')
+        widgets = {
+            'title': forms.TextInput(attrs={
+                'class': 'cr-input',
+                'placeholder': _('Напр., Сочинение: Мой день в Брюсселе'),
+            }),
+            'due_date': forms.DateInput(attrs={'class': 'cr-input', 'type': 'date'}),
+            'content': forms.Textarea(attrs={
+                'class': 'cr-input',
+                'rows': 5,
+                'placeholder': _('Напишите теорию, упражнения или вопросы для учеников...'),
+            }),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['due_date'].required = False
+
+
+class CustomLessonSubmissionForm(forms.ModelForm):
+    class Meta:
+        model = CustomLessonSubmission
+        fields = ('answer_text',)
+        widgets = {
+            'answer_text': forms.Textarea(attrs={
+                'class': 'cr-input',
+                'rows': 5,
+                'placeholder': _('Напишите ваш ответ на французском здесь...'),
+            }),
+        }
+
+
+class SubmissionReviewForm(forms.ModelForm):
+    class Meta:
+        model = CustomLessonSubmission
+        fields = ('grade', 'teacher_feedback')
+        widgets = {
+            'grade': forms.TextInput(attrs={
+                'class': 'cr-input',
+                'placeholder': _('Напр., 10/10 или Отлично'),
+            }),
+            'teacher_feedback': forms.Textarea(attrs={
+                'class': 'cr-input',
+                'rows': 2,
+                'placeholder': _('Комментарий и разбор ошибок...'),
+            }),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['grade'].required = False
+        self.fields['teacher_feedback'].required = False
 
 
 class ClassroomCreateForm(forms.ModelForm):

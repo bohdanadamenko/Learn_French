@@ -72,4 +72,42 @@
     </div>
     {% endif %}
 </div>
+
+{% if custom_lesson_rows %}
+<div class="cr-card">
+    <div class="cr-card-header">
+        <h2 class="cr-card-title">✍️ {% trans "Авторские уроки и письменные задания" %}</h2>
+        <span class="cr-badge">{{ custom_lesson_rows|length }}</span>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+        {% for row in custom_lesson_rows %}
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:16px; border-radius:16px; border:1px solid var(--cr-border); background:var(--cr-bg-soft);">
+            <div>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:5px;">
+                    <strong>{{ row.custom_lesson.title }}</strong>
+                    {% if row.submission %}
+                        {% if row.submission.grade %}
+                            <span class="cr-badge cr-badge-green">⭐ {{ row.submission.grade }}</span>
+                        {% else %}
+                            <span class="cr-badge cr-badge-green">✅ {% trans "Отправлено" %}</span>
+                        {% endif %}
+                    {% elif row.is_overdue %}
+                        <span class="cr-badge cr-badge-red">⏰ {% trans "Просрочено" %}</span>
+                    {% else %}
+                        <span class="cr-badge cr-badge-amber">⏳ {% trans "Нужно выполнить" %}</span>
+                    {% endif %}
+                </div>
+                <div class="cr-subtitle" style="font-size:0.86rem;">
+                    {% if row.custom_lesson.due_date %}📅 {% trans "Срок" %}: {{ row.custom_lesson.due_date|date:"d.m.Y" }} · {% endif %}
+                    {{ row.custom_lesson.content|truncatechars:95 }}
+                </div>
+            </div>
+            <a href="{% url 'classrooms:custom_lesson_detail' pk=classroom.pk custom_id=row.custom_lesson.pk %}" class="cr-btn cr-btn-primary cr-btn-sm">
+                {% trans "Открыть" %} →
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
 {% endblock %}

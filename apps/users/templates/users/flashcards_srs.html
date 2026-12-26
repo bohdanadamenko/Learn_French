@@ -1,0 +1,347 @@
+{% extends "classrooms/base_classroom.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Тренажёр карточек (SRS)" %} — FrenchLessons{% endblock %}
+
+{% block content %}
+<style>
+    .srs-stage {
+        max-width: 580px;
+        margin: 0 auto;
+    }
+
+    .srs-card-wrap {
+        perspective: 1200px;
+        margin: 22px 0;
+        cursor: pointer;
+    }
+
+    .srs-card-inner {
+        position: relative;
+        width: 100%;
+        min-height: 250px;
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        transform-style: preserve-3d;
+    }
+
+    .srs-card-wrap.flipped .srs-card-inner {
+        transform: rotateY(180deg);
+    }
+
+    .srs-face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        border-radius: 26px;
+        border: 1px solid var(--cr-border);
+        background: var(--cr-bg);
+        box-shadow: var(--cr-shadow);
+        padding: 30px 26px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+    }
+
+    .srs-face-back {
+        transform: rotateY(180deg);
+        background: linear-gradient(155deg, rgba(0, 122, 255, 0.08), rgba(175, 82, 222, 0.1));
+        border-color: rgba(0, 122, 255, 0.35);
+    }
+
+    [data-theme="dark"] .srs-face-back {
+        background: linear-gradient(155deg, rgba(99, 102, 241, 0.2), rgba(168, 85, 247, 0.18));
+    }
+
+    .srs-front-text {
+        font-size: 1.55rem;
+        font-weight: 800;
+        line-height: 1.35;
+    }
+
+    .srs-back-fr {
+        font-size: 1.65rem;
+        font-weight: 800;
+        color: var(--cr-primary);
+        line-height: 1.3;
+    }
+
+    .srs-back-note {
+        font-size: 0.96rem;
+        color: var(--cr-muted);
+    }
+
+    .srs-actions {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        opacity: 0.35;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+    }
+
+    .srs-actions.ready {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .srs-rate-btn {
+        padding: 14px 10px;
+        border-radius: 16px;
+        border: 1px solid var(--cr-border);
+        background: var(--cr-bg);
+        color: var(--cr-text);
+        font-weight: 800;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .srs-rate-btn:hover { transform: translateY(-2px); }
+    .srs-rate-again:hover { border-color: #EF4444; color: #EF4444; }
+    .srs-rate-good:hover { border-color: #007AFF; color: #007AFF; }
+    .srs-rate-easy:hover { border-color: #10B981; color: #10B981; }
+
+    .srs-rate-sub {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--cr-muted);
+    }
+
+    .srs-tts-btn {
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--cr-border);
+        background: var(--cr-bg);
+        color: var(--cr-text);
+        font-weight: 700;
+        font-size: 0.86rem;
+        cursor: pointer;
+    }
+
+    .srs-tts-btn:hover { border-color: var(--cr-primary); color: var(--cr-primary); }
+</style>
+
+<div class="cr-top-nav">
+    <div>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+            <span style="font-size:1.95rem; line-height:1;" aria-hidden="true">🃏</span>
+            <h1 class="cr-title" style="margin:0;">{% trans "Тренажёр карточек (SRS)" %}</h1>
+        </div>
+        <p class="cr-subtitle">{% trans "Интервальное повторение слов и фраз из пройденных уроков (+5 XP за каждую карточку)." %}</p>
+    </div>
+    <a href="{% url 'core:index' %}" class="cr-btn cr-btn-secondary">← {% trans "К урокам" %}</a>
+</div>
+
+<!-- KPI BAR -->
+<div class="cr-kpi-grid">
+    <div class="cr-kpi">
+        <span>🃏</span>
+        <span class="cr-kpi-val" id="srsRemainingVal">{{ deck_count }}</span>
+        <span class="cr-kpi-lbl">{% trans "В текущей сессии" %}</span>
+    </div>
+    <div class="cr-kpi">
+        <span>✅</span>
+        <span class="cr-kpi-val">{{ mastered_count }}</span>
+        <span class="cr-kpi-lbl">{% trans "Освоено (7+ дн.)" %}</span>
+    </div>
+    <div class="cr-kpi">
+        <span>⚡</span>
+        <span class="cr-kpi-val" id="srsXpVal">{{ stats.xp }}</span>
+        <span class="cr-kpi-lbl">XP</span>
+    </div>
+    <div class="cr-kpi">
+        <span>🔥</span>
+        <span class="cr-kpi-val" id="srsStreakVal">{{ stats.streak }}</span>
+        <span class="cr-kpi-lbl">{% trans "Дней подряд" %}</span>
+    </div>
+</div>
+
+<div class="srs-stage">
+    {% if deck_count %}
+    <div id="srsActiveBox">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:0.86rem; font-weight:700; color:var(--cr-muted);">
+            <span id="srsLessonTag"></span>
+            <span id="srsProgressLabel">1 / {{ deck_count }}</span>
+        </div>
+        <div class="cr-progress-track">
+            <div class="cr-progress-fill" id="srsProgressBar" style="width: 0%;"></div>
+        </div>
+
+        <div class="srs-card-wrap" id="srsCard" onclick="flipSrsCard()">
+            <div class="srs-card-inner">
+                <div class="srs-face srs-face-front">
+                    <span class="cr-badge" id="srsStatusBadge">{% trans "Новое слово" %}</span>
+                    <div class="srs-front-text" id="srsFrontText"></div>
+                    <span class="cr-subtitle" style="font-size:0.84rem;">{% trans "Нажмите на карточку или пробел, чтобы перевернуть" %}</span>
+                </div>
+                <div class="srs-face srs-face-back">
+                    <div class="srs-back-fr" id="srsBackFr"></div>
+                    <div class="srs-back-note" id="srsBackNote"></div>
+                    <button type="button" class="srs-tts-btn" onclick="speakSrsCard(event)">🔊 {% trans "Озвучить по-французски" %}</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="srs-actions" id="srsActions">
+            <button type="button" class="srs-rate-btn srs-rate-again" onclick="rateSrsCard('again')">
+                <span>🔄 {% trans "Повторить" %}</span>
+                <span class="srs-rate-sub">{% trans "завтра (1 дн.)" %}</span>
+            </button>
+            <button type="button" class="srs-rate-btn srs-rate-good" onclick="rateSrsCard('good')">
+                <span>👍 {% trans "Хорошо" %}</span>
+                <span class="srs-rate-sub">{% trans "через 1–4 дн." %}</span>
+            </button>
+            <button type="button" class="srs-rate-btn srs-rate-easy" onclick="rateSrsCard('easy')">
+                <span>⚡ {% trans "Легко" %}</span>
+                <span class="srs-rate-sub">{% trans "через 4–7+ дн." %}</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="cr-card" id="srsDoneBox" style="display:none; text-align:center; padding:36px 24px;">
+        <div style="font-size:3rem; margin-bottom:10px;">🏆</div>
+        <h2 class="cr-title" style="font-size:1.7rem;">{% trans "Отличная тренировка!" %}</h2>
+        <p class="cr-subtitle" style="margin:8px 0 22px;">
+            {% trans "Вы повторили все карточки этой сессии и заработали" %} <strong id="srsSessionXp">+0 XP</strong>!
+        </p>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+            <a href="{% url 'users:flashcards_srs' %}" class="cr-btn cr-btn-primary">🔄 {% trans "Ещё партию карточек" %}</a>
+            <a href="{% url 'core:index' %}" class="cr-btn cr-btn-secondary">📚 {% trans "Вернуться к урокам" %}</a>
+        </div>
+    </div>
+    {% else %}
+    <div class="cr-card" style="text-align:center; padding:36px 24px;">
+        <div style="font-size:2.8rem; margin-bottom:10px;">✅</div>
+        <h2 class="cr-title" style="font-size:1.55rem;">{% trans "На сегодня всё повторено!" %}</h2>
+        <p class="cr-subtitle" style="margin:8px 0 20px;">
+            {% trans "Пройдите новые уроки, чтобы их карточки автоматически добавились в тренажёр." %}
+        </p>
+        <a href="{% url 'core:index' %}" class="cr-btn cr-btn-primary">📚 {% trans "Перейти к урокам" %}</a>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    const SRS_DECK = {{ deck_json|safe }};
+    const SRS_REVIEW_URL = "{% url 'users:api_flashcard_review' %}";
+    const SRS_CSRF = "{{ csrf_token }}";
+    const LABEL_NEW = "{% trans 'Новая карточка' %}";
+    const LABEL_REVIEW = "{% trans 'Повторение' %}";
+
+    let srsIdx = 0;
+    let srsFlipped = false;
+    let srsSessionXp = 0;
+    let srsBusy = false;
+
+    function renderSrsCard() {
+        if (!SRS_DECK.length) return;
+        if (srsIdx >= SRS_DECK.length) {
+            document.getElementById('srsActiveBox').style.display = 'none';
+            document.getElementById('srsDoneBox').style.display = 'block';
+            document.getElementById('srsSessionXp').textContent = `+${srsSessionXp} XP`;
+            document.getElementById('srsRemainingVal').textContent = '0';
+            return;
+        }
+        const card = SRS_DECK[srsIdx];
+        srsFlipped = false;
+        document.getElementById('srsCard').classList.remove('flipped');
+        document.getElementById('srsActions').classList.remove('ready');
+
+        document.getElementById('srsLessonTag').textContent = card.lesson_title || '';
+        document.getElementById('srsProgressLabel').textContent = `${srsIdx + 1} / ${SRS_DECK.length}`;
+        document.getElementById('srsProgressBar').style.width = `${Math.round((srsIdx / SRS_DECK.length) * 100)}%`;
+        document.getElementById('srsRemainingVal').textContent = String(SRS_DECK.length - srsIdx);
+
+        document.getElementById('srsStatusBadge').textContent = card.is_new ? LABEL_NEW : LABEL_REVIEW;
+        document.getElementById('srsFrontText').textContent = card.front_text;
+        document.getElementById('srsBackFr').textContent = card.back_fr;
+        document.getElementById('srsBackNote').textContent = card.back_note || '';
+    }
+
+    function flipSrsCard() {
+        if (srsIdx >= SRS_DECK.length) return;
+        srsFlipped = !srsFlipped;
+        document.getElementById('srsCard').classList.toggle('flipped', srsFlipped);
+        if (srsFlipped) {
+            document.getElementById('srsActions').classList.add('ready');
+        }
+    }
+
+    function speakSrsCard(e) {
+        if (e) e.stopPropagation();
+        if (!window.speechSynthesis || srsIdx >= SRS_DECK.length) return;
+        const text = SRS_DECK[srsIdx].back_fr;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'fr-FR';
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+    }
+
+    async function rateSrsCard(rating) {
+        if (srsBusy || srsIdx >= SRS_DECK.length) return;
+        srsBusy = true;
+        const card = SRS_DECK[srsIdx];
+        try {
+            const resp = await fetch(SRS_REVIEW_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': SRS_CSRF,
+                },
+                body: JSON.stringify({
+                    lesson_id: card.lesson_id,
+                    card_key: card.card_key,
+                    front_text: card.front_text,
+                    back_fr: card.back_fr,
+                    back_note: card.back_note,
+                    rating: rating,
+                }),
+            });
+            if (resp.ok) {
+                const data = await resp.json();
+                srsSessionXp += 5;
+                if (typeof data.xp === 'number') {
+                    document.getElementById('srsXpVal').textContent = data.xp;
+                    const hdrXp = document.getElementById('headerXpVal');
+                    if (hdrXp) hdrXp.textContent = data.xp;
+                }
+                if (typeof data.streak === 'number') {
+                    document.getElementById('srsStreakVal').textContent = data.streak;
+                    const hdrSt = document.getElementById('headerStreakVal');
+                    if (hdrSt) hdrSt.textContent = data.streak;
+                }
+            }
+        } catch (err) {
+            console.warn('SRS review error:', err);
+        } finally {
+            srsIdx += 1;
+            srsBusy = false;
+            renderSrsCard();
+        }
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (srsIdx >= SRS_DECK.length) return;
+        if (e.code === 'Space') {
+            e.preventDefault();
+            flipSrsCard();
+        } else if (srsFlipped && e.key === '1') {
+            rateSrsCard('again');
+        } else if (srsFlipped && e.key === '2') {
+            rateSrsCard('good');
+        } else if (srsFlipped && e.key === '3') {
+            rateSrsCard('easy');
+        }
+    });
+
+    if (SRS_DECK.length) renderSrsCard();
+</script>
+{% endblock %}

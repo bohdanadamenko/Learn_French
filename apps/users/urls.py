@@ -11,5 +11,7 @@ urlpatterns = [
     path('profile/', views.ProfileView.as_view(), name='profile'),
     path('profile/edit/', views.ProfileUpdateView.as_view(), name='profile_edit'),
     path('become-teacher/', views.BecomeTeacherView.as_view(), name='become_teacher'),
+    path('flashcards/', views.FlashcardTrainerView.as_view(), name='flashcards_srs'),
+    path('api/flashcards/review/', views.FlashcardReviewAPIView.as_view(), name='api_flashcard_review'),
     path('api/progress/', views.ProgressSyncView.as_view(), name='api_progress'),
 ]

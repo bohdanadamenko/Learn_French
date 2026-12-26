@@ -125,6 +125,10 @@
                                 🎓 {% trans "Классы" %}
                             </a>
                             <div class="settings-divider"></div>
+                            <a href="{% url 'users:flashcards_srs' %}" class="option-btn" style="text-decoration: none; width: 100%; justify-content: center;">
+                                🃏 {% trans "Карточки SRS" %}
+                            </a>
+                            <div class="settings-divider"></div>
                             <form action="{% url 'users:logout' %}" method="post" style="width: 100%;">
                                 {% csrf_token %}
                                 <button type="submit" class="option-btn" style="width: 100%; justify-content: center; color: #ff4b4b;">

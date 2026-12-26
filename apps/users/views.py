@@ -1,7 +1,8 @@
 import json
 from django.http import JsonResponse
-from django.shortcuts import redirect
+from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
+from django.utils import timezone
 from django.contrib import messages
 from django.views import generic, View
 from django.contrib.auth.forms import UserCreationForm
@@ -12,7 +13,8 @@ from django.utils.translation import gettext_lazy as _
 from apps.lessons.models import Lesson
 from apps.lessons.selectors import get_topics_with_lessons
 from apps.lessons.templatetags.lesson_filters import localized
-from .models import User, UserLearningStats, UserLessonProgress
+from .models import User, UserFlashcardSRS, UserLearningStats, UserLessonProgress
+from .srs import build_srs_deck_for_user
 from .validators import validate_username_custom
 
 
@@ -157,6 +159,83 @@ class BecomeTeacherView(LoginRequiredMixin, View):
             messages.success(request, _('Режим учителя активирован! Теперь вы можете создавать классы.'))
         next_url = request.POST.get('next') or 'classrooms:hub'
         return redirect(next_url)
+
+
+class FlashcardTrainerView(LoginRequiredMixin, View):
+    """Interactive Spaced Repetition (SRS) flashcard trainer page."""
+    login_url = reverse_lazy("users:login")
+
+    def get(self, request):
+        user = request.user
+        stats, _ = UserLearningStats.objects.get_or_create(user=user)
+        today = timezone.localdate()
+        deck = build_srs_deck_for_user(user, limit=12)
+        due_count = UserFlashcardSRS.objects.filter(user=user, next_review_date__lte=today).count()
+        mastered_count = UserFlashcardSRS.objects.filter(user=user, interval_days__gte=7).count()
+        total_cards = UserFlashcardSRS.objects.filter(user=user).count()
+
+        return render(request, 'users/flashcards_srs.html', {
+            'deck_json': json.dumps(deck, ensure_ascii=False),
+            'deck_count': len(deck),
+            'due_count': due_count,
+            'mastered_count': mastered_count,
+            'total_cards': total_cards,
+            'stats': stats,
+        })
+
+
+class FlashcardReviewAPIView(LoginRequiredMixin, View):
+    """JSON endpoint recording a single SRS card review rating (again / good / easy)."""
+    login_url = reverse_lazy("users:login")
+
+    def post(self, request):
+        try:
+            payload = json.loads(request.body.decode('utf-8') or '{}')
+        except (ValueError, UnicodeDecodeError):
+            return JsonResponse({'error': 'Invalid JSON'}, status=400)
+
+        rating = payload.get('rating', 'good')
+        if rating not in ('again', 'good', 'easy'):
+            return JsonResponse({'error': 'Invalid rating'}, status=400)
+
+        lesson_slug = (payload.get('lesson_id') or '').strip()
+        card_key = (payload.get('card_key') or '').strip()[:64]
+        front_text = (payload.get('front_text') or '').strip()[:255]
+        back_fr = (payload.get('back_fr') or '').strip()[:255]
+        back_note = (payload.get('back_note') or '').strip()[:255]
+
+        lesson = Lesson.objects.filter(data_lesson_id=lesson_slug).first()
+        if not lesson or not card_key or not front_text or not back_fr:
+            return JsonResponse({'error': 'Missing card data'}, status=400)
+
+        today = timezone.localdate()
+        card, created = UserFlashcardSRS.objects.get_or_create(
+            user=request.user,
+            card_key=card_key,
+            defaults={
+                'lesson': lesson,
+                'front_text': front_text,
+                'back_fr': back_fr,
+                'back_note': back_note,
+                'next_review_date': today,
+            },
+        )
+        if not created:
+            card.front_text = front_text
+            card.back_fr = back_fr
+            card.back_note = back_note
+        card.apply_review(rating)
+
+        stats, _ = UserLearningStats.objects.get_or_create(user=request.user)
+        stats.record_activity(xp_gain=5)
+
+        return JsonResponse({
+            'ok': True,
+            'interval_days': card.interval_days,
+            'next_review_date': card.next_review_date.isoformat(),
+            'xp': stats.xp,
+            'streak': stats.streak,
+        })
 
 
 class ProgressSyncView(View):
