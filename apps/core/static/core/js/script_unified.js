@@ -310,6 +310,37 @@ function initSidebarTopicsState() {
     }
 }
 
+function syncSidebarTopicsToProgress() {
+    // Only auto-adjust if user has not manually customized topic collapse state
+    try {
+        if (localStorage.getItem('expandedTopics')) return;
+    } catch (_) {}
+
+    const groups = Array.from(document.querySelectorAll('.topic-group'));
+    if (!groups.length) return;
+
+    // Find the first topic that still has at least one uncompleted lesson (where user left off)
+    let targetGroup = groups.find(g => {
+        const items = Array.from(g.querySelectorAll('.nav-item'));
+        return items.length > 0 && items.some(item => !item.classList.contains('completed'));
+    });
+    if (!targetGroup) {
+        targetGroup = groups[groups.length - 1];
+    }
+
+    groups.forEach(g => {
+        const isOpen = g === targetGroup;
+        g.classList.toggle('collapsed', !isOpen);
+        g.querySelector('.topic-header')?.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    const activeParent = document.querySelector('.nav-item.active')?.closest('.topic-group');
+    if (activeParent) {
+        activeParent.classList.remove('collapsed');
+        activeParent.querySelector('.topic-header')?.setAttribute('aria-expanded', 'true');
+    }
+}
+
 function toggleTopic(header) {
     const topicGroup = header.closest('.topic-group');
     if (!topicGroup) return;
@@ -686,6 +717,9 @@ function applyServerProgressState(data) {
         serverCompletedMap[lid] = true;
     });
     loadProgress();
+    if ((data.completed_lessons || []).length > 0) {
+        syncSidebarTopicsToProgress();
+    }
     renderHeaderStats(data.streak, data.xp);
 }
 
