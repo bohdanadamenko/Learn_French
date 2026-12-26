@@ -1496,20 +1496,10 @@ function renderHeaderStats(streak, xp) {
 
 function loadHeaderStats() {
     if (isUserAuthenticated()) {
-        // Server rendered authoritative initial stats; keep localStorage aligned
-        const sText = document.getElementById('headerStreakVal')?.textContent;
-        const xText = document.getElementById('headerXpVal')?.textContent;
-        if (sText && !Number.isNaN(parseInt(sText, 10))) {
-            localStorage.setItem('userStreak', String(parseInt(sText, 10)));
-        }
-        if (xText && !Number.isNaN(parseInt(xText, 10))) {
-            localStorage.setItem('userXP', String(parseInt(xText, 10)));
-        }
+        // Server rendered authoritative initial stats; never leak them into guest localStorage
         return;
     }
-    const streak = parseInt(localStorage.getItem('userStreak') || '0', 10);
-    const xp = parseInt(localStorage.getItem('userXP') || '0', 10);
-    renderHeaderStats(streak, xp);
+    // Header stats are hidden for logged-out guests
 }
 
 function addXp(amount) {
