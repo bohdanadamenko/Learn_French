@@ -1,4 +1,4 @@
-{% load static lesson_filters %}
+{% load static lesson_filters i18n %}
 {% with loc_title=lesson|localized:"title" loc_content=lesson|localized:"content_html" %}
                 <div class="lesson-view {% if initial_lesson_id %}{% if lesson.data_lesson_id == initial_lesson_id %}active{% endif %}{% elif forloop.first %}active{% endif %}" id="{{ lesson.data_lesson_id }}">
                     <div class="content-card">
@@ -15,6 +15,28 @@
                         </h2>
 
                         <!-- Localized Content -->
+                        {% if is_lesson_locked %}
+                        <div class="lesson-body" style="text-align:center; padding:36px 20px;">
+                            <div style="font-size:3rem; margin-bottom:10px;">🔒</div>
+                            <span style="display:inline-block; padding:5px 14px; border-radius:999px; font-size:0.8rem; font-weight:800; background:linear-gradient(135deg, #007AFF, #AF52DE); color:#fff; margin-bottom:12px;">
+                                PRO · CEFR B1
+                            </span>
+                            <h3 style="margin:6px 0 10px; font-size:1.45rem;">{% trans "Уровень B1 доступен на тарифе Pro" %}</h3>
+                            <p style="max-width:500px; margin:0 auto 22px; opacity:0.82; line-height:1.6;">
+                                {% trans "Вся программа A1–A2 (90 уроков) открыта бесплатно навсегда. Подключите Student Pro или Teacher Pro, чтобы открыть уроки B1, интерактивные карточки и квизы." %}
+                            </p>
+                            <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+                                <a href="{% url 'core:pricing' %}" style="display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:14px; background:linear-gradient(135deg, #007AFF, #AF52DE); color:#fff; font-weight:700; text-decoration:none; box-shadow:0 8px 20px rgba(0,122,255,0.25);">
+                                    🚀 {% trans "Открыть доступ к B1" %}
+                                </a>
+                                {% if not user.is_authenticated %}
+                                <a href="{% url 'users:login' %}" style="display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:14px; border:1px solid rgba(128,128,128,0.3); color:inherit; font-weight:700; text-decoration:none;">
+                                    {% trans "Уже есть Pro? Войти" %}
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% else %}
                         <div class="lesson-body">
                             {{ loc_content|safe }}
                         </div>
@@ -80,6 +102,7 @@
                                 </button>
                             </div>
                         </div>
+                        {% endif %}
 
                         <!-- Navigation Buttons -->
                         <div class="lesson-footer-nav">

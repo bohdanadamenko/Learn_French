@@ -22,6 +22,21 @@ OG_LOCALE_MAP = {
 }
 
 
+def _is_pro_lesson(lesson) -> bool:
+    if not lesson:
+        return False
+    if (lesson.data_lesson_id or '').startswith('lesson-b1-'):
+        return True
+    topic = getattr(lesson, 'topic', None)
+    return bool(topic and topic.slug == 'b1')
+
+
+def _user_can_access_lesson(user, lesson) -> bool:
+    if not _is_pro_lesson(lesson):
+        return True
+    return bool(user and user.is_authenticated and getattr(user, 'is_pro', False))
+
+
 def _extract_meta_description(html_content: str) -> str:
     text = re.sub(r'\s+', ' ', strip_tags(html_content or '')).strip()
     if len(text) > 160:
@@ -150,9 +165,12 @@ def index(request, lang_code=None, topic_slug=None, lesson_slug=None):
     if getattr(request, 'user', None) and request.user.is_authenticated:
         user_stats, _ = UserLearningStats.objects.get_or_create(user=request.user)
 
+    is_active_lesson_locked = bool(active_lesson and not _user_can_access_lesson(getattr(request, 'user', None), active_lesson))
+
     response = render(request, 'core/index.html', {
         'lessons': lessons,
         'topics': topics,
+        'is_lesson_locked': is_active_lesson_locked,
         'initial_topic_slug': selected_topic.slug if selected_topic else '',
         'initial_lesson_id': (selected_lesson.data_lesson_id if selected_lesson else (active_lesson.data_lesson_id if active_lesson else '')),
         'page_title': page_title,
@@ -181,21 +199,27 @@ def lesson_card_fragment(request, lesson_slug, lang_code=None):
     if lesson is None:
         raise Http404("Lesson not found")
 
+    is_locked = not _user_can_access_lesson(getattr(request, 'user', None), lesson)
     html = render_to_string(
         'components/lesson_card.html',
         {
             'lesson': lesson,
             'LANGUAGE_CODE': active_lang,
             'initial_lesson_id': '',
+            'is_lesson_locked': is_locked,
         },
         request=request,
     )
     response = JsonResponse({
         'lesson_id': lesson.data_lesson_id,
         'title': localized(lesson, 'title'),
+        'is_locked': is_locked,
         'html': html,
     })
-    response['Cache-Control'] = 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400'
+    if not _is_pro_lesson(lesson):
+        response['Cache-Control'] = 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400'
+    else:
+        response['Cache-Control'] = 'private, no-store'
     return response
 
 

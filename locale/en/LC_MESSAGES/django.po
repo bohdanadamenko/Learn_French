@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 05:44+0000\n"
+"POT-Creation-Date: 2026-12-26 05:48+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -726,7 +726,9 @@ msgstr "Custom lesson deleted."
 msgid ""
 "Онлайн-оплата Stripe ещё не активирована администратором. Сейчас все функции "
 "открыты для тестирования!"
-msgstr "Stripe checkout is not activated by the administrator yet. All features are currently open for testing!"
+msgstr ""
+"Stripe checkout is not activated by the administrator yet. All features are "
+"currently open for testing!"
 
 #: apps/core/billing_views.py:74
 #, python-format
@@ -780,13 +782,13 @@ msgstr "DELF Mock"
 
 #: apps/core/templates/components/header.html:145
 #: apps/core/templates/components/header.html:193
-#: apps/core/templates/components/sidebar.html:86
+#: apps/core/templates/components/sidebar.html:89
 msgid "Для учителей"
 msgstr "For Teachers"
 
 #: apps/core/templates/components/header.html:149
 #: apps/core/templates/components/header.html:197
-#: apps/core/templates/components/sidebar.html:88
+#: apps/core/templates/components/sidebar.html:91
 #: apps/core/templates/core/for_teachers.html:21
 #: apps/core/templates/core/pricing.html:4
 msgid "Тарифы"
@@ -805,6 +807,27 @@ msgstr "Login"
 #: apps/users/templates/users/signup.html:4
 msgid "Регистрация"
 msgstr "Registration"
+
+#: apps/core/templates/components/lesson_card.html:24
+msgid "Уровень B1 доступен на тарифе Pro"
+msgstr "Level B1 is available on the Pro plan"
+
+#: apps/core/templates/components/lesson_card.html:26
+msgid ""
+"Вся программа A1–A2 (90 уроков) открыта бесплатно навсегда. Подключите "
+"Student Pro или Teacher Pro, чтобы открыть уроки B1, интерактивные карточки "
+"и квизы."
+msgstr "The entire A1–A2 curriculum (90 lessons) is free forever. Upgrade to Student Pro or Teacher Pro to unlock B1 lessons, flashcards, and quizzes."
+
+#: apps/core/templates/components/lesson_card.html:30
+#| msgid "Открыть урок"
+msgid "Открыть доступ к B1"
+msgstr "Unlock B1 Access"
+
+#: apps/core/templates/components/lesson_card.html:34
+#| msgid "Уже есть аккаунт?"
+msgid "Уже есть Pro? Войти"
+msgstr "Already have Pro? Sign in"
 
 #: apps/core/templates/core/certificate.html:4
 #: apps/core/templates/core/certificate.html:96
@@ -913,26 +936,22 @@ msgstr "Correct answer"
 
 #: apps/core/templates/core/dialogue_trainer.html:4
 #: apps/core/templates/core/dialogue_trainer.html:91
-#| msgid "Тренажёр карточек (SRS)"
 msgid "Тренажёр живых диалогов"
 msgstr "Live Dialogue Trainer"
 
 #: apps/core/templates/core/dialogue_trainer.html:93
-#| msgid ""
-#| "Полная грамматика, лексика, бельгийские реалии (STIB, Mutuelle, Bail, "
-#| "коммуна), флеш-карточки с озвучкой и квизы на 4 языках."
 msgid ""
 "Практикуйте реальные бельгийские ситуации (пекарня, коммуна, врач, "
 "собеседование) с озвучкой и подсказками."
-msgstr "Practice real Belgian scenarios (bakery, commune, doctor, job interview) with audio and tips."
+msgstr ""
+"Practice real Belgian scenarios (bakery, commune, doctor, job interview) "
+"with audio and tips."
 
 #: apps/core/templates/core/dialogue_trainer.html:116
-#| msgid "Напишите ваш ответ на французском здесь..."
 msgid "Напишите реплику по-французски..."
 msgstr "Type your reply in French..."
 
 #: apps/core/templates/core/dialogue_trainer.html:117
-#| msgid "Отправить учителю"
 msgid "Отправить"
 msgstr "Send"
 
@@ -1533,7 +1552,6 @@ msgstr "Sign up"
 
 #: apps/users/templates/users/password_reset.html:4
 #: apps/users/templates/users/password_reset.html:5
-#| msgid "Тест определения уровня"
 msgid "Восстановление пароля"
 msgstr "Password reset"
 
@@ -1542,13 +1560,11 @@ msgid "Введите ваш email, и мы отправим ссылку для
 msgstr "Enter your email and we will send you a link to reset your password."
 
 #: apps/users/templates/users/password_reset.html:12
-#| msgid "Скопировать ссылку"
 msgid "Отправить ссылку"
 msgstr "Send reset link"
 
 #: apps/users/templates/users/password_reset.html:15
 #: apps/users/templates/users/password_reset_done.html:13
-#| msgid "Вернуться к урокам"
 msgid "Вернуться ко входу"
 msgstr "Back to login"
 
@@ -1575,25 +1591,22 @@ msgstr "Choose a new strong password for your account."
 
 #: apps/users/templates/users/password_reset_confirm.html:13
 msgid "Ссылка для сброса пароля недействительна или устарела. Запросите новую."
-msgstr "This password reset link is invalid or expired. Please request a new one."
+msgstr ""
+"This password reset link is invalid or expired. Please request a new one."
 
 #: apps/users/templates/users/password_reset_confirm.html:17
-#| msgid "Сохранить проверку"
 msgid "Сохранить пароль"
 msgstr "Save password"
 
 #: apps/users/templates/users/password_reset_confirm.html:20
-#| msgid "Скопировать ссылку"
 msgid "Запросить новую ссылку"
 msgstr "Request a new link"
 
 #: apps/users/templates/users/password_reset_done.html:4
-#| msgid "Отправлено"
 msgid "Письмо отправлено"
 msgstr "Email sent"
 
 #: apps/users/templates/users/password_reset_done.html:5
-#| msgid "Проверено"
 msgid "Проверьте почту"
 msgstr "Check your inbox"
 
@@ -1601,7 +1614,9 @@ msgstr "Check your inbox"
 msgid ""
 "Если аккаунт с таким email существует, мы отправили инструкцию по "
 "восстановлению пароля."
-msgstr "If an account with that email exists, we have sent password reset instructions."
+msgstr ""
+"If an account with that email exists, we have sent password reset "
+"instructions."
 
 #: apps/users/templates/users/profile.html:4
 #: apps/users/templates/users/profile.html:5
