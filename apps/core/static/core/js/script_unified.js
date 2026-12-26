@@ -1228,18 +1228,41 @@ function startQuiz() {
     lessonTitles.forEach(el => el.style.display = 'none');
     if (navButtons) navButtons.style.display = 'none';
 
-    // Reset question cards and choice buttons for clean retakes
-    const questionCards = quizContainer.querySelectorAll('.quiz-question-card');
-    questionCards.forEach((card, idx) => {
-        card.classList.toggle('active', idx === 0);
-        card.querySelector('.quiz-choices')?.classList.remove('answered');
-        card.querySelectorAll('.quiz-choice-btn').forEach(b => {
-            b.classList.remove('correct', 'incorrect', 'wrong');
-            b.disabled = false;
-        });
-    });
+    // Shuffle question cards & choices and pick up to 5 random questions per round
+    const shuffleInPlace = (arr) => {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    };
+
     const questionsWrap = quizContainer.querySelector('.quiz-questions');
     const resultsWrap = quizContainer.querySelector('.quiz-results');
+    const allCards = Array.from(quizContainer.querySelectorAll('.quiz-question-card'));
+    shuffleInPlace(allCards);
+    const QUIZ_ROUND_LIMIT = 5;
+    const roundSize = Math.min(allCards.length, QUIZ_ROUND_LIMIT);
+
+    allCards.forEach((card, idx) => {
+        const inRound = idx < roundSize;
+        card.dataset.inRound = inRound ? 'true' : 'false';
+        card.classList.toggle('active', idx === 0);
+        const choicesWrap = card.querySelector('.quiz-choices');
+        if (choicesWrap) {
+            choicesWrap.classList.remove('answered');
+            const btns = Array.from(choicesWrap.querySelectorAll('.quiz-choice-btn'));
+            shuffleInPlace(btns);
+            btns.forEach(b => {
+                b.classList.remove('correct', 'incorrect', 'wrong');
+                b.disabled = false;
+                choicesWrap.appendChild(b);
+            });
+        }
+        if (questionsWrap) {
+            questionsWrap.appendChild(card);
+        }
+    });
     if (questionsWrap) questionsWrap.style.display = 'block';
     if (resultsWrap) resultsWrap.style.display = 'none';
 
@@ -1247,7 +1270,7 @@ function startQuiz() {
     quizState = {
         currentQuestion: 0,
         score: 0,
-        totalQuestions: questionCards.length,
+        totalQuestions: roundSize,
         activeLessonId: lessonId
     };
 
@@ -1432,12 +1455,12 @@ function checkAnswer(btn) {
     // Disable all buttons in this card
     allBtns.forEach(b => b.disabled = true);
 
-    // Move to next question after delay
+    // Move to next question in this randomized round after delay
     setTimeout(() => {
         const currentCard = btn.closest('.quiz-question-card');
         const nextCard = currentCard.nextElementSibling;
 
-        if (nextCard && nextCard.classList.contains('quiz-question-card')) {
+        if (nextCard && nextCard.classList.contains('quiz-question-card') && nextCard.dataset.inRound === 'true') {
             currentCard.classList.remove('active');
             nextCard.classList.add('active');
             quizState.currentQuestion++;
