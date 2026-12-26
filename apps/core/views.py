@@ -1,6 +1,7 @@
 import re
 from xml.sax.saxutils import escape
 from django.conf import settings
+from django.db.models import Q
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import render
 from django.template.loader import render_to_string
@@ -198,6 +199,38 @@ def lesson_card_fragment(request, lesson_slug, lang_code=None):
     return response
 
 
+def search_lessons_api(request, lang_code=None):
+    """Full-text search across all lessons' titles and HTML bodies for the active language."""
+    if lang_code:
+        if lang_code not in SUPPORTED_LANG_CODES:
+            raise Http404("Unsupported language")
+        active_lang = lang_code
+    else:
+        active_lang = (getattr(request, 'LANGUAGE_CODE', None) or translation.get_language() or 'uk').split('-')[0]
+    if active_lang not in SUPPORTED_LANG_CODES:
+        active_lang = 'uk'
+
+    q = (request.GET.get('q') or '').strip()
+    if len(q) < 2:
+        return JsonResponse({'query': q, 'matches': []})
+
+    title_field = f'title_{active_lang}__icontains'
+    body_field = f'content_html_{active_lang}__icontains'
+    matches = list(
+        Lesson.objects.filter(
+            Q(**{title_field: q})
+            | Q(**{body_field: q})
+            | Q(title_fr__icontains=q)
+            | Q(content_html_fr__icontains=q)
+        )
+        .values_list('data_lesson_id', flat=True)
+        .distinct()[:50]
+    )
+    resp = JsonResponse({'query': q, 'matches': matches})
+    resp['Cache-Control'] = 'public, max-age=60, s-maxage=300'
+    return resp
+
+
 def robots_txt(request):
     sitemap_url = request.build_absolute_uri(reverse('core:sitemap_xml'))
     lines = [
@@ -213,6 +246,11 @@ def robots_txt(request):
 def sitemap_xml(request):
     urls = [
         (request.build_absolute_uri(reverse('core:index')), None, '1.0'),
+        (request.build_absolute_uri(reverse('core:placement_test')), None, '0.9'),
+        (request.build_absolute_uri(reverse('core:delf_mock', kwargs={'level': 'a1'})), None, '0.8'),
+        (request.build_absolute_uri(reverse('core:delf_mock', kwargs={'level': 'a2'})), None, '0.8'),
+        (request.build_absolute_uri(reverse('core:for_teachers')), None, '0.9'),
+        (request.build_absolute_uri(reverse('core:pricing')), None, '0.8'),
     ]
     for topic in Topic.objects.all().order_by('order'):
         urls.append((

@@ -504,8 +504,52 @@ function highlightText(root, regex) {
     });
 }
 
+let searchDebounceTimer = null;
+let lastSearchQuery = '';
+
+function applySearchFilter(query, serverMatchSet = null) {
+    const escapedQuery = escapeRegExp(query);
+    const searchRegex = new RegExp(
+        '(^|[^a-zA-Z0-9\\u0400-\\u04FF_])(' + escapedQuery + ')',
+        'i'
+    );
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+        const lessonId = item.getAttribute('data-lesson-id');
+        const titleText = item.textContent;
+        const contentEl = document.getElementById(lessonId);
+        const contentText = contentEl ? contentEl.textContent : '';
+
+        const matchTitle = searchRegex.test(titleText);
+        const matchContent = searchRegex.test(contentText);
+        const matchServer = serverMatchSet ? serverMatchSet.has(lessonId) : false;
+
+        if (matchTitle || matchContent || matchServer) {
+            item.style.display = 'flex';
+            if (matchContent && contentEl) {
+                highlightText(contentEl, searchRegex);
+            }
+        } else {
+            item.style.display = 'none';
+        }
+    });
+
+    document.querySelectorAll('.topic-group').forEach(group => {
+        const hasVisible = Array.from(group.querySelectorAll('.nav-item'))
+            .some(el => el.style.display !== 'none');
+        group.style.display = hasVisible ? '' : 'none';
+        if (hasVisible && group.classList.contains('collapsed')) {
+            group.classList.remove('collapsed');
+            group.querySelector('.topic-header')?.setAttribute('aria-expanded', 'true');
+        }
+    });
+    updateNavButtonsState();
+}
+
 function handleSearch(query) {
     clearHighlights();
+    lastSearchQuery = query;
+    if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
 
     if (!query) {
         document.querySelectorAll('.nav-item').forEach(item => {
@@ -518,44 +562,24 @@ function handleSearch(query) {
         return;
     }
 
-    const escapedQuery = escapeRegExp(query);
-    const searchRegex = new RegExp(
-        '(^|[^a-zA-Z0-9\\u0400-\\u04FF_])(' + escapedQuery + ')',
-        'i'
-    );
-    
-    document.querySelectorAll('.nav-item').forEach(item => {
-        const lessonId = item.getAttribute('data-lesson-id');
-        const titleText = item.textContent;
-        const contentEl = document.getElementById(lessonId);
-        const contentText = contentEl ? contentEl.textContent : '';
-        
-        const matchTitle = searchRegex.test(titleText);
-        const matchContent = searchRegex.test(contentText);
+    // Immediate client-side filter on sidebar titles & loaded lessons
+    applySearchFilter(query, null);
 
-        if (matchTitle || matchContent) {
-            item.style.display = 'flex';
-            if (matchContent && contentEl) {
-                highlightText(contentEl, searchRegex);
-            }
-        } else {
-            item.style.display = 'none';
-        }
-    });
-
-    // Handle topic groups visibility and auto-expansion on search
-    document.querySelectorAll('.topic-group').forEach(group => {
-        const visibleLessons = group.querySelectorAll('.nav-item:not([style*="display: none"])');
-        if (visibleLessons.length > 0) {
-            group.style.display = '';
-            group.classList.remove('collapsed');
-            group.querySelector('.topic-header')?.setAttribute('aria-expanded', 'true');
-        } else {
-            group.style.display = 'none';
-        }
-    });
-
-    updateNavButtonsState();
+    // Debounced full-text server search across all 90 lazy-loaded lessons
+    if (query.length >= 2) {
+        searchDebounceTimer = setTimeout(() => {
+            const activeLang = (typeof getActiveLang === 'function')
+                ? getActiveLang()
+                : (document.body.getAttribute('data-lang') || 'uk');
+            fetch(`/${activeLang}/api/search/?q=${encodeURIComponent(query)}`)
+                .then(r => (r.ok ? r.json() : null))
+                .then(data => {
+                    if (!data || lastSearchQuery !== query) return;
+                    applySearchFilter(query, new Set(data.matches || []));
+                })
+                .catch(() => {});
+        }, 220);
+    }
 }
 
 // ========================================

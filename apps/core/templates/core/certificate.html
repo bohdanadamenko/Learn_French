@@ -58,10 +58,13 @@
     <div class="cert-print-actions" style="display:flex; gap:10px; flex-wrap:wrap;">
         <a href="{% url 'core:certificate' level='a1' %}" class="cr-btn {% if level == 'A1' %}cr-btn-primary{% else %}cr-btn-secondary{% endif %} cr-btn-sm">A1</a>
         <a href="{% url 'core:certificate' level='a2' %}" class="cr-btn {% if level == 'A2' %}cr-btn-primary{% else %}cr-btn-secondary{% endif %} cr-btn-sm">A2</a>
+        {% if is_eligible %}
         <button type="button" class="cr-btn cr-btn-primary cr-btn-sm" onclick="window.print()">🖨️ {% trans "Сохранить PDF / Печать" %}</button>
+        {% endif %}
     </div>
 </div>
 
+{% if is_eligible %}
 <div class="cert-sheet">
     <div class="cert-tricolor" aria-hidden="true"></div>
     <div style="font-size:0.85rem; font-weight:800; letter-spacing:0.16em; text-transform:uppercase; color:var(--cr-muted); margin-top:8px;">
@@ -87,4 +90,28 @@
         <div>🔑 ID: <strong>{{ cert_code }}</strong></div>
     </div>
 </div>
+{% else %}
+<div class="cr-card" style="max-width:620px; margin:20px auto; text-align:center; padding:38px 26px;">
+    <div style="font-size:3rem; margin-bottom:10px;">🔒</div>
+    <h1 class="cr-title" style="font-size:1.65rem;">{% trans "Сертификат" %} CEFR {{ level }} {% trans "пока закрыт" %}</h1>
+    <p class="cr-subtitle" style="margin:10px auto 20px; max-width:500px; line-height:1.6;">
+        {% trans "Чтобы открыть именной сертификат, сдайте пробный экзамен DELF (от 50%) или пройдите не менее 70% уроков курса." %}
+    </p>
+
+    <div style="text-align:left; max-width:420px; margin:0 auto 24px;">
+        <div style="display:flex; justify-content:space-between; font-size:0.86rem; font-weight:700; margin-bottom:6px;">
+            <span>{% trans "Ваш прогресс курса" %}</span>
+            <span>{{ completed_count }} / {{ total_lessons }} ({{ overall_pct }}% / 70%)</span>
+        </div>
+        <div class="cr-progress-track" style="height:10px;">
+            <div class="cr-progress-fill" style="width: {{ overall_pct }}%;"></div>
+        </div>
+    </div>
+
+    <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+        <a href="{% url 'core:delf_mock' level=level_slug %}" class="cr-btn cr-btn-primary">🏅 {% trans "Сдать пробник DELF" %} {{ level }}</a>
+        <a href="{% url 'core:index' %}" class="cr-btn cr-btn-secondary">📚 {% trans "Продолжить уроки" %}</a>
+    </div>
+</div>
+{% endif %}
 {% endblock %}

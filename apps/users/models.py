@@ -77,6 +77,8 @@ class UserLearningStats(models.Model):
     streak = models.PositiveIntegerField(default=0, verbose_name=_('Ударный режим (дни)'))
     last_activity_date = models.DateField(null=True, blank=True, verbose_name=_('Дата последней активности'))
     quizzes_completed = models.PositiveIntegerField(default=0, verbose_name=_('Пройдено квизов'))
+    delf_a1_passed = models.BooleanField(default=False, verbose_name='DELF A1')
+    delf_a2_passed = models.BooleanField(default=False, verbose_name='DELF A2')
 
     class Meta:
         verbose_name = _('Статистика обучения')

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 05:23+0000\n"
+"POT-Creation-Date: 2026-12-26 05:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -95,6 +95,7 @@ msgstr "Classe"
 #: apps/classrooms/templates/classrooms/base_classroom.html:7
 #: apps/classrooms/templates/classrooms/hub.html:4
 #: apps/core/templates/components/header.html:125
+#: apps/core/templates/components/sidebar.html:67
 msgid "Классы"
 msgstr "Classes"
 
@@ -119,8 +120,8 @@ msgstr "Membres des classes"
 #: apps/classrooms/models.py:120
 #: apps/classrooms/templates/classrooms/student_report.html:108
 #: apps/classrooms/templates/classrooms/teacher_detail.html:215
-#: apps/lessons/models.py:89 apps/quizzes/models.py:7 apps/users/models.py:116
-#: apps/users/models.py:144
+#: apps/lessons/models.py:89 apps/quizzes/models.py:7 apps/users/models.py:118
+#: apps/users/models.py:146
 msgid "Урок"
 msgstr "Leçon"
 
@@ -485,12 +486,12 @@ msgid "Лучший квиз"
 msgstr "Meilleur quiz"
 
 #: apps/classrooms/templates/classrooms/student_report.html:111
-#: apps/users/models.py:121
+#: apps/users/models.py:123
 msgid "Обновлено"
 msgstr "Mis à jour"
 
 #: apps/classrooms/templates/classrooms/student_report.html:120
-#: apps/users/models.py:118
+#: apps/users/models.py:120
 msgid "Завершён"
 msgstr "Terminé"
 
@@ -728,6 +729,7 @@ msgid "Авторский урок удалён."
 msgstr "Leçon personnalisée supprimée."
 
 #: apps/core/templates/components/header.html:36
+#: apps/core/templates/components/sidebar.html:59
 msgid "Поиск..."
 msgstr "Rechercher..."
 
@@ -752,31 +754,33 @@ msgstr "Étudiant"
 msgid "Мой профиль"
 msgstr "Mon profil"
 
-#: apps/core/templates/components/header.html:129 apps/users/models.py:158
+#: apps/core/templates/components/header.html:129
+#: apps/core/templates/components/sidebar.html:65 apps/users/models.py:160
 #: apps/users/templates/users/profile.html:398
 msgid "Карточки SRS"
 msgstr "Cartes SRS"
 
 #: apps/core/templates/components/header.html:133
 #: apps/core/templates/components/header.html:185
-#| msgid "Выберите урок"
+#: apps/core/templates/components/sidebar.html:64
 msgid "Тест уровня"
 msgstr "Test de niveau"
 
 #: apps/core/templates/components/header.html:137
+#: apps/core/templates/components/sidebar.html:66
 #: apps/users/templates/users/profile.html:399
-#| msgid "Подробнее"
 msgid "Пробник DELF"
 msgstr "Examen DELF blanc"
 
 #: apps/core/templates/components/header.html:141
 #: apps/core/templates/components/header.html:189
-#| msgid "Стать учителем"
+#: apps/core/templates/components/sidebar.html:127
 msgid "Для учителей"
 msgstr "Pour professeurs"
 
 #: apps/core/templates/components/header.html:145
 #: apps/core/templates/components/header.html:193
+#: apps/core/templates/components/sidebar.html:129
 #: apps/core/templates/core/for_teachers.html:21
 #: apps/core/templates/core/pricing.html:4
 msgid "Тарифы"
@@ -797,42 +801,67 @@ msgid "Регистрация"
 msgstr "Inscription"
 
 #: apps/core/templates/core/certificate.html:4
+#: apps/core/templates/core/certificate.html:96
 #: apps/users/templates/users/profile.html:400
 msgid "Сертификат"
 msgstr "Certificat"
 
-#: apps/core/templates/core/certificate.html:61
-#| msgid "Сохранить проверку"
+#: apps/core/templates/core/certificate.html:62
 msgid "Сохранить PDF / Печать"
 msgstr "Enregistrer PDF / Imprimer"
 
-#: apps/core/templates/core/certificate.html:71
+#: apps/core/templates/core/certificate.html:74
 msgid "Сертификат о прохождении уровня"
 msgstr "Certificat de réussite"
 
-#: apps/core/templates/core/certificate.html:72
+#: apps/core/templates/core/certificate.html:75
 msgid "Настоящим подтверждается, что"
 msgstr "Il est certifié que"
 
-#: apps/core/templates/core/certificate.html:77
+#: apps/core/templates/core/certificate.html:80
 msgid ""
 "успешно осваивает программу французского языка (включая бельгийский вариант) "
 "уровня"
-msgstr "suit avec succès le programme de français (incluant le français de Belgique) de niveau"
+msgstr ""
+"suit avec succès le programme de français (incluant le français de Belgique) "
+"de niveau"
 
-#: apps/core/templates/core/certificate.html:85
-#| msgid "Дата создания"
+#: apps/core/templates/core/certificate.html:88
 msgid "Дата выдачи"
 msgstr "Date de délivrance"
 
-#: apps/core/templates/core/certificate.html:86
-#| msgid "Пройдено квизов"
+#: apps/core/templates/core/certificate.html:89
 msgid "Пройдено уроков"
 msgstr "Leçons terminées"
 
+#: apps/core/templates/core/certificate.html:96
+msgid "пока закрыт"
+msgstr "est encore verrouillé"
+
+#: apps/core/templates/core/certificate.html:98
+#, python-format
+msgid ""
+"Чтобы открыть именной сертификат, сдайте пробный экзамен DELF (от 50%%) или "
+"пройдите не менее 70%% уроков курса."
+msgstr "Pour débloquer votre certificat nominatif, réussissez l'examen blanc DELF (50 %%+) ou terminez au moins 70 %% des leçons."
+
+#: apps/core/templates/core/certificate.html:103
+#| msgid "Прогресс курса"
+msgid "Ваш прогресс курса"
+msgstr "Votre progression"
+
+#: apps/core/templates/core/certificate.html:112
+#| msgid "Пробник DELF"
+msgid "Сдать пробник DELF"
+msgstr "Passer l'examen blanc DELF"
+
+#: apps/core/templates/core/certificate.html:113
+#| msgid "Повторить урок"
+msgid "Продолжить уроки"
+msgstr "Continuer les leçons"
+
 #: apps/core/templates/core/delf_mock.html:4
 #: apps/core/templates/core/delf_mock.html:11
-#| msgid "Личный кабинет"
 msgid "Пробный экзамен"
 msgstr "Examen blanc"
 
@@ -841,10 +870,11 @@ msgstr "Examen blanc"
 msgid ""
 "Официальный порог сдачи DELF — 50%%. За успешную сдачу вы получите +100 XP и "
 "доступ к сертификату."
-msgstr "Le seuil officiel du DELF est de 50 %%. La réussite donne +100 XP et débloque votre certificat."
+msgstr ""
+"Le seuil officiel du DELF est de 50 %%. La réussite donne +100 XP et "
+"débloque votre certificat."
 
 #: apps/core/templates/core/delf_mock.html:44
-#| msgid "Комментарий и разбор ошибок..."
 msgid "Разбор ошибок"
 msgstr "Correction des erreurs"
 
@@ -853,12 +883,10 @@ msgid "Получить сертификат"
 msgstr "Obtenir le certificat"
 
 #: apps/core/templates/core/delf_mock.html:52
-#| msgid "Зарегистрироваться"
 msgid "Зарегистрироваться и получить сертификат"
 msgstr "S'inscrire et obtenir le certificat"
 
 #: apps/core/templates/core/delf_mock.html:54
-#| msgid "Скопировать ссылку"
 msgid "Попробовать снова"
 msgstr "Réessayer"
 
@@ -871,17 +899,14 @@ msgid "Нужно ещё немного практики"
 msgstr "Encore un peu de pratique"
 
 #: apps/core/templates/core/delf_mock.html:66
-#| msgid "Повторить"
 msgid "Повторить урок"
 msgstr "Revoir la leçon"
 
 #: apps/core/templates/core/delf_mock.html:67
-#| msgid "Это правильный ответ?"
 msgid "Правильный ответ"
 msgstr "Bonne réponse"
 
 #: apps/core/templates/core/for_teachers.html:4
-#| msgid "Стать учителем"
 msgid "Для учителей и школ"
 msgstr "Pour professeurs et écoles"
 
@@ -898,16 +923,16 @@ msgid ""
 "Создайте свой класс за 30 секунд, пригласите учеников по коду, назначайте "
 "готовые уроки или собственные письменные задания и отслеживайте прогресс "
 "каждого студента в реальном времени."
-msgstr "Créez votre classe en 30 secondes, invitez vos élèves par code, assignez des leçons ou vos propres devoirs écrits et suivez les progrès en temps réel."
+msgstr ""
+"Créez votre classe en 30 secondes, invitez vos élèves par code, assignez des "
+"leçons ou vos propres devoirs écrits et suivez les progrès en temps réel."
 
 #: apps/core/templates/core/for_teachers.html:17
 #: apps/core/templates/core/pricing.html:68
-#| msgid "Отправить учителю"
 msgid "Открыть кабинет учителя"
 msgstr "Ouvrir l'espace professeur"
 
 #: apps/core/templates/core/for_teachers.html:19
-#| msgid "Создать класс"
 msgid "Создать класс бесплатно"
 msgstr "Créer une classe gratuitement"
 
@@ -919,7 +944,9 @@ msgstr "leçons A1–A2 prêtes à l'emploi"
 msgid ""
 "Полная грамматика, лексика, бельгийские реалии (STIB, Mutuelle, Bail, "
 "коммуна), флеш-карточки с озвучкой и квизы на 4 языках."
-msgstr "Grammaire complète, vocabulaire, vie en Belgique (STIB, Mutuelle, Bail, commune), cartes audio et quiz en 4 langues."
+msgstr ""
+"Grammaire complète, vocabulaire, vie en Belgique (STIB, Mutuelle, Bail, "
+"commune), cartes audio et quiz en 4 langues."
 
 #: apps/core/templates/core/for_teachers.html:35
 msgid "Мониторинг и экспорт CSV"
@@ -929,10 +956,11 @@ msgstr "Suivi et export CSV"
 msgid ""
 "Видите прогресс каждого ученика: XP, регулярность, средний балл квизов, "
 "выполнение ДЗ и выгрузку отчёта в Excel в один клик."
-msgstr "Suivez les XP, séries, scores aux quiz, devoirs rendus de chaque élève et exportez en CSV/Excel en un clic."
+msgstr ""
+"Suivez les XP, séries, scores aux quiz, devoirs rendus de chaque élève et "
+"exportez en CSV/Excel en un clic."
 
 #: apps/core/templates/core/for_teachers.html:42
-#| msgid "Домашние задания класса"
 msgid "Авторские задания и оценки"
 msgstr "Devoirs personnalisés et notes"
 
@@ -940,24 +968,25 @@ msgstr "Devoirs personnalisés et notes"
 msgid ""
 "Публикуйте свои упражнения и сочинения для класса, проверяйте письменные "
 "ответы учеников и оставляйте обратную связь."
-msgstr "Publiez vos propres exercices et rédactions, corrigez les réponses écrites des élèves et donnez une note."
+msgstr ""
+"Publiez vos propres exercices et rédactions, corrigez les réponses écrites "
+"des élèves et donnez une note."
 
 #: apps/core/templates/core/for_teachers.html:50
 msgid "Как начать за 3 шага"
 msgstr "Comment démarrer en 3 étapes"
 
 #: apps/core/templates/core/for_teachers.html:54
-#| msgid "Создать класс"
 msgid "Создайте класс"
 msgstr "Créez une classe"
 
 #: apps/core/templates/core/for_teachers.html:55
 msgid ""
 "Укажите название группы и уровень — система выдаст короткий код FR-XXXX."
-msgstr "Indiquez le nom du groupe et le niveau — vous obtenez un code court FR-XXXX."
+msgstr ""
+"Indiquez le nom du groupe et le niveau — vous obtenez un code court FR-XXXX."
 
 #: apps/core/templates/core/for_teachers.html:59
-#| msgid "Приглашение для учеников"
 msgid "Пригласите учеников"
 msgstr "Invitez vos élèves"
 
@@ -972,7 +1001,9 @@ msgstr "Assignez des devoirs et suivez les progrès"
 #: apps/core/templates/core/for_teachers.html:65
 msgid ""
 "Выбирайте уроки из базы или добавляйте свои задания — всё в одном кабинете."
-msgstr "Choisissez des leçons de la base ou ajoutez vos propres devoirs dans un seul espace."
+msgstr ""
+"Choisissez des leçons de la base ou ajoutez vos propres devoirs dans un seul "
+"espace."
 
 #: apps/core/templates/core/placement_test.html:4
 #: apps/core/templates/core/placement_test.html:11
@@ -983,15 +1014,15 @@ msgstr "Test de niveau de français (A1–A2)"
 msgid ""
 "12 быстрых вопросов за 3 минуты — узнайте свой уровень и получите "
 "персональный список уроков."
-msgstr "12 questions rapides en 3 minutes — découvrez votre niveau CECR et obtenez vos leçons recommandées."
+msgstr ""
+"12 questions rapides en 3 minutes — découvrez votre niveau CECR et obtenez "
+"vos leçons recommandées."
 
 #: apps/core/templates/core/placement_test.html:41
-#| msgid "Последние пройденные уроки и квизы"
 msgid "Рекомендуемые уроки для вас"
 msgstr "Leçons recommandées pour vous"
 
 #: apps/core/templates/core/placement_test.html:47
-#| msgid "Сохранить проверку"
 msgid "Сохранить прогресс (Бесплатно)"
 msgstr "Sauvegarder mes progrès (Gratuit)"
 
@@ -1002,17 +1033,14 @@ msgid "Тренажёр карточек (SRS)"
 msgstr "Entraîneur de cartes (SRS)"
 
 #: apps/core/templates/core/placement_test.html:51
-#| msgid "Подробнее"
 msgid "Пробник DELF A1"
 msgstr "Examen blanc DELF A1"
 
 #: apps/core/templates/core/placement_test.html:52
-#| msgid "Перейти к урокам"
 msgid "Пройти ещё раз"
 msgstr "Refaire le test"
 
 #: apps/core/templates/core/placement_test.html:60
-#| msgid "Варианты ответов"
 msgid "Правильных ответов"
 msgstr "Bonnes réponses"
 
@@ -1036,7 +1064,9 @@ msgstr "Tarifs simples et transparents"
 msgid ""
 "Вся база из 90 уроков A1–A2 открыта бесплатно. Pro-тарифы ускоряют "
 "подготовку к DELF и дают расширенные инструменты для учителей."
-msgstr "Les 90 leçons A1–A2 sont gratuites. Les offres Pro accélèrent la préparation au DELF et débloquent des outils pour les professeurs."
+msgstr ""
+"Les 90 leçons A1–A2 sont gratuites. Les offres Pro accélèrent la préparation "
+"au DELF et débloquent des outils pour les professeurs."
 
 #: apps/core/templates/core/pricing.html:19
 msgid "Базовый"
@@ -1051,7 +1081,6 @@ msgid "уроков A1–A2 на 4 языках"
 msgstr "leçons A1–A2 en 4 langues"
 
 #: apps/core/templates/core/pricing.html:23
-#| msgid "Последние пройденные уроки и квизы"
 msgid "Интерактивные карточки и квизы"
 msgstr "Cartes mémoire et quiz interactifs"
 
@@ -1060,12 +1089,10 @@ msgid "Тест определения уровня"
 msgstr "Test de niveau CECR"
 
 #: apps/core/templates/core/pricing.html:25
-#| msgid "Участник класса"
 msgid "Участие в классах учителей"
 msgstr "Rejoindre des classes"
 
 #: apps/core/templates/core/pricing.html:26
-#| msgid "Приглашение для учеников"
 msgid "1 класс для учителя (до 10 учеников)"
 msgstr "1 classe professeur (jusqu'à 10 élèves)"
 
@@ -1087,7 +1114,6 @@ msgid "Всё из тарифа «Базовый»"
 msgstr "Tout ce qui est dans Essentiel"
 
 #: apps/core/templates/core/pricing.html:42
-#| msgid "Тренажёр карточек (SRS)"
 msgid "Безлимитный SRS-тренажёр карточек"
 msgstr "Entraîneur SRS illimité"
 
@@ -1112,12 +1138,10 @@ msgid "Школы"
 msgstr "Écoles"
 
 #: apps/core/templates/core/pricing.html:60
-#| msgid "Приглашение для учеников"
 msgid "Безлимит классов и учеников"
 msgstr "Classes et élèves illimités"
 
 #: apps/core/templates/core/pricing.html:61
-#| msgid "Авторские уроки и письменные задания"
 msgid "Авторские уроки и проверка письменных ДЗ"
 msgstr "Leçons personnalisées et correction de devoirs"
 
@@ -1262,7 +1286,6 @@ msgid "Роль"
 msgstr "Rôle"
 
 #: apps/users/models.py:40
-#| msgid "Стандартный"
 msgid "Бесплатный"
 msgstr "Gratuit"
 
@@ -1270,7 +1293,7 @@ msgstr "Gratuit"
 msgid "Тариф"
 msgstr "Forfait"
 
-#: apps/users/models.py:74 apps/users/models.py:110 apps/users/models.py:138
+#: apps/users/models.py:74 apps/users/models.py:112 apps/users/models.py:140
 msgid "Пользователь"
 msgstr "Utilisateur"
 
@@ -1286,63 +1309,63 @@ msgstr "Série (jours)"
 msgid "Дата последней активности"
 msgstr "Dernière activité"
 
-#: apps/users/models.py:82 apps/users/models.py:83
+#: apps/users/models.py:84 apps/users/models.py:85
 msgid "Статистика обучения"
 msgstr "Statistiques d'apprentissage"
 
-#: apps/users/models.py:119
+#: apps/users/models.py:121
 msgid "Лучший результат квиза"
 msgstr "Meilleur score au quiz"
 
-#: apps/users/models.py:120
+#: apps/users/models.py:122
 msgid "Всего вопросов"
 msgstr "Nombre de questions"
 
-#: apps/users/models.py:124
+#: apps/users/models.py:126
 msgid "Прогресс по уроку"
 msgstr "Progrès de la leçon"
 
-#: apps/users/models.py:125
+#: apps/users/models.py:127
 msgid "Прогресс по урокам"
 msgstr "Progression des leçons"
 
-#: apps/users/models.py:146
+#: apps/users/models.py:148
 msgid "Ключ карточки"
 msgstr "Clé de carte"
 
-#: apps/users/models.py:147
+#: apps/users/models.py:149
 msgid "Лицевая сторона"
 msgstr "Recto"
 
-#: apps/users/models.py:148
+#: apps/users/models.py:150
 msgid "Французский перевод"
 msgstr "Traduction française"
 
-#: apps/users/models.py:149
+#: apps/users/models.py:151
 msgid "Подсказка"
 msgstr "Indice"
 
-#: apps/users/models.py:150
+#: apps/users/models.py:152
 msgid "Интервал (дни)"
 msgstr "Intervalle (jours)"
 
-#: apps/users/models.py:151
+#: apps/users/models.py:153
 msgid "Коэффициент лёгкости"
 msgstr "Facteur de facilité"
 
-#: apps/users/models.py:152
+#: apps/users/models.py:154
 msgid "Повторений подряд"
 msgstr "Révisions consécutives"
 
-#: apps/users/models.py:153
+#: apps/users/models.py:155
 msgid "Следующее повторение"
 msgstr "Prochaine révision"
 
-#: apps/users/models.py:154
+#: apps/users/models.py:156
 msgid "Последнее повторение"
 msgstr "Dernière révision"
 
-#: apps/users/models.py:157
+#: apps/users/models.py:159
 msgid "Карточка SRS"
 msgstr "Carte SRS"
 

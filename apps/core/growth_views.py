@@ -203,8 +203,13 @@ def delf_mock_complete(request):
         return JsonResponse({'error': 'Invalid JSON'}, status=400)
 
     passed = bool(payload.get('passed'))
+    level = (payload.get('level') or '').lower()
     stats, _ = UserLearningStats.objects.get_or_create(user=request.user)
     xp_gain = 100 if passed else 25
+    if passed and level == 'a1' and not stats.delf_a1_passed:
+        stats.delf_a1_passed = True
+    elif passed and level == 'a2' and not stats.delf_a2_passed:
+        stats.delf_a2_passed = True
     stats.record_activity(xp_gain=xp_gain, quiz_completed=True)
     return JsonResponse({
         'ok': True,
@@ -241,14 +246,21 @@ def certificate_view(request, level='a1'):
     full_name = f"{user.first_name} {user.last_name}".strip() or user.username
     completed_count = UserLessonProgress.objects.filter(user=user, is_completed=True).count()
     total_lessons = Lesson.objects.count()
+    overall_pct = round((completed_count / total_lessons) * 100) if total_lessons else 0
     stats, _ = UserLearningStats.objects.get_or_create(user=user)
+    delf_passed = stats.delf_a1_passed if lvl == 'a1' else stats.delf_a2_passed
+    is_eligible = bool(delf_passed or overall_pct >= 70 or user.is_staff)
     cert_code = f"FL-BE-{lvl.upper()}-{user.id:05d}"
 
     return render(request, 'core/certificate.html', {
         'level': lvl.upper(),
+        'level_slug': lvl,
         'full_name': full_name,
         'completed_count': completed_count,
         'total_lessons': total_lessons,
+        'overall_pct': overall_pct,
+        'delf_passed': delf_passed,
+        'is_eligible': is_eligible,
         'stats': stats,
         'cert_code': cert_code,
         'issue_date': timezone.localdate(),

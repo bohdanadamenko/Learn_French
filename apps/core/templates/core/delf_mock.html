@@ -150,7 +150,7 @@
             await fetch(DELF_COMPLETE_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'X-CSRFToken': DELF_CSRF },
-                body: JSON.stringify({ passed }),
+                body: JSON.stringify({ passed, level: "{{ level_slug }}" }),
             });
         } catch (_) {}
     }
