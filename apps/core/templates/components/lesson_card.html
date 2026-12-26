@@ -1,7 +1,7 @@
 {% load static lesson_filters i18n %}
 {% with loc_title=lesson|localized:"title" loc_content=lesson|localized:"content_html" %}
                 <div class="lesson-view {% if initial_lesson_id %}{% if lesson.data_lesson_id == initial_lesson_id %}active{% endif %}{% elif forloop.first %}active{% endif %}" id="{{ lesson.data_lesson_id }}">
-                    <div class="content-card">
+                    <div class="content-card {% if is_lesson_locked %}is-pro-locked{% endif %}">
                         <!-- Reading Progress Track -->
                         <div class="reading-progress-track" title="Прогресс чтения урока">
                             <div class="reading-progress-bar"></div>
@@ -23,21 +23,22 @@
 
                         <!-- Localized Content -->
                         {% if is_lesson_locked %}
-                        <div class="lesson-body" style="text-align:center; padding:36px 20px;">
-                            <div style="font-size:3rem; margin-bottom:10px;">🔒</div>
-                            <span style="display:inline-block; padding:5px 14px; border-radius:999px; font-size:0.8rem; font-weight:800; background:linear-gradient(135deg, #007AFF, #AF52DE); color:#fff; margin-bottom:12px;">
-                                PRO · CEFR B1
-                            </span>
-                            <h3 style="margin:6px 0 10px; font-size:1.45rem;">{% trans "Уровень B1 доступен с подпиской Pro" %}</h3>
-                            <p style="max-width:500px; margin:0 auto 22px; opacity:0.82; line-height:1.6;">
+                        <div class="lesson-body pro-lock-box">
+                            <div class="pro-lock-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                            </div>
+                            <span class="pro-lock-pill">PRO · CEFR B1</span>
+                            <h3 class="pro-lock-heading">{% trans "Уровень B1 доступен с подпиской Pro" %}</h3>
+                            <p class="pro-lock-desc">
                                 {% trans "Вся программа A1–A2 (90 уроков) открыта бесплатно навсегда. Подключите Student Pro или Teacher Pro, чтобы открыть уроки B1, интерактивные карточки и квизы." %}
                             </p>
-                            <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-                                <a href="{% url 'core:pricing' %}" style="display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:14px; background:linear-gradient(135deg, #007AFF, #AF52DE); color:#fff; font-weight:700; text-decoration:none; box-shadow:0 8px 20px rgba(0,122,255,0.25);">
-                                    🚀 {% trans "Открыть доступ к B1" %}
+                            <div class="pro-lock-actions">
+                                <a href="{% url 'core:pricing' %}" class="pro-lock-btn-primary">
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                    {% trans "Открыть доступ к B1" %}
                                 </a>
                                 {% if not user.is_authenticated %}
-                                <a href="{% url 'users:login' %}" style="display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:14px; border:1px solid rgba(128,128,128,0.3); color:inherit; font-weight:700; text-decoration:none;">
+                                <a href="{% url 'users:login' %}" class="pro-lock-btn-secondary">
                                     {% trans "Уже есть Pro? Войти" %}
                                 </a>
                                 {% endif %}
