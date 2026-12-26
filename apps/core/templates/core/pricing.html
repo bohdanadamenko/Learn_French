@@ -9,23 +9,9 @@
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
-        align-items: flex-end;
+        align-items: center;
         gap: 16px;
-        margin-bottom: 30px;
-    }
-
-    .pr-header-right {
-        max-width: 420px;
-        font-size: 0.96rem;
-        line-height: 1.55;
-        color: var(--cr-muted);
-    }
-
-    .pr-header-right strong {
-        display: block;
-        color: var(--cr-text);
-        font-size: 1.04rem;
-        margin-bottom: 4px;
+        margin-bottom: 24px;
     }
 
     .pr-grid {
@@ -220,16 +206,12 @@
 
 <div class="pr-header">
     <div>
-        <div style="display:inline-flex; align-items:center; gap:10px; margin-bottom:6px;">
+        <div style="display:inline-flex; align-items:center; gap:10px;">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--cr-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2 18h20L19 7l-4.5 4.5L12 5l-2.5 6.5L5 7l-3 11z"></path>
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
             </svg>
             <h1 class="cr-title" style="font-size:2.2rem; margin:0;">{% trans "Подписка" %}</h1>
         </div>
-    </div>
-    <div class="pr-header-right">
-        <strong>{% trans "База A1–A2 бесплатна. Pro открывает B1 и инструменты." %}</strong>
-        {% trans "Начните бесплатно и подключите Pro, когда понадобятся курс B1, пробники DELF, сертификаты или безлимит классов." %}
     </div>
 </div>
 
