@@ -5,7 +5,10 @@
 
 {% block content %}
 <div style="text-align:center; margin-bottom:28px;">
-    <h1 class="cr-title" style="font-size:2.1rem;">💎 {% trans "Прозрачные тарифы" %}</h1>
+    <div style="display:inline-flex; align-items:center; justify-content:center; gap:10px; margin-bottom:6px;">
+        <span style="font-size:1.9rem; line-height:1;" aria-hidden="true">✨</span>
+        <h1 class="cr-title" style="font-size:2.1rem; margin:0;">{% trans "Тарифы" %}</h1>
+    </div>
     <p class="cr-subtitle" style="max-width:580px; margin:6px auto 0;">
         {% trans "Вся база из 90 уроков A1–A2 открыта бесплатно. Pro-тарифы ускоряют подготовку к DELF и дают расширенные инструменты для учителей." %}
     </p>
@@ -19,7 +22,7 @@
             <h2 style="margin:12px 0 4px;">{% trans "Базовый" %}</h2>
             <div style="font-size:2rem; font-weight:800; margin-bottom:16px;">€0 <span style="font-size:0.9rem; font-weight:600; color:var(--cr-muted);">/ {% trans "навсегда" %}</span></div>
             <ul style="padding-left:18px; line-height:1.85; color:var(--cr-text); font-size:0.94rem;">
-                <li>✅ {{ total_lessons }} {% trans "уроков A1–A2 на 4 языках" %}</li>
+                <li>✅ 90 {% trans "уроков A1–A2 на 4 языках" %}</li>
                 <li>✅ {% trans "Интерактивные карточки и квизы" %}</li>
                 <li>✅ {% trans "Тест определения уровня" %}</li>
                 <li>✅ {% trans "Участие в классах учителей" %}</li>
