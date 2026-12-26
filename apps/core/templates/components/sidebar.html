@@ -87,8 +87,10 @@
             </nav>
             
             <div class="sidebar-biz-links" style="position:relative; padding: 10px 14px 14px; border-top: 1px solid var(--glass-border); gap: 10px; flex-wrap: wrap;">
+                {% if user.is_authenticated and user.is_teacher %}
                 <a href="{% url 'core:for_teachers' %}">{% trans "Для учителей" %}</a>
                 <span style="opacity:0.35;">·</span>
+                {% endif %}
                 <a href="{% url 'core:pricing' %}">{% trans "Подписка" %}</a>
                 <span style="opacity:0.35;">·</span>
                 <button type="button" id="sidebarContactsBtn" onclick="toggleContactsPopover(event)" style="display:inline-flex; align-items:center; gap:5px; padding:4px 10px; border-radius:999px; border:1px solid var(--glass-border); background:var(--bg-card); color:var(--text-primary); font-size:0.78rem; font-weight:700; cursor:pointer;">
