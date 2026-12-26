@@ -11,7 +11,7 @@
     <meta name="theme-color" content="#007AFF">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="FrenchLessons">
-    <link rel="stylesheet" href="{% static 'core/css/styles_unified.css' %}?v=39">
+    <link rel="stylesheet" href="{% static 'core/css/styles_unified.css' %}?v=40">
     <script>
         const savedTheme = localStorage.getItem('preferredTheme') || 'light';
         document.documentElement.setAttribute('data-theme', savedTheme);
@@ -449,8 +449,9 @@
         /* Mobile responsiveness polish */
         @media (max-width: 640px) {
             .cr-page {
-                margin: calc(var(--header-height, 64px) + 16px) auto 48px;
-                padding: 0 12px;
+                margin: calc(var(--header-height, 64px) + 10px) auto 40px;
+                padding: 0 10px;
+                overflow-x: hidden;
             }
             .cr-title {
                 font-size: 1.5rem;
