@@ -619,40 +619,53 @@ async function postProgressApi(payload) {
     }
 }
 
+let serverCompletedMap = {};
+
+function clearCachedAccountProgress() {
+    try {
+        localStorage.removeItem('lessonProgress');
+        localStorage.removeItem('lessonRewarded');
+        localStorage.removeItem('userXP');
+        localStorage.removeItem('userStreak');
+        localStorage.removeItem('lastActivityDate');
+        localStorage.removeItem('completedLessons');
+    } catch (_) {}
+}
+
 function applyServerProgressState(data) {
-    const merged = JSON.parse(localStorage.getItem('lessonProgress') || '{}');
+    serverCompletedMap = {};
     (data.completed_lessons || []).forEach(lid => {
-        merged[lid] = true;
+        serverCompletedMap[lid] = true;
     });
-    localStorage.setItem('lessonProgress', JSON.stringify(merged));
-    if (typeof data.xp === 'number') {
-        localStorage.setItem('userXP', String(data.xp));
-    }
-    if (typeof data.streak === 'number') {
-        localStorage.setItem('userStreak', String(data.streak));
-    }
     loadProgress();
     renderHeaderStats(data.streak, data.xp);
 }
 
 function syncInitialProgressWithServer() {
     if (!isUserAuthenticated()) return;
-    const savedProgress = JSON.parse(localStorage.getItem('lessonProgress') || '{}');
-    const localXp = parseInt(localStorage.getItem('userXP') || '0', 10);
     postProgressApi({
         action: 'sync',
-        completed_lessons: Object.keys(savedProgress),
-        local_xp: localXp,
+        completed_lessons: [],
+        local_xp: 0,
     });
 }
 
 function loadProgress() {
-    const savedProgress = JSON.parse(localStorage.getItem('lessonProgress') || '{}');
-    
+    if (!isUserAuthenticated()) {
+        // Guests never inherit cached progress from a previously logged-in account
+        clearCachedAccountProgress();
+        serverCompletedMap = {};
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.classList.remove('completed');
+            item.querySelector('.progress-indicator')?.setAttribute('aria-checked', 'false');
+        });
+        return;
+    }
+
     document.querySelectorAll('.nav-item').forEach(item => {
         const lessonId = item.getAttribute('data-lesson-id');
         const indicator = item.querySelector('.progress-indicator');
-        const isDone = Boolean(savedProgress[lessonId]);
+        const isDone = Boolean(serverCompletedMap[lessonId]);
         
         item.classList.toggle('completed', isDone);
         indicator?.setAttribute('aria-checked', isDone ? 'true' : 'false');
@@ -660,10 +673,8 @@ function loadProgress() {
 }
 
 function markLessonCompleted(lessonId) {
-    if (!lessonId) return;
-    const currentProgress = JSON.parse(localStorage.getItem('lessonProgress') || '{}');
-    currentProgress[lessonId] = true;
-    localStorage.setItem('lessonProgress', JSON.stringify(currentProgress));
+    if (!lessonId || !isUserAuthenticated()) return;
+    serverCompletedMap[lessonId] = true;
 
     const navItem = document.querySelector(`.nav-item[data-lesson-id="${CSS.escape(lessonId)}"]`);
     if (navItem) {
@@ -673,21 +684,12 @@ function markLessonCompleted(lessonId) {
 }
 
 function bumpGuestDailyStreak() {
-    const today = new Date().toISOString().slice(0, 10);
-    const lastDate = localStorage.getItem('lastActivityDate');
-    let streak = parseInt(localStorage.getItem('userStreak') || '0', 10);
-
-    if (lastDate !== today) {
-        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
-        streak = lastDate === yesterday ? streak + 1 : 1;
-        localStorage.setItem('lastActivityDate', today);
-        localStorage.setItem('userStreak', String(streak));
-    }
-    return streak;
+    return 0;
 }
 
 function toggleProgress(navItem) {
     if (!navItem) return;
+    if (!isUserAuthenticated()) return;
     const lessonId = navItem.getAttribute('data-lesson-id');
     const indicator = navItem.querySelector('.progress-indicator');
     
@@ -695,26 +697,12 @@ function toggleProgress(navItem) {
     const isCompleted = navItem.classList.contains('completed');
     indicator?.setAttribute('aria-checked', isCompleted ? 'true' : 'false');
     
-    const currentProgress = JSON.parse(localStorage.getItem('lessonProgress') || '{}');
-    const rewardedMap = JSON.parse(localStorage.getItem('lessonRewarded') || '{}');
-    
     if (isCompleted) {
-        currentProgress[lessonId] = true;
-        bumpGuestDailyStreak();
-        if (!rewardedMap[lessonId]) {
-            rewardedMap[lessonId] = true;
-            localStorage.setItem('lessonRewarded', JSON.stringify(rewardedMap));
-            if (!isUserAuthenticated()) {
-                addXp(15);
-            }
-        } else {
-            loadHeaderStats();
-        }
+        serverCompletedMap[lessonId] = true;
     } else {
-        delete currentProgress[lessonId];
+        delete serverCompletedMap[lessonId];
     }
     
-    localStorage.setItem('lessonProgress', JSON.stringify(currentProgress));
     postProgressApi({
         action: 'toggle',
         lesson_id: lessonId,
