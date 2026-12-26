@@ -61,6 +61,10 @@ class User(AbstractUser):
     def is_pro(self) -> bool:
         return self.plan in (self.Plan.STUDENT_PRO, self.Plan.TEACHER_PRO) or self.is_staff
 
+    @property
+    def is_teacher_pro(self) -> bool:
+        return self.plan == self.Plan.TEACHER_PRO or self.is_staff
+
     def __str__(self):
         return self.username
 

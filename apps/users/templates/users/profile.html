@@ -210,6 +210,53 @@
             font-weight: 700;
         }
         
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        @media (min-width: 520px) {
+            .achievements-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .ach-card {
+            padding: 12px 10px;
+            border-radius: 14px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.45);
+            text-align: center;
+            opacity: 0.48;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        [data-theme="dark"] .ach-card {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .ach-card.unlocked {
+            opacity: 1;
+            border-color: rgba(16, 185, 129, 0.45);
+            background: rgba(16, 185, 129, 0.08);
+        }
+
+        .ach-title {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-top: 4px;
+        }
+
+        .ach-desc {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+            line-height: 1.3;
+        }
+
         .profile-info {
             text-align: left;
             margin-bottom: 24px;
@@ -421,8 +468,46 @@
         </div>
         {% endif %}
     </div>
+
+    {% if achievements %}
+    <div class="course-progress-box">
+        <div class="progress-header-row" style="margin-bottom:4px;">
+            <span>{% trans "Достижения" %}</span>
+            <span>{{ achievements_unlocked }} / {{ achievements|length }}</span>
+        </div>
+        <div class="achievements-grid">
+            {% for ach in achievements %}
+            <div class="ach-card {% if ach.unlocked %}unlocked{% endif %}">
+                <div style="display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; border-radius:999px; background:{% if ach.unlocked %}rgba(16,185,129,0.18); color:#10B981;{% else %}rgba(128,128,128,0.15); color:var(--text-muted);{% endif %}">
+                    {% if ach.unlocked %}
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    {% else %}
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                    {% endif %}
+                </div>
+                <div class="ach-title">{{ ach.title }}</div>
+                <div class="ach-desc">{{ ach.desc }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
     
     <div class="profile-info">
+        <div class="profile-info-item">
+            <span class="profile-info-label">{% trans "Подписка" %}</span>
+            <span class="profile-info-value" style="display:inline-flex; align-items:center; gap:8px;">
+                <span class="account-badge {% if user.is_pro %}badge-regular{% else %}badge-guest{% endif %}">{{ user.get_plan_display }}</span>
+                {% if user.stripe_customer_id %}
+                <form method="post" action="{% url 'core:billing_portal' %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" style="background:none; border:none; color:var(--accent-primary); font-weight:700; cursor:pointer; font-size:0.82rem; padding:0;">{% trans "Управлять" %}</button>
+                </form>
+                {% elif not user.is_pro %}
+                <a href="{% url 'core:pricing' %}" style="color:var(--accent-primary); font-weight:700; font-size:0.82rem; text-decoration:none;">Pro →</a>
+                {% endif %}
+            </span>
+        </div>
         <div class="profile-info-item">
             <span class="profile-info-label">{% trans "Имя пользователя" %}</span>
             <span class="profile-info-value">{{ user.username }}</span>

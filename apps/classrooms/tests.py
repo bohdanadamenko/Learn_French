@@ -316,3 +316,35 @@ class ClassroomFlowTests(TestCase):
         self.assertTrue(data['authenticated'])
         self.assertEqual(data['xp_gained'], 15)
         self.assertGreaterEqual(data['xp'], 15)
+
+    def test_seo_guides_pwa_and_free_vs_pro_limits(self):
+        # SEO guides + JSON-LD
+        for name in ('core:seo_belgian_french', 'core:seo_delf_prep', 'core:seo_french_belgium'):
+            r = self.client.get(reverse(name))
+            self.assertEqual(r.status_code, 200)
+            self.assertContains(r, 'application/ld+json')
+
+        # PWA manifest & service worker
+        mf = self.client.get(reverse('core:manifest_json'))
+        self.assertEqual(mf.status_code, 200)
+        self.assertIn('FrenchLessons', mf.content.decode('utf-8'))
+        sw = self.client.get(reverse('core:service_worker_js'))
+        self.assertEqual(sw.status_code, 200)
+        self.assertIn('CACHE_NAME', sw.content.decode('utf-8'))
+
+        # Free teacher limit: 1 classroom max; 2nd redirects to pricing
+        self.client.force_login(self.teacher)
+        r1 = self.client.post(reverse('classrooms:create'), {'name': 'Free Class 1', 'level': 'A1'})
+        self.assertEqual(r1.status_code, 302)
+        self.assertEqual(Classroom.objects.filter(teacher=self.teacher).count(), 1)
+
+        r2 = self.client.post(reverse('classrooms:create'), {'name': 'Free Class 2', 'level': 'A2'})
+        self.assertRedirects(r2, reverse('core:pricing'))
+        self.assertEqual(Classroom.objects.filter(teacher=self.teacher).count(), 1)
+
+        # Upgrade teacher to Teacher Pro -> 2nd classroom allowed
+        self.teacher.plan = User.Plan.TEACHER_PRO
+        self.teacher.save(update_fields=['plan'])
+        r3 = self.client.post(reverse('classrooms:create'), {'name': 'Pro Class 2', 'level': 'B1'})
+        self.assertEqual(r3.status_code, 302)
+        self.assertEqual(Classroom.objects.filter(teacher=self.teacher).count(), 2)

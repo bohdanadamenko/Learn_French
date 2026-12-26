@@ -193,6 +193,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     
     // 4. Progress tracking & Header Gamification Stats
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
     loadHeaderStats();
     loadProgress();
     syncInitialProgressWithServer();

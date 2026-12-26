@@ -120,6 +120,14 @@ class ClassroomCreateView(LoginRequiredMixin, View):
             request.user.role = User.Role.TEACHER
             request.user.save(update_fields=['role'])
 
+        # Enforce Free plan limit: 1 classroom; Teacher Pro unlocks unlimited classrooms
+        if not getattr(request.user, 'is_teacher_pro', False) and Classroom.objects.filter(teacher=request.user).count() >= 1:
+            messages.info(
+                request,
+                _('На бесплатном плане доступен 1 класс. Подключите Teacher Pro для безлимитного числа классов.'),
+            )
+            return redirect('core:pricing')
+
         form = ClassroomCreateForm(request.POST)
         if form.is_valid():
             classroom = form.save(commit=False)
@@ -186,6 +194,15 @@ def _join_classroom_by_code(request, code: str):
     if classroom.teacher_id == request.user.id:
         messages.info(request, _('Вы уже являетесь учителем этого класса.'))
         return redirect('classrooms:detail', pk=classroom.pk)
+
+    already_member = ClassroomMembership.objects.filter(classroom=classroom, student=request.user).exists()
+    if not already_member and not getattr(classroom.teacher, 'is_teacher_pro', False):
+        if classroom.memberships.count() >= 10:
+            messages.error(
+                request,
+                _('В этом классе достигнут лимит бесплатного плана (10 учеников). Учитель может расширить его с Teacher Pro.'),
+            )
+            return redirect('classrooms:hub')
 
     membership, created = ClassroomMembership.objects.get_or_create(
         classroom=classroom,
@@ -399,6 +416,26 @@ class ClassroomDetailView(LoginRequiredMixin, View):
                 'is_overdue': bool(cl.due_date and cl.due_date < today and not sub),
             })
 
+        # Build class activity leaderboard (top 10 by XP)
+        class_members = list(classroom.memberships.select_related('student'))
+        member_ids = [m.student_id for m in class_members]
+        member_stats = {
+            s.user_id: s
+            for s in UserLearningStats.objects.filter(user_id__in=member_ids)
+        }
+        leaderboard = []
+        for m in class_members:
+            st = member_stats.get(m.student_id)
+            leaderboard.append({
+                'display_name': _get_student_display_name(m.student),
+                'initials': _get_initials(m.student),
+                'xp': st.xp if st else 0,
+                'streak': st.streak if st else 0,
+                'is_me': m.student_id == user.id,
+            })
+        leaderboard.sort(key=lambda r: (r['xp'], r['streak']), reverse=True)
+        leaderboard = leaderboard[:10]
+
         return render(request, 'classrooms/student_detail.html', {
             'classroom': classroom,
             'teacher_name': _get_student_display_name(classroom.teacher),
@@ -407,6 +444,7 @@ class ClassroomDetailView(LoginRequiredMixin, View):
             'done_count': done_count,
             'total_hw': total_hw,
             'hw_percent': hw_percent,
+            'leaderboard': leaderboard,
         })
 
 
@@ -691,6 +729,12 @@ class ClassroomExportCSVView(LoginRequiredMixin, View):
 
     def get(self, request, pk):
         classroom = get_object_or_404(Classroom, pk=pk, teacher=request.user)
+        if not getattr(request.user, 'is_teacher_pro', False):
+            messages.info(
+                request,
+                _('Экспорт отчётов класса в CSV доступен с подпиской Teacher Pro.'),
+            )
+            return redirect('core:pricing')
         memberships = list(classroom.memberships.select_related('student').order_by('joined_at'))
         student_ids = [m.student_id for m in memberships]
         total_lessons = Lesson.objects.count()

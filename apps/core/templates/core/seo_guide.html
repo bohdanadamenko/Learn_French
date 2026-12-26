@@ -1,0 +1,56 @@
+{% extends "classrooms/base_classroom.html" %}
+{% load i18n %}
+
+{% block title %}{{ title }} — FrenchLessons{% endblock %}
+
+{% block head_extra %}
+<meta name="description" content="{{ meta_description }}">
+<link rel="canonical" href="{{ canonical_url }}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{{ title }} — FrenchLessons">
+<meta property="og:description" content="{{ meta_description }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:site_name" content="FrenchLessons (learn-french.be)">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ title }} — FrenchLessons">
+<meta name="twitter:description" content="{{ meta_description }}">
+<script type="application/ld+json">{{ json_ld|safe }}</script>
+{% endblock %}
+
+{% block content %}
+<div class="cr-card" style="padding:36px 28px; text-align:center;">
+    <span class="cr-badge" style="margin-bottom:12px;">{{ badge }}</span>
+    <h1 class="cr-title" style="font-size:2.1rem; max-width:780px; margin:0 auto 12px;">{{ title }}</h1>
+    <p class="cr-subtitle" style="max-width:660px; margin:0 auto 24px; font-size:1.02rem; line-height:1.6;">
+        {{ subtitle }}
+    </p>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+        <a href="{{ cta_primary_url }}" class="cr-btn cr-btn-primary">{{ cta_primary_label }}</a>
+        <a href="{{ cta_secondary_url }}" class="cr-btn cr-btn-secondary">{{ cta_secondary_label }}</a>
+    </div>
+</div>
+
+<div class="cr-grid-3" style="margin-bottom:22px;">
+    {% for h in highlights %}
+    <div class="cr-card" style="margin-bottom:0;">
+        <div class="cr-icon-badge" style="margin-bottom:12px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <h2 style="font-size:1.08rem; margin:0 0 8px;">{{ h.title }}</h2>
+        <p class="cr-subtitle" style="line-height:1.55; font-size:0.92rem;">{{ h.body }}</p>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="cr-card">
+    <h2 class="cr-card-title" style="margin-bottom:14px;">{% trans "Частые вопросы" %}</h2>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+        {% for f in faqs %}
+        <details {% if forloop.first %}open{% endif %} style="padding:14px 16px; border-radius:14px; border:1px solid var(--cr-border); background:var(--cr-bg-soft);">
+            <summary style="cursor:pointer; font-weight:700; font-size:0.96rem; color:var(--cr-text);">{{ f.q }}</summary>
+            <p class="cr-subtitle" style="margin-top:8px; line-height:1.55; font-size:0.92rem;">{{ f.a }}</p>
+        </details>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

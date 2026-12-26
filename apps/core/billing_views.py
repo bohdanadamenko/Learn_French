@@ -130,3 +130,41 @@ def stripe_webhook(request):
             User.objects.filter(stripe_customer_id=customer_id).update(plan=User.Plan.FREE)
 
     return HttpResponse(status=200)
+
+
+@login_required(login_url='users:login')
+@require_POST
+def create_billing_portal_session(request):
+    """Redirect subscribed users to Stripe Customer Portal to manage or cancel their plan."""
+    secret_key = config('STRIPE_SECRET_KEY', default='').strip()
+    customer_id = (getattr(request.user, 'stripe_customer_id', '') or '').strip()
+
+    if not secret_key or not customer_id:
+        messages.info(request, _('У вас пока нет активной подписки Stripe для управления.'))
+        return redirect('core:pricing')
+
+    return_url = request.build_absolute_uri(reverse('users:profile'))
+    form_data = urllib.parse.urlencode({
+        'customer': customer_id,
+        'return_url': return_url,
+    }).encode('utf-8')
+
+    req = urllib.request.Request(
+        'https://api.stripe.com/v1/billing_portal/sessions',
+        data=form_data,
+        headers={
+            'Authorization': f'Bearer {secret_key}',
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        method='POST',
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            session = json.loads(resp.read().decode('utf-8'))
+            portal_url = session.get('url')
+            if portal_url:
+                return redirect(portal_url)
+    except (urllib.error.URLError, ValueError) as exc:
+        messages.error(request, _('Не удалось открыть портал управления подпиской: %(err)s') % {'err': str(exc)})
+
+    return redirect('users:profile')

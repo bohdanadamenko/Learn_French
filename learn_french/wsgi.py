@@ -43,8 +43,8 @@ if os.environ.get('VERCEL') or os.environ.get('AWS_LAMBDA_FUNCTION_NAME'):
             noel_lesson is None
             or 'referrerpolicy' not in (noel_lesson.content_html_uk or '')
             or latest_a2_lesson is None
-            or Lesson.objects.count() < 96
-            or Question.objects.count() < 700
+            or Lesson.objects.count() < 102
+            or Question.objects.count() < 740
             or lesson2 is None
             or 'data-quiz-prep="v1"' not in (lesson2.content_html_ru or '')
         )

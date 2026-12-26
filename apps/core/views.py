@@ -267,6 +267,68 @@ def robots_txt(request):
     return HttpResponse("\n".join(lines), content_type="text/plain; charset=utf-8")
 
 
+def manifest_json(request):
+    """Web App Manifest for PWA installation on iOS and Android."""
+    manifest = {
+        "name": "FrenchLessons — Belgique",
+        "short_name": "FrenchLessons",
+        "description": "Interactive French A1-B1 & Belgian French lessons, flashcards, quizzes, and classrooms.",
+        "start_url": "/",
+        "scope": "/",
+        "display": "standalone",
+        "background_color": "#0F172A",
+        "theme_color": "#007AFF",
+        "icons": [
+            {
+                "src": "/static/core/images/belgian_logo.svg",
+                "sizes": "any",
+                "type": "image/svg+xml",
+                "purpose": "any maskable",
+            },
+            {
+                "src": "/static/favicon.ico",
+                "sizes": "48x48",
+                "type": "image/x-icon",
+            },
+        ],
+    }
+    resp = JsonResponse(manifest)
+    resp['Content-Type'] = 'application/manifest+json; charset=utf-8'
+    resp['Cache-Control'] = 'public, max-age=86400'
+    return resp
+
+
+def service_worker_js(request):
+    """Lightweight network-first service worker for PWA installability."""
+    sw_code = (
+        "const CACHE_NAME = 'frenchlessons-pwa-v1';\n"
+        "self.addEventListener('install', () => self.skipWaiting());\n"
+        "self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));\n"
+        "self.addEventListener('fetch', (e) => {\n"
+        "  if (e.request.method !== 'GET') return;\n"
+        "  const url = new URL(e.request.url);\n"
+        "  if (url.origin !== self.location.origin) return;\n"
+        "  if (url.pathname.startsWith('/static/')) {\n"
+        "    e.respondWith(\n"
+        "      caches.open(CACHE_NAME).then((cache) =>\n"
+        "        cache.match(e.request).then((cached) => {\n"
+        "          const fetched = fetch(e.request).then((res) => {\n"
+        "            if (res && res.ok) cache.put(e.request, res.clone());\n"
+        "            return res;\n"
+        "          }).catch(() => cached);\n"
+        "          return cached || fetched;\n"
+        "        })\n"
+        "      )\n"
+        "    );\n"
+        "  }\n"
+        "});\n"
+    )
+    resp = HttpResponse(sw_code, content_type='application/javascript; charset=utf-8')
+    resp['Service-Worker-Allowed'] = '/'
+    resp['Cache-Control'] = 'no-cache'
+    return resp
+
+
 def sitemap_xml(request):
     urls = [
         (request.build_absolute_uri(reverse('core:index')), None, '1.0'),
@@ -277,6 +339,9 @@ def sitemap_xml(request):
         (request.build_absolute_uri(reverse('core:pricing')), None, '0.8'),
         (request.build_absolute_uri(reverse('core:dialogue_trainer')), None, '0.8'),
         (request.build_absolute_uri(reverse('core:speech_trainer')), None, '0.8'),
+        (request.build_absolute_uri(reverse('core:seo_belgian_french')), None, '0.9'),
+        (request.build_absolute_uri(reverse('core:seo_delf_prep')), None, '0.9'),
+        (request.build_absolute_uri(reverse('core:seo_french_belgium')), None, '0.9'),
     ]
     for topic in Topic.objects.all().order_by('order'):
         urls.append((

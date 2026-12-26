@@ -1,5 +1,5 @@
 from django.urls import path, register_converter
-from . import views, growth_views, billing_views, dialogue_views, speech_views
+from . import views, growth_views, billing_views, dialogue_views, speech_views, seo_views
 
 
 class LangCodeConverter:
@@ -29,6 +29,8 @@ urlpatterns = [
     path('<lang:lang_code>/lessons/<str:lesson_slug>/', views.index, name='lesson_detail_lang'),
     path('robots.txt', views.robots_txt, name='robots_txt'),
     path('sitemap.xml', views.sitemap_xml, name='sitemap_xml'),
+    path('manifest.json', views.manifest_json, name='manifest_json'),
+    path('sw.js', views.service_worker_js, name='service_worker_js'),
     path('placement-test/', growth_views.placement_test, name='placement_test'),
     path('delf-mock/<str:level>/', growth_views.delf_mock_exam, name='delf_mock'),
     path('api/delf-mock/complete/', growth_views.delf_mock_complete, name='api_delf_complete'),
@@ -36,9 +38,13 @@ urlpatterns = [
     path('pricing/', growth_views.pricing_page, name='pricing'),
     path('certificate/<str:level>/', growth_views.certificate_view, name='certificate'),
     path('billing/checkout/<str:plan>/', billing_views.create_checkout_session, name='billing_checkout'),
+    path('billing/portal/', billing_views.create_billing_portal_session, name='billing_portal'),
     path('billing/webhook/', billing_views.stripe_webhook, name='stripe_webhook'),
     path('dialogue-trainer/', dialogue_views.dialogue_trainer, name='dialogue_trainer'),
     path('api/dialogue/reply/', dialogue_views.dialogue_reply_api, name='api_dialogue_reply'),
     path('speech-trainer/', speech_views.speech_trainer, name='speech_trainer'),
     path('api/speech/complete/', speech_views.speech_complete_api, name='api_speech_complete'),
+    path('guides/belgian-french/', seo_views.seo_belgian_french, name='seo_belgian_french'),
+    path('guides/delf-a1-a2/', seo_views.seo_delf_prep, name='seo_delf_prep'),
+    path('guides/french-for-belgium/', seo_views.seo_french_belgium, name='seo_french_belgium'),
 ]

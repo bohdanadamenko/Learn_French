@@ -96,7 +96,7 @@ class ProfileView(LoginRequiredMixin, generic.TemplateView):
             if hasattr(user, 'socialaccount_set')
             else False
         )
-        stats, _ = UserLearningStats.objects.get_or_create(user=user)
+        stats, _created = UserLearningStats.objects.get_or_create(user=user)
         completed_ids = set(
             UserLessonProgress.objects.filter(user=user, is_completed=True)
             .values_list('lesson_id', flat=True)
@@ -120,6 +120,45 @@ class ProfileView(LoginRequiredMixin, generic.TemplateView):
                 'percent': t_pct,
             })
 
+        achievements = [
+            {
+                'id': 'first_lesson',
+                'title': _('Первый шаг'),
+                'desc': _('Пройдите первый урок'),
+                'unlocked': completed_count >= 1,
+            },
+            {
+                'id': 'ten_lessons',
+                'title': _('10 уроков'),
+                'desc': _('Завершите 10 уроков курса'),
+                'unlocked': completed_count >= 10,
+            },
+            {
+                'id': 'streak_7',
+                'title': _('7 дней подряд'),
+                'desc': _('Занимайтесь 7 дней без перерыва'),
+                'unlocked': stats.streak >= 7,
+            },
+            {
+                'id': 'quiz_master',
+                'title': _('Мастер квизов'),
+                'desc': _('Пройдите 10 квизов'),
+                'unlocked': stats.quizzes_completed >= 10,
+            },
+            {
+                'id': 'xp_500',
+                'title': _('500 XP'),
+                'desc': _('Наберите 500 очков опыта'),
+                'unlocked': stats.xp >= 500,
+            },
+            {
+                'id': 'delf_ready',
+                'title': _('DELF сдан'),
+                'desc': _('Пройдите пробный экзамен DELF'),
+                'unlocked': bool(stats.delf_a1_passed or stats.delf_a2_passed),
+            },
+        ]
+
         context.update({
             'is_google_user': is_google_user,
             'initials': self._get_initials(user),
@@ -128,6 +167,8 @@ class ProfileView(LoginRequiredMixin, generic.TemplateView):
             'total_lessons': total_lessons,
             'overall_percent': overall_percent,
             'topic_progress': topic_progress,
+            'achievements': achievements,
+            'achievements_unlocked': sum(1 for a in achievements if a['unlocked']),
             'taught_classrooms_count': user.taught_classrooms.count(),
             'enrolled_classrooms_count': user.classroom_memberships.count(),
         })

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 13:23+0000\n"
+"POT-Creation-Date: 2026-12-26 14:31+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -58,7 +58,7 @@ msgstr "e.g., Study the flashcards and score 4/4 on the quiz"
 #: apps/classrooms/templates/classrooms/join_confirm.html:11
 #: apps/classrooms/templates/classrooms/student_detail.html:15
 #: apps/core/templates/components/header.html:112 apps/users/models.py:30
-#: apps/users/templates/users/profile.html:357
+#: apps/users/templates/users/profile.html:528
 msgid "Учитель"
 msgstr "Teacher"
 
@@ -101,7 +101,7 @@ msgstr "Classes"
 
 #: apps/classrooms/models.py:93 apps/classrooms/models.py:189
 #: apps/classrooms/templates/classrooms/teacher_detail.html:88
-#: apps/users/models.py:29 apps/users/templates/users/profile.html:359
+#: apps/users/models.py:29 apps/users/templates/users/profile.html:530
 msgid "Ученик"
 msgstr "Student"
 
@@ -120,8 +120,8 @@ msgstr "Class members"
 #: apps/classrooms/models.py:120
 #: apps/classrooms/templates/classrooms/student_report.html:108
 #: apps/classrooms/templates/classrooms/teacher_detail.html:215
-#: apps/lessons/models.py:90 apps/quizzes/models.py:7 apps/users/models.py:118
-#: apps/users/models.py:146
+#: apps/core/templates/components/lesson_card.html:14 apps/lessons/models.py:90
+#: apps/quizzes/models.py:7 apps/users/models.py:118 apps/users/models.py:146
 msgid "Урок"
 msgstr "Lesson"
 
@@ -268,7 +268,7 @@ msgstr "View result: %(url)s"
 msgid "[%(classroom)s] Работа проверена: %(title)s"
 msgstr "[%(classroom)s] Submission reviewed: %(title)s"
 
-#: apps/classrooms/templates/classrooms/base_classroom.html:498
+#: apps/classrooms/templates/classrooms/base_classroom.html:513
 msgid "✓ Скопировано!"
 msgstr "✓ Copied!"
 
@@ -359,7 +359,7 @@ msgstr ""
 "their progress."
 
 #: apps/classrooms/templates/classrooms/hub.html:35
-#: apps/users/templates/users/profile.html:405
+#: apps/users/templates/users/profile.html:576
 msgid "Стать учителем"
 msgstr "Become a teacher"
 
@@ -397,9 +397,9 @@ msgid "Введите код приглашения от вашего учите
 msgstr "Enter the invite code from your teacher (e.g., FR-7K2M):"
 
 #: apps/classrooms/templates/classrooms/hub.html:113
-#: apps/core/templates/components/header.html:175
+#: apps/core/templates/components/header.html:171
 #: apps/users/templates/users/base_auth.html:381
-#: apps/users/templates/users/signup.html:46
+#: apps/users/templates/users/signup.html:235
 #: templates/socialaccount/signup.html:31
 msgid "Войти"
 msgstr "Login"
@@ -503,18 +503,26 @@ msgstr "To complete"
 msgid "Открыть"
 msgstr "Open"
 
+#: apps/classrooms/templates/classrooms/student_detail.html:119
+msgid "Рейтинг активности класса"
+msgstr "Class Activity Leaderboard"
+
+#: apps/classrooms/templates/classrooms/student_detail.html:129
+msgid "вы"
+msgstr "you"
+
 #: apps/classrooms/templates/classrooms/student_report.html:14
 msgid "в классе с"
 msgstr "in class since"
 
 #: apps/classrooms/templates/classrooms/student_report.html:30
 #: apps/users/templates/users/flashcards_srs.html:185
-#: apps/users/templates/users/profile.html:299
+#: apps/users/templates/users/profile.html:432
 msgid "Дней подряд"
 msgstr "Day streak"
 
 #: apps/classrooms/templates/classrooms/student_report.html:35
-#: apps/users/templates/users/profile.html:304
+#: apps/users/templates/users/profile.html:437
 msgid "Уроков"
 msgstr "Lessons"
 
@@ -704,98 +712,114 @@ msgstr "Create custom lesson / assignment"
 msgid "Опубликовать для класса"
 msgstr "Publish to class"
 
-#: apps/classrooms/views.py:130
+#: apps/classrooms/views.py:127
+msgid ""
+"На бесплатном плане доступен 1 класс. Подключите Teacher Pro для "
+"безлимитного числа классов."
+msgstr "The Free plan includes 1 class. Upgrade to Teacher Pro for unlimited classes."
+
+#: apps/classrooms/views.py:138
 #, python-format
 msgid "Класс «%(name)s» создан! Код приглашения: %(code)s"
 msgstr "Class \"%(name)s\" created! Invite code: %(code)s"
 
-#: apps/classrooms/views.py:137
+#: apps/classrooms/views.py:145
 msgid "Проверьте корректность названия класса."
 msgstr "Please check the class name."
 
-#: apps/classrooms/views.py:148
+#: apps/classrooms/views.py:156
 msgid "Введите корректный код класса."
 msgstr "Please enter a valid class code."
 
-#: apps/classrooms/views.py:163
+#: apps/classrooms/views.py:171
 msgid "Класс с таким кодом приглашения не найден."
 msgstr "No class found with that invite code."
 
-#: apps/classrooms/views.py:183
+#: apps/classrooms/views.py:191
 #, python-format
 msgid "Класс с кодом «%(code)s» не найден."
 msgstr "No class found with code \"%(code)s\"."
 
-#: apps/classrooms/views.py:187
+#: apps/classrooms/views.py:195
 msgid "Вы уже являетесь учителем этого класса."
 msgstr "You are already the teacher of this class."
 
-#: apps/classrooms/views.py:197
+#: apps/classrooms/views.py:203
+msgid ""
+"В этом классе достигнут лимит бесплатного плана (10 учеников). Учитель может "
+"расширить его с Teacher Pro."
+msgstr "This class has reached the Free plan limit (10 students). The teacher can unlock unlimited seats with Teacher Pro."
+
+#: apps/classrooms/views.py:214
 #, python-format
 msgid "Вы присоединились к классу «%(name)s»!"
 msgstr "You joined the class \"%(name)s\"!"
 
-#: apps/classrooms/views.py:200
+#: apps/classrooms/views.py:217
 msgid "Вы уже состоите в этом классе."
 msgstr "You are already a member of this class."
 
-#: apps/classrooms/views.py:512
+#: apps/classrooms/views.py:550
 msgid "Домашнее задание назначено!"
 msgstr "Homework assigned!"
 
-#: apps/classrooms/views.py:514
+#: apps/classrooms/views.py:552
 msgid "Домашнее задание обновлено."
 msgstr "Homework updated."
 
-#: apps/classrooms/views.py:516
+#: apps/classrooms/views.py:554
 msgid "Выберите урок для домашнего задания."
 msgstr "Please select a lesson for the homework."
 
-#: apps/classrooms/views.py:526
+#: apps/classrooms/views.py:564
 msgid "Домашнее задание удалено."
 msgstr "Homework removed."
 
-#: apps/classrooms/views.py:536
+#: apps/classrooms/views.py:574
 msgid "Ученик удалён из класса."
 msgstr "Student removed from the class."
 
-#: apps/classrooms/views.py:545
+#: apps/classrooms/views.py:583
 msgid "Вы покинули класс."
 msgstr "You left the class."
 
-#: apps/classrooms/views.py:557
+#: apps/classrooms/views.py:595
 #, python-format
 msgid "Новый код приглашения: %(code)s"
 msgstr "New invite code: %(code)s"
 
-#: apps/classrooms/views.py:569
+#: apps/classrooms/views.py:607
 #, python-format
 msgid "Класс «%(name)s» удалён."
 msgstr "Class \"%(name)s\" deleted."
 
-#: apps/classrooms/views.py:585
+#: apps/classrooms/views.py:623
 msgid "Авторский урок опубликован для класса!"
 msgstr "Custom lesson published to the class!"
 
-#: apps/classrooms/views.py:587
+#: apps/classrooms/views.py:625
 msgid "Заполните заголовок и текст материала."
 msgstr "Please fill in the title and content."
 
-#: apps/classrooms/views.py:654
+#: apps/classrooms/views.py:692
 msgid "Ваш ответ отправлен учителю!"
 msgstr "Your answer has been submitted to the teacher!"
 
-#: apps/classrooms/views.py:656
+#: apps/classrooms/views.py:694
 msgid "Напишите текст ответа перед отправкой."
 msgstr "Please write your answer before submitting."
 
-#: apps/classrooms/views.py:674
+#: apps/classrooms/views.py:712
 msgid "Оценка и комментарий сохранены!"
 msgstr "Grade and feedback saved!"
 
-#: apps/classrooms/views.py:684
+#: apps/classrooms/views.py:722
 msgid "Авторский урок удалён."
 msgstr "Custom lesson deleted."
+
+#: apps/classrooms/views.py:735
+msgid "Экспорт отчётов класса в CSV доступен с подпиской Teacher Pro."
+msgstr "Exporting class reports to CSV is available with Teacher Pro."
 
 #: apps/core/billing_views.py:39
 msgid ""
@@ -809,6 +833,256 @@ msgstr ""
 #, python-format
 msgid "Не удалось создать сессию оплаты Stripe: %(err)s"
 msgstr "Could not create Stripe checkout session: %(err)s"
+
+#: apps/core/billing_views.py:143
+msgid "У вас пока нет активной подписки Stripe для управления."
+msgstr "You do not have an active Stripe subscription to manage yet."
+
+#: apps/core/billing_views.py:168
+#, python-format
+msgid "Не удалось открыть портал управления подпиской: %(err)s"
+msgstr "Could not open the subscription billing portal: %(err)s"
+
+#: apps/core/seo_views.py:61
+msgid "Бельгийский французский · Гайд"
+msgstr "Belgian French · Guide"
+
+#: apps/core/seo_views.py:62
+msgid "Бельгийский французский: словарь, отличия и реальная речь"
+msgstr "Belgian French: Vocabulary, Differences & Real Speech"
+
+#: apps/core/seo_views.py:64
+msgid ""
+"Чем французский в Брюсселе и Валлонии отличается от парижского: числа "
+"septante и nonante, приёмы пищи, повседневные бельгицизмы и живые диалоги."
+msgstr "How French in Brussels and Wallonia differs from Paris: septante and nonante, meals, everyday Belgicisms, and live dialogues."
+
+#: apps/core/seo_views.py:68
+msgid ""
+"Полный гид по бельгийскому французскому: septante, nonante, déjeuner/dîner/"
+"souper, GSM, kot, friterie и бесплатные интерактивные уроки A1–A2 на learn-"
+"french.be."
+msgstr "Complete guide to Belgian French: septante, nonante, déjeuner/dîner/souper, GSM, kot, friterie, and free interactive A1–A2 lessons on learn-french.be."
+
+#: apps/core/seo_views.py:73
+msgid "Числа: septante и nonante"
+msgstr "Numbers: septante & nonante"
+
+#: apps/core/seo_views.py:74
+msgid ""
+"В Бельгии вместо soixante-dix (70) и quatre-vingt-dix (90) говорят просто "
+"septante и nonante. В курсе есть отдельный урок и квизы на эту тему."
+msgstr "In Belgium, septante (70) and nonante (90) replace soixante-dix and quatre-vingt-dix. Our course includes a dedicated lesson and quizzes."
+
+#: apps/core/seo_views.py:77
+msgid "Завтрак, обед и ужин"
+msgstr "Breakfast, lunch & dinner"
+
+#: apps/core/seo_views.py:78
+msgid ""
+"В Бельгии déjeuner — это завтрак, dîner — обед в полдень, а souper — "
+"вечерний ужин. Плюс культовые слова: un GSM (телефон), un kot (студенческое "
+"жильё), un pistolet (булочка)."
+msgstr "In Belgium, déjeuner is breakfast, dîner is lunch, and souper is dinner — plus iconic words like un GSM, un kot, and un pistolet."
+
+#: apps/core/seo_views.py:81
+msgid "Вежливость и живые выражения"
+msgstr "Politeness & everyday idioms"
+
+#: apps/core/seo_views.py:82
+msgid ""
+"Фразы «s’il vous plaît» при передаче предмета, «il drache» (льёт ливень), "
+"«avoir une brique dans le ventre» и тренажёр бельгийских диалогов."
+msgstr "Expressions like “s’il vous plaît” when handing over an item, “il drache” (pouring rain), “avoir une brique dans le ventre”, and our Belgian dialogue trainer."
+
+#: apps/core/seo_views.py:85
+msgid "Открыть урок о бельгицизмах"
+msgstr "Open Belgian French lesson"
+
+#: apps/core/seo_views.py:87
+msgid "Тренажёр диалогов"
+msgstr "Dialogue Trainer"
+
+#: apps/core/seo_views.py:91
+msgid "Нужно ли отдельно учить бельгийский французский?"
+msgstr "Do I need to learn Belgian French separately?"
+
+#: apps/core/seo_views.py:92
+msgid ""
+"Грамматика на 99% совпадает со стандартным французским, но знание "
+"бельгийских чисел, бытовых слов и административных терминов сильно облегчает "
+"жизнь в Брюсселе и Валлонии."
+msgstr "Grammar is 99% identical to standard French, while knowing Belgian numbers, everyday vocabulary, and local administrative terms makes life in Brussels and Wallonia much easier."
+
+#: apps/core/seo_views.py:95
+msgid "Сколько стоит доступ к урокам A1–A2?"
+msgstr "How much do the A1–A2 lessons cost?"
+
+#: apps/core/seo_views.py:96
+msgid ""
+"Все 90 уроков программы A1–A2, флеш-карточки, квизы и базовые тренажёры "
+"открыты бесплатно на 4 языках (украинский, русский, английский, французский)."
+msgstr "All 90 A1–A2 lessons, flashcards, quizzes, and core trainers are free in 4 languages (Ukrainian, Russian, English, French)."
+
+#: apps/core/seo_views.py:105
+msgid "Экзамены CEFR · DELF A1 / A2"
+msgstr "CEFR Exams · DELF A1 / A2"
+
+#: apps/core/seo_views.py:106
+msgid "Подготовка к DELF A1 и DELF A2 онлайн"
+msgstr "Online DELF A1 & DELF A2 Preparation"
+
+#: apps/core/seo_views.py:108
+msgid ""
+"Пошаговая программа из 90 бесплатных уроков, таймерные пробники DELF A1/A2, "
+"тренажёр аудирования и произношения и именные сертификаты."
+msgstr "Step-by-step program with 90 free lessons, timed DELF A1/A2 mock exams, listening & pronunciation trainer, and personalized certificates."
+
+#: apps/core/seo_views.py:112
+msgid ""
+"Подготовка к DELF A1 и A2 онлайн: 90 бесплатных уроков, 700+ вопросов "
+"квизов, пробные экзамены DELF с таймером и тренажёр произношения."
+msgstr "Prepare for DELF A1 & A2 online: 90 free lessons, 700+ quiz questions, timed DELF mock exams, and pronunciation practice."
+
+#: apps/core/seo_views.py:117
+msgid "100% покрытие программы A1–A2"
+msgstr "100% A1–A2 Curriculum Coverage"
+
+#: apps/core/seo_views.py:118
+msgid ""
+"Все времена (Présent, Passé Composé, Imparfait, Futur Proche, Futur Simple, "
+"Conditionnel), артикли, местоимения COD/COI/Y/EN и повседневная лексика."
+msgstr "All core tenses (Présent, Passé Composé, Imparfait, Futur Proche, Futur Simple, Conditionnel), articles, pronouns (COD/COI/Y/EN), and everyday vocabulary."
+
+#: apps/core/seo_views.py:121
+msgid "Пробные экзамены и тест уровня"
+msgstr "Mock Exams & Placement Test"
+
+#: apps/core/seo_views.py:122
+msgid ""
+"Проверьте свой текущий уровень за 3 минуты и потренируйтесь в формате "
+"реального экзамена DELF A1 или A2 с ограничением по времени."
+msgstr "Check your current level in 3 minutes and practice in a timed DELF A1 or A2 exam format."
+
+#: apps/core/seo_views.py:125
+msgid "Аудирование, произношение и карточки SRS"
+msgstr "Listening, Pronunciation & SRS Flashcards"
+
+#: apps/core/seo_views.py:126
+msgid ""
+"Закрепляйте слова по алгоритму интервального повторения SM-2 и тренируйте "
+"понимание речи на слух и произношение прямо в браузере."
+msgstr "Retain vocabulary with SM-2 spaced repetition and practice French listening and speaking right in your browser."
+
+#: apps/core/seo_views.py:129
+msgid "Пройти тест уровня"
+msgstr "Take Placement Test"
+
+#: apps/core/seo_views.py:131 apps/core/templates/core/placement_test.html:51
+msgid "Пробник DELF A1"
+msgstr "DELF A1 Mock Exam"
+
+#: apps/core/seo_views.py:135
+msgid "Сколько баллов нужно для сдачи DELF A1 или A2?"
+msgstr "What score is required to pass DELF A1 or A2?"
+
+#: apps/core/seo_views.py:136
+msgid ""
+"Для успешной сдачи необходимо набрать минимум 50 из 100 баллов (и не ниже 5 "
+"из 25 по каждому из 4 навыков)."
+msgstr "You need at least 50 out of 100 points overall (and at least 5 out of 25 in each of the 4 skills)."
+
+#: apps/core/seo_views.py:139
+msgid "Можно ли готовиться к DELF с преподавателем на платформе?"
+msgstr "Can I prepare for DELF with a teacher on the platform?"
+
+#: apps/core/seo_views.py:140
+msgid ""
+"Да — учителя могут создать класс за 30 секунд, назначать уроки как домашние "
+"задания и проверять письменные работы студентов."
+msgstr "Yes — teachers can create a class in 30 seconds, assign lessons as homework, and grade students’ written submissions."
+
+#: apps/core/seo_views.py:149
+msgid "Жизнь и интеграция в Бельгии"
+msgstr "Life & Integration in Belgium"
+
+#: apps/core/seo_views.py:150
+msgid "Французский для жизни, работы и документов в Бельгии"
+msgstr "French for Daily Life, Work & Paperwork in Belgium"
+
+#: apps/core/seo_views.py:152
+msgid ""
+"Практический курс для переехавших в Бельгию: коммуна и domiciliation, "
+"договор аренды (bail), врач и Mutuelle, банк (Bancontact), транспорт (STIB/"
+"SNCB) и поиск работы (Actiris/Forem)."
+msgstr "Practical course for newcomers in Belgium: commune & domiciliation, rental lease (bail), doctor & Mutuelle, banking (Bancontact), transit (STIB/SNCB), and jobs (Actiris/Forem)."
+
+#: apps/core/seo_views.py:156
+msgid ""
+"Практический французский для жизни в Бельгии: коммуна, аренда жилья, "
+"Mutuelle, Bancontact, STIB, Actiris/Forem — бесплатные уроки и ролевые "
+"диалоги."
+msgstr "Practical French for living in Belgium: commune, housing lease, Mutuelle, Bancontact, STIB, Actiris/Forem — free lessons and roleplay dialogues."
+
+#: apps/core/seo_views.py:161
+msgid "Администрация и жильё"
+msgstr "Administration & Housing"
+
+#: apps/core/seo_views.py:162
+msgid ""
+"Готовые диалоги и словарь для записи в коммуну, проверки адреса "
+"(domiciliation), подписания договора аренды (bail), описи квартиры (état des "
+"lieux) и залога."
+msgstr "Ready-made dialogues and vocabulary for commune appointments, domiciliation, rental leases (bail), inventory checks (état des lieux), and security deposits."
+
+#: apps/core/seo_views.py:165
+msgid "Медицина, банк и транспорт"
+msgstr "Healthcare, Banking & Transit"
+
+#: apps/core/seo_views.py:166
+msgid ""
+"Как записаться к врачу-терапевту, оформить возмещение в Mutuelle, оплатить "
+"счёт по communication structurée и пользоваться картой MOBIB в STIB и SNCB."
+msgstr "How to book a GP, claim Mutuelle reimbursements, pay Belgian bills with structured references, and use a MOBIB card on STIB & SNCB."
+
+#: apps/core/seo_views.py:169
+msgid "Работа и собеседования"
+msgstr "Work & Job Interviews"
+
+#: apps/core/seo_views.py:170
+msgid ""
+"Регистрация в Actiris и Forem, типы контрактов CDI/CDD, chèques-repas и "
+"практика ответов на собеседовании в тренажёре диалогов."
+msgstr "Registering with Actiris and Forem, CDI/CDD contracts, chèques-repas, and job interview practice in the dialogue trainer."
+
+#: apps/core/seo_views.py:173
+msgid "Начать бельгийский модуль"
+msgstr "Start Belgian Module"
+
+#: apps/core/seo_views.py:175
+msgid "Потренировать произношение"
+msgstr "Practice Pronunciation"
+
+#: apps/core/seo_views.py:179
+msgid "Подойдёт ли курс, если я начинаю с нуля?"
+msgstr "Is this course suitable for complete beginners?"
+
+#: apps/core/seo_views.py:180
+msgid ""
+"Да, курс начинается с алфавита и базовых фраз A1 и плавно ведёт к уверенному "
+"общению в реальных бельгийских ситуациях уровня A2 и B1."
+msgstr "Yes — it starts from the alphabet and A1 essentials and guides you smoothly to confident A2 and B1 communication in Belgium."
+
+#: apps/core/seo_views.py:183
+msgid "На каких языках доступны объяснения?"
+msgstr "Which languages are explanations available in?"
+
+#: apps/core/seo_views.py:184
+msgid ""
+"Платформа полностью переведена на украинский, русский, английский и "
+"французский языки — язык интерфейса и уроков можно переключать в любой "
+"момент."
+msgstr "The platform is fully translated into Ukrainian, Russian, English, and French — you can switch languages anytime."
 
 #: apps/core/templates/components/header.html:36
 #: apps/core/templates/components/sidebar.html:26
@@ -837,7 +1111,7 @@ msgid "Мой профиль"
 msgstr "My Profile"
 
 #: apps/core/templates/components/header.html:131 apps/users/models.py:160
-#: apps/users/templates/users/profile.html:398
+#: apps/users/templates/users/profile.html:569
 msgid "Карточки SRS"
 msgstr "SRS Flashcards"
 
@@ -846,57 +1120,57 @@ msgid "Диалоги"
 msgstr "Dialogues"
 
 #: apps/core/templates/components/header.html:139
-#: apps/core/templates/components/header.html:147
-#: apps/core/templates/components/header.html:203
+#: apps/core/templates/components/header.html:199
 #: apps/core/templates/core/speech_trainer.html:229
 msgid "Произношение"
 msgstr "Pronunciation"
 
 #: apps/core/templates/components/header.html:143
-#: apps/core/templates/components/header.html:199
+#: apps/core/templates/components/header.html:195
 msgid "Тест уровня"
 msgstr "Level Test"
 
-#: apps/core/templates/components/header.html:151
-#: apps/users/templates/users/profile.html:399
+#: apps/core/templates/components/header.html:147
+#: apps/users/templates/users/profile.html:570
 msgid "Пробник DELF"
 msgstr "DELF Mock"
 
-#: apps/core/templates/components/header.html:155
-#: apps/core/templates/components/header.html:207
-#: apps/core/templates/components/sidebar.html:89
+#: apps/core/templates/components/header.html:151
+#: apps/core/templates/components/header.html:203
+#: apps/core/templates/components/sidebar.html:90
 msgid "Для учителей"
 msgstr "For Teachers"
 
-#: apps/core/templates/components/header.html:159
-#: apps/core/templates/components/header.html:211
-#: apps/core/templates/components/sidebar.html:91
+#: apps/core/templates/components/header.html:155
+#: apps/core/templates/components/header.html:207
+#: apps/core/templates/components/sidebar.html:92
 #: apps/core/templates/core/for_teachers.html:21
 #: apps/core/templates/core/pricing.html:4
 #: apps/core/templates/core/pricing.html:213
 #: apps/core/templates/core/speech_trainer.html:218
+#: apps/users/templates/users/profile.html:498
 msgid "Подписка"
 msgstr "Plans"
 
-#: apps/core/templates/components/header.html:165
+#: apps/core/templates/components/header.html:161
 msgid "Выйти"
 msgstr "Log out"
 
-#: apps/core/templates/components/header.html:191
+#: apps/core/templates/components/header.html:187
 #: apps/users/templates/users/login.html:4
 msgid "Вход"
 msgstr "Login"
 
-#: apps/core/templates/components/header.html:195
+#: apps/core/templates/components/header.html:191
 #: apps/users/templates/users/signup.html:4
 msgid "Регистрация"
 msgstr "Registration"
 
-#: apps/core/templates/components/lesson_card.html:24
+#: apps/core/templates/components/lesson_card.html:31
 msgid "Уровень B1 доступен с подпиской Pro"
 msgstr "Level B1 is available with Pro"
 
-#: apps/core/templates/components/lesson_card.html:26
+#: apps/core/templates/components/lesson_card.html:33
 msgid ""
 "Вся программа A1–A2 (90 уроков) открыта бесплатно навсегда. Подключите "
 "Student Pro или Teacher Pro, чтобы открыть уроки B1, интерактивные карточки "
@@ -905,17 +1179,17 @@ msgstr ""
 "The entire A1–A2 curriculum (90 lessons) is free forever. Upgrade to Student "
 "Pro or Teacher Pro to unlock B1 lessons, flashcards, and quizzes."
 
-#: apps/core/templates/components/lesson_card.html:30
+#: apps/core/templates/components/lesson_card.html:37
 msgid "Открыть доступ к B1"
 msgstr "Unlock B1 Access"
 
-#: apps/core/templates/components/lesson_card.html:34
+#: apps/core/templates/components/lesson_card.html:41
 msgid "Уже есть Pro? Войти"
 msgstr "Already have Pro? Sign in"
 
 #: apps/core/templates/core/certificate.html:4
 #: apps/core/templates/core/certificate.html:96
-#: apps/users/templates/users/profile.html:400
+#: apps/users/templates/users/profile.html:571
 msgid "Сертификат"
 msgstr "Certificate"
 
@@ -1167,10 +1441,6 @@ msgstr "Save progress (Free)"
 msgid "Тренажёр карточек (SRS)"
 msgstr "Flashcard Trainer (SRS)"
 
-#: apps/core/templates/core/placement_test.html:51
-msgid "Пробник DELF A1"
-msgstr "DELF A1 Mock Exam"
-
 #: apps/core/templates/core/placement_test.html:52
 msgid "Пройти ещё раз"
 msgstr "Retake test"
@@ -1338,6 +1608,10 @@ msgid ""
 "Отмена подписки в любой момент в один клик. Все 90 уроков A1–A2 всегда "
 "остаются бесплатными."
 msgstr "Cancel anytime in one click. All 90 A1–A2 lessons always remain free."
+
+#: apps/core/templates/core/seo_guide.html:46
+msgid "Частые вопросы"
+msgstr "Frequently Asked Questions"
 
 #: apps/core/templates/core/speech_trainer.html:4
 #: apps/core/templates/core/speech_trainer.html:208
@@ -1584,7 +1858,7 @@ msgstr "A user with that username already exists."
 msgid "email address"
 msgstr "email address"
 
-#: apps/users/models.py:36 apps/users/templates/users/profile.html:354
+#: apps/users/models.py:36 apps/users/templates/users/profile.html:525
 msgid "Роль"
 msgstr "Role"
 
@@ -1736,7 +2010,7 @@ msgid "Ещё партию карточек"
 msgstr "Review another batch"
 
 #: apps/users/templates/users/flashcards_srs.html:239
-#: apps/users/templates/users/profile.html:408
+#: apps/users/templates/users/profile.html:579
 msgid "Вернуться к урокам"
 msgstr "Back to Lessons"
 
@@ -1780,7 +2054,7 @@ msgid "Войти в аккаунт"
 msgstr "Log in to account"
 
 #: apps/users/templates/users/login.html:20
-#: apps/users/templates/users/signup.html:48
+#: apps/users/templates/users/signup.html:237
 msgid "или"
 msgstr "or"
 
@@ -1793,7 +2067,7 @@ msgid "Нет аккаунта?"
 msgstr "Don't have an account?"
 
 #: apps/users/templates/users/login.html:33
-#: apps/users/templates/users/signup.html:43
+#: apps/users/templates/users/signup.html:232
 msgid "Зарегистрироваться"
 msgstr "Sign up"
 
@@ -1870,45 +2144,54 @@ msgstr ""
 msgid "Личный кабинет"
 msgstr "My Account"
 
-#: apps/users/templates/users/profile.html:309
-msgid "Квизов"
-msgstr "Quizzes"
-
-#: apps/users/templates/users/profile.html:315
+#: apps/users/templates/users/profile.html:392
+#: apps/users/templates/users/profile.html:448
 msgid "Прогресс курса"
 msgstr "Course progress"
 
-#: apps/users/templates/users/profile.html:341
+#: apps/users/templates/users/profile.html:442
+msgid "Квизов"
+msgstr "Quizzes"
+
+#: apps/users/templates/users/profile.html:475
+msgid "Достижения"
+msgstr "Achievements"
+
+#: apps/users/templates/users/profile.html:504
+msgid "Управлять"
+msgstr "Manage"
+
+#: apps/users/templates/users/profile.html:512
 msgid "Имя пользователя"
 msgstr "Username"
 
-#: apps/users/templates/users/profile.html:349
+#: apps/users/templates/users/profile.html:520
 msgid "Имя"
 msgstr "Name"
 
-#: apps/users/templates/users/profile.html:364
+#: apps/users/templates/users/profile.html:535
 msgid "Дата регистрации"
 msgstr "Registration Date"
 
-#: apps/users/templates/users/profile.html:368
+#: apps/users/templates/users/profile.html:539
 msgid "Тип аккаунта"
 msgstr "Account Type"
 
-#: apps/users/templates/users/profile.html:378
+#: apps/users/templates/users/profile.html:549
 msgid "Стандартный"
 msgstr "Standard"
 
-#: apps/users/templates/users/profile.html:386
+#: apps/users/templates/users/profile.html:557
 #: apps/users/templates/users/profile_edit.html:4
 #: apps/users/templates/users/profile_edit.html:5
 msgid "Редактировать профиль"
 msgstr "Edit Profile"
 
-#: apps/users/templates/users/profile.html:397
+#: apps/users/templates/users/profile.html:568
 msgid "Мои классы"
 msgstr "My Classes"
 
-#: apps/users/templates/users/profile.html:411
+#: apps/users/templates/users/profile.html:582
 msgid "Выйти из аккаунта"
 msgstr "Log out"
 
@@ -1928,16 +2211,16 @@ msgstr "Cancel"
 msgid "Создать аккаунт"
 msgstr "Create account"
 
-#: apps/users/templates/users/signup.html:39
+#: apps/users/templates/users/signup.html:178
 msgid "Присоединяйтесь к нам и начните учить французский сегодня!"
 msgstr "Join us and start learning French today!"
 
-#: apps/users/templates/users/signup.html:46
+#: apps/users/templates/users/signup.html:235
 #: templates/socialaccount/signup.html:31
 msgid "Уже есть аккаунт?"
 msgstr "Already have an account?"
 
-#: apps/users/templates/users/signup.html:56
+#: apps/users/templates/users/signup.html:245
 msgid "Регистрация через Google"
 msgstr "Sign up with Google"
 
@@ -1981,7 +2264,55 @@ msgstr "At least 4 characters"
 msgid "Минимум 8 символов."
 msgstr "At least 8 characters."
 
-#: apps/users/views.py:168
+#: apps/users/views.py:126
+msgid "Первый шаг"
+msgstr "First Step"
+
+#: apps/users/views.py:127
+msgid "Пройдите первый урок"
+msgstr "Complete your first lesson"
+
+#: apps/users/views.py:132
+msgid "10 уроков"
+msgstr "10 Lessons"
+
+#: apps/users/views.py:133
+msgid "Завершите 10 уроков курса"
+msgstr "Complete 10 course lessons"
+
+#: apps/users/views.py:138
+msgid "7 дней подряд"
+msgstr "7-Day Streak"
+
+#: apps/users/views.py:139
+msgid "Занимайтесь 7 дней без перерыва"
+msgstr "Study 7 days in a row"
+
+#: apps/users/views.py:144
+msgid "Мастер квизов"
+msgstr "Quiz Master"
+
+#: apps/users/views.py:145
+msgid "Пройдите 10 квизов"
+msgstr "Complete 10 quizzes"
+
+#: apps/users/views.py:150
+msgid "500 XP"
+msgstr "500 XP"
+
+#: apps/users/views.py:151
+msgid "Наберите 500 очков опыта"
+msgstr "Earn 500 experience points"
+
+#: apps/users/views.py:156
+msgid "DELF сдан"
+msgstr "DELF Passed"
+
+#: apps/users/views.py:157
+msgid "Пройдите пробный экзамен DELF"
+msgstr "Pass a DELF mock exam"
+
+#: apps/users/views.py:209
 msgid "Режим учителя активирован! Теперь вы можете создавать классы."
 msgstr "Teacher mode enabled! You can now create classes."
 

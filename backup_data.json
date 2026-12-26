@@ -2037,6 +2037,126 @@
   }
 },
 {
+  "model": "lessons_app.lesson",
+  "pk": 105,
+  "fields": {
+    "topic": 9,
+    "title": "🔄 Дієприслівник (Le Gérondif: en + -ant)",
+    "title_uk": "🔄 Дієприслівник (Le Gérondif: en + -ant)",
+    "title_ru": "🔄 Деепричастие (Le Gérondif: en + -ant)",
+    "title_en": "🔄 The Gerund (Le Gérondif: en + -ant)",
+    "title_fr": "🔄 Le Gérondif (en + participe présent)",
+    "data_lesson_id": "lesson-b1-gerondif",
+    "content_html": "<h2>Як утворюється Gérondif?</h2><p>Беремо основу дієслова у формі <strong>nous</strong> теперішнього часу, прибираємо <code>-ons</code> і додаємо <code>en + ...-ant</code>: <em>nous parlons → en parlant</em>, <em>nous finissons → en finissant</em>.</p><p><strong>3 винятки:</strong> <code>être → en étant</code>, <code>avoir → en ayant</code>, <code>savoir → en sachant</code>.</p><h3>Коли використовується?</h3><ul><li><strong>Одночасність:</strong> <em>J’écoute la radio en conduisant.</em></li><li><strong>Спосіб / причина:</strong> <em>On apprend le français en pratiquant.</em></li><li><strong>Умова:</strong> <em>En partant tôt, tu éviteras les embouteillages.</em></li><li><strong>Допуст із tout:</strong> <em>Tout en travaillant, il étudie le soir.</em></li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Говорячи</strong></div><div class=\"flip-card-back\"><strong>en parlant</strong><span>parler → nous parlons</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Знаючи</strong></div><div class=\"flip-card-back\"><strong>en sachant</strong><span>виняток savoir</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Будучи</strong></div><div class=\"flip-card-back\"><strong>en étant</strong><span>виняток être</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Маючи</strong></div><div class=\"flip-card-back\"><strong>en ayant</strong><span>виняток avoir</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Практикуючись щодня</strong></div><div class=\"flip-card-back\"><strong>en pratiquant tous les jours</strong><span>спосіб дії</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Попри втому</strong></div><div class=\"flip-card-back\"><strong>tout en étant fatigué</strong><span>допуст</span></div></div></div></div>",
+    "content_html_uk": "<h2>Як утворюється Gérondif?</h2><p>Беремо основу дієслова у формі <strong>nous</strong> теперішнього часу, прибираємо <code>-ons</code> і додаємо <code>en + ...-ant</code>: <em>nous parlons → en parlant</em>, <em>nous finissons → en finissant</em>.</p><p><strong>3 винятки:</strong> <code>être → en étant</code>, <code>avoir → en ayant</code>, <code>savoir → en sachant</code>.</p><h3>Коли використовується?</h3><ul><li><strong>Одночасність:</strong> <em>J’écoute la radio en conduisant.</em></li><li><strong>Спосіб / причина:</strong> <em>On apprend le français en pratiquant.</em></li><li><strong>Умова:</strong> <em>En partant tôt, tu éviteras les embouteillages.</em></li><li><strong>Допуст із tout:</strong> <em>Tout en travaillant, il étudie le soir.</em></li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Говорячи</strong></div><div class=\"flip-card-back\"><strong>en parlant</strong><span>parler → nous parlons</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Знаючи</strong></div><div class=\"flip-card-back\"><strong>en sachant</strong><span>виняток savoir</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Будучи</strong></div><div class=\"flip-card-back\"><strong>en étant</strong><span>виняток être</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Маючи</strong></div><div class=\"flip-card-back\"><strong>en ayant</strong><span>виняток avoir</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Практикуючись щодня</strong></div><div class=\"flip-card-back\"><strong>en pratiquant tous les jours</strong><span>спосіб дії</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Попри втому</strong></div><div class=\"flip-card-back\"><strong>tout en étant fatigué</strong><span>допуст</span></div></div></div></div>",
+    "content_html_ru": "<h2>Как образуется Gérondif?</h2><p>Берём основу глагола в <strong>nous</strong> настоящего времени, убираем <code>-ons</code> и добавляем <code>en + ...-ant</code>: <em>nous parlons → en parlant</em>, <em>nous finissons → en finissant</em>.</p><p><strong>3 исключения:</strong> <code>être → en étant</code>, <code>avoir → en ayant</code>, <code>savoir → en sachant</code>.</p><h3>Когда используется?</h3><ul><li><strong>Одновременность:</strong> <em>J’écoute la radio en conduisant.</em> (Я слушаю радио, ведя машину.)</li><li><strong>Способ / причина:</strong> <em>On apprend le français en pratiquant.</em> (Французский учат, практикуясь.)</li><li><strong>Условие:</strong> <em>En partant tôt, tu éviteras les embouteillages.</em> (Выехав рано, избежишь пробок.)</li><li><strong>Уступка с tout:</strong> <em>Tout en travaillant, il étudie le soir.</em> (Работая, он всё же учится вечером.)</li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Говоря</strong></div><div class=\"flip-card-back\"><strong>en parlant</strong><span>parler → nous parlons</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Зная</strong></div><div class=\"flip-card-back\"><strong>en sachant</strong><span>исключение savoir</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Будучи</strong></div><div class=\"flip-card-back\"><strong>en étant</strong><span>исключение être</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Имея</strong></div><div class=\"flip-card-back\"><strong>en ayant</strong><span>исключение avoir</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Практикуясь каждый день</strong></div><div class=\"flip-card-back\"><strong>en pratiquant tous les jours</strong><span>способ действия</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Несмотря на усталость / будучи усталым</strong></div><div class=\"flip-card-back\"><strong>tout en étant fatigué</strong><span>уступка</span></div></div></div></div>",
+    "content_html_en": "<h2>How to Form the Gérondif</h2><p>Take the <strong>nous</strong> present stem, drop <code>-ons</code>, and add <code>en + ...-ant</code>: <em>nous parlons → en parlant</em>, <em>nous finissons → en finissant</em>.</p><p><strong>3 irregular forms:</strong> <code>être → en étant</code>, <code>avoir → en ayant</code>, <code>savoir → en sachant</code>.</p><h3>Main Uses</h3><ul><li><strong>Simultaneity:</strong> <em>J’écoute la radio en conduisant.</em></li><li><strong>Means / cause:</strong> <em>On apprend le français en pratiquant.</em></li><li><strong>Condition:</strong> <em>En partant tôt, tu éviteras les embouteillages.</em></li><li><strong>Contrast with tout:</strong> <em>Tout en travaillant, il étudie le soir.</em></li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>While speaking</strong></div><div class=\"flip-card-back\"><strong>en parlant</strong><span>parler → nous parlons</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Knowing</strong></div><div class=\"flip-card-back\"><strong>en sachant</strong><span>irregular savoir</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Being</strong></div><div class=\"flip-card-back\"><strong>en étant</strong><span>irregular être</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Having</strong></div><div class=\"flip-card-back\"><strong>en ayant</strong><span>irregular avoir</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>By practicing daily</strong></div><div class=\"flip-card-back\"><strong>en pratiquant tous les jours</strong><span>means</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Even while tired</strong></div><div class=\"flip-card-back\"><strong>tout en étant fatigué</strong><span>concession</span></div></div></div></div>",
+    "content_html_fr": "<h2>Formation du gérondif</h2><p>Radical de <strong>nous</strong> au présent sans <code>-ons</code> + <code>en ...-ant</code> : <em>nous parlons → en parlant</em>, <em>nous finissons → en finissant</em>.</p><p><strong>3 exceptions :</strong> <code>être → en étant</code>, <code>avoir → en ayant</code>, <code>savoir → en sachant</code>.</p><h3>Emplois principaux</h3><ul><li><strong>Simultanéité :</strong> <em>J’écoute la radio en conduisant.</em></li><li><strong>Manière / moyen :</strong> <em>On apprend le français en pratiquant.</em></li><li><strong>Condition :</strong> <em>En partant tôt, tu éviteras les embouteillages.</em></li><li><strong>Opposition avec tout :</strong> <em>Tout en travaillant, il étudie le soir.</em></li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Simultanéité (parler)</strong></div><div class=\"flip-card-back\"><strong>en parlant</strong><span>radical nous + -ant</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Exception (savoir)</strong></div><div class=\"flip-card-back\"><strong>en sachant</strong><span>forme irrégulière</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Exception (être)</strong></div><div class=\"flip-card-back\"><strong>en étant</strong><span>forme irrégulière</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Exception (avoir)</strong></div><div class=\"flip-card-back\"><strong>en ayant</strong><span>forme irrégulière</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Moyen d’apprendre</strong></div><div class=\"flip-card-back\"><strong>en pratiquant tous les jours</strong><span>manière</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Opposition (tout en)</strong></div><div class=\"flip-card-back\"><strong>tout en étant fatigué</strong><span>concession</span></div></div></div></div>",
+    "order": 97,
+    "date_added": "2026-12-26T14:30:43.026Z"
+  }
+},
+{
+  "model": "lessons_app.lesson",
+  "pk": 106,
+  "fields": {
+    "topic": 9,
+    "title": "🔗 Складні відносні займенники (Dont, Lequel, Ce qui / Ce que)",
+    "title_uk": "🔗 Складні відносні займенники (Dont, Lequel, Ce qui / Ce que)",
+    "title_ru": "🔗 Сложные относительные местоимения (Dont, Lequel, Ce qui / Ce que)",
+    "title_en": "🔗 Complex Relative Pronouns (Dont, Lequel, Ce qui / Ce que)",
+    "title_fr": "🔗 Pronoms relatifs composés (Dont, Lequel, Ce qui / Ce que)",
+    "data_lesson_id": "lesson-b1-relatifs-composes",
+    "content_html": "<h2>Точний зв’язок речень на рівні B1</h2><ul><li><strong>dont</strong> замінює додаток із прийменником <code>de</code>: <em>C’est le livre <strong>dont</strong> je t’ai parlé.</em></li><li><strong>lequel / laquelle / lesquels / lesquelles</strong> після прийменників (avec, pour, sur, dans): <em>La table sur <strong>laquelle</strong> j’ai posé mes clés.</em></li><li><strong>ce qui</strong> («те, що» — підмет): <em>Dis-moi <strong>ce qui</strong> se passe.</em></li><li><strong>ce que</strong> («те, що» — додаток): <em>Je comprends <strong>ce que</strong> tu veux dire.</em></li><li><strong>ce dont</strong> (з дієсловами з <code>de</code>): <em>Voilà <strong>ce dont</strong> j’ai besoin.</em></li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Книга, про яку я говорив</strong></div><div class=\"flip-card-back\"><strong>le livre dont j’ai parlé</strong><span>parler de → dont</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Те, що мені потрібно</strong></div><div class=\"flip-card-back\"><strong>ce dont j’ai besoin</strong><span>avoir besoin de → ce dont</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Скажи, що відбувається</strong></div><div class=\"flip-card-back\"><strong>dis-moi ce qui se passe</strong><span>ce qui + дієслово</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Я розумію, що ти кажеш</strong></div><div class=\"flip-card-back\"><strong>je comprends ce que tu dis</strong><span>ce que + підмет</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Стіл, на якому лежать ключі</strong></div><div class=\"flip-card-back\"><strong>la table sur laquelle sont les clés</strong><span>жін. рід → laquelle</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Причина, з якої я тут</strong></div><div class=\"flip-card-back\"><strong>la raison pour laquelle je suis ici</strong><span>pour + laquelle</span></div></div></div></div>",
+    "content_html_uk": "<h2>Точний зв’язок речень на рівні B1</h2><ul><li><strong>dont</strong> замінює додаток із прийменником <code>de</code>: <em>C’est le livre <strong>dont</strong> je t’ai parlé.</em></li><li><strong>lequel / laquelle / lesquels / lesquelles</strong> після прийменників (avec, pour, sur, dans): <em>La table sur <strong>laquelle</strong> j’ai posé mes clés.</em></li><li><strong>ce qui</strong> («те, що» — підмет): <em>Dis-moi <strong>ce qui</strong> se passe.</em></li><li><strong>ce que</strong> («те, що» — додаток): <em>Je comprends <strong>ce que</strong> tu veux dire.</em></li><li><strong>ce dont</strong> (з дієсловами з <code>de</code>): <em>Voilà <strong>ce dont</strong> j’ai besoin.</em></li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Книга, про яку я говорив</strong></div><div class=\"flip-card-back\"><strong>le livre dont j’ai parlé</strong><span>parler de → dont</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Те, що мені потрібно</strong></div><div class=\"flip-card-back\"><strong>ce dont j’ai besoin</strong><span>avoir besoin de → ce dont</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Скажи, що відбувається</strong></div><div class=\"flip-card-back\"><strong>dis-moi ce qui se passe</strong><span>ce qui + дієслово</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Я розумію, що ти кажеш</strong></div><div class=\"flip-card-back\"><strong>je comprends ce que tu dis</strong><span>ce que + підмет</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Стіл, на якому лежать ключі</strong></div><div class=\"flip-card-back\"><strong>la table sur laquelle sont les clés</strong><span>жін. рід → laquelle</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Причина, з якої я тут</strong></div><div class=\"flip-card-back\"><strong>la raison pour laquelle je suis ici</strong><span>pour + laquelle</span></div></div></div></div>",
+    "content_html_ru": "<h2>Точная связь предложений на уровне B1</h2><ul><li><strong>dont</strong> заменяет дополнение с предлогом <code>de</code> (parler de, avoir besoin de, être fier de): <em>C’est le livre <strong>dont</strong> je t’ai parlé.</em></li><li><strong>lequel / laquelle / lesquels / lesquelles</strong> используется после предлогов (avec, pour, sur, dans, sans): <em>La table sur <strong>laquelle</strong> j’ai posé mes clés.</em></li><li><strong>ce qui</strong> («то, что» — подлежащее, сразу глагол): <em>Dis-moi <strong>ce qui</strong> se passe.</em></li><li><strong>ce que</strong> («то, что» — дополнение, дальше подлежащее): <em>Je comprends <strong>ce que</strong> tu veux dire.</em></li><li><strong>ce dont</strong> («то, о чём / в чём» — с глаголами на <code>de</code>): <em>Voilà <strong>ce dont</strong> j’ai besoin.</em></li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Книга, о которой я говорил</strong></div><div class=\"flip-card-back\"><strong>le livre dont j’ai parlé</strong><span>parler de → dont</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>То, что мне нужно</strong></div><div class=\"flip-card-back\"><strong>ce dont j’ai besoin</strong><span>avoir besoin de → ce dont</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Скажи, что происходит</strong></div><div class=\"flip-card-back\"><strong>dis-moi ce qui se passe</strong><span>ce qui + глагол</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Я понимаю, что ты говоришь</strong></div><div class=\"flip-card-back\"><strong>je comprends ce que tu dis</strong><span>ce que + подлежащее</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Стол, на котором лежат ключи</strong></div><div class=\"flip-card-back\"><strong>la table sur laquelle sont les clés</strong><span>жен. род → laquelle</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Причина, по которой я здесь</strong></div><div class=\"flip-card-back\"><strong>la raison pour laquelle je suis ici</strong><span>pour + laquelle</span></div></div></div></div>",
+    "content_html_en": "<h2>Connecting Clauses Precisely at B1</h2><ul><li><strong>dont</strong> replaces a complement with <code>de</code>: <em>C’est le livre <strong>dont</strong> je t’ai parlé.</em></li><li><strong>lequel / laquelle / lesquels / lesquelles</strong> follows prepositions (avec, pour, sur, dans): <em>La table sur <strong>laquelle</strong> j’ai posé mes clés.</em></li><li><strong>ce qui</strong> (“what” as subject): <em>Dis-moi <strong>ce qui</strong> se passe.</em></li><li><strong>ce que</strong> (“what” as object): <em>Je comprends <strong>ce que</strong> tu veux dire.</em></li><li><strong>ce dont</strong> (“what ... of/about” with <code>de</code>): <em>Voilà <strong>ce dont</strong> j’ai besoin.</em></li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>The book I talked about</strong></div><div class=\"flip-card-back\"><strong>le livre dont j’ai parlé</strong><span>parler de → dont</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>What I need</strong></div><div class=\"flip-card-back\"><strong>ce dont j’ai besoin</strong><span>avoir besoin de → ce dont</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Tell me what is happening</strong></div><div class=\"flip-card-back\"><strong>dis-moi ce qui se passe</strong><span>ce qui + verb</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>I understand what you say</strong></div><div class=\"flip-card-back\"><strong>je comprends ce que tu dis</strong><span>ce que + subject</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>The table on which the keys are</strong></div><div class=\"flip-card-back\"><strong>la table sur laquelle sont les clés</strong><span>fem. → laquelle</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>The reason why I am here</strong></div><div class=\"flip-card-back\"><strong>la raison pour laquelle je suis ici</strong><span>pour + laquelle</span></div></div></div></div>",
+    "content_html_fr": "<h2>Relier les phrases avec précision (B1)</h2><ul><li><strong>dont</strong> remplace un complément introduit par <code>de</code> : <em>C’est le livre <strong>dont</strong> je t’ai parlé.</em></li><li><strong>lequel / laquelle / lesquels / lesquelles</strong> s’emploie après une préposition : <em>La table sur <strong>laquelle</strong> j’ai posé mes clés.</em></li><li><strong>ce qui</strong> (sujet) : <em>Dis-moi <strong>ce qui</strong> se passe.</em></li><li><strong>ce que</strong> (COD) : <em>Je comprends <strong>ce que</strong> tu veux dire.</em></li><li><strong>ce dont</strong> (avec <code>de</code>) : <em>Voilà <strong>ce dont</strong> j’ai besoin.</em></li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Complément avec de</strong></div><div class=\"flip-card-back\"><strong>le livre dont j’ai parlé</strong><span>parler de → dont</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Avoir besoin de</strong></div><div class=\"flip-card-back\"><strong>ce dont j’ai besoin</strong><span>ce dont</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Sujet indéfini</strong></div><div class=\"flip-card-back\"><strong>dis-moi ce qui se passe</strong><span>ce qui + verbe</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>COD indéfini</strong></div><div class=\"flip-card-back\"><strong>je comprends ce que tu dis</strong><span>ce que + sujet</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Préposition + féminin</strong></div><div class=\"flip-card-back\"><strong>la table sur laquelle sont les clés</strong><span>laquelle</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Cause / motif</strong></div><div class=\"flip-card-back\"><strong>la raison pour laquelle je suis ici</strong><span>pour laquelle</span></div></div></div></div>",
+    "order": 98,
+    "date_added": "2026-12-26T14:30:43.060Z"
+  }
+},
+{
+  "model": "lessons_app.lesson",
+  "pk": 107,
+  "fields": {
+    "topic": 9,
+    "title": "🎯 Причина, наслідок і допуст (Grâce à, À cause de, Malgré, Bien que)",
+    "title_uk": "🎯 Причина, наслідок і допуст (Grâce à, À cause de, Malgré, Bien que)",
+    "title_ru": "🎯 Причина, следствие и уступка (Grâce à, À cause de, Malgré, Bien que)",
+    "title_en": "🎯 Cause, Consequence & Concession (Grâce à, À cause de, Malgré)",
+    "title_fr": "🎯 Cause, conséquence et concession (Grâce à, À cause de, Malgré)",
+    "data_lesson_id": "lesson-b1-cause-consequence",
+    "content_html": "<h2>Точні логічні зв’язки рівня B1</h2><ul><li><strong>grâce à + іменник</strong> — позитивна причина («завдяки»): <em>Grâce à son aide, j’ai réussi.</em></li><li><strong>à cause de + іменник</strong> — негативна причина («через»): <em>À cause de la pluie, le match est annulé.</em></li><li><strong>puisque / comme</strong> — відома причина («оскільки»): <em>Comme il est tard, nous rentrons.</em></li><li><strong>donc / par conséquent / c’est pourquoi</strong> — наслідок («тому / отже»).</li><li><strong>malgré + іменник</strong> — «попри»: <em>Malgré le froid, il sort courir.</em></li><li><strong>bien que + Subjonctif</strong> — «хоча»: <em>Bien qu’il soit fatigué, il continue.</em></li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Завдяки твоїй допомозі</strong></div><div class=\"flip-card-back\"><strong>grâce à ton aide</strong><span>позитивна причина</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Через дощ</strong></div><div class=\"flip-card-back\"><strong>à cause de la pluie</strong><span>негативна причина</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Попри холод</strong></div><div class=\"flip-card-back\"><strong>malgré le froid</strong><span>malgré + іменник</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Хоча він втомився</strong></div><div class=\"flip-card-back\"><strong>bien qu’il soit fatigué</strong><span>bien que + subjonctif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Отже / тому</strong></div><div class=\"flip-card-back\"><strong>par conséquent</strong><span>наслідок</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Оскільки ти тут</strong></div><div class=\"flip-card-back\"><strong>puisque tu es là</strong><span>відома причина</span></div></div></div></div>",
+    "content_html_uk": "<h2>Точні логічні зв’язки рівня B1</h2><ul><li><strong>grâce à + іменник</strong> — позитивна причина («завдяки»): <em>Grâce à son aide, j’ai réussi.</em></li><li><strong>à cause de + іменник</strong> — негативна причина («через»): <em>À cause de la pluie, le match est annulé.</em></li><li><strong>puisque / comme</strong> — відома причина («оскільки»): <em>Comme il est tard, nous rentrons.</em></li><li><strong>donc / par conséquent / c’est pourquoi</strong> — наслідок («тому / отже»).</li><li><strong>malgré + іменник</strong> — «попри»: <em>Malgré le froid, il sort courir.</em></li><li><strong>bien que + Subjonctif</strong> — «хоча»: <em>Bien qu’il soit fatigué, il continue.</em></li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Завдяки твоїй допомозі</strong></div><div class=\"flip-card-back\"><strong>grâce à ton aide</strong><span>позитивна причина</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Через дощ</strong></div><div class=\"flip-card-back\"><strong>à cause de la pluie</strong><span>негативна причина</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Попри холод</strong></div><div class=\"flip-card-back\"><strong>malgré le froid</strong><span>malgré + іменник</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Хоча він втомився</strong></div><div class=\"flip-card-back\"><strong>bien qu’il soit fatigué</strong><span>bien que + subjonctif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Отже / тому</strong></div><div class=\"flip-card-back\"><strong>par conséquent</strong><span>наслідок</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Оскільки ти тут</strong></div><div class=\"flip-card-back\"><strong>puisque tu es là</strong><span>відома причина</span></div></div></div></div>",
+    "content_html_ru": "<h2>Точные логические связки уровня B1</h2><ul><li><strong>grâce à + существительное</strong> — позитивная причина («благодаря»): <em>Grâce à son aide, j’ai réussi.</em></li><li><strong>à cause de + существительное</strong> — негативная причина («из-за»): <em>À cause de la pluie, le match est annulé.</em></li><li><strong>puisque / comme</strong> — известная причина («поскольку»): <em>Comme il est tard, nous rentrons.</em></li><li><strong>donc / par conséquent / c’est pourquoi</strong> — следствие («поэтому / следовательно»): <em>Il neige, par conséquent les trains ont du retard.</em></li><li><strong>malgré + существительное</strong> — уступка («несмотря на»): <em>Malgré le froid, il sort courir.</em></li><li><strong>bien que + Subjonctif</strong> — «хотя»: <em>Bien qu’il soit fatigué, il continue.</em></li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Благодаря твоей помощи</strong></div><div class=\"flip-card-back\"><strong>grâce à ton aide</strong><span>позитивная причина</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Из-за дождя</strong></div><div class=\"flip-card-back\"><strong>à cause de la pluie</strong><span>негативная причина</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Несмотря на холод</strong></div><div class=\"flip-card-back\"><strong>malgré le froid</strong><span>malgré + сущ.</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Хотя он устал</strong></div><div class=\"flip-card-back\"><strong>bien qu’il soit fatigué</strong><span>bien que + subjonctif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Следовательно / поэтому</strong></div><div class=\"flip-card-back\"><strong>par conséquent</strong><span>следствие</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Поскольку ты здесь</strong></div><div class=\"flip-card-back\"><strong>puisque tu es là</strong><span>очевидная причина</span></div></div></div></div>",
+    "content_html_en": "<h2>Precise Logical Connectors at B1</h2><ul><li><strong>grâce à + noun</strong> — positive cause (“thanks to”): <em>Grâce à son aide, j’ai réussi.</em></li><li><strong>à cause de + noun</strong> — negative cause (“because of”): <em>À cause de la pluie, le match est annulé.</em></li><li><strong>puisque / comme</strong> — known cause (“since/as”): <em>Comme il est tard, nous rentrons.</em></li><li><strong>donc / par conséquent / c’est pourquoi</strong> — consequence (“therefore”).</li><li><strong>malgré + noun</strong> — concession (“despite”): <em>Malgré le froid, il sort courir.</em></li><li><strong>bien que + Subjonctif</strong> — “although”: <em>Bien qu’il soit fatigué, il continue.</em></li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Thanks to your help</strong></div><div class=\"flip-card-back\"><strong>grâce à ton aide</strong><span>positive cause</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Because of the rain</strong></div><div class=\"flip-card-back\"><strong>à cause de la pluie</strong><span>negative cause</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Despite the cold</strong></div><div class=\"flip-card-back\"><strong>malgré le froid</strong><span>malgré + noun</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Although he is tired</strong></div><div class=\"flip-card-back\"><strong>bien qu’il soit fatigué</strong><span>bien que + subjonctif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Therefore / consequently</strong></div><div class=\"flip-card-back\"><strong>par conséquent</strong><span>consequence</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Since you are here</strong></div><div class=\"flip-card-back\"><strong>puisque tu es là</strong><span>known cause</span></div></div></div></div>",
+    "content_html_fr": "<h2>Articulateurs logiques clés (B1)</h2><ul><li><strong>grâce à + nom</strong> — cause positive : <em>Grâce à son aide, j’ai réussi.</em></li><li><strong>à cause de + nom</strong> — cause négative : <em>À cause de la pluie, le match est annulé.</em></li><li><strong>puisque / comme</strong> — cause évidente : <em>Comme il est tard, nous rentrons.</em></li><li><strong>donc / par conséquent / c’est pourquoi</strong> — conséquence.</li><li><strong>malgré + nom</strong> — concession : <em>Malgré le froid, il sort courir.</em></li><li><strong>bien que + subjonctif</strong> — concession : <em>Bien qu’il soit fatigué, il continue.</em></li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Cause positive</strong></div><div class=\"flip-card-back\"><strong>grâce à ton aide</strong><span>grâce à + nom</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Cause négative</strong></div><div class=\"flip-card-back\"><strong>à cause de la pluie</strong><span>à cause de + nom</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Concession + nom</strong></div><div class=\"flip-card-back\"><strong>malgré le froid</strong><span>malgré</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Concession + subjonctif</strong></div><div class=\"flip-card-back\"><strong>bien qu’il soit fatigué</strong><span>bien que</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Conséquence formelle</strong></div><div class=\"flip-card-back\"><strong>par conséquent</strong><span>conséquence</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Cause évidente</strong></div><div class=\"flip-card-back\"><strong>puisque tu es là</strong><span>puisque</span></div></div></div></div>",
+    "order": 99,
+    "date_added": "2026-12-26T14:30:43.087Z"
+  }
+},
+{
+  "model": "lessons_app.lesson",
+  "pk": 108,
+  "fields": {
+    "topic": 9,
+    "title": "🎭 Subjonctif в емоціях, сумнівах і часі (Avant que, Je doute que)",
+    "title_uk": "🎭 Subjonctif в емоціях, сумнівах і часі (Avant que, Je doute que)",
+    "title_ru": "🎭 Subjonctif в эмоциях, сомнениях и времени (Avant que, Je doute que)",
+    "title_en": "🎭 Subjunctive with Emotions, Doubt & Time (Avant que, Je doute que)",
+    "title_fr": "🎭 Le Subjonctif : émotions, doute et conjonctions",
+    "data_lesson_id": "lesson-b1-subjonctif-doute",
+    "content_html": "<h2>Коли Subjonctif обов’язковий на рівні B1</h2><ul><li><strong>Емоції та оцінки:</strong> <em>Je suis content que tu <strong>viennes</strong>. C’est dommage qu’il <strong>fasse</strong> froid.</em></li><li><strong>Сумнів і заперечення думки:</strong> <em>Je doute qu’il <strong>puisse</strong> venir. Je ne pense pas qu’elle <strong>soit</strong> là.</em></li><li><strong>Увага! Впевненість = Indicatif:</strong> <em>Je pense qu’elle <strong>est</strong> là.</em></li><li><strong>Ключові сполучники з Subjonctif:</strong> <code>avant que</code>, <code>pour que / afin que</code>, <code>bien que</code>, <code>jusqu’à ce que</code>.</li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Я радий, що ти прийдеш</strong></div><div class=\"flip-card-back\"><strong>Je suis content que tu viennes</strong><span>емоція + subjonctif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Я сумніваюся, що він зможе</strong></div><div class=\"flip-card-back\"><strong>Je doute qu’il puisse</strong><span>сумнів + subjonctif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Я не думаю, що вона тут</strong></div><div class=\"flip-card-back\"><strong>Je ne pense pas qu’elle soit là</strong><span>заперечення думки</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Я думаю, що вона тут</strong></div><div class=\"flip-card-back\"><strong>Je pense qu’elle est là</strong><span>впевненість = indicatif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Перш ніж ти підеш</strong></div><div class=\"flip-card-back\"><strong>avant que tu partes</strong><span>avant que + subjonctif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Щоб ви зрозуміли</strong></div><div class=\"flip-card-back\"><strong>pour que vous compreniez</strong><span>мета + subjonctif</span></div></div></div></div>",
+    "content_html_uk": "<h2>Коли Subjonctif обов’язковий на рівні B1</h2><ul><li><strong>Емоції та оцінки:</strong> <em>Je suis content que tu <strong>viennes</strong>. C’est dommage qu’il <strong>fasse</strong> froid.</em></li><li><strong>Сумнів і заперечення думки:</strong> <em>Je doute qu’il <strong>puisse</strong> venir. Je ne pense pas qu’elle <strong>soit</strong> là.</em></li><li><strong>Увага! Впевненість = Indicatif:</strong> <em>Je pense qu’elle <strong>est</strong> là.</em></li><li><strong>Ключові сполучники з Subjonctif:</strong> <code>avant que</code>, <code>pour que / afin que</code>, <code>bien que</code>, <code>jusqu’à ce que</code>.</li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Я радий, що ти прийдеш</strong></div><div class=\"flip-card-back\"><strong>Je suis content que tu viennes</strong><span>емоція + subjonctif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Я сумніваюся, що він зможе</strong></div><div class=\"flip-card-back\"><strong>Je doute qu’il puisse</strong><span>сумнів + subjonctif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Я не думаю, що вона тут</strong></div><div class=\"flip-card-back\"><strong>Je ne pense pas qu’elle soit là</strong><span>заперечення думки</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Я думаю, що вона тут</strong></div><div class=\"flip-card-back\"><strong>Je pense qu’elle est là</strong><span>впевненість = indicatif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Перш ніж ти підеш</strong></div><div class=\"flip-card-back\"><strong>avant que tu partes</strong><span>avant que + subjonctif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Щоб ви зрозуміли</strong></div><div class=\"flip-card-back\"><strong>pour que vous compreniez</strong><span>мета + subjonctif</span></div></div></div></div>",
+    "content_html_ru": "<h2>Когда Subjonctif обязателен на уровне B1</h2><ul><li><strong>Эмоции и оценки:</strong> <em>Je suis content que tu <strong>viennes</strong>. C’est dommage qu’il <strong>fasse</strong> froid.</em></li><li><strong>Сомнение и отрицание мнения:</strong> <em>Je doute qu’il <strong>puisse</strong> venir. Je ne pense pas qu’elle <strong>soit</strong> là.</em></li><li><strong>Внимание! Уверенность = Indicatif:</strong> <em>Je pense qu’elle <strong>est</strong> là. Je suis sûr qu’il <strong>vient</strong>.</em></li><li><strong>Ключевые союзы с Subjonctif:</strong> <code>avant que</code> (прежде чем), <code>pour que / afin que</code> (чтобы), <code>bien que</code> (хотя), <code>jusqu’à ce que</code> (до тех пор пока).</li><li><strong>Важно:</strong> <code>après que</code> используется с <strong>Indicatif</strong>!</li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Я рад, что ты придёшь</strong></div><div class=\"flip-card-back\"><strong>Je suis content que tu viennes</strong><span>эмоция + subjonctif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Я сомневаюсь, что он сможет</strong></div><div class=\"flip-card-back\"><strong>Je doute qu’il puisse</strong><span>сомнение + subjonctif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Я не думаю, что она здесь</strong></div><div class=\"flip-card-back\"><strong>Je ne pense pas qu’elle soit là</strong><span>отрицание мнения</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Я думаю, что она здесь</strong></div><div class=\"flip-card-back\"><strong>Je pense qu’elle est là</strong><span>уверенность = indicatif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Прежде чем ты уйдёшь</strong></div><div class=\"flip-card-back\"><strong>avant que tu partes</strong><span>avant que + subjonctif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Чтобы вы поняли</strong></div><div class=\"flip-card-back\"><strong>pour que vous compreniez</strong><span>цель + subjonctif</span></div></div></div></div>",
+    "content_html_en": "<h2>When the Subjunctive Is Required at B1</h2><ul><li><strong>Emotions & judgments:</strong> <em>Je suis content que tu <strong>viennes</strong>. C’est dommage qu’il <strong>fasse</strong> froid.</em></li><li><strong>Doubt & negated opinion:</strong> <em>Je doute qu’il <strong>puisse</strong> venir. Je ne pense pas qu’elle <strong>soit</strong> là.</em></li><li><strong>Certainty uses Indicatif:</strong> <em>Je pense qu’elle <strong>est</strong> là. Je suis sûr qu’il <strong>vient</strong>.</em></li><li><strong>Key conjunctions + Subjonctif:</strong> <code>avant que</code>, <code>pour que / afin que</code>, <code>bien que</code>, <code>jusqu’à ce que</code>.</li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>I am glad you are coming</strong></div><div class=\"flip-card-back\"><strong>Je suis content que tu viennes</strong><span>emotion + subjonctif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>I doubt he can</strong></div><div class=\"flip-card-back\"><strong>Je doute qu’il puisse</strong><span>doubt + subjonctif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>I don’t think she is here</strong></div><div class=\"flip-card-back\"><strong>Je ne pense pas qu’elle soit là</strong><span>negated opinion</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>I think she is here</strong></div><div class=\"flip-card-back\"><strong>Je pense qu’elle est là</strong><span>belief = indicatif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Before you leave</strong></div><div class=\"flip-card-back\"><strong>avant que tu partes</strong><span>avant que + subjonctif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>So that you understand</strong></div><div class=\"flip-card-back\"><strong>pour que vous compreniez</strong><span>purpose + subjonctif</span></div></div></div></div>",
+    "content_html_fr": "<h2>Emplois essentiels du subjonctif (B1)</h2><ul><li><strong>Émotions et jugements :</strong> <em>Je suis content que tu <strong>viennes</strong>. C’est dommage qu’il <strong>fasse</strong> froid.</em></li><li><strong>Doute et opinion négative :</strong> <em>Je doute qu’il <strong>puisse</strong> venir. Je ne pense pas qu’elle <strong>soit</strong> là.</em></li><li><strong>Certitude = indicatif :</strong> <em>Je pense qu’elle <strong>est</strong> là. Je suis sûr qu’il <strong>vient</strong>.</em></li><li><strong>Conjonctions + subjonctif :</strong> <code>avant que</code>, <code>pour que / afin que</code>, <code>bien que</code>, <code>jusqu’à ce que</code>.</li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Émotion (venir)</strong></div><div class=\"flip-card-back\"><strong>Je suis content que tu viennes</strong><span>subjonctif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Doute (pouvoir)</strong></div><div class=\"flip-card-back\"><strong>Je doute qu’il puisse</strong><span>subjonctif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Opinion négative</strong></div><div class=\"flip-card-back\"><strong>Je ne pense pas qu’elle soit là</strong><span>subjonctif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Opinion affirmative</strong></div><div class=\"flip-card-back\"><strong>Je pense qu’elle est là</strong><span>indicatif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Antériorité (avant que)</strong></div><div class=\"flip-card-back\"><strong>avant que tu partes</strong><span>subjonctif</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>But (pour que)</strong></div><div class=\"flip-card-back\"><strong>pour que vous compreniez</strong><span>subjonctif</span></div></div></div></div>",
+    "order": 100,
+    "date_added": "2026-12-26T14:30:43.115Z"
+  }
+},
+{
+  "model": "lessons_app.lesson",
+  "pk": 109,
+  "fields": {
+    "topic": 9,
+    "title": "📝 Аргументація, есе та структура DELF B1",
+    "title_uk": "📝 Аргументація, есе та структура DELF B1",
+    "title_ru": "📝 Аргументация, эссе и структура DELF B1",
+    "title_en": "📝 Argumentation, Essays & DELF B1 Structure",
+    "title_fr": "📝 Argumenter, rédiger un essai et réussir le DELF B1",
+    "data_lesson_id": "lesson-b1-argumentation-delf",
+    "content_html": "<h2>Як побудувати переконливе есе та промову на DELF B1</h2><p>На іспиті DELF B1 потрібно написати зв’язний текст (160–180 слів) і виступити з монологом (3–4 хвилини), аргументуючи свою думку.</p><h3>4 кроки ідеальної структури:</h3><ol><li><strong>Вступ:</strong> <em>De nos jours, la question de... suscite de nombreux débats.</em></li><li><strong>Аргумент 1:</strong> <em>Tout d’abord / En premier lieu... Par exemple...</em></li><li><strong>Контраргумент:</strong> <em>Cependant / Toutefois / En revanche...</em></li><li><strong>Висновок:</strong> <em>En conclusion / Pour conclure, à mon avis...</em></li></ol><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Перш за все / по-перше</strong></div><div class=\"flip-card-back\"><strong>Tout d’abord / En premier lieu</strong><span>1-й аргумент</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Однак / проте</strong></div><div class=\"flip-card-back\"><strong>Cependant / Toutefois</strong><span>контраргумент</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Натомість / навпаки</strong></div><div class=\"flip-card-back\"><strong>En revanche</strong><span>протиставлення</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Крім того</strong></div><div class=\"flip-card-back\"><strong>De plus / Par ailleurs</strong><span>додавання</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>На завершення</strong></div><div class=\"flip-card-back\"><strong>En conclusion / Pour conclure</strong><span>підсумок</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>На мою думку</strong></div><div class=\"flip-card-back\"><strong>À mon avis / Selon moi</strong><span>особиста позиція</span></div></div></div></div>",
+    "content_html_uk": "<h2>Як побудувати переконливе есе та промову на DELF B1</h2><p>На іспиті DELF B1 потрібно написати зв’язний текст (160–180 слів) і виступити з монологом (3–4 хвилини), аргументуючи свою думку.</p><h3>4 кроки ідеальної структури:</h3><ol><li><strong>Вступ:</strong> <em>De nos jours, la question de... suscite de nombreux débats.</em></li><li><strong>Аргумент 1:</strong> <em>Tout d’abord / En premier lieu... Par exemple...</em></li><li><strong>Контраргумент:</strong> <em>Cependant / Toutefois / En revanche...</em></li><li><strong>Висновок:</strong> <em>En conclusion / Pour conclure, à mon avis...</em></li></ol><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Перш за все / по-перше</strong></div><div class=\"flip-card-back\"><strong>Tout d’abord / En premier lieu</strong><span>1-й аргумент</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Однак / проте</strong></div><div class=\"flip-card-back\"><strong>Cependant / Toutefois</strong><span>контраргумент</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Натомість / навпаки</strong></div><div class=\"flip-card-back\"><strong>En revanche</strong><span>протиставлення</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Крім того</strong></div><div class=\"flip-card-back\"><strong>De plus / Par ailleurs</strong><span>додавання</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>На завершення</strong></div><div class=\"flip-card-back\"><strong>En conclusion / Pour conclure</strong><span>підсумок</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>На мою думку</strong></div><div class=\"flip-card-back\"><strong>À mon avis / Selon moi</strong><span>особиста позиція</span></div></div></div></div>",
+    "content_html_ru": "<h2>Как построить убедительное эссе и речь на DELF B1</h2><p>На экзамене DELF B1 нужно написать связный текст (160–180 слов) и выступить с монологом (3–4 минуты), выражая и аргументируя своё мнение.</p><h3>4 шага идеальной структуры:</h3><ol><li><strong>Введение:</strong> <em>De nos jours, la question de... suscite de nombreux débats.</em></li><li><strong>Аргумент 1 (за):</strong> <em>Tout d’abord / En premier lieu... Par exemple...</em></li><li><strong>Нюанс / контраргумент:</strong> <em>Cependant / Toutefois / En revanche, il faut reconnaître que...</em></li><li><strong>Вывод и личное мнение:</strong> <em>En conclusion / Pour conclure, à mon avis...</em></li></ol><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Прежде всего / во-первых</strong></div><div class=\"flip-card-back\"><strong>Tout d’abord / En premier lieu</strong><span>ввод 1-го аргумента</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Однако / тем не менее</strong></div><div class=\"flip-card-back\"><strong>Cependant / Toutefois</strong><span>контраргумент</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Зато / напротив</strong></div><div class=\"flip-card-back\"><strong>En revanche</strong><span>противопоставление</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Кроме того</strong></div><div class=\"flip-card-back\"><strong>De plus / Par ailleurs</strong><span>добавление аргумента</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>В заключение</strong></div><div class=\"flip-card-back\"><strong>En conclusion / Pour conclure</strong><span>итог</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>По моему мнению</strong></div><div class=\"flip-card-back\"><strong>À mon avis / Selon moi</strong><span>личная позиция</span></div></div></div></div>",
+    "content_html_en": "<h2>How to Structure a Persuasive DELF B1 Essay & Speech</h2><p>DELF B1 requires a structured text (160–180 words) and a 3–4 minute defended opinion.</p><h3>4-Step Winning Structure:</h3><ol><li><strong>Introduction:</strong> <em>De nos jours, la question de... suscite de nombreux débats.</em></li><li><strong>Argument 1:</strong> <em>Tout d’abord / En premier lieu... Par exemple...</em></li><li><strong>Counterargument / Nuance:</strong> <em>Cependant / Toutefois / En revanche...</em></li><li><strong>Conclusion:</strong> <em>En conclusion / Pour conclure, à mon avis...</em></li></ol><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>First of all</strong></div><div class=\"flip-card-back\"><strong>Tout d’abord / En premier lieu</strong><span>first argument</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>However / nevertheless</strong></div><div class=\"flip-card-back\"><strong>Cependant / Toutefois</strong><span>contrast</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>On the other hand</strong></div><div class=\"flip-card-back\"><strong>En revanche</strong><span>opposition</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Moreover / furthermore</strong></div><div class=\"flip-card-back\"><strong>De plus / Par ailleurs</strong><span>addition</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>In conclusion</strong></div><div class=\"flip-card-back\"><strong>En conclusion / Pour conclure</strong><span>closing</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>In my opinion</strong></div><div class=\"flip-card-back\"><strong>À mon avis / Selon moi</strong><span>stance</span></div></div></div></div>",
+    "content_html_fr": "<h2>Structurer un essai argumentatif au DELF B1</h2><p>Au DELF B1, la production écrite demande un texte structuré de 160 à 180 mots exprimant un point de vue argumenté.</p><h3>Plan en 4 étapes :</h3><ol><li><strong>Introduction :</strong> <em>De nos jours, la question de... suscite de nombreux débats.</em></li><li><strong>Premier argument :</strong> <em>Tout d’abord / En premier lieu... Par exemple...</em></li><li><strong>Nuance / opposition :</strong> <em>Cependant / Toutefois / En revanche...</em></li><li><strong>Conclusion :</strong> <em>En conclusion / Pour conclure, à mon avis...</em></li></ol><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Introduire le 1er point</strong></div><div class=\"flip-card-back\"><strong>Tout d’abord / En premier lieu</strong><span>ordre</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Nuancer</strong></div><div class=\"flip-card-back\"><strong>Cependant / Toutefois</strong><span>opposition</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Opposer deux aspects</strong></div><div class=\"flip-card-back\"><strong>En revanche</strong><span>contraste</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Ajouter une idée</strong></div><div class=\"flip-card-back\"><strong>De plus / Par ailleurs</strong><span>addition</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Terminer l’essai</strong></div><div class=\"flip-card-back\"><strong>En conclusion / Pour conclure</strong><span>conclusion</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Donner son opinion</strong></div><div class=\"flip-card-back\"><strong>À mon avis / Selon moi</strong><span>point de vue</span></div></div></div></div>",
+    "order": 101,
+    "date_added": "2026-12-26T14:30:43.143Z"
+  }
+},
+{
+  "model": "lessons_app.lesson",
+  "pk": 110,
+  "fields": {
+    "topic": 9,
+    "title": "✉️ Ділове листування та офіційні звернення в Бельгії",
+    "title_uk": "✉️ Ділове листування та офіційні звернення в Бельгії",
+    "title_ru": "✉️ Деловая переписка и официальные обращения в Бельгии",
+    "title_en": "✉️ Formal Emails & Official Letters in Belgium",
+    "title_fr": "✉️ E-mails professionnels et lettres formelles en Belgique",
+    "data_lesson_id": "lesson-b1-formal-letters-be",
+    "content_html": "<h2>Етикет офіційного листа французькою</h2><p>Лист до комуни, власника житла, Mutuelle або роботодавця потребує чіткої структури:</p><ul><li><strong>Звернення:</strong> <em>Madame, Monsieur,</em></li><li><strong>Тема (Objet):</strong> <em>Objet : Demande d’attestation...</em></li><li><strong>Ввічливе прохання:</strong> <em>Je me permets de vous contacter au sujet de...</em></li><li><strong>Вкладення:</strong> <em>Veuillez trouver ci-joint...</em></li><li><strong>Завершення:</strong> <em>Cordialement,</em> або <em>Veuillez agréer, Madame, Monsieur, l’expression de mes salutations distinguées.</em></li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Шановні пані та панове</strong></div><div class=\"flip-card-back\"><strong>Madame, Monsieur,</strong><span>звернення</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Дозволю собі звернутися щодо...</strong></div><div class=\"flip-card-back\"><strong>Je me permets de vous contacter au sujet de...</strong><span>початок листа</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Надсилаю у вкладенні...</strong></div><div class=\"flip-card-back\"><strong>Veuillez trouver ci-joint...</strong><span>вкладення</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>З повагою (діловий e-mail)</strong></div><div class=\"flip-card-back\"><strong>Cordialement,</strong><span>підпис e-mail</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Прийміть запевнення в глибокій повазі</strong></div><div class=\"flip-card-back\"><strong>Veuillez agréer mes salutations distinguées.</strong><span>офіційний лист</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Наперед дякую за відповідь</strong></div><div class=\"flip-card-back\"><strong>Je vous remercie d’avance pour votre retour.</strong><span>ввічливе завершення</span></div></div></div></div>",
+    "content_html_uk": "<h2>Етикет офіційного листа французькою</h2><p>Лист до комуни, власника житла, Mutuelle або роботодавця потребує чіткої структури:</p><ul><li><strong>Звернення:</strong> <em>Madame, Monsieur,</em></li><li><strong>Тема (Objet):</strong> <em>Objet : Demande d’attestation...</em></li><li><strong>Ввічливе прохання:</strong> <em>Je me permets de vous contacter au sujet de...</em></li><li><strong>Вкладення:</strong> <em>Veuillez trouver ci-joint...</em></li><li><strong>Завершення:</strong> <em>Cordialement,</em> або <em>Veuillez agréer, Madame, Monsieur, l’expression de mes salutations distinguées.</em></li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Шановні пані та панове</strong></div><div class=\"flip-card-back\"><strong>Madame, Monsieur,</strong><span>звернення</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Дозволю собі звернутися щодо...</strong></div><div class=\"flip-card-back\"><strong>Je me permets de vous contacter au sujet de...</strong><span>початок листа</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Надсилаю у вкладенні...</strong></div><div class=\"flip-card-back\"><strong>Veuillez trouver ci-joint...</strong><span>вкладення</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>З повагою (діловий e-mail)</strong></div><div class=\"flip-card-back\"><strong>Cordialement,</strong><span>підпис e-mail</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Прийміть запевнення в глибокій повазі</strong></div><div class=\"flip-card-back\"><strong>Veuillez agréer mes salutations distinguées.</strong><span>офіційний лист</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Наперед дякую за відповідь</strong></div><div class=\"flip-card-back\"><strong>Je vous remercie d’avance pour votre retour.</strong><span>ввічливе завершення</span></div></div></div></div>",
+    "content_html_ru": "<h2>Этикет официального письма на французском</h2><p>Письмо в коммуну, владельцу квартиры (propriétaire), в Mutuelle или работодателю требует чёткой структуры:</p><ul><li><strong>Обращение:</strong> <em>Madame, Monsieur,</em> (если имя неизвестно) или <em>Cher Monsieur Dupont,</em></li><li><strong>Тема (Objet):</strong> <em>Objet : Demande d’attestation / Réclamation facture n°...</em></li><li><strong>Вежливая просьба:</strong> <em>Je me permets de vous contacter au sujet de... / Pourriez-vous me transmettre...</em></li><li><strong>Вложение:</strong> <em>Veuillez trouver ci-joint...</em> (Пожалуйста, найдите во вложении...)</li><li><strong>Закрытие:</strong> <em>Cordialement,</em> (для e-mail) или <em>Veuillez agréer, Madame, Monsieur, l’expression de mes salutations distinguées.</em> (официальное письмо)</li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Уважаемые дамы и господа (если имя неизвестно)</strong></div><div class=\"flip-card-back\"><strong>Madame, Monsieur,</strong><span>обращение</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Позволю себе обратиться к вам по поводу...</strong></div><div class=\"flip-card-back\"><strong>Je me permets de vous contacter au sujet de...</strong><span>начало письма</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Направляю во вложении...</strong></div><div class=\"flip-card-back\"><strong>Veuillez trouver ci-joint...</strong><span>вложение</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>С уважением (в деловом e-mail)</strong></div><div class=\"flip-card-back\"><strong>Cordialement,</strong><span>подпись e-mail</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Примите уверения в моём глубоком уважении</strong></div><div class=\"flip-card-back\"><strong>Veuillez agréer mes salutations distinguées.</strong><span>официальное письмо</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Заранее благодарю за ответ</strong></div><div class=\"flip-card-back\"><strong>Je vous remercie d’avance pour votre retour.</strong><span>вежливая концовка</span></div></div></div></div>",
+    "content_html_en": "<h2>Formal French Letter & Email Etiquette</h2><p>Writing to a commune, landlord, Mutuelle, or employer follows a clear structure:</p><ul><li><strong>Greeting:</strong> <em>Madame, Monsieur,</em></li><li><strong>Subject (Objet):</strong> <em>Objet : Demande d’attestation...</em></li><li><strong>Polite opening:</strong> <em>Je me permets de vous contacter au sujet de...</em></li><li><strong>Attachment:</strong> <em>Veuillez trouver ci-joint...</em></li><li><strong>Closing:</strong> <em>Cordialement,</em> (email) or <em>Veuillez agréer, Madame, Monsieur, l’expression de mes salutations distinguées.</em> (formal letter)</li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Dear Sir or Madam</strong></div><div class=\"flip-card-back\"><strong>Madame, Monsieur,</strong><span>salutation</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>I am writing to you regarding...</strong></div><div class=\"flip-card-back\"><strong>Je me permets de vous contacter au sujet de...</strong><span>opening</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Please find attached...</strong></div><div class=\"flip-card-back\"><strong>Veuillez trouver ci-joint...</strong><span>attachment</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Kind regards (email)</strong></div><div class=\"flip-card-back\"><strong>Cordialement,</strong><span>email closing</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Yours faithfully (formal letter)</strong></div><div class=\"flip-card-back\"><strong>Veuillez agréer mes salutations distinguées.</strong><span>formal closing</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Thank you in advance for your reply</strong></div><div class=\"flip-card-back\"><strong>Je vous remercie d’avance pour votre retour.</strong><span>polite closing</span></div></div></div></div>",
+    "content_html_fr": "<h2>Codes de la correspondance formelle</h2><p>Écrire à une commune, un propriétaire, une mutuelle ou un employeur suit des règles précises :</p><ul><li><strong>Appel :</strong> <em>Madame, Monsieur,</em></li><li><strong>Objet :</strong> <em>Objet : Demande d’attestation...</em></li><li><strong>Formule d’introduction :</strong> <em>Je me permets de vous contacter au sujet de...</em></li><li><strong>Pièce jointe :</strong> <em>Veuillez trouver ci-joint...</em></li><li><strong>Prise de congé :</strong> <em>Cordialement,</em> ou <em>Veuillez agréer, Madame, Monsieur, l’expression de mes salutations distinguées.</em></li></ul><div class=\"flip-cards-grid\"><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Destinataire inconnu</strong></div><div class=\"flip-card-back\"><strong>Madame, Monsieur,</strong><span>formule d’appel</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Introduire sa demande</strong></div><div class=\"flip-card-back\"><strong>Je me permets de vous contacter au sujet de...</strong><span>introduction</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Mentionner une pièce jointe</strong></div><div class=\"flip-card-back\"><strong>Veuillez trouver ci-joint...</strong><span>pièce jointe</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Clôturer un e-mail pro</strong></div><div class=\"flip-card-back\"><strong>Cordialement,</strong><span>formule courte</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Clôturer un courrier officiel</strong></div><div class=\"flip-card-back\"><strong>Veuillez agréer mes salutations distinguées.</strong><span>formule longue</span></div></div></div><div class=\"flip-card\"><div class=\"flip-card-inner\"><div class=\"flip-card-front\"><strong>Remercier par avance</strong></div><div class=\"flip-card-back\"><strong>Je vous remercie d’avance pour votre retour.</strong><span>remerciement</span></div></div></div></div>",
+    "order": 102,
+    "date_added": "2026-12-26T14:30:43.170Z"
+  }
+},
+{
   "model": "quizzes.question",
   "pk": 18,
   "fields": {
@@ -11186,6 +11306,474 @@
     "text_en": "How do you say in French: “Remote work”?",
     "text_fr": "Quelle expression correspond à : « 🏠 Travailler de chez soi » ?",
     "order": 8
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 742,
+  "fields": {
+    "lesson": 105,
+    "text": "Яка правильна форма Gérondif від «savoir»?",
+    "text_uk": "Яка правильна форма Gérondif від «savoir»?",
+    "text_ru": "Какая правильная форма Gérondif от «savoir»?",
+    "text_en": "What is the Gérondif of “savoir”?",
+    "text_fr": "Quel est le gérondif de « savoir » ?",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 743,
+  "fields": {
+    "lesson": 105,
+    "text": "Яка форма Gérondif від «finir»?",
+    "text_uk": "Яка форма Gérondif від «finir»?",
+    "text_ru": "Какая форма Gérondif от «finir»?",
+    "text_en": "What is the Gérondif of “finir”?",
+    "text_fr": "Quel est le gérondif de « finir » ?",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 744,
+  "fields": {
+    "lesson": 105,
+    "text": "Яка форма Gérondif від «être»?",
+    "text_uk": "Яка форма Gérondif від «être»?",
+    "text_ru": "Какая форма Gérondif от «être»?",
+    "text_en": "What is the Gérondif of “être”?",
+    "text_fr": "Quel est le gérondif de « être » ?",
+    "order": 3
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 745,
+  "fields": {
+    "lesson": 105,
+    "text": "Яка форма Gérondif від «avoir»?",
+    "text_uk": "Яка форма Gérondif від «avoir»?",
+    "text_ru": "Какая форма Gérondif от «avoir»?",
+    "text_en": "What is the Gérondif of “avoir”?",
+    "text_fr": "Quel est le gérondif de « avoir » ?",
+    "order": 4
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 746,
+  "fields": {
+    "lesson": 105,
+    "text": "Яке слово підсилює відтінок допусту перед Gérondif?",
+    "text_uk": "Яке слово підсилює відтінок допусту перед Gérondif?",
+    "text_ru": "Какое слово усиливает оттенок уступки перед Gérondif («несмотря на то что»)?",
+    "text_en": "Which word adds a nuance of contrast before the Gérondif?",
+    "text_fr": "Quel mot renforce l’opposition devant le gérondif ?",
+    "order": 5
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 747,
+  "fields": {
+    "lesson": 105,
+    "text": "Доповніть: «On apprend le français ___ tous les jours.»",
+    "text_uk": "Доповніть: «On apprend le français ___ tous les jours.»",
+    "text_ru": "Дополните: «On apprend le français ___ tous les jours.»",
+    "text_en": "Complete: “On apprend le français ___ tous les jours.”",
+    "text_fr": "Complétez : « On apprend le français ___ tous les jours. »",
+    "order": 6
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 748,
+  "fields": {
+    "lesson": 106,
+    "text": "Доповніть: «C’est le film ___ je t’ai parlé hier.»",
+    "text_uk": "Доповніть: «C’est le film ___ je t’ai parlé hier.»",
+    "text_ru": "Дополните: «C’est le film ___ je t’ai parlé hier.» (parler de)",
+    "text_en": "Complete: “C’est le film ___ je t’ai parlé hier.”",
+    "text_fr": "Complétez : « C’est le film ___ je t’ai parlé hier. »",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 749,
+  "fields": {
+    "lesson": 106,
+    "text": "Доповніть: «Voilà ___ j’ai besoin.»",
+    "text_uk": "Доповніть: «Voilà ___ j’ai besoin.»",
+    "text_ru": "Дополните: «Voilà ___ j’ai besoin.» (avoir besoin de)",
+    "text_en": "Complete: “Voilà ___ j’ai besoin.”",
+    "text_fr": "Complétez : « Voilà ___ j’ai besoin. »",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 750,
+  "fields": {
+    "lesson": 106,
+    "text": "Доповніть: «Dis-moi ___ se passe !»",
+    "text_uk": "Доповніть: «Dis-moi ___ se passe !»",
+    "text_ru": "Дополните: «Dis-moi ___ se passe !» (подлежащее)",
+    "text_en": "Complete: “Dis-moi ___ se passe !”",
+    "text_fr": "Complétez : « Dis-moi ___ se passe ! »",
+    "order": 3
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 751,
+  "fields": {
+    "lesson": 106,
+    "text": "Доповніть: «Je comprends ___ tu veux dire.»",
+    "text_uk": "Доповніть: «Je comprends ___ tu veux dire.»",
+    "text_ru": "Дополните: «Je comprends ___ tu veux dire.» (дополнение)",
+    "text_en": "Complete: “Je comprends ___ tu veux dire.”",
+    "text_fr": "Complétez : « Je comprends ___ tu veux dire. »",
+    "order": 4
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 752,
+  "fields": {
+    "lesson": 106,
+    "text": "Доповніть (la raison — жін. рід): «La raison pour ___ je suis venu.»",
+    "text_uk": "Доповніть (la raison — жін. рід): «La raison pour ___ je suis venu.»",
+    "text_ru": "Дополните (la raison — жен. род): «La raison pour ___ je suis venu.»",
+    "text_en": "Complete (la raison — fem.): “La raison pour ___ je suis venu.”",
+    "text_fr": "Complétez : « La raison pour ___ je suis venu. »",
+    "order": 5
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 753,
+  "fields": {
+    "lesson": 106,
+    "text": "Доповніть: «Les collègues avec ___ je travaille.»",
+    "text_uk": "Доповніть: «Les collègues avec ___ je travaille.»",
+    "text_ru": "Дополните (les collègues — мн. ч. муж. род): «Les collègues avec ___ je travaille.»",
+    "text_en": "Complete: “Les collègues avec ___ je travaille.”",
+    "text_fr": "Complétez : « Les collègues avec ___ je travaille. »",
+    "order": 6
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 754,
+  "fields": {
+    "lesson": 107,
+    "text": "Яку зв’язку обрати для ПОЗИТИВНОЇ причини: «___ son travail, il a réussi»?",
+    "text_uk": "Яку зв’язку обрати для ПОЗИТИВНОЇ причини: «___ son travail, il a réussi»?",
+    "text_ru": "Какую связку выбрать для ПОЗИТИВНОЙ причины: «___ son travail, il a réussi»?",
+    "text_en": "Choose the connector for a POSITIVE cause: “___ son travail, il a réussi”?",
+    "text_fr": "Choisissez le connecteur pour une cause POSITIVE : « ___ son travail, il a réussi. »",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 755,
+  "fields": {
+    "lesson": 107,
+    "text": "Яку зв’язку обрати для НЕГАТИВНОЇ причини: «___ la grève, le train est annulé»?",
+    "text_uk": "Яку зв’язку обрати для НЕГАТИВНОЇ причини: «___ la grève, le train est annulé»?",
+    "text_ru": "Какую связку выбрать для НЕГАТИВНОЙ причины: «___ la grève, le train est annulé»?",
+    "text_en": "Choose the connector for a NEGATIVE cause: “___ la grève, le train est annulé”?",
+    "text_fr": "Choisissez le connecteur pour une cause NÉGATIVE : « ___ la grève, le train est annulé. »",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 756,
+  "fields": {
+    "lesson": 107,
+    "text": "Що ставиться перед іменником у значенні «попри»: «___ la fatigue, il travaille»?",
+    "text_uk": "Що ставиться перед іменником у значенні «попри»: «___ la fatigue, il travaille»?",
+    "text_ru": "Что ставится перед существительным в значении «несмотря на»: «___ la fatigue, il travaille»?",
+    "text_en": "Which word means “despite” before a noun: “___ la fatigue, il travaille”?",
+    "text_fr": "Quel mot signifie « despite » devant un nom : « ___ la fatigue, il travaille » ?",
+    "order": 3
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 757,
+  "fields": {
+    "lesson": 107,
+    "text": "Який спосіб дієслова потрібен після «bien que»?",
+    "text_uk": "Який спосіб дієслова потрібен після «bien que»?",
+    "text_ru": "Какое наклонение требуется после «bien que»?",
+    "text_en": "Which mood is required after “bien que”?",
+    "text_fr": "Quel mode emploie-t-on après « bien que » ?",
+    "order": 4
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 758,
+  "fields": {
+    "lesson": 107,
+    "text": "Яка зв’язка виражає НАСЛІДОК («отже»)?",
+    "text_uk": "Яка зв’язка виражає НАСЛІДОК («отже»)?",
+    "text_ru": "Какая связка выражает СЛЕДСТВИЕ («следовательно»)?",
+    "text_en": "Which connector expresses CONSEQUENCE (“therefore”)?",
+    "text_fr": "Quel connecteur exprime la CONSÉQUENCE ?",
+    "order": 5
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 759,
+  "fields": {
+    "lesson": 107,
+    "text": "Яка фраза граматично правильна?",
+    "text_uk": "Яка фраза граматично правильна?",
+    "text_ru": "Какая фраза грамматически верна?",
+    "text_en": "Which sentence is grammatically correct?",
+    "text_fr": "Quelle phrase est grammaticalement correcte ?",
+    "order": 6
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 760,
+  "fields": {
+    "lesson": 108,
+    "text": "Оберіть правильну форму: «Je doute qu’il ___ venir.»",
+    "text_uk": "Оберіть правильну форму: «Je doute qu’il ___ venir.»",
+    "text_ru": "Выберите правильную форму: «Je doute qu’il ___ venir.» (pouvoir)",
+    "text_en": "Choose the right form: “Je doute qu’il ___ venir.”",
+    "text_fr": "Complétez : « Je doute qu’il ___ venir. »",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 761,
+  "fields": {
+    "lesson": 108,
+    "text": "Оберіть правильну форму: «Je pense qu’elle ___ prête.»",
+    "text_uk": "Оберіть правильну форму: «Je pense qu’elle ___ prête.»",
+    "text_ru": "Выберите правильную форму: «Je pense qu’elle ___ prête.» (уверенность)",
+    "text_en": "Choose the right form: “Je pense qu’elle ___ prête.” (affirmative opinion)",
+    "text_fr": "Complétez : « Je pense qu’elle ___ prête. »",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 762,
+  "fields": {
+    "lesson": 108,
+    "text": "Оберіть правильну форму: «Je ne pense pas qu’elle ___ là.»",
+    "text_uk": "Оберіть правильну форму: «Je ne pense pas qu’elle ___ là.»",
+    "text_ru": "Выберите правильную форму: «Je ne pense pas qu’elle ___ là.»",
+    "text_en": "Choose the right form: “Je ne pense pas qu’elle ___ là.”",
+    "text_fr": "Complétez : « Je ne pense pas qu’elle ___ là. »",
+    "order": 3
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 763,
+  "fields": {
+    "lesson": 108,
+    "text": "Доповніть: «Appelle-moi ___ tu partes.»",
+    "text_uk": "Доповніть: «Appelle-moi ___ tu partes.»",
+    "text_ru": "Дополните: «Appelle-moi ___ tu partes.» (прежде чем)",
+    "text_en": "Complete: “Appelle-moi ___ tu partes.” (before)",
+    "text_fr": "Complétez : « Appelle-moi ___ tu partes. »",
+    "order": 4
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 764,
+  "fields": {
+    "lesson": 108,
+    "text": "Доповніть: «Je suis ravi que tu ___ avec nous.»",
+    "text_uk": "Доповніть: «Je suis ravi que tu ___ avec nous.»",
+    "text_ru": "Дополните: «Je suis ravi que tu ___ avec nous.» (venir)",
+    "text_en": "Complete: “Je suis ravi que tu ___ avec nous.”",
+    "text_fr": "Complétez : « Je suis ravi que tu ___ avec nous. »",
+    "order": 5
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 765,
+  "fields": {
+    "lesson": 108,
+    "text": "Який сполучник вимагає Subjonctif для вираження МЕТИ («щоб»)?",
+    "text_uk": "Який сполучник вимагає Subjonctif для вираження МЕТИ («щоб»)?",
+    "text_ru": "Какой союз требует Subjonctif для выражения ЦЕЛИ («чтобы»)?",
+    "text_en": "Which conjunction takes Subjonctif to express PURPOSE (“so that”)?",
+    "text_fr": "Quelle conjonction exprime le BUT avec le subjonctif ?",
+    "order": 6
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 766,
+  "fields": {
+    "lesson": 109,
+    "text": "Який рекомендований обсяг письмового завдання на DELF B1?",
+    "text_uk": "Який рекомендований обсяг письмового завдання на DELF B1?",
+    "text_ru": "Какой рекомендуемый объём письменного задания (Production écrite) на DELF B1?",
+    "text_en": "What is the target word count for DELF B1 writing?",
+    "text_fr": "Quelle est la longueur attendue en production écrite au DELF B1 ?",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 767,
+  "fields": {
+    "lesson": 109,
+    "text": "Яка зв’язка найкраще вводить КОНТРАРГУМЕНТ («однак»)?",
+    "text_uk": "Яка зв’язка найкраще вводить КОНТРАРГУМЕНТ («однак»)?",
+    "text_ru": "Какая связка лучше всего вводит КОНТРАРГУМЕНТ («однако»)?",
+    "text_en": "Which connector best introduces a COUNTERARGUMENT (“however”)?",
+    "text_fr": "Quel connecteur introduit le mieux une nuance ou opposition ?",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 768,
+  "fields": {
+    "lesson": 109,
+    "text": "Як красиво додати другий аргумент («крім того»)?",
+    "text_uk": "Як красиво додати другий аргумент («крім того»)?",
+    "text_ru": "Как красиво добавить второй аргумент («кроме того»)?",
+    "text_en": "How do you smoothly add a second argument (“moreover”)?",
+    "text_fr": "Quel connecteur ajoute un nouvel argument ?",
+    "order": 3
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 769,
+  "fields": {
+    "lesson": 109,
+    "text": "Яка фраза підходить для ВСТУПУ до теми дебатів?",
+    "text_uk": "Яка фраза підходить для ВСТУПУ до теми дебатів?",
+    "text_ru": "Какая фраза подходит для ВВЕДЕНИЯ темы дебатов?",
+    "text_en": "Which phrase works best to introduce a debate topic?",
+    "text_fr": "Quelle formule convient pour introduire un sujet de débat ?",
+    "order": 4
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 770,
+  "fields": {
+    "lesson": 109,
+    "text": "Як висловити особисту думку в есе?",
+    "text_uk": "Як висловити особисту думку в есе?",
+    "text_ru": "Как выразить личное мнение в эссе?",
+    "text_en": "How do you express your personal opinion in an essay?",
+    "text_fr": "Quelle expression introduit votre point de vue personnel ?",
+    "order": 5
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 771,
+  "fields": {
+    "lesson": 109,
+    "text": "Яка зв’язка починає ВИСНОВОК?",
+    "text_uk": "Яка зв’язка починає ВИСНОВОК?",
+    "text_ru": "Какая связка начинает ЗАКЛЮЧЕНИЕ?",
+    "text_en": "Which connector begins the CONCLUSION?",
+    "text_fr": "Quelle formule introduit la conclusion ?",
+    "order": 6
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 772,
+  "fields": {
+    "lesson": 110,
+    "text": "Як правильно звернутися в офіційному листі, якщо ім’я невідоме?",
+    "text_uk": "Як правильно звернутися в офіційному листі, якщо ім’я невідоме?",
+    "text_ru": "Как правильно обратиться в официальном письме, если вы не знаете имя получателя?",
+    "text_en": "How do you open a formal French letter when you don’t know the recipient’s name?",
+    "text_fr": "Quelle formule d’appel utilise-t-on si l’on ne connaît pas le destinataire ?",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 773,
+  "fields": {
+    "lesson": 110,
+    "text": "Як сказати «Будь ласка, знайдіть у вкладенні...»?",
+    "text_uk": "Як сказати «Будь ласка, знайдіть у вкладенні...»?",
+    "text_ru": "Как сказать «Пожалуйста, найдите во вложении...»?",
+    "text_en": "How do you say “Please find attached...” in a formal email?",
+    "text_fr": "Quelle formule annonce une pièce jointe ?",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 774,
+  "fields": {
+    "lesson": 110,
+    "text": "Який підпис є стандартом для ділового e-mail?",
+    "text_uk": "Який підпис є стандартом для ділового e-mail?",
+    "text_ru": "Какая подпись является стандартом для делового e-mail?",
+    "text_en": "Which closing is standard for a professional French email?",
+    "text_fr": "Quelle formule de politesse est standard à la fin d’un e-mail professionnel ?",
+    "order": 3
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 775,
+  "fields": {
+    "lesson": 110,
+    "text": "Як ввічливо почати звернення у листі?",
+    "text_uk": "Як ввічливо почати звернення у листі?",
+    "text_ru": "Как вежливо начать обращение в письме («Позволю себе связаться с вами по поводу...»)?",
+    "text_en": "How do you politely open an inquiry email?",
+    "text_fr": "Quelle formule d’introduction est la plus professionnelle ?",
+    "order": 4
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 776,
+  "fields": {
+    "lesson": 110,
+    "text": "Як називається рядок «Тема листа» у французькому листуванні?",
+    "text_uk": "Як називається рядок «Тема листа» у французькому листуванні?",
+    "text_ru": "Как называется строка «Тема письма» во французской переписке?",
+    "text_en": "What is the “Subject” line called in French correspondence?",
+    "text_fr": "Quel mot indique le sujet d’une lettre officielle ?",
+    "order": 5
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 777,
+  "fields": {
+    "lesson": 110,
+    "text": "Як сказати «Наперед дякую за вашу відповідь»?",
+    "text_uk": "Як сказати «Наперед дякую за вашу відповідь»?",
+    "text_ru": "Как сказать «Заранее благодарю за ваш ответ»?",
+    "text_en": "How do you say “Thank you in advance for your reply”?",
+    "text_fr": "Comment remercier poliment avant la réponse ?",
+    "order": 6
   }
 },
 {
@@ -46649,6 +47237,1878 @@
     "text_ru": "Un CDI / Un CDD",
     "text_en": "Un CDI / Un CDD",
     "text_fr": "Un CDI / Un CDD",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2856,
+  "fields": {
+    "question": 742,
+    "text": "en sachant",
+    "text_uk": "en sachant",
+    "text_ru": "en sachant",
+    "text_en": "en sachant",
+    "text_fr": "en sachant",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2857,
+  "fields": {
+    "question": 742,
+    "text": "en savant",
+    "text_uk": "en savant",
+    "text_ru": "en savant",
+    "text_en": "en savant",
+    "text_fr": "en savant",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2858,
+  "fields": {
+    "question": 742,
+    "text": "en su",
+    "text_uk": "en su",
+    "text_ru": "en su",
+    "text_en": "en su",
+    "text_fr": "en su",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2859,
+  "fields": {
+    "question": 742,
+    "text": "en sait",
+    "text_uk": "en sait",
+    "text_ru": "en sait",
+    "text_en": "en sait",
+    "text_fr": "en sait",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2860,
+  "fields": {
+    "question": 743,
+    "text": "en finissant",
+    "text_uk": "en finissant",
+    "text_ru": "en finissant",
+    "text_en": "en finissant",
+    "text_fr": "en finissant",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2861,
+  "fields": {
+    "question": 743,
+    "text": "en finant",
+    "text_uk": "en finant",
+    "text_ru": "en finant",
+    "text_en": "en finant",
+    "text_fr": "en finant",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2862,
+  "fields": {
+    "question": 743,
+    "text": "en fini",
+    "text_uk": "en fini",
+    "text_ru": "en fini",
+    "text_en": "en fini",
+    "text_fr": "en fini",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2863,
+  "fields": {
+    "question": 743,
+    "text": "en finirant",
+    "text_uk": "en finirant",
+    "text_ru": "en finirant",
+    "text_en": "en finirant",
+    "text_fr": "en finirant",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2864,
+  "fields": {
+    "question": 744,
+    "text": "en étant",
+    "text_uk": "en étant",
+    "text_ru": "en étant",
+    "text_en": "en étant",
+    "text_fr": "en étant",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2865,
+  "fields": {
+    "question": 744,
+    "text": "en sommes",
+    "text_uk": "en sommes",
+    "text_ru": "en sommes",
+    "text_en": "en sommes",
+    "text_fr": "en sommes",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2866,
+  "fields": {
+    "question": 744,
+    "text": "en été",
+    "text_uk": "en été",
+    "text_ru": "en été",
+    "text_en": "en été",
+    "text_fr": "en été",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2867,
+  "fields": {
+    "question": 744,
+    "text": "en êtrant",
+    "text_uk": "en êtrant",
+    "text_ru": "en êtrant",
+    "text_en": "en êtrant",
+    "text_fr": "en êtrant",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2868,
+  "fields": {
+    "question": 745,
+    "text": "en ayant",
+    "text_uk": "en ayant",
+    "text_ru": "en ayant",
+    "text_en": "en ayant",
+    "text_fr": "en ayant",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2869,
+  "fields": {
+    "question": 745,
+    "text": "en avant",
+    "text_uk": "en avant",
+    "text_ru": "en avant",
+    "text_en": "en avant",
+    "text_fr": "en avant",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2870,
+  "fields": {
+    "question": 745,
+    "text": "en eu",
+    "text_uk": "en eu",
+    "text_ru": "en eu",
+    "text_en": "en eu",
+    "text_fr": "en eu",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2871,
+  "fields": {
+    "question": 745,
+    "text": "en avoirant",
+    "text_uk": "en avoirant",
+    "text_ru": "en avoirant",
+    "text_en": "en avoirant",
+    "text_fr": "en avoirant",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2872,
+  "fields": {
+    "question": 746,
+    "text": "tout (tout en travaillant)",
+    "text_uk": "tout (tout en travaillant)",
+    "text_ru": "tout (tout en travaillant)",
+    "text_en": "tout (tout en travaillant)",
+    "text_fr": "tout (tout en travaillant)",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2873,
+  "fields": {
+    "question": 746,
+    "text": "très",
+    "text_uk": "très",
+    "text_ru": "très",
+    "text_en": "très",
+    "text_fr": "très",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2874,
+  "fields": {
+    "question": 746,
+    "text": "bien",
+    "text_uk": "bien",
+    "text_ru": "bien",
+    "text_en": "bien",
+    "text_fr": "bien",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2875,
+  "fields": {
+    "question": 746,
+    "text": "plus",
+    "text_uk": "plus",
+    "text_ru": "plus",
+    "text_en": "plus",
+    "text_fr": "plus",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2876,
+  "fields": {
+    "question": 747,
+    "text": "en pratiquant",
+    "text_uk": "en pratiquant",
+    "text_ru": "en pratiquant",
+    "text_en": "en pratiquant",
+    "text_fr": "en pratiquant",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2877,
+  "fields": {
+    "question": 747,
+    "text": "en pratique",
+    "text_uk": "en pratique",
+    "text_ru": "en pratique",
+    "text_en": "en pratique",
+    "text_fr": "en pratique",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2878,
+  "fields": {
+    "question": 747,
+    "text": "à pratiquer",
+    "text_uk": "à pratiquer",
+    "text_ru": "à pratiquer",
+    "text_en": "à pratiquer",
+    "text_fr": "à pratiquer",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2879,
+  "fields": {
+    "question": 747,
+    "text": "pour pratiquant",
+    "text_uk": "pour pratiquant",
+    "text_ru": "pour pratiquant",
+    "text_en": "pour pratiquant",
+    "text_fr": "pour pratiquant",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2880,
+  "fields": {
+    "question": 748,
+    "text": "dont",
+    "text_uk": "dont",
+    "text_ru": "dont",
+    "text_en": "dont",
+    "text_fr": "dont",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2881,
+  "fields": {
+    "question": 748,
+    "text": "que",
+    "text_uk": "que",
+    "text_ru": "que",
+    "text_en": "que",
+    "text_fr": "que",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2882,
+  "fields": {
+    "question": 748,
+    "text": "qui",
+    "text_uk": "qui",
+    "text_ru": "qui",
+    "text_en": "qui",
+    "text_fr": "qui",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2883,
+  "fields": {
+    "question": 748,
+    "text": "où",
+    "text_uk": "où",
+    "text_ru": "où",
+    "text_en": "où",
+    "text_fr": "où",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2884,
+  "fields": {
+    "question": 749,
+    "text": "ce dont",
+    "text_uk": "ce dont",
+    "text_ru": "ce dont",
+    "text_en": "ce dont",
+    "text_fr": "ce dont",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2885,
+  "fields": {
+    "question": 749,
+    "text": "ce que",
+    "text_uk": "ce que",
+    "text_ru": "ce que",
+    "text_en": "ce que",
+    "text_fr": "ce que",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2886,
+  "fields": {
+    "question": 749,
+    "text": "ce qui",
+    "text_uk": "ce qui",
+    "text_ru": "ce qui",
+    "text_en": "ce qui",
+    "text_fr": "ce qui",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2887,
+  "fields": {
+    "question": 749,
+    "text": "lequel",
+    "text_uk": "lequel",
+    "text_ru": "lequel",
+    "text_en": "lequel",
+    "text_fr": "lequel",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2888,
+  "fields": {
+    "question": 750,
+    "text": "ce qui",
+    "text_uk": "ce qui",
+    "text_ru": "ce qui",
+    "text_en": "ce qui",
+    "text_fr": "ce qui",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2889,
+  "fields": {
+    "question": 750,
+    "text": "ce que",
+    "text_uk": "ce que",
+    "text_ru": "ce que",
+    "text_en": "ce que",
+    "text_fr": "ce que",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2890,
+  "fields": {
+    "question": 750,
+    "text": "ce dont",
+    "text_uk": "ce dont",
+    "text_ru": "ce dont",
+    "text_en": "ce dont",
+    "text_fr": "ce dont",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2891,
+  "fields": {
+    "question": 750,
+    "text": "dont",
+    "text_uk": "dont",
+    "text_ru": "dont",
+    "text_en": "dont",
+    "text_fr": "dont",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2892,
+  "fields": {
+    "question": 751,
+    "text": "ce que",
+    "text_uk": "ce que",
+    "text_ru": "ce que",
+    "text_en": "ce que",
+    "text_fr": "ce que",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2893,
+  "fields": {
+    "question": 751,
+    "text": "ce qui",
+    "text_uk": "ce qui",
+    "text_ru": "ce qui",
+    "text_en": "ce qui",
+    "text_fr": "ce qui",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2894,
+  "fields": {
+    "question": 751,
+    "text": "ce dont",
+    "text_uk": "ce dont",
+    "text_ru": "ce dont",
+    "text_en": "ce dont",
+    "text_fr": "ce dont",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2895,
+  "fields": {
+    "question": 751,
+    "text": "laquelle",
+    "text_uk": "laquelle",
+    "text_ru": "laquelle",
+    "text_en": "laquelle",
+    "text_fr": "laquelle",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2896,
+  "fields": {
+    "question": 752,
+    "text": "laquelle",
+    "text_uk": "laquelle",
+    "text_ru": "laquelle",
+    "text_en": "laquelle",
+    "text_fr": "laquelle",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2897,
+  "fields": {
+    "question": 752,
+    "text": "lequel",
+    "text_uk": "lequel",
+    "text_ru": "lequel",
+    "text_en": "lequel",
+    "text_fr": "lequel",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2898,
+  "fields": {
+    "question": 752,
+    "text": "lesquels",
+    "text_uk": "lesquels",
+    "text_ru": "lesquels",
+    "text_en": "lesquels",
+    "text_fr": "lesquels",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2899,
+  "fields": {
+    "question": 752,
+    "text": "dont",
+    "text_uk": "dont",
+    "text_ru": "dont",
+    "text_en": "dont",
+    "text_fr": "dont",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2900,
+  "fields": {
+    "question": 753,
+    "text": "lesquels",
+    "text_uk": "lesquels",
+    "text_ru": "lesquels",
+    "text_en": "lesquels",
+    "text_fr": "lesquels",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2901,
+  "fields": {
+    "question": 753,
+    "text": "lequel",
+    "text_uk": "lequel",
+    "text_ru": "lequel",
+    "text_en": "lequel",
+    "text_fr": "lequel",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2902,
+  "fields": {
+    "question": 753,
+    "text": "laquelle",
+    "text_uk": "laquelle",
+    "text_ru": "laquelle",
+    "text_en": "laquelle",
+    "text_fr": "laquelle",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2903,
+  "fields": {
+    "question": 753,
+    "text": "dont",
+    "text_uk": "dont",
+    "text_ru": "dont",
+    "text_en": "dont",
+    "text_fr": "dont",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2904,
+  "fields": {
+    "question": 754,
+    "text": "Grâce à",
+    "text_uk": "Grâce à",
+    "text_ru": "Grâce à",
+    "text_en": "Grâce à",
+    "text_fr": "Grâce à",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2905,
+  "fields": {
+    "question": 754,
+    "text": "À cause de",
+    "text_uk": "À cause de",
+    "text_ru": "À cause de",
+    "text_en": "À cause de",
+    "text_fr": "À cause de",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2906,
+  "fields": {
+    "question": 754,
+    "text": "Malgré",
+    "text_uk": "Malgré",
+    "text_ru": "Malgré",
+    "text_en": "Malgré",
+    "text_fr": "Malgré",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2907,
+  "fields": {
+    "question": 754,
+    "text": "Bien que",
+    "text_uk": "Bien que",
+    "text_ru": "Bien que",
+    "text_en": "Bien que",
+    "text_fr": "Bien que",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2908,
+  "fields": {
+    "question": 755,
+    "text": "À cause de",
+    "text_uk": "À cause de",
+    "text_ru": "À cause de",
+    "text_en": "À cause de",
+    "text_fr": "À cause de",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2909,
+  "fields": {
+    "question": 755,
+    "text": "Grâce à",
+    "text_uk": "Grâce à",
+    "text_ru": "Grâce à",
+    "text_en": "Grâce à",
+    "text_fr": "Grâce à",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2910,
+  "fields": {
+    "question": 755,
+    "text": "Par conséquent",
+    "text_uk": "Par conséquent",
+    "text_ru": "Par conséquent",
+    "text_en": "Par conséquent",
+    "text_fr": "Par conséquent",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2911,
+  "fields": {
+    "question": 755,
+    "text": "Pour que",
+    "text_uk": "Pour que",
+    "text_ru": "Pour que",
+    "text_en": "Pour que",
+    "text_fr": "Pour que",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2912,
+  "fields": {
+    "question": 756,
+    "text": "Malgré",
+    "text_uk": "Malgré",
+    "text_ru": "Malgré",
+    "text_en": "Malgré",
+    "text_fr": "Malgré",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2913,
+  "fields": {
+    "question": 756,
+    "text": "Bien que",
+    "text_uk": "Bien que",
+    "text_ru": "Bien que",
+    "text_en": "Bien que",
+    "text_fr": "Bien que",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2914,
+  "fields": {
+    "question": 756,
+    "text": "Donc",
+    "text_uk": "Donc",
+    "text_ru": "Donc",
+    "text_en": "Donc",
+    "text_fr": "Donc",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2915,
+  "fields": {
+    "question": 756,
+    "text": "Puisque",
+    "text_uk": "Puisque",
+    "text_ru": "Puisque",
+    "text_en": "Puisque",
+    "text_fr": "Puisque",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2916,
+  "fields": {
+    "question": 757,
+    "text": "Le Subjonctif (bien qu’il soit)",
+    "text_uk": "Le Subjonctif (bien qu’il soit)",
+    "text_ru": "Le Subjonctif (bien qu’il soit)",
+    "text_en": "Le Subjonctif (bien qu’il soit)",
+    "text_fr": "Le Subjonctif (bien qu’il soit)",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2917,
+  "fields": {
+    "question": 757,
+    "text": "Le Futur Simple",
+    "text_uk": "Le Futur Simple",
+    "text_ru": "Le Futur Simple",
+    "text_en": "Le Futur Simple",
+    "text_fr": "Le Futur Simple",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2918,
+  "fields": {
+    "question": 757,
+    "text": "L’Impératif",
+    "text_uk": "L’Impératif",
+    "text_ru": "L’Impératif",
+    "text_en": "L’Impératif",
+    "text_fr": "L’Impératif",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2919,
+  "fields": {
+    "question": 757,
+    "text": "L’Infinitif",
+    "text_uk": "L’Infinitif",
+    "text_ru": "L’Infinitif",
+    "text_en": "L’Infinitif",
+    "text_fr": "L’Infinitif",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2920,
+  "fields": {
+    "question": 758,
+    "text": "par conséquent",
+    "text_uk": "par conséquent",
+    "text_ru": "par conséquent",
+    "text_en": "par conséquent",
+    "text_fr": "par conséquent",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2921,
+  "fields": {
+    "question": 758,
+    "text": "malgré",
+    "text_uk": "malgré",
+    "text_ru": "malgré",
+    "text_en": "malgré",
+    "text_fr": "malgré",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2922,
+  "fields": {
+    "question": 758,
+    "text": "à cause de",
+    "text_uk": "à cause de",
+    "text_ru": "à cause de",
+    "text_en": "à cause de",
+    "text_fr": "à cause de",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2923,
+  "fields": {
+    "question": 758,
+    "text": "bien que",
+    "text_uk": "bien que",
+    "text_ru": "bien que",
+    "text_en": "bien que",
+    "text_fr": "bien que",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2924,
+  "fields": {
+    "question": 759,
+    "text": "Bien qu’il soit tard, nous continuons.",
+    "text_uk": "Bien qu’il soit tard, nous continuons.",
+    "text_ru": "Bien qu’il soit tard, nous continuons.",
+    "text_en": "Bien qu’il soit tard, nous continuons.",
+    "text_fr": "Bien qu’il soit tard, nous continuons.",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2925,
+  "fields": {
+    "question": 759,
+    "text": "Malgré qu’il est tard, nous continuons.",
+    "text_uk": "Malgré qu’il est tard, nous continuons.",
+    "text_ru": "Malgré qu’il est tard, nous continuons.",
+    "text_en": "Malgré qu’il est tard, nous continuons.",
+    "text_fr": "Malgré qu’il est tard, nous continuons.",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2926,
+  "fields": {
+    "question": 759,
+    "text": "À cause de son succès, je suis heureux.",
+    "text_uk": "À cause de son succès, je suis heureux.",
+    "text_ru": "À cause de son succès, je suis heureux.",
+    "text_en": "À cause de son succès, je suis heureux.",
+    "text_fr": "À cause de son succès, je suis heureux.",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2927,
+  "fields": {
+    "question": 759,
+    "text": "Grâce à l’accident, il est blessé.",
+    "text_uk": "Grâce à l’accident, il est blessé.",
+    "text_ru": "Grâce à l’accident, il est blessé.",
+    "text_en": "Grâce à l’accident, il est blessé.",
+    "text_fr": "Grâce à l’accident, il est blessé.",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2928,
+  "fields": {
+    "question": 760,
+    "text": "puisse",
+    "text_uk": "puisse",
+    "text_ru": "puisse",
+    "text_en": "puisse",
+    "text_fr": "puisse",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2929,
+  "fields": {
+    "question": 760,
+    "text": "peut",
+    "text_uk": "peut",
+    "text_ru": "peut",
+    "text_en": "peut",
+    "text_fr": "peut",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2930,
+  "fields": {
+    "question": 760,
+    "text": "pourra",
+    "text_uk": "pourra",
+    "text_ru": "pourra",
+    "text_en": "pourra",
+    "text_fr": "pourra",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2931,
+  "fields": {
+    "question": 760,
+    "text": "pouvait",
+    "text_uk": "pouvait",
+    "text_ru": "pouvait",
+    "text_en": "pouvait",
+    "text_fr": "pouvait",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2932,
+  "fields": {
+    "question": 761,
+    "text": "est",
+    "text_uk": "est",
+    "text_ru": "est",
+    "text_en": "est",
+    "text_fr": "est",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2933,
+  "fields": {
+    "question": 761,
+    "text": "soit",
+    "text_uk": "soit",
+    "text_ru": "soit",
+    "text_en": "soit",
+    "text_fr": "soit",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2934,
+  "fields": {
+    "question": 761,
+    "text": "fût",
+    "text_uk": "fût",
+    "text_ru": "fût",
+    "text_en": "fût",
+    "text_fr": "fût",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2935,
+  "fields": {
+    "question": 761,
+    "text": "être",
+    "text_uk": "être",
+    "text_ru": "être",
+    "text_en": "être",
+    "text_fr": "être",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2936,
+  "fields": {
+    "question": 762,
+    "text": "soit",
+    "text_uk": "soit",
+    "text_ru": "soit",
+    "text_en": "soit",
+    "text_fr": "soit",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2937,
+  "fields": {
+    "question": 762,
+    "text": "est",
+    "text_uk": "est",
+    "text_ru": "est",
+    "text_en": "est",
+    "text_fr": "est",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2938,
+  "fields": {
+    "question": 762,
+    "text": "sera",
+    "text_uk": "sera",
+    "text_ru": "sera",
+    "text_en": "sera",
+    "text_fr": "sera",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2939,
+  "fields": {
+    "question": 762,
+    "text": "était",
+    "text_uk": "était",
+    "text_ru": "était",
+    "text_en": "était",
+    "text_fr": "était",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2940,
+  "fields": {
+    "question": 763,
+    "text": "avant que",
+    "text_uk": "avant que",
+    "text_ru": "avant que",
+    "text_en": "avant que",
+    "text_fr": "avant que",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2941,
+  "fields": {
+    "question": 763,
+    "text": "après que",
+    "text_uk": "après que",
+    "text_ru": "après que",
+    "text_en": "après que",
+    "text_fr": "après que",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2942,
+  "fields": {
+    "question": 763,
+    "text": "parce que",
+    "text_uk": "parce que",
+    "text_ru": "parce que",
+    "text_en": "parce que",
+    "text_fr": "parce que",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2943,
+  "fields": {
+    "question": 763,
+    "text": "pendant que",
+    "text_uk": "pendant que",
+    "text_ru": "pendant que",
+    "text_en": "pendant que",
+    "text_fr": "pendant que",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2944,
+  "fields": {
+    "question": 764,
+    "text": "viennes",
+    "text_uk": "viennes",
+    "text_ru": "viennes",
+    "text_en": "viennes",
+    "text_fr": "viennes",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2945,
+  "fields": {
+    "question": 764,
+    "text": "viens",
+    "text_uk": "viens",
+    "text_ru": "viens",
+    "text_en": "viens",
+    "text_fr": "viens",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2946,
+  "fields": {
+    "question": 764,
+    "text": "viendras",
+    "text_uk": "viendras",
+    "text_ru": "viendras",
+    "text_en": "viendras",
+    "text_fr": "viendras",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2947,
+  "fields": {
+    "question": 764,
+    "text": "venais",
+    "text_uk": "venais",
+    "text_ru": "venais",
+    "text_en": "venais",
+    "text_fr": "venais",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2948,
+  "fields": {
+    "question": 765,
+    "text": "pour que / afin que",
+    "text_uk": "pour que / afin que",
+    "text_ru": "pour que / afin que",
+    "text_en": "pour que / afin que",
+    "text_fr": "pour que / afin que",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2949,
+  "fields": {
+    "question": 765,
+    "text": "parce que",
+    "text_uk": "parce que",
+    "text_ru": "parce que",
+    "text_en": "parce que",
+    "text_fr": "parce que",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2950,
+  "fields": {
+    "question": 765,
+    "text": "puisque",
+    "text_uk": "puisque",
+    "text_ru": "puisque",
+    "text_en": "puisque",
+    "text_fr": "puisque",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2951,
+  "fields": {
+    "question": 765,
+    "text": "donc",
+    "text_uk": "donc",
+    "text_ru": "donc",
+    "text_en": "donc",
+    "text_fr": "donc",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2952,
+  "fields": {
+    "question": 766,
+    "text": "160–180 слов / mots",
+    "text_uk": "160–180 слов / mots",
+    "text_ru": "160–180 слов / mots",
+    "text_en": "160–180 слов / mots",
+    "text_fr": "160–180 слов / mots",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2953,
+  "fields": {
+    "question": 766,
+    "text": "40–50 слов / mots",
+    "text_uk": "40–50 слов / mots",
+    "text_ru": "40–50 слов / mots",
+    "text_en": "40–50 слов / mots",
+    "text_fr": "40–50 слов / mots",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2954,
+  "fields": {
+    "question": 766,
+    "text": "500–600 слов / mots",
+    "text_uk": "500–600 слов / mots",
+    "text_ru": "500–600 слов / mots",
+    "text_en": "500–600 слов / mots",
+    "text_fr": "500–600 слов / mots",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2955,
+  "fields": {
+    "question": 766,
+    "text": "20–30 слов / mots",
+    "text_uk": "20–30 слов / mots",
+    "text_ru": "20–30 слов / mots",
+    "text_en": "20–30 слов / mots",
+    "text_fr": "20–30 слов / mots",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2956,
+  "fields": {
+    "question": 767,
+    "text": "Cependant / Toutefois",
+    "text_uk": "Cependant / Toutefois",
+    "text_ru": "Cependant / Toutefois",
+    "text_en": "Cependant / Toutefois",
+    "text_fr": "Cependant / Toutefois",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2957,
+  "fields": {
+    "question": 767,
+    "text": "Tout d’abord",
+    "text_uk": "Tout d’abord",
+    "text_ru": "Tout d’abord",
+    "text_en": "Tout d’abord",
+    "text_fr": "Tout d’abord",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2958,
+  "fields": {
+    "question": 767,
+    "text": "En conclusion",
+    "text_uk": "En conclusion",
+    "text_ru": "En conclusion",
+    "text_en": "En conclusion",
+    "text_fr": "En conclusion",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2959,
+  "fields": {
+    "question": 767,
+    "text": "Par exemple",
+    "text_uk": "Par exemple",
+    "text_ru": "Par exemple",
+    "text_en": "Par exemple",
+    "text_fr": "Par exemple",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2960,
+  "fields": {
+    "question": 768,
+    "text": "De plus / Par ailleurs",
+    "text_uk": "De plus / Par ailleurs",
+    "text_ru": "De plus / Par ailleurs",
+    "text_en": "De plus / Par ailleurs",
+    "text_fr": "De plus / Par ailleurs",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2961,
+  "fields": {
+    "question": 768,
+    "text": "En revanche",
+    "text_uk": "En revanche",
+    "text_ru": "En revanche",
+    "text_en": "En revanche",
+    "text_fr": "En revanche",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2962,
+  "fields": {
+    "question": 768,
+    "text": "Pour conclure",
+    "text_uk": "Pour conclure",
+    "text_ru": "Pour conclure",
+    "text_en": "Pour conclure",
+    "text_fr": "Pour conclure",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2963,
+  "fields": {
+    "question": 768,
+    "text": "Malgré",
+    "text_uk": "Malgré",
+    "text_ru": "Malgré",
+    "text_en": "Malgré",
+    "text_fr": "Malgré",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2964,
+  "fields": {
+    "question": 769,
+    "text": "De nos jours, cette question suscite de nombreux débats.",
+    "text_uk": "De nos jours, cette question suscite de nombreux débats.",
+    "text_ru": "De nos jours, cette question suscite de nombreux débats.",
+    "text_en": "De nos jours, cette question suscite de nombreux débats.",
+    "text_fr": "De nos jours, cette question suscite de nombreux débats.",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2965,
+  "fields": {
+    "question": 769,
+    "text": "En conclusion, je suis d’accord.",
+    "text_uk": "En conclusion, je suis d’accord.",
+    "text_ru": "En conclusion, je suis d’accord.",
+    "text_en": "En conclusion, je suis d’accord.",
+    "text_fr": "En conclusion, je suis d’accord.",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2966,
+  "fields": {
+    "question": 769,
+    "text": "Toutefois, il pleut.",
+    "text_uk": "Toutefois, il pleut.",
+    "text_ru": "Toutefois, il pleut.",
+    "text_en": "Toutefois, il pleut.",
+    "text_fr": "Toutefois, il pleut.",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2967,
+  "fields": {
+    "question": 769,
+    "text": "Au revoir et merci.",
+    "text_uk": "Au revoir et merci.",
+    "text_ru": "Au revoir et merci.",
+    "text_en": "Au revoir et merci.",
+    "text_fr": "Au revoir et merci.",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2968,
+  "fields": {
+    "question": 770,
+    "text": "À mon avis / Selon moi",
+    "text_uk": "À mon avis / Selon moi",
+    "text_ru": "À mon avis / Selon moi",
+    "text_en": "À mon avis / Selon moi",
+    "text_fr": "À mon avis / Selon moi",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2969,
+  "fields": {
+    "question": 770,
+    "text": "Par exemple",
+    "text_uk": "Par exemple",
+    "text_ru": "Par exemple",
+    "text_en": "Par exemple",
+    "text_fr": "Par exemple",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2970,
+  "fields": {
+    "question": 770,
+    "text": "Tout d’abord",
+    "text_uk": "Tout d’abord",
+    "text_ru": "Tout d’abord",
+    "text_en": "Tout d’abord",
+    "text_fr": "Tout d’abord",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2971,
+  "fields": {
+    "question": 770,
+    "text": "Cependant",
+    "text_uk": "Cependant",
+    "text_ru": "Cependant",
+    "text_en": "Cependant",
+    "text_fr": "Cependant",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2972,
+  "fields": {
+    "question": 771,
+    "text": "En conclusion / Pour conclure",
+    "text_uk": "En conclusion / Pour conclure",
+    "text_ru": "En conclusion / Pour conclure",
+    "text_en": "En conclusion / Pour conclure",
+    "text_fr": "En conclusion / Pour conclure",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2973,
+  "fields": {
+    "question": 771,
+    "text": "En premier lieu",
+    "text_uk": "En premier lieu",
+    "text_ru": "En premier lieu",
+    "text_en": "En premier lieu",
+    "text_fr": "En premier lieu",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2974,
+  "fields": {
+    "question": 771,
+    "text": "De plus",
+    "text_uk": "De plus",
+    "text_ru": "De plus",
+    "text_en": "De plus",
+    "text_fr": "De plus",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2975,
+  "fields": {
+    "question": 771,
+    "text": "En revanche",
+    "text_uk": "En revanche",
+    "text_ru": "En revanche",
+    "text_en": "En revanche",
+    "text_fr": "En revanche",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2976,
+  "fields": {
+    "question": 772,
+    "text": "Madame, Monsieur,",
+    "text_uk": "Madame, Monsieur,",
+    "text_ru": "Madame, Monsieur,",
+    "text_en": "Madame, Monsieur,",
+    "text_fr": "Madame, Monsieur,",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2977,
+  "fields": {
+    "question": 772,
+    "text": "Salut à tous,",
+    "text_uk": "Salut à tous,",
+    "text_ru": "Salut à tous,",
+    "text_en": "Salut à tous,",
+    "text_fr": "Salut à tous,",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2978,
+  "fields": {
+    "question": 772,
+    "text": "Bonjour ami,",
+    "text_uk": "Bonjour ami,",
+    "text_ru": "Bonjour ami,",
+    "text_en": "Bonjour ami,",
+    "text_fr": "Bonjour ami,",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2979,
+  "fields": {
+    "question": 772,
+    "text": "Cher inconnu,",
+    "text_uk": "Cher inconnu,",
+    "text_ru": "Cher inconnu,",
+    "text_en": "Cher inconnu,",
+    "text_fr": "Cher inconnu,",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2980,
+  "fields": {
+    "question": 773,
+    "text": "Veuillez trouver ci-joint...",
+    "text_uk": "Veuillez trouver ci-joint...",
+    "text_ru": "Veuillez trouver ci-joint...",
+    "text_en": "Veuillez trouver ci-joint...",
+    "text_fr": "Veuillez trouver ci-joint...",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2981,
+  "fields": {
+    "question": 773,
+    "text": "Regardez en bas...",
+    "text_uk": "Regardez en bas...",
+    "text_ru": "Regardez en bas...",
+    "text_en": "Regardez en bas...",
+    "text_fr": "Regardez en bas...",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2982,
+  "fields": {
+    "question": 773,
+    "text": "J’ai mis dedans...",
+    "text_uk": "J’ai mis dedans...",
+    "text_ru": "J’ai mis dedans...",
+    "text_en": "J’ai mis dedans...",
+    "text_fr": "J’ai mis dedans...",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2983,
+  "fields": {
+    "question": 773,
+    "text": "Prenez ce fichier...",
+    "text_uk": "Prenez ce fichier...",
+    "text_ru": "Prenez ce fichier...",
+    "text_en": "Prenez ce fichier...",
+    "text_fr": "Prenez ce fichier...",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2984,
+  "fields": {
+    "question": 774,
+    "text": "Cordialement,",
+    "text_uk": "Cordialement,",
+    "text_ru": "Cordialement,",
+    "text_en": "Cordialement,",
+    "text_fr": "Cordialement,",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2985,
+  "fields": {
+    "question": 774,
+    "text": "Bisous,",
+    "text_uk": "Bisous,",
+    "text_ru": "Bisous,",
+    "text_en": "Bisous,",
+    "text_fr": "Bisous,",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2986,
+  "fields": {
+    "question": 774,
+    "text": "À plus,",
+    "text_uk": "À plus,",
+    "text_ru": "À plus,",
+    "text_en": "À plus,",
+    "text_fr": "À plus,",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2987,
+  "fields": {
+    "question": 774,
+    "text": "Ciao,",
+    "text_uk": "Ciao,",
+    "text_ru": "Ciao,",
+    "text_en": "Ciao,",
+    "text_fr": "Ciao,",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2988,
+  "fields": {
+    "question": 775,
+    "text": "Je me permets de vous contacter au sujet de...",
+    "text_uk": "Je me permets de vous contacter au sujet de...",
+    "text_ru": "Je me permets de vous contacter au sujet de...",
+    "text_en": "Je me permets de vous contacter au sujet de...",
+    "text_fr": "Je me permets de vous contacter au sujet de...",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2989,
+  "fields": {
+    "question": 775,
+    "text": "Je veux te parler de...",
+    "text_uk": "Je veux te parler de...",
+    "text_ru": "Je veux te parler de...",
+    "text_en": "Je veux te parler de...",
+    "text_fr": "Je veux te parler de...",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2990,
+  "fields": {
+    "question": 775,
+    "text": "Dis-moi vite...",
+    "text_uk": "Dis-moi vite...",
+    "text_ru": "Dis-moi vite...",
+    "text_en": "Dis-moi vite...",
+    "text_fr": "Dis-moi vite...",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2991,
+  "fields": {
+    "question": 775,
+    "text": "C’est urgent réponds...",
+    "text_uk": "C’est urgent réponds...",
+    "text_ru": "C’est urgent réponds...",
+    "text_en": "C’est urgent réponds...",
+    "text_fr": "C’est urgent réponds...",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2992,
+  "fields": {
+    "question": 776,
+    "text": "Objet",
+    "text_uk": "Objet",
+    "text_ru": "Objet",
+    "text_en": "Objet",
+    "text_fr": "Objet",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2993,
+  "fields": {
+    "question": 776,
+    "text": "Titre",
+    "text_uk": "Titre",
+    "text_ru": "Titre",
+    "text_en": "Titre",
+    "text_fr": "Titre",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2994,
+  "fields": {
+    "question": 776,
+    "text": "Nom",
+    "text_uk": "Nom",
+    "text_ru": "Nom",
+    "text_en": "Nom",
+    "text_fr": "Nom",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2995,
+  "fields": {
+    "question": 776,
+    "text": "Adresse",
+    "text_uk": "Adresse",
+    "text_ru": "Adresse",
+    "text_en": "Adresse",
+    "text_fr": "Adresse",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2996,
+  "fields": {
+    "question": 777,
+    "text": "Je vous remercie d’avance pour votre retour.",
+    "text_uk": "Je vous remercie d’avance pour votre retour.",
+    "text_ru": "Je vous remercie d’avance pour votre retour.",
+    "text_en": "Je vous remercie d’avance pour votre retour.",
+    "text_fr": "Je vous remercie d’avance pour votre retour.",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2997,
+  "fields": {
+    "question": 777,
+    "text": "Merci pour hier.",
+    "text_uk": "Merci pour hier.",
+    "text_ru": "Merci pour hier.",
+    "text_en": "Merci pour hier.",
+    "text_fr": "Merci pour hier.",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2998,
+  "fields": {
+    "question": 777,
+    "text": "Répondez maintenant.",
+    "text_uk": "Répondez maintenant.",
+    "text_ru": "Répondez maintenant.",
+    "text_en": "Répondez maintenant.",
+    "text_fr": "Répondez maintenant.",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 2999,
+  "fields": {
+    "question": 777,
+    "text": "De rien pour le message.",
+    "text_uk": "De rien pour le message.",
+    "text_ru": "De rien pour le message.",
+    "text_en": "De rien pour le message.",
+    "text_fr": "De rien pour le message.",
     "is_correct": false
   }
 }
