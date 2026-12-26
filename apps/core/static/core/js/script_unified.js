@@ -4,6 +4,96 @@
 
 // Global variable for next lesson ID
 let pendingNextLessonId = null;
+const lessonFetchCache = new Map();
+let activeSwitchToken = 0;
+
+function enhanceLessonElement(lessonEl) {
+    if (!lessonEl || lessonEl.dataset.enhanced === 'true') return;
+    lessonEl.dataset.enhanced = 'true';
+
+    // Wrap videos & ensure YouTube iframes carry strict-origin-when-cross-origin
+    lessonEl.querySelectorAll('.video-container').forEach(div => {
+        div.querySelectorAll('iframe').forEach(iframe => {
+            if (!iframe.getAttribute('referrerpolicy')) {
+                iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+            }
+        });
+        if (!div.closest('.video-wrapper')) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'video-wrapper';
+            div.parentNode.insertBefore(wrapper, div);
+            wrapper.appendChild(div);
+        }
+    });
+
+    // Style conjugation grids
+    lessonEl.querySelectorAll('.conjugation-grid > div').forEach(div => {
+        div.classList.add('conjugation-item');
+    });
+
+    // Attach subheading anchors & flashcard TTS buttons (idempotent)
+    if (typeof attachSubheadingAnchors === 'function') attachSubheadingAnchors();
+    if (typeof attachFlashcardAudioButtons === 'function') attachFlashcardAudioButtons();
+}
+
+async function ensureLessonLoaded(lessonId) {
+    const existing = document.getElementById(lessonId);
+    if (existing) {
+        enhanceLessonElement(existing);
+        return existing;
+    }
+
+    if (!lessonFetchCache.has(lessonId)) {
+        const activeLang = (typeof getActiveLang === 'function')
+            ? getActiveLang()
+            : (document.body.getAttribute('data-lang') || 'uk');
+        const url = `/${activeLang}/api/lesson/${encodeURIComponent(lessonId)}/`;
+        const promise = fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+            .then(resp => {
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                return resp.json();
+            })
+            .then(data => {
+                const container = document.querySelector('.lesson-scroll-area');
+                if (!container || !data.html) return null;
+                const already = document.getElementById(lessonId);
+                if (already) return already;
+                const temp = document.createElement('div');
+                temp.innerHTML = data.html.trim();
+                const newEl = temp.firstElementChild;
+                if (newEl) {
+                    newEl.classList.remove('active');
+                    container.appendChild(newEl);
+                    enhanceLessonElement(newEl);
+                }
+                return newEl;
+            })
+            .catch(err => {
+                lessonFetchCache.delete(lessonId);
+                console.warn('Lazy lesson load failed:', lessonId, err);
+                return null;
+            });
+        lessonFetchCache.set(lessonId, promise);
+    }
+
+    return lessonFetchCache.get(lessonId);
+}
+
+function prefetchAdjacentLesson(currentLessonId) {
+    const navItems = Array.from(document.querySelectorAll('.nav-item[data-lesson-id]'));
+    const idx = navItems.findIndex(item => item.getAttribute('data-lesson-id') === currentLessonId);
+    if (idx >= 0 && idx + 1 < navItems.length) {
+        const nextId = navItems[idx + 1].getAttribute('data-lesson-id');
+        if (nextId && !document.getElementById(nextId) && !lessonFetchCache.has(nextId)) {
+            const runPrefetch = () => ensureLessonLoaded(nextId);
+            if (typeof requestIdleCallback === 'function') {
+                requestIdleCallback(runPrefetch, { timeout: 1500 });
+            } else {
+                setTimeout(runPrefetch, 600);
+            }
+        }
+    }
+}
 
 // ========================================
 // THEME SYSTEM
@@ -202,45 +292,65 @@ function switchLesson(lessonId, element, options = {}) {
         navItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    // 2. Handle Content Transition
-    document.querySelectorAll('.lesson-view').forEach(el => {
-        el.classList.remove('active');
-        el.style.display = ''; // Clear inline display
-        el.style.opacity = '';
-        el.style.transform = '';
-    });
-    
-    const target = document.getElementById(lessonId);
-    if (target) {
-        // Reset quiz visibility if switching lessons
-        const quizContainer = target.querySelector('.quiz-container');
-        const lessonBody = target.querySelectorAll('.lesson-body');
-        const lessonTitles = target.querySelectorAll('.lesson-title');
-        const navButtons = target.querySelector('.lesson-footer-nav');
-        const quizQuestions = target.querySelector('.quiz-questions');
-        const quizResults = target.querySelector('.quiz-results');
+    // 2. Handle Content Transition (lazy-load lesson if not yet in DOM)
+    const switchToken = ++activeSwitchToken;
+    const activateTarget = (target) => {
+        if (switchToken !== activeSwitchToken) return;
 
-        if (quizContainer) quizContainer.style.display = 'none';
-        if (quizQuestions) quizQuestions.style.display = 'block';
-        if (quizResults) quizResults.style.display = 'none';
-        lessonBody.forEach(el => el.style.display = '');
-        lessonTitles.forEach(el => el.style.display = '');
-        if (navButtons) navButtons.style.display = '';
+        document.querySelectorAll('.lesson-view').forEach(el => {
+            el.classList.remove('active');
+            el.style.display = ''; // Clear inline display
+            el.style.opacity = '';
+            el.style.transform = '';
+        });
 
-        // 1. Jump cleanly to top of new lesson (unless scrolling to a subheading anchor)
-        if (!skipScrollTop) {
-            window.scrollTo(0, 0);
+        if (target) {
+            // Reset quiz visibility if switching lessons
+            const quizContainer = target.querySelector('.quiz-container');
+            const lessonBody = target.querySelectorAll('.lesson-body');
+            const lessonTitles = target.querySelectorAll('.lesson-title');
+            const navButtons = target.querySelector('.lesson-footer-nav');
+            const quizQuestions = target.querySelector('.quiz-questions');
+            const quizResults = target.querySelector('.quiz-results');
+
+            if (quizContainer) quizContainer.style.display = 'none';
+            if (quizQuestions) quizQuestions.style.display = 'block';
+            if (quizResults) quizResults.style.display = 'none';
+            lessonBody.forEach(el => el.style.display = '');
+            lessonTitles.forEach(el => el.style.display = '');
+            if (navButtons) navButtons.style.display = '';
+
+            // 1. Jump cleanly to top of new lesson (unless scrolling to a subheading anchor)
+            if (!skipScrollTop) {
+                window.scrollTo(0, 0);
+            }
+
+            // 2. Clean opacity reveal without persistent 3D/2D transform layer on tall container
+            target.style.display = 'block';
+            target.style.opacity = '0';
+
+            requestAnimationFrame(() => {
+                target.classList.add('active');
+                target.style.opacity = '';
+                cachedProgressBar = target.querySelector('.reading-progress-bar');
+                scheduleReadingProgressUpdate();
+            });
+
+            // 3. Prefetch the next lesson in background for instant navigation
+            prefetchAdjacentLesson(lessonId);
         }
+    };
 
-        // 2. Clean opacity reveal without persistent 3D/2D transform layer on tall container
-        target.style.display = 'block';
-        target.style.opacity = '0';
-
-        requestAnimationFrame(() => {
-            target.classList.add('active');
-            target.style.opacity = '';
-            cachedProgressBar = target.querySelector('.reading-progress-bar');
-            scheduleReadingProgressUpdate();
+    const existingTarget = document.getElementById(lessonId);
+    if (existingTarget) {
+        enhanceLessonElement(existingTarget);
+        activateTarget(existingTarget);
+    } else {
+        const scrollArea = document.querySelector('.lesson-scroll-area');
+        if (scrollArea) scrollArea.style.opacity = '0.6';
+        ensureLessonLoaded(lessonId).then(loadedTarget => {
+            if (scrollArea) scrollArea.style.opacity = '';
+            activateTarget(loadedTarget);
         });
     }
 

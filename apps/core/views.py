@@ -1,13 +1,14 @@
 import re
 from xml.sax.saxutils import escape
 from django.conf import settings
-from django.http import Http404, HttpResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import render
+from django.template.loader import render_to_string
 from django.urls import reverse
 from django.utils import translation
 from django.utils.html import strip_tags
 from apps.lessons.models import Lesson, Topic
-from apps.lessons.selectors import get_lessons_list, get_topics_with_lessons
+from apps.lessons.selectors import get_lesson_with_quiz, get_topics_with_lessons
 from apps.lessons.templatetags.lesson_filters import localized
 from apps.users.models import UserLearningStats
 
@@ -63,7 +64,6 @@ def index(request, lang_code=None, topic_slug=None, lesson_slug=None):
 
     active_lang = (getattr(request, 'LANGUAGE_CODE', None) or translation.get_language() or 'uk').split('-')[0]
 
-    lessons = get_lessons_list()
     topics = list(get_topics_with_lessons())
 
     selected_topic = None
@@ -79,19 +79,24 @@ def index(request, lang_code=None, topic_slug=None, lesson_slug=None):
             raise Http404("Section not found")
         topic_lessons = list(selected_topic.lessons.all())
         if topic_lessons:
-            first_id = topic_lessons[0].data_lesson_id
-            selected_lesson = next(
-                (l for l in lessons if l.data_lesson_id == first_id),
-                topic_lessons[0],
-            )
+            selected_lesson = get_lesson_with_quiz(topic_lessons[0].data_lesson_id)
 
     if lesson_slug:
-        selected_lesson = next(
-            (l for l in lessons if l.data_lesson_id == lesson_slug),
-            None,
-        )
+        selected_lesson = get_lesson_with_quiz(lesson_slug)
         if selected_lesson is None:
             raise Http404("Lesson not found")
+
+    active_lesson = selected_lesson
+    if active_lesson is None:
+        first_slug = None
+        for t in topics:
+            t_lessons = list(t.lessons.all())
+            if t_lessons:
+                first_slug = t_lessons[0].data_lesson_id
+                break
+        active_lesson = get_lesson_with_quiz(first_slug)
+
+    lessons = [active_lesson] if active_lesson else []
 
     if selected_topic:
         topic_title = f"{selected_topic.emoji} {localized(selected_topic, 'title')}"
@@ -144,11 +149,11 @@ def index(request, lang_code=None, topic_slug=None, lesson_slug=None):
     if getattr(request, 'user', None) and request.user.is_authenticated:
         user_stats, _ = UserLearningStats.objects.get_or_create(user=request.user)
 
-    return render(request, 'core/index.html', {
+    response = render(request, 'core/index.html', {
         'lessons': lessons,
         'topics': topics,
         'initial_topic_slug': selected_topic.slug if selected_topic else '',
-        'initial_lesson_id': selected_lesson.data_lesson_id if selected_lesson else '',
+        'initial_lesson_id': (selected_lesson.data_lesson_id if selected_lesson else (active_lesson.data_lesson_id if active_lesson else '')),
         'page_title': page_title,
         'meta_description': meta_description,
         'canonical_url': request.build_absolute_uri(canonical_path),
@@ -157,6 +162,40 @@ def index(request, lang_code=None, topic_slug=None, lesson_slug=None):
         'lang_switch_next': lang_neutral_path,
         'user_stats': user_stats,
     })
+    if not (getattr(request, 'user', None) and request.user.is_authenticated):
+        response['Cache-Control'] = 'public, s-maxage=300, stale-while-revalidate=86400'
+    return response
+
+
+def lesson_card_fragment(request, lesson_slug, lang_code=None):
+    """Lightweight JSON endpoint returning a single rendered lesson card for lazy-loading."""
+    if lang_code:
+        if lang_code not in SUPPORTED_LANG_CODES:
+            raise Http404("Unsupported language")
+        translation.activate(lang_code)
+        request.LANGUAGE_CODE = lang_code
+
+    active_lang = (getattr(request, 'LANGUAGE_CODE', None) or translation.get_language() or 'uk').split('-')[0]
+    lesson = get_lesson_with_quiz(lesson_slug)
+    if lesson is None:
+        raise Http404("Lesson not found")
+
+    html = render_to_string(
+        'components/lesson_card.html',
+        {
+            'lesson': lesson,
+            'LANGUAGE_CODE': active_lang,
+            'initial_lesson_id': '',
+        },
+        request=request,
+    )
+    response = JsonResponse({
+        'lesson_id': lesson.data_lesson_id,
+        'title': localized(lesson, 'title'),
+        'html': html,
+    })
+    response['Cache-Control'] = 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400'
+    return response
 
 
 def robots_txt(request):
