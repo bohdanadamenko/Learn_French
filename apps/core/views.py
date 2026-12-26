@@ -276,6 +276,7 @@ def sitemap_xml(request):
         (request.build_absolute_uri(reverse('core:for_teachers')), None, '0.9'),
         (request.build_absolute_uri(reverse('core:pricing')), None, '0.8'),
         (request.build_absolute_uri(reverse('core:dialogue_trainer')), None, '0.8'),
+        (request.build_absolute_uri(reverse('core:speech_trainer')), None, '0.8'),
     ]
     for topic in Topic.objects.all().order_by('order'):
         urls.append((

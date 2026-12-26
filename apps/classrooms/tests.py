@@ -1,6 +1,7 @@
 import json
 from datetime import date, timedelta
 from django.contrib.auth import get_user_model
+from django.core import mail
 from django.test import Client, TestCase
 from django.urls import reverse
 
@@ -243,3 +244,75 @@ class ClassroomFlowTests(TestCase):
         self.assertEqual(payload['interval_days'], 4)
         self.assertEqual(payload['xp'], 5)
         self.assertEqual(UserFlashcardSRS.objects.filter(user=self.student).count(), 1)
+
+    def test_email_notifications_for_homework_custom_lesson_and_review(self):
+        self.student.email = 'student@example.com'
+        self.student.save(update_fields=['email'])
+        classroom = Classroom.objects.create(teacher=self.teacher, name='Email Class')
+        ClassroomMembership.objects.create(classroom=classroom, student=self.student)
+
+        mail.outbox.clear()
+        self.client.force_login(self.teacher)
+
+        # 1. Assign standard homework -> sends email
+        self.assertEqual(
+            self.client.post(
+                reverse('classrooms:add_assignment', kwargs={'pk': classroom.pk}),
+                {'lesson': self.lesson.pk, 'note': 'Repeat aloud'},
+            ).status_code,
+            302,
+        )
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertIn('student@example.com', mail.outbox[0].to)
+        self.assertIn('Email Class', mail.outbox[0].subject)
+
+        # 2. Publish custom lesson -> sends email
+        self.assertEqual(
+            self.client.post(
+                reverse('classrooms:custom_lesson_add', kwargs={'pk': classroom.pk}),
+                {'title': 'Dictée 1', 'content': 'Write 3 sentences.'},
+            ).status_code,
+            302,
+        )
+        self.assertEqual(len(mail.outbox), 2)
+        self.assertIn('Dictée 1', mail.outbox[1].subject)
+
+        cl = CustomClassroomLesson.objects.get(classroom=classroom, title='Dictée 1')
+        sub = CustomLessonSubmission.objects.create(
+            custom_lesson=cl, student=self.student, answer_text='Bonjour Bruxelles.'
+        )
+
+        # 3. Review submission -> sends email
+        self.assertEqual(
+            self.client.post(
+                reverse(
+                    'classrooms:custom_lesson_review',
+                    kwargs={'pk': classroom.pk, 'custom_id': cl.pk, 'submission_id': sub.pk},
+                ),
+                {'grade': '9/10', 'teacher_feedback': 'Bravo!'},
+            ).status_code,
+            302,
+        )
+        self.assertEqual(len(mail.outbox), 3)
+        self.assertIn('9/10', mail.outbox[2].body)
+        self.assertIn('Bravo!', mail.outbox[2].body)
+
+    def test_speech_trainer_page_and_xp_api(self):
+        # Guest access to A1
+        resp = self.client.get(reverse('core:speech_trainer'))
+        self.assertEqual(resp.status_code, 200)
+        self.assertContains(resp, 'sp-phrases-data')
+
+        # Authenticated XP award
+        self.client.force_login(self.student)
+        api_resp = self.client.post(
+            reverse('core:api_speech_complete'),
+            data=json.dumps({'score': 8, 'total': 10, 'mode': 'listening'}),
+            content_type='application/json',
+        )
+        self.assertEqual(api_resp.status_code, 200)
+        data = api_resp.json()
+        self.assertTrue(data['ok'])
+        self.assertTrue(data['authenticated'])
+        self.assertEqual(data['xp_gained'], 15)
+        self.assertGreaterEqual(data['xp'], 15)

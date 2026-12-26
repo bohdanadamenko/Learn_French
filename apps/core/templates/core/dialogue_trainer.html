@@ -82,6 +82,24 @@
         border-color: var(--cr-primary);
         color: var(--cr-primary);
     }
+    @media (max-width: 540px) {
+        .dlg-chat {
+            min-height: 220px;
+            max-height: 52vh;
+            padding: 12px;
+        }
+        .dlg-msg {
+            max-width: 92%;
+            padding: 10px 13px;
+            font-size: 0.91rem;
+        }
+        #dlgForm {
+            flex-direction: column;
+        }
+        #dlgForm button[type="submit"] {
+            width: 100%;
+        }
+    }
 </style>
 
 <div class="cr-top-nav">

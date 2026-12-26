@@ -530,7 +530,10 @@ body {
     top: calc(100% + 12px);
     right: 0;
     width: auto;
-    min-width: 160px;
+    min-width: 196px;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     background: #EAEAEC;
     border: 1px solid #D1D1D6;
     border-radius: 16px;

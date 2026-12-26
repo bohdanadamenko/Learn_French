@@ -1,0 +1,621 @@
+{% extends "classrooms/base_classroom.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Аудирование и произношение" %} — FrenchLessons{% endblock %}
+
+{% block content %}
+<style>
+    .sp-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .sp-tabs, .sp-levels {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .sp-tab {
+        padding: 9px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--cr-border);
+        background: var(--cr-bg);
+        color: var(--cr-text);
+        font-weight: 700;
+        font-size: 0.9rem;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.18s ease;
+    }
+
+    .sp-tab.active, .sp-tab:hover {
+        border-color: var(--cr-primary);
+        color: var(--cr-primary);
+    }
+
+    .sp-tab.active {
+        background: rgba(0, 122, 255, 0.12);
+    }
+
+    .sp-stage {
+        max-width: 680px;
+        margin: 0 auto;
+    }
+
+    .sp-progress-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 14px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--cr-muted);
+    }
+
+    .sp-prompt-box {
+        text-align: center;
+        padding: 26px 20px;
+        border-radius: 20px;
+        border: 1px solid var(--cr-border);
+        background: var(--cr-bg-soft);
+        margin-bottom: 18px;
+    }
+
+    .sp-fr-phrase {
+        font-size: 1.55rem;
+        font-weight: 800;
+        color: var(--cr-primary);
+        margin: 0 0 8px;
+        line-height: 1.35;
+    }
+
+    .sp-translation {
+        font-size: 1.02rem;
+        color: var(--cr-text);
+        margin: 0 0 6px;
+        font-weight: 600;
+    }
+
+    .sp-note {
+        font-size: 0.84rem;
+        color: var(--cr-muted);
+        margin: 0;
+    }
+
+    .sp-audio-controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .sp-options-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 14px;
+    }
+
+    @media (min-width: 560px) {
+        .sp-options-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .sp-option-btn {
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--cr-border);
+        background: var(--cr-bg);
+        color: var(--cr-text);
+        font-weight: 700;
+        font-size: 0.94rem;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.16s ease;
+        line-height: 1.35;
+    }
+
+    .sp-option-btn:hover:not(:disabled) {
+        border-color: var(--cr-primary);
+        transform: translateY(-1px);
+    }
+
+    .sp-option-btn.correct {
+        border-color: #10B981;
+        background: rgba(16, 185, 129, 0.14);
+        color: #059669;
+    }
+
+    [data-theme="dark"] .sp-option-btn.correct { color: #34D399; }
+
+    .sp-option-btn.wrong {
+        border-color: #EF4444;
+        background: rgba(239, 68, 68, 0.12);
+        color: #DC2626;
+    }
+
+    [data-theme="dark"] .sp-option-btn.wrong { color: #F87171; }
+
+    .sp-mic-btn {
+        width: 78px;
+        height: 78px;
+        border-radius: 50%;
+        border: none;
+        background: linear-gradient(135deg, var(--cr-primary), var(--cr-secondary));
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 12px 26px rgba(0, 122, 255, 0.28);
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+        margin: 14px auto 8px;
+    }
+
+    .sp-mic-btn:hover { transform: scale(1.05); }
+
+    .sp-mic-btn.recording {
+        background: linear-gradient(135deg, #EF4444, #F97316);
+        animation: sp-pulse 1.2s infinite;
+    }
+
+    @keyframes sp-pulse {
+        0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+        70% { box-shadow: 0 0 0 18px rgba(239, 68, 68, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    .sp-feedback {
+        margin-top: 14px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--cr-border);
+        background: var(--cr-bg-soft);
+        font-size: 0.93rem;
+        line-height: 1.5;
+        display: none;
+    }
+
+    .sp-feedback.show { display: block; }
+    .sp-feedback.ok { border-color: rgba(16, 185, 129, 0.45); }
+    .sp-feedback.warn { border-color: rgba(245, 158, 11, 0.45); }
+    .sp-feedback.bad { border-color: rgba(239, 68, 68, 0.45); }
+
+    @media (max-width: 540px) {
+        .sp-fr-phrase { font-size: 1.25rem; }
+        .sp-prompt-box { padding: 18px 14px; }
+    }
+</style>
+
+<div class="cr-top-nav">
+    <div>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--cr-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+            <h1 class="cr-title" style="margin:0;">{% trans "Аудирование и произношение" %}</h1>
+        </div>
+        <p class="cr-subtitle">{% trans "Тренируйте понимание французской речи на слух и проверяйте произношение через микрофон." %}</p>
+    </div>
+    <a href="{% url 'core:index' %}" class="cr-btn cr-btn-secondary">← {% trans "К урокам" %}</a>
+</div>
+
+{% if b1_locked %}
+<div class="cr-alert cr-alert-info" style="margin-bottom:16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+    <span>🔒 {% trans "Фразы уровня B1 доступны в подписке Pro. Сейчас открыт уровень A2." %}</span>
+    <a href="{% url 'core:pricing' %}" class="cr-btn cr-btn-primary cr-btn-sm">{% trans "Подписка" %}</a>
+</div>
+{% endif %}
+
+<div class="sp-stage">
+    <div class="sp-toolbar">
+        <div class="sp-tabs" role="tablist">
+            <button type="button" class="sp-tab active" id="tabListening" onclick="setSpeechMode('listening')">
+                🎧 {% trans "Аудирование" %}
+            </button>
+            <button type="button" class="sp-tab" id="tabSpeaking" onclick="setSpeechMode('speaking')">
+                🎙️ {% trans "Произношение" %}
+            </button>
+        </div>
+
+        <div class="sp-levels">
+            <a href="?level=a1" class="sp-tab {% if level == 'a1' %}active{% endif %}">A1</a>
+            <a href="?level=a2" class="sp-tab {% if level == 'a2' %}active{% endif %}">A2</a>
+            <a href="?level=b1" class="sp-tab {% if level == 'b1' %}active{% endif %}">
+                B1 {% if not is_pro %}<span style="font-size:0.75rem; opacity:0.8;">🔒</span>{% endif %}
+            </a>
+        </div>
+    </div>
+
+    <div class="cr-card" id="spCard">
+        <div class="sp-progress-bar">
+            <span id="spCounter">1 / {{ phrases|length }}</span>
+            <span id="spScoreBadge" class="cr-badge cr-badge-green">{% trans "Очки" %}: 0</span>
+        </div>
+        <div class="cr-progress-track" style="margin-bottom:18px;">
+            <div class="cr-progress-fill" id="spProgressFill" style="width: 0%;"></div>
+        </div>
+
+        <!-- Listening Mode -->
+        <div id="modeListening">
+            <div class="sp-prompt-box">
+                <p style="margin:0 0 6px; font-weight:700; color:var(--cr-muted); font-size:0.9rem;">
+                    {% trans "Прослушайте фразу и выберите верный перевод" %}
+                </p>
+                <div id="listenRevealedFr" class="sp-fr-phrase" style="display:none;"></div>
+                <div class="sp-audio-controls">
+                    <button type="button" class="cr-btn cr-btn-primary" onclick="speakCurrentPhrase(0.95)">
+                        🔊 {% trans "Прослушать" %}
+                    </button>
+                    <button type="button" class="cr-btn cr-btn-secondary" onclick="speakCurrentPhrase(0.68)">
+                        🐢 {% trans "Медленно" %}
+                    </button>
+                </div>
+            </div>
+
+            <div class="sp-options-grid" id="listenOptions"></div>
+        </div>
+
+        <!-- Speaking Mode -->
+        <div id="modeSpeaking" style="display:none;">
+            <div class="sp-prompt-box">
+                <div class="sp-fr-phrase" id="speakFrPhrase"></div>
+                <div class="sp-translation" id="speakTranslation"></div>
+                <p class="sp-note" id="speakNote"></p>
+
+                <div class="sp-audio-controls">
+                    <button type="button" class="cr-btn cr-btn-secondary cr-btn-sm" onclick="speakCurrentPhrase(0.95)">
+                        🔊 {% trans "Образец" %}
+                    </button>
+                    <button type="button" class="cr-btn cr-btn-secondary cr-btn-sm" onclick="speakCurrentPhrase(0.68)">
+                        🐢 {% trans "Медленно" %}
+                    </button>
+                </div>
+
+                <div style="margin-top:10px;">
+                    <button type="button" class="sp-mic-btn" id="micBtn" onclick="toggleRecognition()" aria-label="{% trans 'Нажмите и говорите' %}">
+                        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="23"></line>
+                            <line x1="8" y1="23" x2="16" y2="23"></line>
+                        </svg>
+                    </button>
+                    <div id="micStatus" style="font-size:0.86rem; font-weight:700; color:var(--cr-muted);">
+                        {% trans "Нажмите на микрофон и произнесите фразу по-французски" %}
+                    </div>
+                </div>
+            </div>
+
+            <div id="speechUnsupportedNotice" class="cr-alert cr-alert-info" style="display:none; margin-top:12px;">
+                {% trans "Распознавание речи доступно в браузерах Chrome, Edge и Safari. В этом браузере вы можете тренироваться в режиме «Аудирование»." %}
+            </div>
+        </div>
+
+        <div id="spFeedback" class="sp-feedback"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:18px;">
+            <button type="button" class="cr-btn cr-btn-secondary cr-btn-sm" onclick="nextPhrase()">
+                {% trans "Пропустить" %} →
+            </button>
+            <button type="button" class="cr-btn cr-btn-primary" id="spNextBtn" style="display:none;" onclick="nextPhrase()">
+                {% trans "Следующая фраза" %} →
+            </button>
+        </div>
+    </div>
+
+    <!-- Summary Card -->
+    <div class="cr-card" id="spSummary" style="display:none; text-align:center; padding:32px 22px;">
+        <div style="font-size:2.4rem; margin-bottom:8px;">🎉</div>
+        <h2 style="margin:0 0 8px;">{% trans "Тренировка завершена!" %}</h2>
+        <p id="spSummaryText" style="color:var(--cr-muted); margin:0 0 18px; font-size:1rem;"></p>
+        <div id="spXpBadge" class="cr-badge cr-badge-green" style="font-size:0.95rem; padding:6px 14px; margin-bottom:20px; display:none;"></div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+            <button type="button" class="cr-btn cr-btn-primary" onclick="restartSession()">
+                🔄 {% trans "Ещё раунд" %}
+            </button>
+            <a href="{% url 'core:index' %}" class="cr-btn cr-btn-secondary">{% trans "К урокам" %}</a>
+        </div>
+    </div>
+</div>
+
+{{ phrases|json_script:"sp-phrases-data" }}
+
+<script>
+const SP_PHRASES = JSON.parse(document.getElementById('sp-phrases-data').textContent || '[]');
+const SP_COMPLETE_URL = "{% url 'core:api_speech_complete' %}";
+const SP_CSRF = "{{ csrf_token }}";
+
+const SP_I18N = {
+    scoreLabel: "{% trans 'Очки' %}",
+    correctMsg: "{% trans 'Отлично! Верный ответ.' %}",
+    wrongMsg: "{% trans 'Не совсем. Правильный перевод:' %}",
+    listeningPrompt: "{% trans 'Слушаю... говорите по-французски' %}",
+    micIdle: "{% trans 'Нажмите на микрофон и произнесите фразу по-французски' %}",
+    heardLabel: "{% trans 'Вы сказали:' %}",
+    accuracyLabel: "{% trans 'Точность:' %}",
+    greatPron: "{% trans 'Отличное произношение!' %}",
+    closePron: "{% trans 'Почти идеально! Попробуйте ещё раз для 80%+.' %}",
+    retryPron: "{% trans 'Послушайте образец и попробуйте произнести ещё раз.' %}",
+    micError: "{% trans 'Не удалось получить доступ к микрофону. Проверьте разрешения браузера.' %}",
+    summaryFmt: "{% trans 'Ваш результат:' %}",
+    xpEarned: "{% trans 'Начислено' %}",
+};
+
+let spMode = 'listening';
+let spIndex = 0;
+let spScore = 0;
+let spAnswered = false;
+let spRecognition = null;
+let spIsRecording = false;
+
+function normalizeFr(str) {
+    return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[’'`]/g, ' ')
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function similarityScore(expected, spoken) {
+    const a = normalizeFr(expected);
+    const b = normalizeFr(spoken);
+    if (!a || !b) return 0;
+    if (a === b) return 100;
+
+    const wordsA = a.split(' ');
+    const wordsB = b.split(' ');
+    const setB = new Set(wordsB);
+    let matches = 0;
+    for (const w of wordsA) {
+        if (setB.has(w)) matches++;
+    }
+    const wordScore = (matches / Math.max(wordsA.length, wordsB.length)) * 100;
+
+    // Levenshtein distance on normalized string
+    const m = a.length, n = b.length;
+    const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+    for (let i = 0; i <= m; i++) dp[i][0] = i;
+    for (let j = 0; j <= n; j++) dp[0][j] = j;
+    for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+    }
+    const charScore = (1 - dp[m][n] / Math.max(m, n)) * 100;
+    return Math.round(Math.max(0, Math.min(100, wordScore * 0.55 + charScore * 0.45)));
+}
+
+function speakCurrentPhrase(rate) {
+    if (!('speechSynthesis' in window) || !SP_PHRASES[spIndex]) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(SP_PHRASES[spIndex].fr);
+    u.lang = 'fr-FR';
+    u.rate = rate || 0.95;
+    window.speechSynthesis.speak(u);
+}
+
+function setSpeechMode(mode) {
+    spMode = mode;
+    document.getElementById('tabListening').classList.toggle('active', mode === 'listening');
+    document.getElementById('tabSpeaking').classList.toggle('active', mode === 'speaking');
+    document.getElementById('modeListening').style.display = mode === 'listening' ? '' : 'none';
+    document.getElementById('modeSpeaking').style.display = mode === 'speaking' ? '' : 'none';
+
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (mode === 'speaking' && !SpeechRec) {
+        document.getElementById('speechUnsupportedNotice').style.display = 'block';
+        document.getElementById('micBtn').disabled = true;
+        document.getElementById('micBtn').style.opacity = '0.45';
+    }
+    renderCurrentItem();
+}
+
+function renderCurrentItem() {
+    if (!SP_PHRASES.length) return;
+    if (spIndex >= SP_PHRASES.length) {
+        finishSession();
+        return;
+    }
+
+    spAnswered = false;
+    const item = SP_PHRASES[spIndex];
+    const total = SP_PHRASES.length;
+    document.getElementById('spCounter').textContent = `${spIndex + 1} / ${total}`;
+    document.getElementById('spScoreBadge').textContent = `${SP_I18N.scoreLabel}: ${spScore}`;
+    document.getElementById('spProgressFill').style.width = `${Math.round((spIndex / total) * 100)}%`;
+
+    const fb = document.getElementById('spFeedback');
+    fb.className = 'sp-feedback';
+    fb.innerHTML = '';
+    document.getElementById('spNextBtn').style.display = 'none';
+
+    if (spMode === 'listening') {
+        const rev = document.getElementById('listenRevealedFr');
+        rev.style.display = 'none';
+        rev.textContent = item.fr;
+
+        // Build 4 shuffled options
+        const distractors = SP_PHRASES.filter((_, idx) => idx !== spIndex)
+            .sort(() => Math.random() - 0.5)
+            .slice(0, 3);
+        const options = [item, ...distractors].sort(() => Math.random() - 0.5);
+
+        const grid = document.getElementById('listenOptions');
+        grid.innerHTML = '';
+        options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'sp-option-btn';
+            btn.textContent = opt.translation;
+            btn.onclick = () => checkListeningAnswer(opt.translation === item.translation, btn, item);
+            grid.appendChild(btn);
+        });
+    } else {
+        document.getElementById('speakFrPhrase').textContent = item.fr;
+        document.getElementById('speakTranslation').textContent = item.translation;
+        document.getElementById('speakNote').textContent = item.note || '';
+        document.getElementById('micStatus').textContent = SP_I18N.micIdle;
+    }
+}
+
+function checkListeningAnswer(isCorrect, clickedBtn, item) {
+    if (spAnswered) return;
+    spAnswered = true;
+
+    document.querySelectorAll('#listenOptions .sp-option-btn').forEach(b => {
+        b.disabled = true;
+        if (b.textContent === item.translation) b.classList.add('correct');
+    });
+
+    const rev = document.getElementById('listenRevealedFr');
+    rev.style.display = 'block';
+
+    const fb = document.getElementById('spFeedback');
+    if (isCorrect) {
+        spScore += 1;
+        document.getElementById('spScoreBadge').textContent = `${SP_I18N.scoreLabel}: ${spScore}`;
+        fb.className = 'sp-feedback show ok';
+        fb.innerHTML = `✅ <strong>${SP_I18N.correctMsg}</strong>`;
+    } else {
+        clickedBtn.classList.add('wrong');
+        fb.className = 'sp-feedback show bad';
+        fb.innerHTML = `❌ ${SP_I18N.wrongMsg} <strong>${item.translation}</strong>`;
+    }
+    document.getElementById('spNextBtn').style.display = 'inline-flex';
+}
+
+function toggleRecognition() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) return;
+
+    if (spIsRecording && spRecognition) {
+        spRecognition.stop();
+        return;
+    }
+
+    const rec = new SpeechRec();
+    rec.lang = 'fr-FR';
+    rec.interimResults = false;
+    rec.maxAlternatives = 2;
+    spRecognition = rec;
+    spIsRecording = true;
+
+    const btn = document.getElementById('micBtn');
+    btn.classList.add('recording');
+    document.getElementById('micStatus').textContent = SP_I18N.listeningPrompt;
+
+    rec.onresult = (event) => {
+        const transcript = event.results[0][0].transcript || '';
+        evaluatePronunciation(transcript);
+    };
+
+    rec.onerror = () => {
+        const fb = document.getElementById('spFeedback');
+        fb.className = 'sp-feedback show warn';
+        fb.textContent = SP_I18N.micError;
+    };
+
+    rec.onend = () => {
+        spIsRecording = false;
+        btn.classList.remove('recording');
+        document.getElementById('micStatus').textContent = SP_I18N.micIdle;
+    };
+
+    try {
+        rec.start();
+    } catch (e) {
+        spIsRecording = false;
+        btn.classList.remove('recording');
+    }
+}
+
+function evaluatePronunciation(transcript) {
+    const item = SP_PHRASES[spIndex];
+    const pct = similarityScore(item.fr, transcript);
+    const fb = document.getElementById('spFeedback');
+
+    let cls = 'bad';
+    let verdict = SP_I18N.retryPron;
+    if (pct >= 75) {
+        cls = 'ok';
+        verdict = SP_I18N.greatPron;
+        if (!spAnswered) {
+            spAnswered = true;
+            spScore += 1;
+            document.getElementById('spScoreBadge').textContent = `${SP_I18N.scoreLabel}: ${spScore}`;
+        }
+    } else if (pct >= 45) {
+        cls = 'warn';
+        verdict = SP_I18N.closePron;
+    }
+
+    fb.className = `sp-feedback show ${cls}`;
+    fb.innerHTML = `
+        <div><strong>${SP_I18N.heardLabel}</strong> «${transcript}»</div>
+        <div style="margin-top:4px;"><strong>${SP_I18N.accuracyLabel}</strong> ${pct}% — ${verdict}</div>
+    `;
+    document.getElementById('spNextBtn').style.display = 'inline-flex';
+}
+
+function nextPhrase() {
+    spIndex += 1;
+    renderCurrentItem();
+}
+
+function finishSession() {
+    document.getElementById('spCard').style.display = 'none';
+    const summary = document.getElementById('spSummary');
+    summary.style.display = 'block';
+    document.getElementById('spSummaryText').textContent = `${SP_I18N.summaryFmt} ${spScore} / ${SP_PHRASES.length}`;
+
+    fetch(SP_COMPLETE_URL, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': SP_CSRF,
+        },
+        body: JSON.stringify({ score: spScore, total: SP_PHRASES.length, mode: spMode }),
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data && data.authenticated && data.xp_gained) {
+            const badge = document.getElementById('spXpBadge');
+            badge.textContent = `⚡ ${SP_I18N.xpEarned} +${data.xp_gained} XP`;
+            badge.style.display = 'inline-flex';
+            const xpEl = document.getElementById('headerXpVal');
+            const stEl = document.getElementById('headerStreakVal');
+            if (xpEl) xpEl.textContent = data.xp;
+            if (stEl) stEl.textContent = data.streak;
+        }
+    })
+    .catch(() => {});
+}
+
+function restartSession() {
+    spIndex = 0;
+    spScore = 0;
+    document.getElementById('spSummary').style.display = 'none';
+    document.getElementById('spCard').style.display = 'block';
+    renderCurrentItem();
+}
+
+renderCurrentItem();
+</script>
+{% endblock %}

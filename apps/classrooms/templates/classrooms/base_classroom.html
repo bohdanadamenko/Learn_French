@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}{% trans "Классы" %} — FrenchLessons{% endblock %}</title>
     <link rel="icon" type="image/png" href="{% static 'favicon.ico' %}">
-    <link rel="stylesheet" href="{% static 'core/css/styles_unified.css' %}?v=31">
+    <link rel="stylesheet" href="{% static 'core/css/styles_unified.css' %}?v=32">
     <script>
         const savedTheme = localStorage.getItem('preferredTheme') || 'light';
         document.documentElement.setAttribute('data-theme', savedTheme);
@@ -320,6 +320,7 @@
         .cr-table-wrap {
             width: 100%;
             overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         .cr-table {
@@ -394,6 +395,49 @@
             font-size: 0.85rem;
             font-weight: 700;
             color: var(--cr-text);
+        }
+
+        /* Mobile responsiveness polish */
+        @media (max-width: 640px) {
+            .cr-page {
+                margin: calc(var(--header-height, 64px) + 16px) auto 48px;
+                padding: 0 12px;
+            }
+            .cr-title {
+                font-size: 1.5rem;
+                line-height: 1.2;
+            }
+            .cr-subtitle {
+                font-size: 0.9rem;
+            }
+            .cr-card {
+                border-radius: 18px;
+                padding: 16px;
+                margin-bottom: 16px;
+            }
+            .cr-card-title {
+                font-size: 1.06rem;
+            }
+            .cr-kpi {
+                padding: 14px 10px;
+                border-radius: 14px;
+            }
+            .cr-kpi-val {
+                font-size: 1.4rem;
+            }
+            .cr-top-nav {
+                gap: 10px;
+                margin-bottom: 16px;
+            }
+            .cr-btn {
+                padding: 10px 14px;
+                font-size: 0.9rem;
+            }
+            .cr-table th,
+            .cr-table td {
+                padding: 10px 8px;
+                font-size: 0.85rem;
+            }
         }
     </style>
 </head>

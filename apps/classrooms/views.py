@@ -30,6 +30,11 @@ from .models import (
     CustomClassroomLesson,
     CustomLessonSubmission,
 )
+from .notifications import (
+    notify_new_custom_lesson,
+    notify_new_homework,
+    notify_submission_reviewed,
+)
 
 User = get_user_model()
 
@@ -503,6 +508,7 @@ class ClassroomAddAssignmentView(LoginRequiredMixin, View):
                 defaults={'due_date': due_date, 'note': note},
             )
             if created:
+                notify_new_homework(request, classroom, assignment)
                 messages.success(request, _('Домашнее задание назначено!'))
             else:
                 messages.info(request, _('Домашнее задание обновлено.'))
@@ -575,6 +581,7 @@ class CustomLessonCreateView(LoginRequiredMixin, View):
             custom_lesson = form.save(commit=False)
             custom_lesson.classroom = classroom
             custom_lesson.save()
+            notify_new_custom_lesson(request, classroom, custom_lesson)
             messages.success(request, _('Авторский урок опубликован для класса!'))
             return redirect('classrooms:custom_lesson_detail', pk=classroom.pk, custom_id=custom_lesson.pk)
         messages.error(request, _('Заполните заголовок и текст материала.'))
@@ -663,6 +670,7 @@ class CustomLessonReviewView(LoginRequiredMixin, View):
             sub = form.save(commit=False)
             sub.reviewed_at = timezone.now()
             sub.save()
+            notify_submission_reviewed(request, sub)
             messages.success(request, _('Оценка и комментарий сохранены!'))
         return redirect('classrooms:custom_lesson_detail', pk=classroom.pk, custom_id=custom_lesson.pk)
 

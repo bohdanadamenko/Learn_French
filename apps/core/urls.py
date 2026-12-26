@@ -1,5 +1,5 @@
 from django.urls import path, register_converter
-from . import views, growth_views, billing_views, dialogue_views
+from . import views, growth_views, billing_views, dialogue_views, speech_views
 
 
 class LangCodeConverter:
@@ -39,4 +39,6 @@ urlpatterns = [
     path('billing/webhook/', billing_views.stripe_webhook, name='stripe_webhook'),
     path('dialogue-trainer/', dialogue_views.dialogue_trainer, name='dialogue_trainer'),
     path('api/dialogue/reply/', dialogue_views.dialogue_reply_api, name='api_dialogue_reply'),
+    path('speech-trainer/', speech_views.speech_trainer, name='speech_trainer'),
+    path('api/speech/complete/', speech_views.speech_complete_api, name='api_speech_complete'),
 ]
