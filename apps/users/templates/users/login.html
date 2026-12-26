@@ -5,10 +5,86 @@
 {% block auth_title %}{% trans "С возвращением!" %}{% endblock %}
 
 {% block auth_form %}
+    <style>
+        .auth-container {
+            padding: 16px 20px;
+        }
+        .auth-card {
+            max-width: 440px;
+            padding: 26px 32px 22px;
+        }
+        .auth-title {
+            font-size: 1.75rem;
+            margin-bottom: 4px;
+        }
+        .auth-subtitle {
+            font-size: 0.9rem;
+            margin: 0 0 12px;
+            text-align: center;
+        }
+        .auth-form {
+            gap: 12px;
+        }
+        .auth-form p {
+            gap: 5px;
+        }
+        .auth-form label {
+            font-size: 0.82rem;
+            margin-left: 2px;
+        }
+        .auth-form input {
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+        }
+        .auth-btn {
+            margin-top: 2px;
+            padding: 12px;
+            border-radius: 14px;
+            font-size: 1rem;
+        }
+        .auth-footer {
+            margin-top: 14px;
+            font-size: 0.88rem;
+        }
+        .auth-divider {
+            margin: 12px 0;
+            font-size: 0.82rem;
+        }
+        .google-btn {
+            margin-top: 0;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 0.92rem;
+        }
+        @media (max-width: 560px) {
+            .auth-container {
+                padding: 12px;
+            }
+            .auth-card {
+                padding: 20px 18px 18px;
+                border-radius: 22px;
+            }
+            .auth-title {
+                font-size: 1.45rem;
+            }
+            .auth-subtitle {
+                font-size: 0.84rem;
+                margin-bottom: 10px;
+            }
+            .auth-form {
+                gap: 10px;
+            }
+            .auth-form input {
+                padding: 9px 12px;
+                font-size: 0.92rem;
+            }
+        }
+    </style>
     <p class="auth-subtitle">{% trans "Войдите в свой аккаунт, чтобы продолжить обучение" %}</p>
     {{ form.as_p }}
-    <div style="text-align:right; margin-top:-10px;">
-        <a href="{% url 'users:password_reset' %}" style="font-size:0.86rem; color:var(--accent-primary); text-decoration:none; font-weight:600;">{% trans "Забыли пароль?" %}</a>
+    <div style="text-align:right; margin-top:-6px;">
+        <a href="{% url 'users:password_reset' %}" style="font-size:0.84rem; color:var(--accent-primary); text-decoration:none; font-weight:600;">{% trans "Забыли пароль?" %}</a>
     </div>
 {% endblock %}
 
@@ -29,7 +105,7 @@
         {% trans "Войти через Google" %}
     </a>
 
-    <div style="margin-top: 24px;">
+    <div style="margin-top: 14px;">
         {% trans "Нет аккаунта?" %} <a href="{% url 'users:signup' %}">{% trans "Зарегистрироваться" %}</a>
     </div>
 {% endblock %}
