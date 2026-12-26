@@ -2772,6 +2772,29 @@ input:checked + .slider:before {
     border-color: rgba(255, 255, 255, 0.09);
 }
 
+/* Compact alphabet grid in Lesson 1 so all 26 letters (A-Z) fit cleanly on desktop */
+#lesson1 .conjugation-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)) !important;
+    gap: 8px !important;
+}
+
+#lesson1 .conjugation-grid > div {
+    padding: 9px 10px !important;
+    border-radius: 12px;
+    line-height: 1.3;
+}
+
+#lesson1 .conjugation-grid > div strong {
+    font-size: 0.96rem;
+}
+
+@media (max-width: 600px) {
+    #lesson1 .conjugation-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+    }
+}
+
 /* Header hamburger button (for light theme) */
 .header-hamburger {
     display: none;
