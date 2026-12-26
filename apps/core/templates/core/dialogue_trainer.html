@@ -140,6 +140,10 @@
     const DLG_SCENARIOS = {{ scenarios_json|safe }};
     const DLG_API_URL = "{% url 'core:api_dialogue_reply' %}";
     const DLG_CSRF = "{{ csrf_token }}";
+    const DLG_I18N = {
+        betterLabel: "{% trans 'Лучше сказать:' %}",
+        noErrors: "{% trans 'Отлично, без ошибок!' %}",
+    };
 
     let activeScenario = DLG_SCENARIOS[0];
     let dlgHistory = [];
@@ -222,6 +226,17 @@
             });
             if (resp.ok) {
                 const data = await resp.json();
+                if (data.correction) {
+                    const chat = document.getElementById('dlgChat');
+                    const corr = document.createElement('div');
+                    corr.className = 'dlg-msg dlg-msg-bot';
+                    corr.style.alignSelf = 'flex-end';
+                    corr.style.borderColor = 'rgba(245, 158, 11, 0.45)';
+                    corr.style.fontSize = '0.86rem';
+                    corr.innerHTML = `<div style="font-weight:700; color:#D97706;">✎ ${DLG_I18N.betterLabel} <span style="color:var(--cr-text);">${data.correction}</span></div>` +
+                        (data.explanation ? `<div class="dlg-tip" style="margin-top:4px;">${data.explanation}</div>` : '');
+                    chat.appendChild(corr);
+                }
                 appendMessage('bot', data.reply_fr, data.tip || '');
                 dlgHistory.push({ role: 'assistant', text: data.reply_fr });
                 dlgTurn += 1;

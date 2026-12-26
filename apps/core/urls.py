@@ -1,5 +1,5 @@
 from django.urls import path, register_converter
-from . import views, growth_views, billing_views, dialogue_views, speech_views, seo_views
+from . import views, growth_views, billing_views, dialogue_views, speech_views, seo_views, verbs_views
 
 
 class LangCodeConverter:
@@ -44,6 +44,8 @@ urlpatterns = [
     path('api/dialogue/reply/', dialogue_views.dialogue_reply_api, name='api_dialogue_reply'),
     path('speech-trainer/', speech_views.speech_trainer, name='speech_trainer'),
     path('api/speech/complete/', speech_views.speech_complete_api, name='api_speech_complete'),
+    path('verbs-trainer/', verbs_views.verbs_trainer, name='verbs_trainer'),
+    path('api/verbs/complete/', verbs_views.verbs_complete_api, name='api_verbs_complete'),
     path('guides/belgian-french/', seo_views.seo_belgian_french, name='seo_belgian_french'),
     path('guides/delf-a1-a2/', seo_views.seo_delf_prep, name='seo_delf_prep'),
     path('guides/french-for-belgium/', seo_views.seo_french_belgium, name='seo_french_belgium'),

@@ -3,12 +3,14 @@ Uses live Gemini/OpenAI API when GEMINI_API_KEY or OPENAI_API_KEY is configured,
 with a rich built-in rule-based Belgian tutor fallback so it works 100% out-of-the-box!
 """
 import json
+import re
 import urllib.error
 import urllib.request
 
 from decouple import config
 from django.http import JsonResponse
 from django.shortcuts import render
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from apps.users.models import UserLearningStats
@@ -97,16 +99,92 @@ SCENARIOS = {
 }
 
 
-def _call_llm_if_configured(scenario: dict, history: list, user_msg: str):
-    """Optional live AI reply via Gemini or OpenAI when API key is configured."""
+def _analyze_french_grammar(user_msg: str) -> tuple[str, str]:
+    """Rule-based French grammar checker for instant, zero-cost error feedback."""
+    text = (user_msg or '').strip()
+    if not text:
+        return '', ''
+
+    rules = [
+        (
+            r'\bje\s+suis\s+(\d+)\s+ans\b',
+            lambda m: re.sub(r'\bje\s+suis\s+(\d+)\s+ans\b', r"J'ai \1 ans", text, flags=re.I),
+            _('Возраст во французском выражается глаголом avoir: «J’ai ... ans», а не «Je suis».'),
+        ),
+        (
+            r'\bje\s+suis\s+(faim|soif|froid|chaud|peur|mal)\b',
+            lambda m: re.sub(r'\bje\s+suis\s+(faim|soif|froid|chaud|peur|mal)\b', r"J'ai \1", text, flags=re.I),
+            _('С ощущениями (faim, soif, froid, chaud, mal) используется глагол avoir: «J’ai ...».'),
+        ),
+        (
+            r'\bà\s+le\b',
+            lambda m: re.sub(r'\bà\s+le\b', 'au', text, flags=re.I),
+            _('Слитный артикль: «à + le» всегда сливается в «au».'),
+        ),
+        (
+            r'\bà\s+les\b',
+            lambda m: re.sub(r'\bà\s+les\b', 'aux', text, flags=re.I),
+            _('Слитный артикль: «à + les» всегда сливается в «aux».'),
+        ),
+        (
+            r'\bde\s+le\b',
+            lambda m: re.sub(r'\bde\s+le\b', 'du', text, flags=re.I),
+            _('Слитный артикль: «de + le» всегда сливается в «du».'),
+        ),
+        (
+            r'\bde\s+les\b',
+            lambda m: re.sub(r'\bde\s+les\b', 'des', text, flags=re.I),
+            _('Слитный артикль: «de + les» всегда сливается в «des».'),
+        ),
+        (
+            r"\bj['’]ai\s+(allé|allée|venu|venue|arrivé|arrivée|parti|partie|resté|restée)\b",
+            lambda m: re.sub(r"\bj['’]ai\s+", 'Je suis ', text, count=1, flags=re.I),
+            _('Глаголы движения (aller, venir, arriver, partir, rester) в Passé Composé спрягаются с être.'),
+        ),
+        (
+            r'\bje\s+(ai|habite|aime|arrive|écoute|étudie)\b',
+            lambda m: re.sub(r'\bje\s+(ai|habite|aime|arrive|écoute|étudie)\b', r"J'\1", text, flags=re.I),
+            _('Элизия: перед гласной или немой h местоимение «je» сокращается до «j’».'),
+        ),
+        (
+            r'\bje\s+veux\b',
+            lambda m: re.sub(r'\bje\s+veux\b', 'Je voudrais', text, flags=re.I),
+            _('В магазине, кафе или учреждении вежливее использовать Conditionnel: «Je voudrais...».'),
+        ),
+        (
+            r'\b(en|à)\s+le\s+(Belgique|France|Ukraine)\b|\bà\s+(Belgique|France|Ukraine)\b',
+            lambda m: re.sub(r'\b(à\s+le|en\s+le|à)\s+(Belgique|France|Ukraine)\b', r'en \2', text, flags=re.I),
+            _('Перед странами женского рода (Belgique, France, Ukraine) используется предлог «en».'),
+        ),
+        (
+            r'\bsil\s+vous\s+plait\b',
+            lambda m: re.sub(r'\bsil\s+vous\s+plait\b', "s'il vous plaît", text, flags=re.I),
+            _('Обратите внимание на апостроф и аксан: «s’il vous plaît».'),
+        ),
+    ]
+
+    for pattern, fixer, explanation in rules:
+        m = re.search(pattern, text, flags=re.I)
+        if m:
+            return fixer(m), str(explanation)
+    return '', ''
+
+
+def _call_llm_if_configured(scenario: dict, history: list, user_msg: str, active_lang: str = 'ru'):
+    """Optional live AI reply + grammar correction via OpenAI when API key is configured."""
     openai_key = config('OPENAI_API_KEY', default='').strip()
     if openai_key:
+        lang_names = {'uk': 'Ukrainian', 'ru': 'Russian', 'en': 'English', 'fr': 'French'}
+        explain_lang = lang_names.get(active_lang, 'English')
         messages_payload = [{
             'role': 'system',
             'content': (
-                f"You are a friendly Belgian French roleplay partner in the scenario: {scenario['title_fr']} "
-                f"(CEFR {scenario['level']}). Reply naturally in French in 1-2 short sentences, then add on a new line "
-                "starting with 'TIP:' a brief helpful grammar/vocabulary tip in English or French."
+                f"You are a friendly Belgian French tutor in scenario '{scenario['title_fr']}' (CEFR {scenario['level']}). "
+                f"Respond ONLY with valid JSON: "
+                f'{{"reply_fr": "1-2 short natural French sentences", '
+                f'"correction": "corrected version of user message in French, or empty string if already correct", '
+                f'"explanation": "brief explanation of grammar/spelling fix in {explain_lang}, or empty string if no error", '
+                f'"tip": "one short helpful tip in {explain_lang}"}}.'
             ),
         }]
         for item in history[-6:]:
@@ -117,9 +195,10 @@ def _call_llm_if_configured(scenario: dict, history: list, user_msg: str):
             'https://api.openai.com/v1/chat/completions',
             data=json.dumps({
                 'model': 'gpt-4o-mini',
+                'response_format': {'type': 'json_object'},
                 'messages': messages_payload,
-                'max_tokens': 160,
-                'temperature': 0.7,
+                'max_tokens': 240,
+                'temperature': 0.5,
             }).encode('utf-8'),
             headers={
                 'Authorization': f'Bearer {openai_key}',
@@ -130,11 +209,13 @@ def _call_llm_if_configured(scenario: dict, history: list, user_msg: str):
         try:
             with urllib.request.urlopen(req, timeout=12) as resp:
                 data = json.loads(resp.read().decode('utf-8'))
-                raw = data['choices'][0]['message']['content'].strip()
-                if 'TIP:' in raw:
-                    reply, tip = raw.split('TIP:', 1)
-                    return reply.strip(), tip.strip()
-                return raw, ''
+                parsed = json.loads(data['choices'][0]['message']['content'].strip())
+                return (
+                    (parsed.get('reply_fr') or '').strip(),
+                    (parsed.get('tip') or '').strip(),
+                    (parsed.get('correction') or '').strip(),
+                    (parsed.get('explanation') or '').strip(),
+                )
         except Exception:
             return None
     return None
@@ -180,16 +261,18 @@ def dialogue_reply_api(request):
     if not user_msg:
         return JsonResponse({'error': 'Empty message'}, status=400)
 
-    ai_result = _call_llm_if_configured(scenario, history, user_msg)
+    active_lang = (getattr(request, 'LANGUAGE_CODE', None) or 'uk').split('-')[0]
+    ai_result = _call_llm_if_configured(scenario, history, user_msg, active_lang=active_lang)
     if ai_result:
-        reply_fr, tip = ai_result
+        reply_fr, tip, correction, explanation = ai_result
     else:
         turns = scenario['turns']
         reply_fr, tip = turns[min(turn_index, len(turns) - 1)]
+        correction, explanation = _analyze_french_grammar(user_msg)
 
     xp_val = None
     if request.user.is_authenticated:
-        stats, _ = UserLearningStats.objects.get_or_create(user=request.user)
+        stats, _created = UserLearningStats.objects.get_or_create(user=request.user)
         stats.record_activity(xp_gain=10)
         xp_val = stats.xp
 
@@ -197,5 +280,7 @@ def dialogue_reply_api(request):
         'ok': True,
         'reply_fr': reply_fr,
         'tip': tip,
+        'correction': correction,
+        'explanation': explanation,
         'xp': xp_val,
     })

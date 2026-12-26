@@ -1,0 +1,330 @@
+{% extends "classrooms/base_classroom.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Тренажёр глаголов" %} — FrenchLessons{% endblock %}
+
+{% block content %}
+<style>
+    .vb-tenses {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+    }
+
+    .vb-pill {
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--cr-border);
+        background: var(--cr-bg);
+        color: var(--cr-text);
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.16s ease;
+    }
+
+    .vb-pill.active, .vb-pill:hover {
+        border-color: var(--cr-primary);
+        color: var(--cr-primary);
+    }
+
+    .vb-pill.active {
+        background: rgba(0, 122, 255, 0.12);
+    }
+
+    .vb-stage {
+        max-width: 640px;
+        margin: 0 auto;
+    }
+
+    .vb-prompt {
+        text-align: center;
+        padding: 24px 18px;
+        border-radius: 18px;
+        border: 1px solid var(--cr-border);
+        background: var(--cr-bg-soft);
+        margin-bottom: 16px;
+    }
+
+    .vb-inf {
+        font-size: 1.7rem;
+        font-weight: 800;
+        color: var(--cr-primary);
+        margin: 0 0 4px;
+    }
+
+    .vb-meaning {
+        font-size: 0.94rem;
+        color: var(--cr-muted);
+        margin: 0 0 14px;
+    }
+
+    .vb-input-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    .vb-pronoun {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--cr-text);
+        white-space: nowrap;
+    }
+
+    .vb-accents {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 12px;
+    }
+
+    .vb-acc-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        border: 1px solid var(--cr-border);
+        background: var(--cr-bg);
+        color: var(--cr-text);
+        font-weight: 700;
+        font-size: 0.96rem;
+        cursor: pointer;
+    }
+
+    .vb-acc-btn:hover {
+        border-color: var(--cr-primary);
+        color: var(--cr-primary);
+    }
+
+    .vb-feedback {
+        margin-top: 14px;
+        padding: 13px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--cr-border);
+        background: var(--cr-bg-soft);
+        display: none;
+        font-size: 0.94rem;
+    }
+
+    .vb-feedback.show { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .vb-feedback.ok { border-color: rgba(16, 185, 129, 0.5); }
+    .vb-feedback.bad { border-color: rgba(239, 68, 68, 0.45); }
+</style>
+
+<div class="cr-top-nav">
+    <div>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--cr-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+            </svg>
+            <h1 class="cr-title" style="margin:0;">{% trans "Тренажёр глаголов" %}</h1>
+        </div>
+        <p class="cr-subtitle">{% trans "Отработайте спряжение главных французских глаголов по временам с мгновенной проверкой и озвучкой." %}</p>
+    </div>
+    <a href="{% url 'core:index' %}" class="cr-btn cr-btn-secondary">← {% trans "К урокам" %}</a>
+</div>
+
+{% if pro_locked %}
+<div class="cr-alert cr-alert-info" style="margin-bottom:16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+    <span>🔒 {% trans "Время Subjonctif (B1) доступно в подписке Pro. Сейчас открыто Présent." %}</span>
+    <a href="{% url 'core:pricing' %}" class="cr-btn cr-btn-primary cr-btn-sm">{% trans "Подписка" %}</a>
+</div>
+{% endif %}
+
+<div class="vb-stage">
+    <div class="vb-tenses">
+        {% for tid, tlabel, tlevel, tpro in tenses %}
+        <a href="?tense={{ tid }}" class="vb-pill {% if active_tense == tid %}active{% endif %}">
+            {{ tlabel }}
+            <span style="font-size:0.72rem; opacity:0.75;">{{ tlevel }}{% if tpro and not is_pro %} 🔒{% endif %}</span>
+        </a>
+        {% endfor %}
+    </div>
+
+    <div class="cr-card" id="vbCard">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:0.88rem; font-weight:700; color:var(--cr-muted);">
+            <span id="vbCounter">1 / {{ drill|length }}</span>
+            <span id="vbScore" class="cr-badge cr-badge-green">{% trans "Очки" %}: 0</span>
+        </div>
+        <div class="cr-progress-track" style="margin-bottom:18px;">
+            <div class="cr-progress-fill" id="vbProgress" style="width:0%;"></div>
+        </div>
+
+        <div class="vb-prompt">
+            <div class="vb-inf" id="vbInf"></div>
+            <div class="vb-meaning" id="vbMeaning"></div>
+
+            <form id="vbForm" onsubmit="checkVerbAnswer(event)">
+                <div class="vb-input-row">
+                    <span class="vb-pronoun" id="vbPronoun"></span>
+                    <input type="text" id="vbInput" class="cr-input" placeholder="{% trans 'Введите форму...' %}" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+                </div>
+
+                <div class="vb-accents" aria-label="French accents">
+                    {% for ch in "éèêàçôûî" %}
+                    <button type="button" class="vb-acc-btn" onclick="insertAccent('{{ ch }}')">{{ ch }}</button>
+                    {% endfor %}
+                </div>
+
+                <div style="margin-top:16px; display:flex; justify-content:center; gap:10px;">
+                    <button type="submit" id="vbSubmitBtn" class="cr-btn cr-btn-primary">{% trans "Проверить" %}</button>
+                    <button type="button" id="vbNextBtn" class="cr-btn cr-btn-primary" style="display:none;" onclick="nextVerb()">{% trans "Дальше" %} →</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="vbFeedback" class="vb-feedback"></div>
+    </div>
+
+    <div class="cr-card" id="vbSummary" style="display:none; text-align:center; padding:30px 20px;">
+        <h2 style="margin:0 0 8px;">{% trans "Тренировка завершена!" %}</h2>
+        <p id="vbSummaryText" style="color:var(--cr-muted); margin:0 0 14px;"></p>
+        <div id="vbXpBadge" class="cr-badge cr-badge-green" style="display:none; margin-bottom:18px; font-size:0.95rem; padding:6px 14px;"></div>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <a href="?tense={{ active_tense }}" class="cr-btn cr-btn-primary">↻ {% trans "Ещё 10 глаголов" %}</a>
+            <a href="{% url 'core:index' %}" class="cr-btn cr-btn-secondary">{% trans "К урокам" %}</a>
+        </div>
+    </div>
+</div>
+
+{{ drill|json_script:"vb-drill-data" }}
+
+<script>
+const VB_DRILL = JSON.parse(document.getElementById('vb-drill-data').textContent || '[]');
+const VB_COMPLETE_URL = "{% url 'core:api_verbs_complete' %}";
+const VB_CSRF = "{{ csrf_token }}";
+const VB_I18N = {
+    scoreLabel: "{% trans 'Очки' %}",
+    correct: "{% trans 'Верно!' %}",
+    wrongPrefix: "{% trans 'Правильная форма:' %}",
+    summaryFmt: "{% trans 'Ваш результат:' %}",
+    xpEarned: "{% trans 'Начислено' %}",
+};
+
+let vbIdx = 0;
+let vbScore = 0;
+let vbChecked = false;
+
+function speakVerb(text) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'fr-FR';
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+}
+
+function insertAccent(ch) {
+    const inp = document.getElementById('vbInput');
+    if (!inp || inp.disabled) return;
+    const start = inp.selectionStart ?? inp.value.length;
+    const end = inp.selectionEnd ?? inp.value.length;
+    inp.value = inp.value.slice(0, start) + ch + inp.value.slice(end);
+    inp.focus();
+    inp.setSelectionRange(start + 1, start + 1);
+}
+
+function renderVerb() {
+    if (vbIdx >= VB_DRILL.length) {
+        finishVerbs();
+        return;
+    }
+    vbChecked = false;
+    const item = VB_DRILL[vbIdx];
+    document.getElementById('vbCounter').textContent = `${vbIdx + 1} / ${VB_DRILL.length}`;
+    document.getElementById('vbScore').textContent = `${VB_I18N.scoreLabel}: ${vbScore}`;
+    document.getElementById('vbProgress').style.width = `${Math.round((vbIdx / VB_DRILL.length) * 100)}%`;
+
+    document.getElementById('vbInf').textContent = item.inf;
+    document.getElementById('vbMeaning').textContent = item.meaning;
+    document.getElementById('vbPronoun').textContent = item.pronoun;
+
+    const inp = document.getElementById('vbInput');
+    inp.value = '';
+    inp.disabled = false;
+    inp.focus();
+
+    document.getElementById('vbSubmitBtn').style.display = 'inline-flex';
+    document.getElementById('vbNextBtn').style.display = 'none';
+    const fb = document.getElementById('vbFeedback');
+    fb.className = 'vb-feedback';
+    fb.innerHTML = '';
+}
+
+function normalizeAns(s) {
+    return (s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+function checkVerbAnswer(e) {
+    e.preventDefault();
+    if (vbChecked) {
+        nextVerb();
+        return;
+    }
+    vbChecked = true;
+    const item = VB_DRILL[vbIdx];
+    const inp = document.getElementById('vbInput');
+    const userVal = normalizeAns(inp.value);
+    const expected = normalizeAns(item.answer);
+    const isCorrect = userVal === expected;
+
+    inp.disabled = true;
+    document.getElementById('vbSubmitBtn').style.display = 'none';
+    document.getElementById('vbNextBtn').style.display = 'inline-flex';
+
+    const fb = document.getElementById('vbFeedback');
+    if (isCorrect) {
+        vbScore += 1;
+        document.getElementById('vbScore').textContent = `${VB_I18N.scoreLabel}: ${vbScore}`;
+        fb.className = 'vb-feedback show ok';
+        fb.innerHTML = `<span>✅ <strong>${VB_I18N.correct}</strong> ${item.full}</span><button type="button" class="cr-btn cr-btn-secondary cr-btn-sm" onclick="speakVerb('${item.full.replace(/'/g, "\\'")}')">🔊</button>`;
+    } else {
+        fb.className = 'vb-feedback show bad';
+        fb.innerHTML = `<span>❌ ${VB_I18N.wrongPrefix} <strong>${item.full}</strong></span><button type="button" class="cr-btn cr-btn-secondary cr-btn-sm" onclick="speakVerb('${item.full.replace(/'/g, "\\'")}')">🔊</button>`;
+    }
+    speakVerb(item.full);
+}
+
+function nextVerb() {
+    vbIdx += 1;
+    renderVerb();
+}
+
+function finishVerbs() {
+    document.getElementById('vbCard').style.display = 'none';
+    const sum = document.getElementById('vbSummary');
+    sum.style.display = 'block';
+    document.getElementById('vbSummaryText').textContent = `${VB_I18N.summaryFmt} ${vbScore} / ${VB_DRILL.length}`;
+
+    fetch(VB_COMPLETE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': VB_CSRF },
+        body: JSON.stringify({ score: vbScore, total: VB_DRILL.length }),
+    })
+    .then(r => r.json())
+    .then(data => {
+        if (data && data.authenticated && data.xp_gained) {
+            const b = document.getElementById('vbXpBadge');
+            b.textContent = `⚡ ${VB_I18N.xpEarned} +${data.xp_gained} XP`;
+            b.style.display = 'inline-flex';
+            const xpEl = document.getElementById('headerXpVal');
+            const stEl = document.getElementById('headerStreakVal');
+            if (xpEl) xpEl.textContent = data.xp;
+            if (stEl) stEl.textContent = data.streak;
+        }
+    })
+    .catch(() => {});
+}
+
+renderVerb();
+</script>
+{% endblock %}

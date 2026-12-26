@@ -348,3 +348,30 @@ class ClassroomFlowTests(TestCase):
         r3 = self.client.post(reverse('classrooms:create'), {'name': 'Pro Class 2', 'level': 'B1'})
         self.assertEqual(r3.status_code, 302)
         self.assertEqual(Classroom.objects.filter(teacher=self.teacher).count(), 2)
+
+    def test_dialogue_grammar_correction_and_verbs_trainer(self):
+        # Dialogue rule-based grammar correction catches "je suis 25 ans"
+        dlg = self.client.post(
+            reverse('core:api_dialogue_reply'),
+            data=json.dumps({'scenario_id': 'boulangerie', 'message': 'Bonjour, je suis 25 ans', 'turn': 0}),
+            content_type='application/json',
+        )
+        self.assertEqual(dlg.status_code, 200)
+        d_data = dlg.json()
+        self.assertTrue(d_data['ok'])
+        self.assertIn("J'ai 25 ans", d_data['correction'])
+        self.assertTrue(bool(d_data['explanation']))
+
+        # Verbs trainer page + XP API
+        vr = self.client.get(reverse('core:verbs_trainer') + '?tense=present')
+        self.assertEqual(vr.status_code, 200)
+        self.assertContains(vr, 'vb-drill-data')
+
+        self.client.force_login(self.student)
+        v_api = self.client.post(
+            reverse('core:api_verbs_complete'),
+            data=json.dumps({'score': 9, 'total': 10}),
+            content_type='application/json',
+        )
+        self.assertEqual(v_api.status_code, 200)
+        self.assertEqual(v_api.json()['xp_gained'], 15)

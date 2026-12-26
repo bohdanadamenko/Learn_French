@@ -339,6 +339,7 @@ def sitemap_xml(request):
         (request.build_absolute_uri(reverse('core:pricing')), None, '0.8'),
         (request.build_absolute_uri(reverse('core:dialogue_trainer')), None, '0.8'),
         (request.build_absolute_uri(reverse('core:speech_trainer')), None, '0.8'),
+        (request.build_absolute_uri(reverse('core:verbs_trainer')), None, '0.8'),
         (request.build_absolute_uri(reverse('core:seo_belgian_french')), None, '0.9'),
         (request.build_absolute_uri(reverse('core:seo_delf_prep')), None, '0.9'),
         (request.build_absolute_uri(reverse('core:seo_french_belgium')), None, '0.9'),

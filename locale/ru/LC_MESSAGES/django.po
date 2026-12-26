@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 14:42+0000\n"
+"POT-Creation-Date: 2026-12-26 15:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -102,7 +102,7 @@ msgstr "Класс"
 #: apps/classrooms/models.py:56
 #: apps/classrooms/templates/classrooms/base_classroom.html:7
 #: apps/classrooms/templates/classrooms/hub.html:4
-#: apps/core/templates/components/header.html:127
+#: apps/core/templates/components/header.html:131
 #: apps/core/templates/core/pricing.html:251
 msgid "Классы"
 msgstr "Классы"
@@ -276,7 +276,7 @@ msgstr "Посмотреть результат: %(url)s"
 msgid "[%(classroom)s] Работа проверена: %(title)s"
 msgstr "[%(classroom)s] Работа проверена: %(title)s"
 
-#: apps/classrooms/templates/classrooms/base_classroom.html:513
+#: apps/classrooms/templates/classrooms/base_classroom.html:514
 msgid "✓ Скопировано!"
 msgstr "✓ Скопировано!"
 
@@ -353,6 +353,8 @@ msgstr ""
 #: apps/core/templates/core/placement_test.html:15
 #: apps/core/templates/core/speech_trainer.html:212
 #: apps/core/templates/core/speech_trainer.html:329
+#: apps/core/templates/core/verbs_trainer.html:133
+#: apps/core/templates/core/verbs_trainer.html:194
 #: apps/users/templates/users/flashcards_srs.html:162
 msgid "К урокам"
 msgstr "К урокам"
@@ -408,7 +410,7 @@ msgid "Введите код приглашения от вашего учите
 msgstr "Введите код приглашения от вашего учителя (например, FR-7K2M):"
 
 #: apps/classrooms/templates/classrooms/hub.html:113
-#: apps/core/templates/components/header.html:171
+#: apps/core/templates/components/header.html:181
 #: apps/users/templates/users/base_auth.html:381
 #: apps/users/templates/users/signup.html:235
 #: templates/socialaccount/signup.html:31
@@ -859,6 +861,60 @@ msgstr "У вас пока нет активной подписки Stripe дл�
 msgid "Не удалось открыть портал управления подпиской: %(err)s"
 msgstr "Не удалось открыть портал управления подпиской: %(err)s"
 
+#: apps/core/dialogue_views.py:112
+msgid ""
+"Возраст во французском выражается глаголом avoir: «J’ai ... ans», а не «Je "
+"suis»."
+msgstr "Возраст во французском выражается глаголом avoir: «J’ai ... ans», а не «Je suis»."
+
+#: apps/core/dialogue_views.py:117
+msgid ""
+"С ощущениями (faim, soif, froid, chaud, mal) используется глагол avoir: "
+"«J’ai ...»."
+msgstr "С ощущениями (faim, soif, froid, chaud, mal) используется глагол avoir: «J’ai ...»."
+
+#: apps/core/dialogue_views.py:122
+msgid "Слитный артикль: «à + le» всегда сливается в «au»."
+msgstr "Слитный артикль: «à + le» всегда сливается в «au»."
+
+#: apps/core/dialogue_views.py:127
+msgid "Слитный артикль: «à + les» всегда сливается в «aux»."
+msgstr "Слитный артикль: «à + les» всегда сливается в «aux»."
+
+#: apps/core/dialogue_views.py:132
+msgid "Слитный артикль: «de + le» всегда сливается в «du»."
+msgstr "Слитный артикль: «de + le» всегда сливается в «du»."
+
+#: apps/core/dialogue_views.py:137
+msgid "Слитный артикль: «de + les» всегда сливается в «des»."
+msgstr "Слитный артикль: «de + les» всегда сливается в «des»."
+
+#: apps/core/dialogue_views.py:142
+msgid ""
+"Глаголы движения (aller, venir, arriver, partir, rester) в Passé Composé "
+"спрягаются с être."
+msgstr "Глаголы движения (aller, venir, arriver, partir, rester) в Passé Composé спрягаются с être."
+
+#: apps/core/dialogue_views.py:147
+msgid "Элизия: перед гласной или немой h местоимение «je» сокращается до «j’»."
+msgstr "Элизия: перед гласной или немой h местоимение «je» сокращается до «j’»."
+
+#: apps/core/dialogue_views.py:152
+msgid ""
+"В магазине, кафе или учреждении вежливее использовать Conditionnel: «Je "
+"voudrais...»."
+msgstr "В магазине, кафе или учреждении вежливее использовать Conditionnel: «Je voudrais...»."
+
+#: apps/core/dialogue_views.py:157
+msgid ""
+"Перед странами женского рода (Belgique, France, Ukraine) используется "
+"предлог «en»."
+msgstr "Перед странами женского рода (Belgique, France, Ukraine) используется предлог «en»."
+
+#: apps/core/dialogue_views.py:162
+msgid "Обратите внимание на апостроф и аксан: «s’il vous plaît»."
+msgstr "Обратите внимание на апостроф и аксан: «s’il vous plaît»."
+
 #: apps/core/seo_views.py:61
 msgid "Бельгийский французский · Гайд"
 msgstr "Бельгийский французский · Гайд"
@@ -1171,62 +1227,72 @@ msgid "Студент"
 msgstr "Студент"
 
 #: apps/core/templates/components/header.html:123
+#: apps/core/templates/components/header.html:197 apps/lessons/models.py:91
+msgid "Уроки"
+msgstr "Уроки"
+
+#: apps/core/templates/components/header.html:127
 #: apps/core/templates/core/certificate.html:57
 msgid "Мой профиль"
 msgstr "Мой профиль"
 
-#: apps/core/templates/components/header.html:131 apps/users/models.py:164
+#: apps/core/templates/components/header.html:135 apps/users/models.py:164
 #: apps/users/templates/users/profile.html:569
 msgid "Карточки SRS"
 msgstr "Карточки SRS"
 
-#: apps/core/templates/components/header.html:135
+#: apps/core/templates/components/header.html:139
 msgid "Диалоги"
 msgstr "Диалоги"
 
-#: apps/core/templates/components/header.html:139
-#: apps/core/templates/components/header.html:199
+#: apps/core/templates/components/header.html:143
+#: apps/core/templates/components/header.html:213
 #: apps/core/templates/core/speech_trainer.html:229
 msgid "Произношение"
 msgstr "Произношение"
 
-#: apps/core/templates/components/header.html:143
-#: apps/core/templates/components/header.html:195
+#: apps/core/templates/components/header.html:147
+#: apps/core/templates/components/header.html:217
+msgid "Глаголы"
+msgstr "Глаголы"
+
+#: apps/core/templates/components/header.html:151
+#: apps/core/templates/components/header.html:209
 msgid "Тест уровня"
 msgstr "Тест уровня"
 
-#: apps/core/templates/components/header.html:147
+#: apps/core/templates/components/header.html:155
 #: apps/users/templates/users/profile.html:570
 msgid "Пробник DELF"
 msgstr "Пробник DELF"
 
-#: apps/core/templates/components/header.html:151
-#: apps/core/templates/components/header.html:203
-#: apps/core/templates/components/sidebar.html:90
+#: apps/core/templates/components/header.html:160
+#: apps/core/templates/components/sidebar.html:93
 msgid "Для учителей"
 msgstr "Для учителей"
 
-#: apps/core/templates/components/header.html:155
-#: apps/core/templates/components/header.html:207
-#: apps/core/templates/components/sidebar.html:92
+#: apps/core/templates/components/header.html:165
+#: apps/core/templates/components/header.html:221
+#: apps/core/templates/components/sidebar.html:98
 #: apps/core/templates/core/for_teachers.html:21
 #: apps/core/templates/core/pricing.html:4
 #: apps/core/templates/core/pricing.html:213
 #: apps/core/templates/core/speech_trainer.html:218
+#: apps/core/templates/core/verbs_trainer.html:139
 #: apps/users/templates/users/profile.html:498
 msgid "Подписка"
 msgstr "Подписка"
 
-#: apps/core/templates/components/header.html:161
+#: apps/core/templates/components/header.html:171
 msgid "Выйти"
 msgstr "Выйти"
 
-#: apps/core/templates/components/header.html:187
+#: apps/core/templates/components/header.html:201
 #: apps/users/templates/users/login.html:4
 msgid "Вход"
 msgstr "Вход"
 
-#: apps/core/templates/components/header.html:191
+#: apps/core/templates/components/header.html:205
 #: apps/users/templates/users/signup.html:4
 msgid "Регистрация"
 msgstr "Регистрация"
@@ -1245,15 +1311,15 @@ msgstr ""
 "Student Pro или Teacher Pro, чтобы открыть уроки B1, интерактивные карточки "
 "и квизы."
 
-#: apps/core/templates/components/lesson_card.html:37
+#: apps/core/templates/components/lesson_card.html:38
 msgid "Открыть доступ к B1"
 msgstr "Открыть доступ к B1"
 
-#: apps/core/templates/components/lesson_card.html:41
+#: apps/core/templates/components/lesson_card.html:43
 msgid "Уже есть Pro? Войти"
 msgstr "Уже есть Pro? Войти"
 
-#: apps/core/templates/components/sidebar.html:96
+#: apps/core/templates/components/sidebar.html:102
 msgid "Контакты"
 msgstr "Контакты"
 
@@ -1382,6 +1448,14 @@ msgstr "Напишите реплику по-французски..."
 #: apps/core/templates/core/dialogue_trainer.html:135
 msgid "Отправить"
 msgstr "Отправить"
+
+#: apps/core/templates/core/dialogue_trainer.html:144
+msgid "Лучше сказать:"
+msgstr "Лучше сказать:"
+
+#: apps/core/templates/core/dialogue_trainer.html:145
+msgid "Отлично, без ошибок!"
+msgstr "Отлично, без ошибок!"
 
 #: apps/core/templates/core/for_teachers.html:4
 msgid "Для учителей и школ"
@@ -1706,6 +1780,8 @@ msgstr "Аудирование"
 
 #: apps/core/templates/core/speech_trainer.html:245
 #: apps/core/templates/core/speech_trainer.html:342
+#: apps/core/templates/core/verbs_trainer.html:156
+#: apps/core/templates/core/verbs_trainer.html:206
 msgid "Очки"
 msgstr "Очки"
 
@@ -1752,6 +1828,7 @@ msgid "Следующая фраза"
 msgstr "Следующая фраза"
 
 #: apps/core/templates/core/speech_trainer.html:322
+#: apps/core/templates/core/verbs_trainer.html:189
 msgid "Тренировка завершена!"
 msgstr "Тренировка завершена!"
 
@@ -1797,12 +1874,53 @@ msgid "Не удалось получить доступ к микрофону. 
 msgstr "Не удалось получить доступ к микрофону. Проверьте разрешения браузера."
 
 #: apps/core/templates/core/speech_trainer.html:353
+#: apps/core/templates/core/verbs_trainer.html:209
 msgid "Ваш результат:"
 msgstr "Ваш результат:"
 
 #: apps/core/templates/core/speech_trainer.html:354
+#: apps/core/templates/core/verbs_trainer.html:210
 msgid "Начислено"
 msgstr "Начислено"
+
+#: apps/core/templates/core/verbs_trainer.html:4
+#: apps/core/templates/core/verbs_trainer.html:129
+msgid "Тренажёр глаголов"
+msgstr "Тренажёр глаголов"
+
+#: apps/core/templates/core/verbs_trainer.html:131
+msgid ""
+"Отработайте спряжение главных французских глаголов по временам с мгновенной "
+"проверкой и озвучкой."
+msgstr "Отработайте спряжение главных французских глаголов по временам с мгновенной проверкой и озвучкой."
+
+#: apps/core/templates/core/verbs_trainer.html:138
+msgid "Время Subjonctif (B1) доступно в подписке Pro. Сейчас открыто Présent."
+msgstr "Время Subjonctif (B1) доступно в подписке Pro. Сейчас открыто Présent."
+
+#: apps/core/templates/core/verbs_trainer.html:169
+msgid "Введите форму..."
+msgstr "Введите форму..."
+
+#: apps/core/templates/core/verbs_trainer.html:179
+msgid "Проверить"
+msgstr "Проверить"
+
+#: apps/core/templates/core/verbs_trainer.html:180
+msgid "Дальше"
+msgstr "Дальше"
+
+#: apps/core/templates/core/verbs_trainer.html:193
+msgid "Ещё 10 глаголов"
+msgstr "Ещё 10 глаголов"
+
+#: apps/core/templates/core/verbs_trainer.html:207
+msgid "Верно!"
+msgstr "Верно!"
+
+#: apps/core/templates/core/verbs_trainer.html:208
+msgid "Правильная форма:"
+msgstr "Правильная форма:"
 
 #: apps/lessons/admin.py:14 apps/lessons/admin.py:44
 msgid "Основные настройки"
@@ -1859,10 +1977,6 @@ msgstr "HTML-содержимое урока (с тегами H3, P, UL и т.д
 #: apps/lessons/models.py:87
 msgid "Дата создания"
 msgstr "Дата создания"
-
-#: apps/lessons/models.py:91
-msgid "Уроки"
-msgstr "Уроки"
 
 #: apps/quizzes/admin.py:23
 msgid "Урок (RU)"
@@ -2111,33 +2225,33 @@ msgstr "Повторение"
 msgid "С возвращением!"
 msgstr "С возвращением!"
 
-#: apps/users/templates/users/login.html:8
+#: apps/users/templates/users/login.html:84
 msgid "Войдите в свой аккаунт, чтобы продолжить обучение"
 msgstr "Войдите в свой аккаунт, чтобы продолжить обучение"
 
-#: apps/users/templates/users/login.html:11
+#: apps/users/templates/users/login.html:87
 msgid "Забыли пароль?"
 msgstr "Забыли пароль?"
 
-#: apps/users/templates/users/login.html:15
+#: apps/users/templates/users/login.html:91
 #: apps/users/templates/users/password_reset_complete.html:13
 msgid "Войти в аккаунт"
 msgstr "Войти в аккаунт"
 
-#: apps/users/templates/users/login.html:20
+#: apps/users/templates/users/login.html:96
 #: apps/users/templates/users/signup.html:237
 msgid "или"
 msgstr "или"
 
-#: apps/users/templates/users/login.html:29
+#: apps/users/templates/users/login.html:105
 msgid "Войти через Google"
 msgstr "Войти через Google"
 
-#: apps/users/templates/users/login.html:33
+#: apps/users/templates/users/login.html:109
 msgid "Нет аккаунта?"
 msgstr "Нет аккаунта?"
 
-#: apps/users/templates/users/login.html:33
+#: apps/users/templates/users/login.html:109
 #: apps/users/templates/users/signup.html:232
 msgid "Зарегистрироваться"
 msgstr "Зарегистрироваться"
