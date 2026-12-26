@@ -4,7 +4,7 @@
 {% block title %}{% trans "Для учителей и школ" %} — FrenchLessons{% endblock %}
 
 {% block content %}
-<div class="cr-card" style="text-align:center; padding:42px 26px;">
+<div class="cr-card cr-card-lesson" style="text-align:center; padding:42px 26px;">
     <span class="cr-badge" style="margin-bottom:12px;">🇧🇪 {% trans "Для репетиторов, курсов и школ в Бельгии" %}</span>
     <h1 class="cr-title" style="font-size:2.2rem; max-width:740px; margin:0 auto 12px;">
         {% trans "Готовая платформа для преподавания французского A1–A2" %}
@@ -23,21 +23,21 @@
 </div>
 
 <div class="cr-grid-3" style="margin-bottom:22px;">
-    <div class="cr-card" style="margin-bottom:0;">
+    <div class="cr-card cr-card-lesson" style="margin-bottom:0;">
         <div style="font-size:1.9rem; margin-bottom:8px;">📚</div>
         <h3 style="margin:0 0 8px;">{{ total_lessons }} {% trans "готовых уроков A1–A2" %}</h3>
         <p class="cr-subtitle" style="line-height:1.55;">
             {% trans "Полная грамматика, лексика, бельгийские реалии (STIB, Mutuelle, Bail, коммуна), флеш-карточки с озвучкой и квизы на 4 языках." %}
         </p>
     </div>
-    <div class="cr-card" style="margin-bottom:0;">
+    <div class="cr-card cr-card-lesson" style="margin-bottom:0;">
         <div style="font-size:1.9rem; margin-bottom:8px;">📊</div>
         <h3 style="margin:0 0 8px;">{% trans "Мониторинг и экспорт CSV" %}</h3>
         <p class="cr-subtitle" style="line-height:1.55;">
             {% trans "Видите прогресс каждого ученика: XP, регулярность, средний балл квизов, выполнение ДЗ и выгрузку отчёта в Excel в один клик." %}
         </p>
     </div>
-    <div class="cr-card" style="margin-bottom:0;">
+    <div class="cr-card cr-card-lesson" style="margin-bottom:0;">
         <div style="font-size:1.9rem; margin-bottom:8px;">✍️</div>
         <h3 style="margin:0 0 8px;">{% trans "Авторские задания и оценки" %}</h3>
         <p class="cr-subtitle" style="line-height:1.55;">
@@ -46,20 +46,20 @@
     </div>
 </div>
 
-<div class="cr-card">
+<div class="cr-card cr-card-lesson">
     <h2 class="cr-card-title" style="margin-bottom:16px;">⚡ {% trans "Как начать за 3 шага" %}</h2>
     <div class="cr-grid-3">
-        <div style="padding:16px; border-radius:16px; border:1px solid var(--cr-border); background:var(--cr-bg-soft);">
+        <div style="padding:16px; border-radius:16px; border:1px solid var(--glass-border, var(--cr-border)); background:var(--cr-bg-soft);">
             <span class="cr-badge" style="margin-bottom:8px;">1</span>
             <strong style="display:block; margin-bottom:4px;">{% trans "Создайте класс" %}</strong>
             <span class="cr-subtitle" style="font-size:0.88rem;">{% trans "Укажите название группы и уровень — система выдаст короткий код FR-XXXX." %}</span>
         </div>
-        <div style="padding:16px; border-radius:16px; border:1px solid var(--cr-border); background:var(--cr-bg-soft);">
+        <div style="padding:16px; border-radius:16px; border:1px solid var(--glass-border, var(--cr-border)); background:var(--cr-bg-soft);">
             <span class="cr-badge" style="margin-bottom:8px;">2</span>
             <strong style="display:block; margin-bottom:4px;">{% trans "Пригласите учеников" %}</strong>
             <span class="cr-subtitle" style="font-size:0.88rem;">{% trans "Отправьте ссылку-приглашение в Telegram, WhatsApp или по email." %}</span>
         </div>
-        <div style="padding:16px; border-radius:16px; border:1px solid var(--cr-border); background:var(--cr-bg-soft);">
+        <div style="padding:16px; border-radius:16px; border:1px solid var(--glass-border, var(--cr-border)); background:var(--cr-bg-soft);">
             <span class="cr-badge" style="margin-bottom:8px;">3</span>
             <strong style="display:block; margin-bottom:4px;">{% trans "Назначайте ДЗ и следите за ростом" %}</strong>
             <span class="cr-subtitle" style="font-size:0.88rem;">{% trans "Выбирайте уроки из базы или добавляйте свои задания — всё в одном кабинете." %}</span>

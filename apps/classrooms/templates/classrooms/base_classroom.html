@@ -136,6 +136,29 @@
             margin-bottom: 22px;
         }
 
+        .cr-card-lesson {
+            background: var(--bg-card, var(--cr-bg));
+            border: 1px solid var(--glass-border, var(--cr-border));
+            box-shadow: var(--shadow-card, var(--cr-shadow));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cr-card-lesson::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--accent-blue, #007AFF), var(--accent-green, #34C759));
+        }
+
+        [data-theme="dark"] .cr-card-lesson::before {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--glass-highlight, rgba(255, 255, 255, 0.25)), transparent);
+        }
+
         .cr-card-header {
             display: flex;
             flex-wrap: wrap;
