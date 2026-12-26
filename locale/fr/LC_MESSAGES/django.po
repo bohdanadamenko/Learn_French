@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 14:31+0000\n"
+"POT-Creation-Date: 2026-12-26 14:42+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -121,7 +121,7 @@ msgstr "Membres des classes"
 #: apps/classrooms/templates/classrooms/student_report.html:108
 #: apps/classrooms/templates/classrooms/teacher_detail.html:215
 #: apps/core/templates/components/lesson_card.html:14 apps/lessons/models.py:90
-#: apps/quizzes/models.py:7 apps/users/models.py:118 apps/users/models.py:146
+#: apps/quizzes/models.py:7 apps/users/models.py:122 apps/users/models.py:150
 msgid "Урок"
 msgstr "Leçon"
 
@@ -536,7 +536,7 @@ msgid "Уроков"
 msgstr "Leçons"
 
 #: apps/classrooms/templates/classrooms/student_report.html:40
-#: apps/users/models.py:79
+#: apps/users/models.py:83
 msgid "Пройдено квизов"
 msgstr "Quiz réussis"
 
@@ -573,12 +573,12 @@ msgid "Лучший квиз"
 msgstr "Meilleur quiz"
 
 #: apps/classrooms/templates/classrooms/student_report.html:111
-#: apps/users/models.py:123
+#: apps/users/models.py:127
 msgid "Обновлено"
 msgstr "Mis à jour"
 
 #: apps/classrooms/templates/classrooms/student_report.html:120
-#: apps/users/models.py:120
+#: apps/users/models.py:124
 msgid "Завершён"
 msgstr "Terminé"
 
@@ -726,7 +726,9 @@ msgstr "Publier pour la classe"
 msgid ""
 "На бесплатном плане доступен 1 класс. Подключите Teacher Pro для "
 "безлимитного числа классов."
-msgstr "Le plan gratuit inclut 1 classe. Passez à Teacher Pro pour un nombre illimité de classes."
+msgstr ""
+"Le plan gratuit inclut 1 classe. Passez à Teacher Pro pour un nombre "
+"illimité de classes."
 
 #: apps/classrooms/views.py:138
 #, python-format
@@ -758,7 +760,9 @@ msgstr "Vous êtes déjà le professeur de cette classe."
 msgid ""
 "В этом классе достигнут лимит бесплатного плана (10 учеников). Учитель может "
 "расширить его с Teacher Pro."
-msgstr "Cette classe a atteint la limite du plan gratuit (10 élèves). Le professeur peut la lever avec Teacher Pro."
+msgstr ""
+"Cette classe a atteint la limite du plan gratuit (10 élèves). Le professeur "
+"peut la lever avec Teacher Pro."
 
 #: apps/classrooms/views.py:214
 #, python-format
@@ -829,7 +833,8 @@ msgstr "Leçon personnalisée supprimée."
 
 #: apps/classrooms/views.py:735
 msgid "Экспорт отчётов класса в CSV доступен с подпиской Teacher Pro."
-msgstr "L’export des rapports de classe en CSV est disponible avec Teacher Pro."
+msgstr ""
+"L’export des rapports de classe en CSV est disponible avec Teacher Pro."
 
 #: apps/core/billing_views.py:39
 msgid ""
@@ -865,14 +870,18 @@ msgstr "Le français de Belgique : vocabulaire, différences et expressions"
 msgid ""
 "Чем французский в Брюсселе и Валлонии отличается от парижского: числа "
 "septante и nonante, приёмы пищи, повседневные бельгицизмы и живые диалоги."
-msgstr "Ce qui distingue le français de Bruxelles et de Wallonie : septante et nonante, repas, belgicismes du quotidien et dialogues."
+msgstr ""
+"Ce qui distingue le français de Bruxelles et de Wallonie : septante et "
+"nonante, repas, belgicismes du quotidien et dialogues."
 
 #: apps/core/seo_views.py:68
 msgid ""
 "Полный гид по бельгийскому французскому: septante, nonante, déjeuner/dîner/"
 "souper, GSM, kot, friterie и бесплатные интерактивные уроки A1–A2 на learn-"
 "french.be."
-msgstr "Guide complet du français belge : septante, nonante, déjeuner/dîner/souper, GSM, kot, friterie et leçons A1–A2 gratuites sur learn-french.be."
+msgstr ""
+"Guide complet du français belge : septante, nonante, déjeuner/dîner/souper, "
+"GSM, kot, friterie et leçons A1–A2 gratuites sur learn-french.be."
 
 #: apps/core/seo_views.py:73
 msgid "Числа: septante и nonante"
@@ -882,7 +891,9 @@ msgstr "Nombres : septante et nonante"
 msgid ""
 "В Бельгии вместо soixante-dix (70) и quatre-vingt-dix (90) говорят просто "
 "septante и nonante. В курсе есть отдельный урок и квизы на эту тему."
-msgstr "En Belgique, septante (70) et nonante (90) remplacent soixante-dix et quatre-vingt-dix. Une leçon et des quiz dédiés sont inclus."
+msgstr ""
+"En Belgique, septante (70) et nonante (90) remplacent soixante-dix et quatre-"
+"vingt-dix. Une leçon et des quiz dédiés sont inclus."
 
 #: apps/core/seo_views.py:77
 msgid "Завтрак, обед и ужин"
@@ -893,7 +904,9 @@ msgid ""
 "В Бельгии déjeuner — это завтрак, dîner — обед в полдень, а souper — "
 "вечерний ужин. Плюс культовые слова: un GSM (телефон), un kot (студенческое "
 "жильё), un pistolet (булочка)."
-msgstr "En Belgique, on déjeune le matin, on dîne à midi et on soupe le soir — sans oublier un GSM, un kot et un pistolet."
+msgstr ""
+"En Belgique, on déjeune le matin, on dîne à midi et on soupe le soir — sans "
+"oublier un GSM, un kot et un pistolet."
 
 #: apps/core/seo_views.py:81
 msgid "Вежливость и живые выражения"
@@ -903,7 +916,9 @@ msgstr "Politesse et expressions vivantes"
 msgid ""
 "Фразы «s’il vous plaît» при передаче предмета, «il drache» (льёт ливень), "
 "«avoir une brique dans le ventre» и тренажёр бельгийских диалогов."
-msgstr "« S’il vous plaît » en tendant un objet, « il drache », « avoir une brique dans le ventre » et notre entraîneur de dialogues belges."
+msgstr ""
+"« S’il vous plaît » en tendant un objet, « il drache », « avoir une brique "
+"dans le ventre » et notre entraîneur de dialogues belges."
 
 #: apps/core/seo_views.py:85
 msgid "Открыть урок о бельгицизмах"
@@ -922,7 +937,10 @@ msgid ""
 "Грамматика на 99% совпадает со стандартным французским, но знание "
 "бельгийских чисел, бытовых слов и административных терминов сильно облегчает "
 "жизнь в Брюсселе и Валлонии."
-msgstr "La grammaire est identique à 99 %, mais connaître les nombres, expressions et termes administratifs belges facilite grandement la vie à Bruxelles et en Wallonie."
+msgstr ""
+"La grammaire est identique à 99 %, mais connaître les nombres, expressions "
+"et termes administratifs belges facilite grandement la vie à Bruxelles et en "
+"Wallonie."
 
 #: apps/core/seo_views.py:95
 msgid "Сколько стоит доступ к урокам A1–A2?"
@@ -932,7 +950,9 @@ msgstr "Combien coûte l’accès aux leçons A1–A2 ?"
 msgid ""
 "Все 90 уроков программы A1–A2, флеш-карточки, квизы и базовые тренажёры "
 "открыты бесплатно на 4 языках (украинский, русский, английский, французский)."
-msgstr "Les 90 leçons A1–A2, cartes mémoire, quiz et entraîneurs de base sont gratuits en 4 langues (ukrainien, russe, anglais, français)."
+msgstr ""
+"Les 90 leçons A1–A2, cartes mémoire, quiz et entraîneurs de base sont "
+"gratuits en 4 langues (ukrainien, russe, anglais, français)."
 
 #: apps/core/seo_views.py:105
 msgid "Экзамены CEFR · DELF A1 / A2"
@@ -946,13 +966,17 @@ msgstr "Préparation au DELF A1 et DELF A2 en ligne"
 msgid ""
 "Пошаговая программа из 90 бесплатных уроков, таймерные пробники DELF A1/A2, "
 "тренажёр аудирования и произношения и именные сертификаты."
-msgstr "Programme progressif de 90 leçons gratuites, examens blancs DELF A1/A2 chronométrés, entraîneur oral et certificats nominatifs."
+msgstr ""
+"Programme progressif de 90 leçons gratuites, examens blancs DELF A1/A2 "
+"chronométrés, entraîneur oral et certificats nominatifs."
 
 #: apps/core/seo_views.py:112
 msgid ""
 "Подготовка к DELF A1 и A2 онлайн: 90 бесплатных уроков, 700+ вопросов "
 "квизов, пробные экзамены DELF с таймером и тренажёр произношения."
-msgstr "Préparez le DELF A1 et A2 en ligne : 90 leçons gratuites, plus de 700 questions de quiz, examens blancs DELF et entraînement oral."
+msgstr ""
+"Préparez le DELF A1 et A2 en ligne : 90 leçons gratuites, plus de 700 "
+"questions de quiz, examens blancs DELF et entraînement oral."
 
 #: apps/core/seo_views.py:117
 msgid "100% покрытие программы A1–A2"
@@ -962,7 +986,9 @@ msgstr "Couverture complète A1–A2"
 msgid ""
 "Все времена (Présent, Passé Composé, Imparfait, Futur Proche, Futur Simple, "
 "Conditionnel), артикли, местоимения COD/COI/Y/EN и повседневная лексика."
-msgstr "Tous les temps clés (présent, passé composé, imparfait, futur proche, futur simple, conditionnel), articles, pronoms COD/COI/Y/EN et lexique quotidien."
+msgstr ""
+"Tous les temps clés (présent, passé composé, imparfait, futur proche, futur "
+"simple, conditionnel), articles, pronoms COD/COI/Y/EN et lexique quotidien."
 
 #: apps/core/seo_views.py:121
 msgid "Пробные экзамены и тест уровня"
@@ -972,7 +998,9 @@ msgstr "Examens blancs et test de niveau"
 msgid ""
 "Проверьте свой текущий уровень за 3 минуты и потренируйтесь в формате "
 "реального экзамена DELF A1 или A2 с ограничением по времени."
-msgstr "Évaluez votre niveau en 3 minutes et entraînez-vous en conditions réelles au DELF A1 ou A2 avec chronomètre."
+msgstr ""
+"Évaluez votre niveau en 3 minutes et entraînez-vous en conditions réelles au "
+"DELF A1 ou A2 avec chronomètre."
 
 #: apps/core/seo_views.py:125
 msgid "Аудирование, произношение и карточки SRS"
@@ -982,7 +1010,9 @@ msgstr "Écoute, prononciation et cartes SRS"
 msgid ""
 "Закрепляйте слова по алгоритму интервального повторения SM-2 и тренируйте "
 "понимание речи на слух и произношение прямо в браузере."
-msgstr "Mémorisez le vocabulaire avec la répétition espacée SM-2 et pratiquez l’écoute et la prononciation dans votre navigateur."
+msgstr ""
+"Mémorisez le vocabulaire avec la répétition espacée SM-2 et pratiquez "
+"l’écoute et la prononciation dans votre navigateur."
 
 #: apps/core/seo_views.py:129
 msgid "Пройти тест уровня"
@@ -1000,7 +1030,9 @@ msgstr "Combien de points faut-il pour réussir le DELF A1 ou A2 ?"
 msgid ""
 "Для успешной сдачи необходимо набрать минимум 50 из 100 баллов (и не ниже 5 "
 "из 25 по каждому из 4 навыков)."
-msgstr "Il faut obtenir au moins 50 points sur 100 au total (et un minimum de 5/25 dans chacune des 4 compétences)."
+msgstr ""
+"Il faut obtenir au moins 50 points sur 100 au total (et un minimum de 5/25 "
+"dans chacune des 4 compétences)."
 
 #: apps/core/seo_views.py:139
 msgid "Можно ли готовиться к DELF с преподавателем на платформе?"
@@ -1010,7 +1042,9 @@ msgstr "Peut-on préparer le DELF avec un professeur sur la plateforme ?"
 msgid ""
 "Да — учителя могут создать класс за 30 секунд, назначать уроки как домашние "
 "задания и проверять письменные работы студентов."
-msgstr "Oui — les professeurs peuvent créer une classe en 30 secondes, assigner des devoirs et corriger les productions écrites."
+msgstr ""
+"Oui — les professeurs peuvent créer une classe en 30 secondes, assigner des "
+"devoirs et corriger les productions écrites."
 
 #: apps/core/seo_views.py:149
 msgid "Жизнь и интеграция в Бельгии"
@@ -1025,14 +1059,19 @@ msgid ""
 "Практический курс для переехавших в Бельгию: коммуна и domiciliation, "
 "договор аренды (bail), врач и Mutuelle, банк (Bancontact), транспорт (STIB/"
 "SNCB) и поиск работы (Actiris/Forem)."
-msgstr "Cours pratique pour vivre en Belgique : commune et domiciliation, bail, médecin et mutuelle, banque (Bancontact), transports (STIB/SNCB) et emploi (Actiris/Forem)."
+msgstr ""
+"Cours pratique pour vivre en Belgique : commune et domiciliation, bail, "
+"médecin et mutuelle, banque (Bancontact), transports (STIB/SNCB) et emploi "
+"(Actiris/Forem)."
 
 #: apps/core/seo_views.py:156
 msgid ""
 "Практический французский для жизни в Бельгии: коммуна, аренда жилья, "
 "Mutuelle, Bancontact, STIB, Actiris/Forem — бесплатные уроки и ролевые "
 "диалоги."
-msgstr "Français pratique pour la vie en Belgique : commune, bail, Mutuelle, Bancontact, STIB, Actiris/Forem — leçons gratuites et dialogues."
+msgstr ""
+"Français pratique pour la vie en Belgique : commune, bail, Mutuelle, "
+"Bancontact, STIB, Actiris/Forem — leçons gratuites et dialogues."
 
 #: apps/core/seo_views.py:161
 msgid "Администрация и жильё"
@@ -1043,7 +1082,9 @@ msgid ""
 "Готовые диалоги и словарь для записи в коммуну, проверки адреса "
 "(domiciliation), подписания договора аренды (bail), описи квартиры (état des "
 "lieux) и залога."
-msgstr "Dialogues et vocabulaire pour la commune, la domiciliation, le bail locatif, l’état des lieux et la garantie locative."
+msgstr ""
+"Dialogues et vocabulaire pour la commune, la domiciliation, le bail locatif, "
+"l’état des lieux et la garantie locative."
 
 #: apps/core/seo_views.py:165
 msgid "Медицина, банк и транспорт"
@@ -1053,7 +1094,9 @@ msgstr "Santé, banque et transports"
 msgid ""
 "Как записаться к врачу-терапевту, оформить возмещение в Mutuelle, оплатить "
 "счёт по communication structurée и пользоваться картой MOBIB в STIB и SNCB."
-msgstr "Prendre rendez-vous chez le médecin généraliste, se faire rembourser par la mutuelle, payer avec communication structurée et utiliser la carte MOBIB."
+msgstr ""
+"Prendre rendez-vous chez le médecin généraliste, se faire rembourser par la "
+"mutuelle, payer avec communication structurée et utiliser la carte MOBIB."
 
 #: apps/core/seo_views.py:169
 msgid "Работа и собеседования"
@@ -1063,7 +1106,9 @@ msgstr "Travail et entretiens"
 msgid ""
 "Регистрация в Actiris и Forem, типы контрактов CDI/CDD, chèques-repas и "
 "практика ответов на собеседовании в тренажёре диалогов."
-msgstr "Inscription chez Actiris et le Forem, contrats CDI/CDD, chèques-repas et entraînement aux entretiens d’embauche."
+msgstr ""
+"Inscription chez Actiris et le Forem, contrats CDI/CDD, chèques-repas et "
+"entraînement aux entretiens d’embauche."
 
 #: apps/core/seo_views.py:173
 msgid "Начать бельгийский модуль"
@@ -1081,7 +1126,9 @@ msgstr "Le cours convient-il aux vrais débutants ?"
 msgid ""
 "Да, курс начинается с алфавита и базовых фраз A1 и плавно ведёт к уверенному "
 "общению в реальных бельгийских ситуациях уровня A2 и B1."
-msgstr "Oui, il commence par l’alphabet et les bases A1 pour vous mener progressivement vers les niveaux A2 et B1 en Belgique."
+msgstr ""
+"Oui, il commence par l’alphabet et les bases A1 pour vous mener "
+"progressivement vers les niveaux A2 et B1 en Belgique."
 
 #: apps/core/seo_views.py:183
 msgid "На каких языках доступны объяснения?"
@@ -1092,7 +1139,9 @@ msgid ""
 "Платформа полностью переведена на украинский, русский, английский и "
 "французский языки — язык интерфейса и уроков можно переключать в любой "
 "момент."
-msgstr "La plateforme est entièrement traduite en ukrainien, russe, anglais et français — vous pouvez changer de langue à tout moment."
+msgstr ""
+"La plateforme est entièrement traduite en ukrainien, russe, anglais et "
+"français — vous pouvez changer de langue à tout moment."
 
 #: apps/core/templates/components/header.html:36
 #: apps/core/templates/components/sidebar.html:26
@@ -1120,7 +1169,7 @@ msgstr "Étudiant"
 msgid "Мой профиль"
 msgstr "Mon profil"
 
-#: apps/core/templates/components/header.html:131 apps/users/models.py:160
+#: apps/core/templates/components/header.html:131 apps/users/models.py:164
 #: apps/users/templates/users/profile.html:569
 msgid "Карточки SRS"
 msgstr "Cartes SRS"
@@ -1196,6 +1245,10 @@ msgstr "Débloquer l'accès B1"
 #: apps/core/templates/components/lesson_card.html:41
 msgid "Уже есть Pro? Войти"
 msgstr "Déjà Pro ? Se connecter"
+
+#: apps/core/templates/components/sidebar.html:96
+msgid "Контакты"
+msgstr "Contacts"
 
 #: apps/core/templates/core/certificate.html:4
 #: apps/core/templates/core/certificate.html:96
@@ -1883,79 +1936,79 @@ msgstr "Gratuit"
 msgid "Тариф"
 msgstr "Forfait"
 
-#: apps/users/models.py:74 apps/users/models.py:112 apps/users/models.py:140
+#: apps/users/models.py:78 apps/users/models.py:116 apps/users/models.py:144
 msgid "Пользователь"
 msgstr "Utilisateur"
 
-#: apps/users/models.py:76
+#: apps/users/models.py:80
 msgid "Опыт (XP)"
 msgstr "Expérience (XP)"
 
-#: apps/users/models.py:77
+#: apps/users/models.py:81
 msgid "Ударный режим (дни)"
 msgstr "Série (jours)"
 
-#: apps/users/models.py:78
+#: apps/users/models.py:82
 msgid "Дата последней активности"
 msgstr "Dernière activité"
 
-#: apps/users/models.py:84 apps/users/models.py:85
+#: apps/users/models.py:88 apps/users/models.py:89
 msgid "Статистика обучения"
 msgstr "Statistiques d'apprentissage"
 
-#: apps/users/models.py:121
+#: apps/users/models.py:125
 msgid "Лучший результат квиза"
 msgstr "Meilleur score au quiz"
 
-#: apps/users/models.py:122
+#: apps/users/models.py:126
 msgid "Всего вопросов"
 msgstr "Nombre de questions"
 
-#: apps/users/models.py:126
+#: apps/users/models.py:130
 msgid "Прогресс по уроку"
 msgstr "Progrès de la leçon"
 
-#: apps/users/models.py:127
+#: apps/users/models.py:131
 msgid "Прогресс по урокам"
 msgstr "Progression des leçons"
 
-#: apps/users/models.py:148
+#: apps/users/models.py:152
 msgid "Ключ карточки"
 msgstr "Clé de carte"
 
-#: apps/users/models.py:149
+#: apps/users/models.py:153
 msgid "Лицевая сторона"
 msgstr "Recto"
 
-#: apps/users/models.py:150
+#: apps/users/models.py:154
 msgid "Французский перевод"
 msgstr "Traduction française"
 
-#: apps/users/models.py:151
+#: apps/users/models.py:155
 msgid "Подсказка"
 msgstr "Indice"
 
-#: apps/users/models.py:152
+#: apps/users/models.py:156
 msgid "Интервал (дни)"
 msgstr "Intervalle (jours)"
 
-#: apps/users/models.py:153
+#: apps/users/models.py:157
 msgid "Коэффициент лёгкости"
 msgstr "Facteur de facilité"
 
-#: apps/users/models.py:154
+#: apps/users/models.py:158
 msgid "Повторений подряд"
 msgstr "Révisions consécutives"
 
-#: apps/users/models.py:155
+#: apps/users/models.py:159
 msgid "Следующее повторение"
 msgstr "Prochaine révision"
 
-#: apps/users/models.py:156
+#: apps/users/models.py:160
 msgid "Последнее повторение"
 msgstr "Dernière révision"
 
-#: apps/users/models.py:159
+#: apps/users/models.py:163
 msgid "Карточка SRS"
 msgstr "Carte SRS"
 
