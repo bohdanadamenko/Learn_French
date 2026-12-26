@@ -38,6 +38,7 @@ if os.environ.get('VERCEL') or os.environ.get('AWS_LAMBDA_FUNCTION_NAME'):
         force_reload = os.environ.get('FORCE_RELOAD_FIXTURES', '').lower() in ('1', 'true', 'yes')
         noel_lesson = Lesson.objects.filter(data_lesson_id='lesson-noel-decorations').first()
         latest_a2_lesson = Lesson.objects.filter(data_lesson_id='lesson-b1-pro-belgium').first()
+        lesson1 = Lesson.objects.filter(data_lesson_id='lesson1').first()
         lesson2 = Lesson.objects.filter(data_lesson_id='lesson2').first()
         needs_curriculum_sync = (
             noel_lesson is None
@@ -47,6 +48,8 @@ if os.environ.get('VERCEL') or os.environ.get('AWS_LAMBDA_FUNCTION_NAME'):
             or Question.objects.count() < 740
             or lesson2 is None
             or 'data-quiz-prep="v1"' not in (lesson2.content_html_ru or '')
+            or lesson1 is None
+            or 'самолёт' in (lesson1.content_html_uk or '')
         )
         if force_reload or needs_curriculum_sync:
             try:
