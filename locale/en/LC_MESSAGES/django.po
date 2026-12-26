@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 05:48+0000\n"
+"POT-Creation-Date: 2026-12-26 05:53+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -791,8 +791,9 @@ msgstr "For Teachers"
 #: apps/core/templates/components/sidebar.html:91
 #: apps/core/templates/core/for_teachers.html:21
 #: apps/core/templates/core/pricing.html:4
-msgid "Тарифы"
-msgstr "Pricing"
+#: apps/core/templates/core/pricing.html:10
+msgid "Подписка"
+msgstr "Plans"
 
 #: apps/core/templates/components/header.html:155
 msgid "Выйти"
@@ -809,23 +810,24 @@ msgid "Регистрация"
 msgstr "Registration"
 
 #: apps/core/templates/components/lesson_card.html:24
-msgid "Уровень B1 доступен на тарифе Pro"
-msgstr "Level B1 is available on the Pro plan"
+#| msgid "Уровень B1 доступен на тарифе Pro"
+msgid "Уровень B1 доступен с подпиской Pro"
+msgstr "Level B1 is available with Pro"
 
 #: apps/core/templates/components/lesson_card.html:26
 msgid ""
 "Вся программа A1–A2 (90 уроков) открыта бесплатно навсегда. Подключите "
 "Student Pro или Teacher Pro, чтобы открыть уроки B1, интерактивные карточки "
 "и квизы."
-msgstr "The entire A1–A2 curriculum (90 lessons) is free forever. Upgrade to Student Pro or Teacher Pro to unlock B1 lessons, flashcards, and quizzes."
+msgstr ""
+"The entire A1–A2 curriculum (90 lessons) is free forever. Upgrade to Student "
+"Pro or Teacher Pro to unlock B1 lessons, flashcards, and quizzes."
 
 #: apps/core/templates/components/lesson_card.html:30
-#| msgid "Открыть урок"
 msgid "Открыть доступ к B1"
 msgstr "Unlock B1 Access"
 
 #: apps/core/templates/components/lesson_card.html:34
-#| msgid "Уже есть аккаунт?"
 msgid "Уже есть Pro? Войти"
 msgstr "Already have Pro? Sign in"
 
@@ -978,7 +980,7 @@ msgstr ""
 "real time."
 
 #: apps/core/templates/core/for_teachers.html:17
-#: apps/core/templates/core/pricing.html:81
+#: apps/core/templates/core/pricing.html:84
 msgid "Открыть кабинет учителя"
 msgstr "Open Teacher Dashboard"
 
@@ -1107,109 +1109,107 @@ msgstr "Foundation level (CEFR A1)"
 msgid "Элементарный уровень (CEFR A2 — уверенный старт!)"
 msgstr "Elementary level (CEFR A2 — strong foundation!)"
 
-#: apps/core/templates/core/pricing.html:8
-msgid "Прозрачные тарифы"
-msgstr "Simple, transparent pricing"
-
-#: apps/core/templates/core/pricing.html:10
+#: apps/core/templates/core/pricing.html:13
+#| msgid ""
+#| "Вся база из 90 уроков A1–A2 открыта бесплатно. Pro-тарифы ускоряют "
+#| "подготовку к DELF и дают расширенные инструменты для учителей."
 msgid ""
-"Вся база из 90 уроков A1–A2 открыта бесплатно. Pro-тарифы ускоряют "
-"подготовку к DELF и дают расширенные инструменты для учителей."
-msgstr ""
-"All 90 A1–A2 lessons are free forever. Pro plans accelerate DELF prep and "
-"unlock advanced tools for teachers."
+"Вся база из 90 уроков A1–A2 открыта бесплатно. Подписка Pro ускоряет "
+"подготовку к DELF и даёт расширенные инструменты для учителей."
+msgstr "All 90 A1–A2 lessons are free forever. Pro unlocks DELF prep, B1 lessons, and advanced tools for teachers."
 
-#: apps/core/templates/core/pricing.html:19
+#: apps/core/templates/core/pricing.html:22
 msgid "Базовый"
 msgstr "Basic"
 
-#: apps/core/templates/core/pricing.html:20
+#: apps/core/templates/core/pricing.html:23
 msgid "навсегда"
 msgstr "forever"
 
-#: apps/core/templates/core/pricing.html:22
+#: apps/core/templates/core/pricing.html:25
 msgid "уроков A1–A2 на 4 языках"
 msgstr "A1–A2 lessons in 4 languages"
 
-#: apps/core/templates/core/pricing.html:23
+#: apps/core/templates/core/pricing.html:26
 msgid "Интерактивные карточки и квизы"
 msgstr "Interactive flashcards & quizzes"
 
-#: apps/core/templates/core/pricing.html:24
+#: apps/core/templates/core/pricing.html:27
 msgid "Тест определения уровня"
 msgstr "CEFR level placement test"
 
-#: apps/core/templates/core/pricing.html:25
+#: apps/core/templates/core/pricing.html:28
 msgid "Участие в классах учителей"
 msgstr "Join teacher classrooms"
 
-#: apps/core/templates/core/pricing.html:26
+#: apps/core/templates/core/pricing.html:29
 msgid "1 класс для учителя (до 10 учеников)"
 msgstr "1 teacher classroom (up to 10 students)"
 
-#: apps/core/templates/core/pricing.html:30
+#: apps/core/templates/core/pricing.html:33
 msgid "Начать бесплатно"
 msgstr "Start for free"
 
-#: apps/core/templates/core/pricing.html:37
+#: apps/core/templates/core/pricing.html:40
 msgid "Популярный"
 msgstr "Popular"
 
-#: apps/core/templates/core/pricing.html:39
-#: apps/core/templates/core/pricing.html:65
+#: apps/core/templates/core/pricing.html:42
+#: apps/core/templates/core/pricing.html:68
 msgid "мес"
 msgstr "mo"
 
-#: apps/core/templates/core/pricing.html:41
-msgid "Всё из тарифа «Базовый»"
+#: apps/core/templates/core/pricing.html:44
+#| msgid "Всё из тарифа «Базовый»"
+msgid "Всё из плана «Базовый»"
 msgstr "Everything in Basic"
 
-#: apps/core/templates/core/pricing.html:42
+#: apps/core/templates/core/pricing.html:45
 msgid "Безлимитный SRS-тренажёр карточек"
 msgstr "Unlimited SRS flashcard trainer"
 
-#: apps/core/templates/core/pricing.html:43
+#: apps/core/templates/core/pricing.html:46
 msgid "Пробные экзамены DELF A1 и A2"
 msgstr "DELF A1 & A2 mock exams"
 
-#: apps/core/templates/core/pricing.html:44
+#: apps/core/templates/core/pricing.html:47
 msgid "Именные PDF-сертификаты A1 / A2"
 msgstr "Named A1 / A2 PDF certificates"
 
-#: apps/core/templates/core/pricing.html:45
+#: apps/core/templates/core/pricing.html:48
 msgid "Ранний доступ к курсу B1"
 msgstr "Early access to B1 curriculum"
 
-#: apps/core/templates/core/pricing.html:51
-#: apps/core/templates/core/pricing.html:55
+#: apps/core/templates/core/pricing.html:54
+#: apps/core/templates/core/pricing.html:58
 msgid "Попробовать Student Pro"
 msgstr "Try Student Pro"
 
-#: apps/core/templates/core/pricing.html:63
+#: apps/core/templates/core/pricing.html:66
 msgid "Школы"
 msgstr "Schools"
 
-#: apps/core/templates/core/pricing.html:67
+#: apps/core/templates/core/pricing.html:70
 msgid "Безлимит классов и учеников"
 msgstr "Unlimited classes & students"
 
-#: apps/core/templates/core/pricing.html:68
+#: apps/core/templates/core/pricing.html:71
 msgid "Авторские уроки и проверка письменных ДЗ"
 msgstr "Custom lessons & written homework grading"
 
-#: apps/core/templates/core/pricing.html:69
+#: apps/core/templates/core/pricing.html:72
 msgid "Детальная аналитика каждого студента"
 msgstr "Detailed per-student analytics"
 
-#: apps/core/templates/core/pricing.html:70
+#: apps/core/templates/core/pricing.html:73
 msgid "Экспорт отчётов класса в CSV / Excel"
 msgstr "Export class reports to CSV / Excel"
 
-#: apps/core/templates/core/pricing.html:71
+#: apps/core/templates/core/pricing.html:74
 msgid "Приоритетная поддержка для школ"
 msgstr "Priority support for schools"
 
-#: apps/core/templates/core/pricing.html:77
+#: apps/core/templates/core/pricing.html:80
 msgid "Подключить Teacher Pro"
 msgstr "Get Teacher Pro"
 

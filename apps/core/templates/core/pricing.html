@@ -1,16 +1,16 @@
 {% extends "classrooms/base_classroom.html" %}
 {% load i18n %}
 
-{% block title %}{% trans "Тарифы" %} — FrenchLessons{% endblock %}
+{% block title %}{% trans "Подписка" %} — FrenchLessons{% endblock %}
 
 {% block content %}
 <div style="text-align:center; margin-bottom:28px;">
     <div style="display:inline-flex; align-items:center; justify-content:center; gap:10px; margin-bottom:6px;">
         <span style="font-size:1.9rem; line-height:1;" aria-hidden="true">✨</span>
-        <h1 class="cr-title" style="font-size:2.1rem; margin:0;">{% trans "Тарифы" %}</h1>
+        <h1 class="cr-title" style="font-size:2.1rem; margin:0;">{% trans "Подписка" %}</h1>
     </div>
     <p class="cr-subtitle" style="max-width:580px; margin:6px auto 0;">
-        {% trans "Вся база из 90 уроков A1–A2 открыта бесплатно. Pro-тарифы ускоряют подготовку к DELF и дают расширенные инструменты для учителей." %}
+        {% trans "Вся база из 90 уроков A1–A2 открыта бесплатно. Подписка Pro ускоряет подготовку к DELF и даёт расширенные инструменты для учителей." %}
     </p>
 </div>
 
@@ -41,7 +41,7 @@
             <h2 style="margin:12px 0 4px;">Student Pro</h2>
             <div style="font-size:2rem; font-weight:800; margin-bottom:16px;">€7 <span style="font-size:0.9rem; font-weight:600; color:var(--cr-muted);">/ {% trans "мес" %}</span></div>
             <ul style="padding-left:18px; line-height:1.85; color:var(--cr-text); font-size:0.94rem;">
-                <li>✅ {% trans "Всё из тарифа «Базовый»" %}</li>
+                <li>✅ {% trans "Всё из плана «Базовый»" %}</li>
                 <li>✅ {% trans "Безлимитный SRS-тренажёр карточек" %}</li>
                 <li>✅ {% trans "Пробные экзамены DELF A1 и A2" %}</li>
                 <li>✅ {% trans "Именные PDF-сертификаты A1 / A2" %}</li>
