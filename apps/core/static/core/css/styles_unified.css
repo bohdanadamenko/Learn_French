@@ -1224,9 +1224,14 @@ body {
     background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
 }
 
+[data-theme="dark"] .content-card {
+    border-color: rgba(129, 140, 248, 0.28);
+    box-shadow: 0 14px 36px -6px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(139, 92, 246, 0.16);
+}
+
 [data-theme="dark"] .content-card::before {
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-blue, #3B82F6), var(--accent-purple, #8B5CF6), var(--accent-cyan, #06B6D4));
 }
 
 .lesson-title {
