@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 22:09+0000\n"
+"POT-Creation-Date: 2026-12-27 22:33+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1425,6 +1425,15 @@ msgstr "Next"
 
 msgid "Ещё 10 глаголов"
 msgstr "10 More Verbs"
+
+msgid "Полный список главных глаголов"
+msgstr "Complete Essential Verbs List"
+
+msgid "Все ключевые глаголы в одном месте — с формами для выбранного времени и озвучкой."
+msgstr "All core French verbs in one place — with forms for the selected tense and audio."
+
+msgid "Поиск глагола..."
+msgstr "Search a verb..."
 
 msgid "Верно!"
 msgstr "Correct!"

@@ -319,6 +319,27 @@ def verbs_trainer(request):
     drill = pool[:10]
     guide = _build_tense_guide(effective_tense)
 
+    verbs_directory = []
+    for verb in VERBS_DATA:
+        forms = verb[effective_tense]
+        conj_rows = []
+        for idx, pronoun in enumerate(PRONOUNS):
+            ans = forms[idx]
+            disp_pronoun = _format_pronoun(pronoun, ans)
+            full_phrase = (f"{disp_pronoun}{ans}" if disp_pronoun == "j'" else f"{disp_pronoun.split('/')[0]} {ans}")
+            conj_rows.append({
+                'pronoun': disp_pronoun,
+                'form': ans,
+                'full': full_phrase,
+            })
+        verbs_directory.append({
+            'inf': verb['inf'],
+            'meaning': verb['meaning'].get(active_lang, verb['meaning']['en']),
+            'group': verb['group'],
+            'rows': conj_rows,
+            'speak_all': ', '.join(r['full'] for r in conj_rows),
+        })
+
     return render(request, 'core/verbs_trainer.html', {
         'tenses': TENSES,
         'active_tense': effective_tense,
@@ -326,6 +347,7 @@ def verbs_trainer(request):
         'is_pro': is_pro,
         'drill': drill,
         'guide': guide,
+        'verbs_directory': verbs_directory,
     })
 
 

@@ -251,6 +251,87 @@
     .vb-feedback.show { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .vb-feedback.ok { border-color: rgba(16, 185, 129, 0.5); }
     .vb-feedback.bad { border-color: rgba(239, 68, 68, 0.45); }
+
+    /* Unified Verbs Directory */
+    .vb-dir-card {
+        margin-top: 24px;
+    }
+
+    .vb-dir-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+    }
+
+    .vb-dir-search {
+        max-width: 280px;
+        width: 100%;
+    }
+
+    .vb-dir-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+        gap: 14px;
+    }
+
+    .vb-dir-item {
+        padding: 16px;
+        border-radius: 16px;
+        background: var(--cr-bg-soft);
+        border: 1px solid var(--cr-border);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .vb-dir-item-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--cr-border);
+    }
+
+    .vb-dir-inf {
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--cr-primary);
+        line-height: 1.2;
+    }
+
+    .vb-dir-mean {
+        font-size: 0.9rem;
+        color: var(--cr-muted);
+        margin-top: 2px;
+    }
+
+    .vb-dir-forms {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 10px;
+        font-size: 0.92rem;
+    }
+
+    .vb-dir-form-row {
+        display: flex;
+        align-items: baseline;
+        gap: 5px;
+    }
+
+    .vb-dir-pron {
+        color: var(--cr-muted);
+        font-weight: 600;
+        font-size: 0.84rem;
+    }
+
+    .vb-dir-val {
+        font-weight: 800;
+        color: var(--cr-text);
+    }
 </style>
 
 <div class="cr-top-nav">
@@ -396,7 +477,53 @@
 
 {{ drill|json_script:"vb-drill-data" }}
 
+<!-- UNIFIED VERBS DIRECTORY (AVAILABLE TO EVERYONE) -->
+<div class="cr-card vb-dir-card" id="verbs-directory">
+    <div class="vb-dir-head">
+        <div>
+            <h2 class="cr-card-title" style="margin:0 0 4px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cr-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                {% trans "Полный список главных глаголов" %} ({{ verbs_directory|length }})
+            </h2>
+            <p class="cr-subtitle" style="margin:0; font-size:0.92rem;">{% trans "Все ключевые глаголы в одном месте — с формами для выбранного времени и озвучкой." %}</p>
+        </div>
+        <input type="search" id="vbDirSearch" class="cr-input vb-dir-search" placeholder="{% trans 'Поиск глагола...' %}" oninput="filterVerbDirectory(this.value)">
+    </div>
+
+    <div class="vb-dir-grid" id="vbDirGrid">
+        {% for v in verbs_directory %}
+        <div class="vb-dir-item" data-search="{{ v.inf|lower }} {{ v.meaning|lower }}">
+            <div class="vb-dir-item-top">
+                <div>
+                    <div class="vb-dir-inf">{{ v.inf }}</div>
+                    <div class="vb-dir-mean">{{ v.meaning }}</div>
+                </div>
+                <button type="button" class="cr-btn cr-btn-secondary cr-btn-sm" onclick="speakVerb('{{ v.speak_all|escapejs }}')" title="{% trans 'Прослушать' %}" aria-label="{{ v.inf }}">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                </button>
+            </div>
+            <div class="vb-dir-forms">
+                {% for r in v.rows %}
+                <div class="vb-dir-form-row">
+                    <span class="vb-dir-pron">{{ r.pronoun }}</span>
+                    <span class="vb-dir-val">{{ r.form }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
 <script>
+function filterVerbDirectory(q) {
+    const query = (q || '').trim().toLowerCase();
+    document.querySelectorAll('#vbDirGrid .vb-dir-item').forEach(card => {
+        const hay = card.dataset.search || '';
+        card.style.display = (!query || hay.includes(query)) ? '' : 'none';
+    });
+}
+
 const VB_DRILL = JSON.parse(document.getElementById('vb-drill-data').textContent || '[]');
 const VB_COMPLETE_URL = "{% url 'core:api_verbs_complete' %}";
 const VB_CSRF = "{{ csrf_token }}";

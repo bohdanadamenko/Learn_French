@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 22:09+0000\n"
+"POT-Creation-Date: 2026-12-27 22:33+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1437,6 +1437,15 @@ msgstr "Далі"
 
 msgid "Ещё 10 глаголов"
 msgstr "Ще 10 дієслів"
+
+msgid "Полный список главных глаголов"
+msgstr "Повний список головних дієслів"
+
+msgid "Все ключевые глаголы в одном месте — с формами для выбранного времени и озвучкой."
+msgstr "Усі ключові дієслова в одному місці — з формами для обраного часу та озвучкою."
+
+msgid "Поиск глагола..."
+msgstr "Пошук дієслова..."
 
 msgid "Верно!"
 msgstr "Правильно!"
