@@ -2526,7 +2526,7 @@ input:checked + .slider:before {
     }
     
     .header-hamburger {
-        display: flex;
+        display: flex !important;
     }
 
     [data-theme="dark"] body:has(.hamburglar) .header-hamburger {
