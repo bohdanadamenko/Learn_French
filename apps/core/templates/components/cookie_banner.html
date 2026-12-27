@@ -1,0 +1,25 @@
+{% load i18n %}
+<div id="flCookieBanner" class="fl-cookie-banner" role="dialog" aria-label="Cookies" style="display:none;">
+    <div class="fl-cookie-text">
+        {% trans "Мы используем технические cookie для сохранения языка, темы и вашего прогресса." %}
+        <a href="{% url 'core:legal_privacy' %}">{% trans "Конфиденциальность (GDPR)" %}</a> ·
+        <a href="{% url 'core:legal_terms' %}">{% trans "Условия" %}</a> ·
+        <a href="{% url 'core:legal_refund' %}">{% trans "Возврат" %}</a>
+    </div>
+    <button type="button" class="fl-cookie-btn" onclick="acceptFlCookies()">{% trans "Понятно" %}</button>
+</div>
+<script>
+(function(){
+    try {
+        if (!localStorage.getItem('fl_cookie_ok')) {
+            var b = document.getElementById('flCookieBanner');
+            if (b) b.style.display = 'flex';
+        }
+    } catch(_e) {}
+})();
+function acceptFlCookies() {
+    try { localStorage.setItem('fl_cookie_ok', '1'); } catch(_e) {}
+    var b = document.getElementById('flCookieBanner');
+    if (b) b.style.display = 'none';
+}
+</script>

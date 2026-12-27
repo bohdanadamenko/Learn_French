@@ -1,4 +1,4 @@
-{% load static %}
+{% load static i18n %}
 {% load lesson_filters %}
 <!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE }}">
@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'core/css/styles_unified.css' %}?v=47">
+    <link rel="stylesheet" href="{% static 'core/css/styles_unified.css' %}?v=48">
     <script>
         // Apply saved theme immediately to prevent flashing
         const savedTheme = localStorage.getItem('preferredTheme') || 'light';
@@ -52,15 +52,72 @@
         <!-- Main Content -->
         <main class="main-content">
             <div class="lesson-scroll-area">
+                {% if not user.is_authenticated %}
+                <section id="guestWelcomeHero" class="fl-welcome-hero" style="display:none;">
+                    <div class="fl-welcome-top">
+                        <div>
+                            <div class="fl-welcome-kicker">{% trans "A1–A2 бесплатно · B1 и DELF в Pro" %}</div>
+                            <h2 class="fl-welcome-title">{% trans "Французский для жизни, работы и экзаменов в Бельгии" %}</h2>
+                            <p class="fl-welcome-sub">{% trans "102 интерактивных урока, 740 вопросов в квизах, тренажёры глаголов, диалогов и произношения. Выберите, с чего начать:" %}</p>
+                        </div>
+                        <button type="button" class="fl-welcome-close" onclick="dismissGuestWelcome()" aria-label="Close">×</button>
+                    </div>
+                    <div class="fl-welcome-goals">
+                        <button type="button" class="fl-goal-btn" onclick="selectLesson('lesson1'); dismissGuestWelcome();">
+                            <strong>{% trans "С нуля (A1)" %}</strong>
+                            <span>{% trans "Алфавит, чтение и первые фразы" %}</span>
+                        </button>
+                        <button type="button" class="fl-goal-btn" onclick="selectLesson('lesson-be'); dismissGuestWelcome();">
+                            <strong>{% trans "Жизнь в Бельгии" %}</strong>
+                            <span>{% trans "Коммуна, числа 70/90, работа и быт" %}</span>
+                        </button>
+                        <a href="{% url 'core:verbs_trainer' %}" class="fl-goal-btn">
+                            <strong>{% trans "Глаголы и времена" %}</strong>
+                            <span>{% trans "Схемы окончаний и 19 главных глаголов" %}</span>
+                        </a>
+                        <a href="{% url 'core:placement_test' %}" class="fl-goal-btn fl-goal-accent">
+                            <strong>{% trans "Тест уровня (2 мин)" %}</strong>
+                            <span>{% trans "Узнайте свой уровень A1 / A2 / B1" %}</span>
+                        </a>
+                    </div>
+                </section>
+                <script>
+                (function(){
+                    try {
+                        if (!localStorage.getItem('fl_welcome_dismissed')) {
+                            var h = document.getElementById('guestWelcomeHero');
+                            if (h) h.style.display = 'block';
+                        }
+                    } catch(_e) {}
+                })();
+                function dismissGuestWelcome() {
+                    try { localStorage.setItem('fl_welcome_dismissed', '1'); } catch(_e) {}
+                    var h = document.getElementById('guestWelcomeHero');
+                    if (h) h.style.display = 'none';
+                }
+                </script>
+                {% endif %}
+
                 {% for lesson in lessons %}
                     {% include "components/lesson_card.html" %}
                 {% endfor %}
+
+                <footer class="fl-legal-footer">
+                    <span>© 2026 FrenchLessons · learn-french.be</span>
+                    <div class="fl-legal-links">
+                        <a href="{% url 'core:pricing' %}">{% trans "Подписка" %}</a>
+                        <a href="{% url 'core:legal_privacy' %}">{% trans "Конфиденциальность (GDPR)" %}</a>
+                        <a href="{% url 'core:legal_terms' %}">{% trans "Условия использования" %}</a>
+                        <a href="{% url 'core:legal_refund' %}">{% trans "Возврат средств" %}</a>
+                    </div>
+                </footer>
             </div>
         </main>
 
     </div>
 
     {% include "components/modals.html" %}
+    {% include "components/cookie_banner.html" %}
 
     <script src="{% static 'core/js/script_unified.js' %}?v=37"></script>
     <script defer src="/_vercel/insights/script.js"></script>

@@ -194,6 +194,63 @@
         line-height: 1.5;
     }
 
+    .pr-billing-toggle {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px;
+        border-radius: 999px;
+        background: var(--cr-bg-soft);
+        border: 1px solid var(--cr-border);
+        gap: 4px;
+    }
+
+    .pr-toggle-btn {
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: none;
+        background: transparent;
+        color: var(--cr-muted);
+        font-size: 0.86rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.16s ease;
+    }
+
+    .pr-toggle-btn.active {
+        background: var(--cr-bg);
+        color: var(--cr-text);
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .pr-save-pill {
+        padding: 2px 7px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        background: rgba(16, 185, 129, 0.16);
+        color: #059669;
+    }
+
+    [data-theme="dark"] .pr-save-pill { color: #34D399; }
+
+    .pr-trust-strip {
+        margin-top: 22px;
+        padding: 16px 20px;
+        border-radius: 16px;
+        background: var(--cr-bg-soft);
+        border: 1px solid var(--cr-border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        font-size: 0.9rem;
+        color: var(--cr-text);
+    }
+
     @media (max-width: 640px) {
         .pr-card {
             padding: 24px 18px 20px;
@@ -212,6 +269,10 @@
             </svg>
             <h1 class="cr-title" style="font-size:2.2rem; margin:0;">{% trans "Подписка" %}</h1>
         </div>
+    </div>
+    <div class="pr-billing-toggle" role="group" aria-label="Billing cycle">
+        <button type="button" class="pr-toggle-btn active" id="prBtnMonth" onclick="setBillingCycle('month')">{% trans "Помесячно" %}</button>
+        <button type="button" class="pr-toggle-btn" id="prBtnYear" onclick="setBillingCycle('year')">{% trans "На год" %} <span class="pr-save-pill">-35%</span></button>
     </div>
 </div>
 
@@ -263,7 +324,7 @@
         <div class="cr-card cr-card-lesson pr-card pr-card-popular">
             <h2 class="pr-plan-name">Student Pro</h2>
             <div class="pr-price-row">
-                <span class="pr-price-amount">€7</span>
+                <span class="pr-price-amount" id="prPriceStudent">€7</span>
                 <span class="pr-price-period">/ {% trans "мес" %}</span>
             </div>
 
@@ -310,7 +371,7 @@
         <div class="cr-card cr-card-lesson pr-card">
             <h2 class="pr-plan-name">Teacher Pro</h2>
             <div class="pr-price-row">
-                <span class="pr-price-amount">€19</span>
+                <span class="pr-price-amount" id="prPriceTeacher">€19</span>
                 <span class="pr-price-period">/ {% trans "мес" %}</span>
             </div>
 
@@ -354,7 +415,20 @@
     </div>
 </div>
 
-<p class="pr-footnote">
-    {% trans "Отмена подписки в любой момент в один клик. Все 90 уроков A1–A2 всегда остаются бесплатными." %}
-</p>
+<div class="pr-trust-strip">
+    <span><strong>{% trans "Гарантия возврата 14 дней (ЕС)" %}</strong> · {% trans "Безопасная оплата через Stripe · Отмена в 1 клик." %}</span>
+    <a href="{% url 'core:legal_refund' %}" style="font-weight:700; color:var(--cr-primary); text-decoration:none;">{% trans "Условия возврата" %} →</a>
+</div>
+
+<script>
+function setBillingCycle(cycle) {
+    const isYear = cycle === 'year';
+    document.getElementById('prBtnMonth').classList.toggle('active', !isYear);
+    document.getElementById('prBtnYear').classList.toggle('active', isYear);
+    const s = document.getElementById('prPriceStudent');
+    const t = document.getElementById('prPriceTeacher');
+    if (s) s.textContent = isYear ? '€4.50' : '€7';
+    if (t) t.textContent = isYear ? '€12' : '€19';
+}
+</script>
 {% endblock %}

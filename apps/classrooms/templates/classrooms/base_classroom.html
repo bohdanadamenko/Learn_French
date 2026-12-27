@@ -11,7 +11,7 @@
     <meta name="theme-color" content="#007AFF">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="FrenchLessons">
-    <link rel="stylesheet" href="{% static 'core/css/styles_unified.css' %}?v=47">
+    <link rel="stylesheet" href="{% static 'core/css/styles_unified.css' %}?v=48">
     <script>
         const savedTheme = localStorage.getItem('preferredTheme') || 'light';
         document.documentElement.setAttribute('data-theme', savedTheme);
@@ -506,7 +506,19 @@
         {% endif %}
 
         {% block content %}{% endblock %}
+
+        <footer class="fl-legal-footer" style="margin-top:36px;">
+            <span>© 2026 FrenchLessons · learn-french.be</span>
+            <div class="fl-legal-links">
+                <a href="{% url 'core:pricing' %}">{% trans "Подписка" %}</a>
+                <a href="{% url 'core:legal_privacy' %}">{% trans "Конфиденциальность (GDPR)" %}</a>
+                <a href="{% url 'core:legal_terms' %}">{% trans "Условия использования" %}</a>
+                <a href="{% url 'core:legal_refund' %}">{% trans "Возврат средств" %}</a>
+            </div>
+        </footer>
     </main>
+
+    {% include "components/cookie_banner.html" %}
 
     <script src="{% static 'core/js/script_unified.js' %}?v=37"></script>
     <script defer src="/_vercel/insights/script.js"></script>

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 23:06+0000\n"
+"POT-Creation-Date: 2026-12-27 23:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -192,6 +192,18 @@ msgstr "Voir le résultat : %(url)s"
 #, python-format
 msgid "[%(classroom)s] Работа проверена: %(title)s"
 msgstr "[%(classroom)s] Devoir corrigé : %(title)s"
+
+msgid "Подписка"
+msgstr "Abonnements"
+
+msgid "Конфиденциальность (GDPR)"
+msgstr "Confidentialité (RGPD)"
+
+msgid "Условия использования"
+msgstr "Conditions d’utilisation"
+
+msgid "Возврат средств"
+msgstr "Remboursement"
 
 msgid "✓ Скопировано!"
 msgstr "✓ Copié !"
@@ -905,6 +917,18 @@ msgstr ""
 "La plateforme est entièrement traduite en ukrainien, russe, anglais et "
 "français — vous pouvez changer de langue à tout moment."
 
+msgid "Мы используем технические cookie для сохранения языка, темы и вашего прогресса."
+msgstr "Nous utilisons des cookies techniques essentiels pour mémoriser votre langue, thème et progression."
+
+msgid "Условия"
+msgstr "Conditions"
+
+msgid "Возврат"
+msgstr "Remboursement"
+
+msgid "Понятно"
+msgstr "Compris"
+
 msgid "Поиск..."
 msgstr "Rechercher..."
 
@@ -949,9 +973,6 @@ msgstr "Examen DELF blanc"
 
 msgid "Для учителей"
 msgstr "Pour professeurs"
-
-msgid "Подписка"
-msgstr "Abonnements"
 
 msgid "Выйти"
 msgstr "Se déconnecter"
@@ -1163,6 +1184,111 @@ msgstr ""
 "Choisissez des leçons de la base ou ajoutez vos propres devoirs dans un seul "
 "espace."
 
+msgid "A1–A2 бесплатно · B1 и DELF в Pro"
+msgstr "A1–A2 gratuit · B1 & DELF en Pro"
+
+msgid "Французский для жизни, работы и экзаменов в Бельгии"
+msgstr "Le français pour la vie, le travail et les examens en Belgique"
+
+msgid "102 интерактивных урока, 740 вопросов в квизах, тренажёры глаголов, диалогов и произношения. Выберите, с чего начать:"
+msgstr "102 leçons interactives, 740 questions de quiz et entraîneurs de verbes, dialogues et prononciation. Choisissez votre départ :"
+
+msgid "С нуля (A1)"
+msgstr "Débutant (A1)"
+
+msgid "Алфавит, чтение и первые фразы"
+msgstr "Alphabet, lecture et premières phrases"
+
+msgid "Жизнь в Бельгии"
+msgstr "Vie en Belgique"
+
+msgid "Коммуна, числа 70/90, работа и быт"
+msgstr "Commune, septante/nonante, travail"
+
+msgid "Глаголы и времена"
+msgstr "Verbes et temps"
+
+msgid "Схемы окончаний и 19 главных глаголов"
+msgstr "Terminaisons et 19 verbes clés"
+
+msgid "Тест уровня (2 мин)"
+msgstr "Test de niveau (2 min)"
+
+msgid "Узнайте свой уровень A1 / A2 / B1"
+msgstr "Évaluez votre niveau A1 / A2 / B1"
+
+msgid "Политика конфиденциальности (GDPR)"
+msgstr "Politique de confidentialité (RGPD)"
+
+msgid "Политика возврата"
+msgstr "Politique de remboursement"
+
+msgid "Политика возврата средств"
+msgstr "Politique de remboursement"
+
+msgid "Последнее обновление: 2026 · learn-french.be (ЕС / Бельгия)"
+msgstr "Dernière mise à jour : 2026 · learn-french.be (UE / Belgique)"
+
+msgid "На главную"
+msgstr "Accueil"
+
+msgid "Какие данные мы собираем"
+msgstr "Données collectées"
+
+msgid "Мы собираем только минимальные данные, необходимые для работы платформы: адрес электронной почты, имя пользователя, выбранный язык интерфейса и ваш учебный прогресс (пройденные уроки, результаты квизов, серия дней и классы)."
+msgstr "Nous collectons uniquement le strict minimum : adresse e-mail, nom d’utilisateur, langue choisie et progression pédagogique (leçons, quiz, série et classes)."
+
+msgid "Платежи и безопасность"
+msgstr "Paiements et sécurité"
+
+msgid "Все платежи обрабатываются сертифицированным платёжным провайдером Stripe. Мы никогда не храним номера банковских карт на наших серверах."
+msgstr "Tous les paiements sont sécurisés par Stripe. Nous ne stockons jamais de numéros de carte bancaire sur nos serveurs."
+
+msgid "Ваши права по GDPR (ЕС)"
+msgstr "Vos droits RGPD (UE)"
+
+msgid "Вы имеете право в любой момент запросить экспорт, исправление или полное удаление вашего аккаунта и всех связанных данных, написав на почту поддержки:"
+msgstr "Vous pouvez demander à tout moment l’exportation, la modification ou la suppression complète de votre compte en écrivant à :"
+
+msgid "Файлы Cookie"
+msgstr "Cookies"
+
+msgid "Мы используем технические файлы cookie для сохранения сессии входа, выбранного языка, темы оформления и локального прогресса повторения ошибок."
+msgstr "Nous utilisons des cookies techniques pour votre session, votre langue, votre thème et votre liste locale de révision."
+
+msgid "Доступ к платформе"
+msgstr "Accès à la plateforme"
+
+msgid "Базовая программа уровней A1–A2 (90 уроков и квизы) предоставляется бесплатно. Подписки Pro и Teacher Pro открывают доступ к программе B1, пробным экзаменам DELF, сертификатам и расширенным инструментам для преподавателей."
+msgstr "Le programme A1–A2 (90 leçons et quiz) est gratuit. Les abonnements Pro et Teacher Pro débloquent le niveau B1, les examens blancs DELF, les certificats et les outils enseignants."
+
+msgid "Подписка и отмена"
+msgstr "Abonnement et résiliation"
+
+msgid "Подписка продлевается автоматически в конце расчётного периода. Вы можете отменить продление в любой момент в личном кабинете (Stripe Customer Portal) без скрытых комиссий — доступ сохранится до конца оплаченного периода."
+msgstr "L’abonnement est renouvelé automatiquement. Vous pouvez annuler en un clic à tout moment depuis le portail Stripe sans frais cachés — l’accès reste actif jusqu’à la fin de la période payée."
+
+msgid "Интеллектуальная собственность"
+msgstr "Propriété intellectuelle"
+
+msgid "Все учебные материалы, схемы, квизы и тренажёры на learn-french.be предназначены для личного обучения и работы преподавателей со своими классами внутри платформы."
+msgstr "Tous les contenus pédagogiques de learn-french.be sont destinés à l’apprentissage personnel et à l’enseignement en classe sur la plateforme."
+
+msgid "Гарантия возврата 14 дней (право ЕС)"
+msgstr "Garantie satisfait ou remboursé 14 jours (UE)"
+
+msgid "В соответствии с законодательством ЕС о защите прав потребителей вы можете запросить полный возврат средств в течение 14 календарных дней с момента первой оплаты подписки Pro или Teacher Pro."
+msgstr "Conformément au droit européen de rétractation, vous pouvez demander un remboursement intégral sous 14 jours calendaires après votre premier paiement Pro ou Teacher Pro."
+
+msgid "Как оформить возврат"
+msgstr "Comment demander un remboursement"
+
+msgid "Напишите нам на"
+msgstr "Écrivez-nous à"
+
+msgid "с адреса, на который зарегистрирован аккаунт. Возврат оформляется через Stripe в течение 3–5 рабочих дней."
+msgstr "depuis l’adresse e-mail de votre compte. Le remboursement est effectué via Stripe sous 3 à 5 jours ouvrés."
+
 msgid "Тест определения уровня (A1–A2)"
 msgstr "Test de niveau de français (A1–A2)"
 
@@ -1196,6 +1322,12 @@ msgstr "Niveau découverte (CECR A1)"
 
 msgid "Элементарный уровень (CEFR A2 — уверенный старт!)"
 msgstr "Niveau intermédiaire / survie (CECR A2 — très bon début !)"
+
+msgid "Помесячно"
+msgstr "Mensuel"
+
+msgid "На год"
+msgstr "Annuel"
 
 msgid "навсегда"
 msgstr "à vie"
@@ -1302,21 +1434,31 @@ msgstr "Export des rapports en CSV / Excel"
 msgid "Приоритетная поддержка для школ"
 msgstr "Support prioritaire pour écoles"
 
-msgid ""
-"Отмена подписки в любой момент в один клик. Все 90 уроков A1–A2 всегда "
-"остаются бесплатными."
-msgstr ""
-"Annulation à tout moment en un clic. Les 90 leçons A1–A2 restent toujours "
-"gratuites."
+msgid "Гарантия возврата 14 дней (ЕС)"
+msgstr "Garantie remboursement 14 jours (UE)"
 
-msgid "Все сложные вопросы из квизов и тренажёра глаголов собираются здесь для быстрого повторения."
-msgstr "Toutes les questions difficiles des quiz et des verbes sont réunies ici pour réviser vite."
+msgid "Безопасная оплата через Stripe · Отмена в 1 клик."
+msgstr "Paiement sécurisé via Stripe · Résiliation en 1 clic."
+
+msgid "Условия возврата"
+msgstr "Conditions de remboursement"
+
+msgid ""
+"Все сложные вопросы из квизов и тренажёра глаголов собираются здесь для "
+"быстрого повторения."
+msgstr ""
+"Toutes les questions difficiles des quiz et des verbes sont réunies ici pour "
+"réviser vite."
 
 msgid "Ошибок нет — отличный темп!"
 msgstr "Aucune erreur — excellent rythme !"
 
-msgid "Когда вы ошибётесь в квизе урока или в тренажёре глаголов, карточка автоматически появится здесь."
-msgstr "Dès que vous faites une erreur dans un quiz ou un verbe, la carte apparaît ici automatiquement."
+msgid ""
+"Когда вы ошибётесь в квизе урока или в тренажёре глаголов, карточка "
+"автоматически появится здесь."
+msgstr ""
+"Dès que vous faites une erreur dans un quiz ou un verbe, la carte apparaît "
+"ici automatiquement."
 
 msgid "Перейти к урокам"
 msgstr "Aller aux leçons"
