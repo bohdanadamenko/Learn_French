@@ -1,9 +1,16 @@
+import secrets
 from datetime import timedelta
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 from .validators import validate_username_custom, CustomUsernameValidator
+
+REF_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
+
+
+def _gen_ref_code() -> str:
+    return 'FR-' + ''.join(secrets.choice(REF_ALPHABET) for _ in range(5))
 
 
 class User(AbstractUser):
@@ -52,6 +59,46 @@ class User(AbstractUser):
         blank=True,
         verbose_name='Stripe Customer ID',
     )
+    referral_code = models.CharField(
+        max_length=16,
+        unique=True,
+        null=True,
+        blank=True,
+        db_index=True,
+        verbose_name=_('Реферальный код'),
+    )
+    referred_by = models.ForeignKey(
+        'self',
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name='referrals',
+        verbose_name=_('Приглашён пользователем'),
+    )
+    pro_bonus_until = models.DateTimeField(
+        null=True,
+        blank=True,
+        verbose_name=_('Бонусный Pro до'),
+    )
+
+    def ensure_referral_code(self) -> str:
+        if self.referral_code:
+            return self.referral_code
+        for _ in range(20):
+            code = _gen_ref_code()
+            if not User.objects.filter(referral_code=code).exists():
+                self.referral_code = code
+                self.save(update_fields=['referral_code'])
+                return code
+        self.referral_code = f'FR-{self.pk or secrets.token_hex(3).upper()}'
+        self.save(update_fields=['referral_code'])
+        return self.referral_code
+
+    def grant_pro_bonus_days(self, days: int = 14):
+        now = timezone.now()
+        base = self.pro_bonus_until if (self.pro_bonus_until and self.pro_bonus_until > now) else now
+        self.pro_bonus_until = base + timedelta(days=days)
+        self.save(update_fields=['pro_bonus_until'])
 
     @property
     def is_teacher(self) -> bool:
@@ -59,7 +106,8 @@ class User(AbstractUser):
 
     @property
     def is_pro(self) -> bool:
-        return self.plan in (self.Plan.STUDENT_PRO, self.Plan.TEACHER_PRO) or self.is_staff
+        has_bonus = bool(self.pro_bonus_until and self.pro_bonus_until > timezone.now())
+        return self.plan in (self.Plan.STUDENT_PRO, self.Plan.TEACHER_PRO) or has_bonus or self.is_staff
 
     @property
     def is_teacher_pro(self) -> bool:

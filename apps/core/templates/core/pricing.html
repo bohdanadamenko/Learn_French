@@ -331,7 +331,8 @@
             {% if user.is_authenticated %}
             <form method="post" action="{% url 'core:billing_checkout' plan='student_pro' %}">
                 {% csrf_token %}
-                <button type="submit" class="cr-btn cr-btn-primary pr-cta">{% trans "Попробовать Student Pro" %}</button>
+                <input type="hidden" name="cycle" value="month" class="pr-cycle-input">
+                <button type="submit" class="cr-btn cr-btn-primary pr-cta">{% trans "7 дней бесплатно · Student Pro" %}</button>
             </form>
             {% else %}
             <a href="{% url 'users:signup' %}" class="cr-btn cr-btn-primary pr-cta">
@@ -378,7 +379,8 @@
             {% if user.is_authenticated %}
             <form method="post" action="{% url 'core:billing_checkout' plan='teacher_pro' %}">
                 {% csrf_token %}
-                <button type="submit" class="cr-btn cr-btn-secondary pr-cta">{% trans "Подключить Teacher Pro" %}</button>
+                <input type="hidden" name="cycle" value="month" class="pr-cycle-input">
+                <button type="submit" class="cr-btn cr-btn-secondary pr-cta">{% trans "7 дней бесплатно · Teacher Pro" %}</button>
             </form>
             {% else %}
             <a href="{% url 'users:signup' %}" class="cr-btn cr-btn-secondary pr-cta">
@@ -429,6 +431,7 @@ function setBillingCycle(cycle) {
     const t = document.getElementById('prPriceTeacher');
     if (s) s.textContent = isYear ? '€4.50' : '€7';
     if (t) t.textContent = isYear ? '€12' : '€19';
+    document.querySelectorAll('.pr-cycle-input').forEach(el => { el.value = cycle; });
 }
 </script>
 {% endblock %}

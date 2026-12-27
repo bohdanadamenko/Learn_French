@@ -81,6 +81,30 @@ class SignUpView(generic.CreateView):
     success_url = reverse_lazy("users:login")
     template_name = "users/signup.html"
 
+    def get(self, request, *args, **kwargs):
+        ref = (request.GET.get('ref') or '').strip().upper()
+        if ref:
+            request.session['ref_code'] = ref
+        return super().get(request, *args, **kwargs)
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        new_user = self.object
+        new_user.ensure_referral_code()
+        ref_code = (self.request.session.pop('ref_code', '') or '').strip().upper()
+        if ref_code:
+            inviter = User.objects.filter(referral_code__iexact=ref_code).exclude(pk=new_user.pk).first()
+            if inviter:
+                new_user.referred_by = inviter
+                new_user.save(update_fields=['referred_by'])
+                new_user.grant_pro_bonus_days(14)
+                inviter.grant_pro_bonus_days(14)
+                messages.success(
+                    self.request,
+                    _('По приглашению друга вам начислено 14 дней Pro бесплатно!'),
+                )
+        return response
+
 
 class ProfileView(LoginRequiredMixin, generic.TemplateView):
     """Display user profile information and learning statistics."""
@@ -159,7 +183,11 @@ class ProfileView(LoginRequiredMixin, generic.TemplateView):
             },
         ]
 
+        ref_code = user.ensure_referral_code()
         context.update({
+            'referral_url': self.request.build_absolute_uri(f"{reverse_lazy('users:signup')}?ref={ref_code}"),
+            'referrals_count': user.referrals.count(),
+            'pro_bonus_until': user.pro_bonus_until,
             'is_google_user': is_google_user,
             'initials': self._get_initials(user),
             'stats': stats,

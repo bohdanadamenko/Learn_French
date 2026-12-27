@@ -493,6 +493,36 @@
     </div>
     {% endif %}
     
+    <div class="progress-section" style="margin-bottom:18px;">
+        <div class="progress-header-row" style="margin-bottom:6px;">
+            <span>{% trans "Пригласи друга — получите по 14 дней Pro" %}</span>
+            <span style="font-size:0.82rem; color:#059669; font-weight:800;">{% trans "Приглашено:" %} {{ referrals_count }}</span>
+        </div>
+        <p style="margin:0 0 10px; font-size:0.84rem; color:var(--text-muted); line-height:1.45;">
+            {% trans "Поделитесь ссылкой: когда друг зарегистрируется, вы оба автоматически получите 14 дней Pro." %}
+        </p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="refLinkInput" value="{{ referral_url }}" readonly style="flex:1; min-width:180px; padding:9px 12px; border-radius:10px; border:1px solid var(--glass-border); background:rgba(0,0,0,0.03); color:var(--text-dark); font-size:0.84rem; font-weight:600;">
+            <button type="button" class="btn-secondary" style="width:auto; padding:9px 14px; margin:0;" onclick="copyRefLink(this)">{% trans "Копировать" %}</button>
+        </div>
+        {% if pro_bonus_until %}
+        <div style="margin-top:8px; font-size:0.8rem; font-weight:700; color:#059669;">
+            {% trans "Бонусный Pro активен до:" %} {{ pro_bonus_until|date:"d.m.Y" }}
+        </div>
+        {% endif %}
+    </div>
+    <script>
+        function copyRefLink(btn) {
+            var inp = document.getElementById('refLinkInput');
+            if (!inp || !navigator.clipboard) return;
+            navigator.clipboard.writeText(inp.value).then(function(){
+                var prev = btn.textContent;
+                btn.textContent = '✓';
+                setTimeout(function(){ btn.textContent = prev; }, 1600);
+            });
+        }
+    </script>
+
     <div class="profile-info">
         <div class="profile-info-item">
             <span class="profile-info-label">{% trans "Подписка" %}</span>

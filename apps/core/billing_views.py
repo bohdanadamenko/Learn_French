@@ -28,10 +28,17 @@ def create_checkout_session(request, plan):
         return redirect('core:pricing')
 
     secret_key = config('STRIPE_SECRET_KEY', default='').strip()
-    price_id = config(
-        'STRIPE_PRICE_STUDENT_PRO' if plan == 'student_pro' else 'STRIPE_PRICE_TEACHER_PRO',
-        default='',
-    ).strip()
+    cycle = (request.POST.get('cycle') or 'month').strip().lower()
+    if plan == 'student_pro':
+        price_id = (
+            config('STRIPE_PRICE_STUDENT_PRO_YEAR', default='').strip()
+            if cycle == 'year' else ''
+        ) or config('STRIPE_PRICE_STUDENT_PRO', default='').strip()
+    else:
+        price_id = (
+            config('STRIPE_PRICE_TEACHER_PRO_YEAR', default='').strip()
+            if cycle == 'year' else ''
+        ) or config('STRIPE_PRICE_TEACHER_PRO', default='').strip()
 
     if not secret_key or not price_id:
         messages.info(
@@ -47,10 +54,13 @@ def create_checkout_session(request, plan):
         'mode': 'subscription',
         'line_items[0][price]': price_id,
         'line_items[0][quantity]': '1',
+        'allow_promotion_codes': 'true',
+        'subscription_data[trial_period_days]': '7',
         'customer_email': request.user.email,
         'client_reference_id': str(request.user.id),
         'metadata[user_id]': str(request.user.id),
         'metadata[plan]': plan,
+        'metadata[cycle]': cycle,
         'success_url': success_url,
         'cancel_url': cancel_url,
     }).encode('utf-8')

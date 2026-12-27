@@ -75,3 +75,26 @@ class PlatformQualityTests(TestCase):
                     html.count('</section>'),
                     f'Unbalanced <section> in {slug} ({lang})',
                 )
+
+    def test_referral_signup_grants_14_days_pro_to_both_users(self):
+        from django.contrib.auth import get_user_model
+        User = get_user_model()
+        inviter = User.objects.create_user(username='inviter1', email='inv1@example.com', password='Password123!')
+        code = inviter.ensure_referral_code()
+        self.assertFalse(inviter.is_pro)
+
+        # Visit signup with ?ref=CODE then POST signup
+        self.client.get(f'/auth/signup/?ref={code}')
+        resp = self.client.post('/auth/signup/', {
+            'username': 'friend99',
+            'email': 'friend99@example.com',
+            'role': 'student',
+            'password1': 'StrongPass123!',
+            'password2': 'StrongPass123!',
+        })
+        self.assertEqual(resp.status_code, 302)
+        inviter.refresh_from_db()
+        friend = User.objects.get(username='friend99')
+        self.assertEqual(friend.referred_by_id, inviter.id)
+        self.assertTrue(inviter.is_pro)
+        self.assertTrue(friend.is_pro)
