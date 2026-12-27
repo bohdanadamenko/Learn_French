@@ -1799,9 +1799,9 @@ function attachFlashcardAudioButtons() {
         back.appendChild(btn);
     });
 
-    // 2. Speed toggle + 1-click audio buttons inside .vc-card verb diagrams
+    // 2. Speed toggle + 1-click audio buttons inside .vc-card verb diagrams & first-5 lesson cards
     const isSlow = getTtsRate() < 0.8;
-    document.querySelectorAll('.vc-card[data-verb-diagram]').forEach(card => {
+    document.querySelectorAll('.vc-card[data-verb-diagram], .vc-card[data-first5-card]').forEach(card => {
         const head = card.querySelector('.vc-head');
         if (head && !head.querySelector('.vc-speed-toggle')) {
             const sp = document.createElement('button');
@@ -1812,6 +1812,27 @@ function attachFlashcardAudioButtons() {
             sp.addEventListener('click', toggleTtsSpeed);
             head.appendChild(sp);
         }
+
+        card.querySelectorAll('.vc-tile-audio[data-speak]').forEach(tile => {
+            if (tile.querySelector('.vc-audio-btn')) return;
+            const phrase = (tile.dataset.speak || '').trim();
+            if (!phrase) return;
+            const top = tile.querySelector('.vc-tile-top') || tile;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'vc-audio-btn';
+            btn.title = `Écouter : ${phrase}`;
+            btn.setAttribute('aria-label', `Écouter : ${phrase}`);
+            btn.innerHTML = SPEAKER_SVG;
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                speakFrench(phrase, btn);
+            });
+            top.appendChild(btn);
+            tile.style.cursor = 'pointer';
+            tile.addEventListener('click', () => speakFrench(phrase, btn));
+        });
 
         card.querySelectorAll('.vc-row, .vc-modal-row').forEach(row => {
             if (row.querySelector('.vc-audio-btn')) return;
@@ -1837,6 +1858,30 @@ function attachFlashcardAudioButtons() {
             }
         });
     });
+}
+
+function checkLessonWarmup(btn) {
+    const wrap = btn.closest('.vc-warmup');
+    if (!wrap) return;
+    const isOk = btn.dataset.ok === '1';
+    const msgEl = wrap.querySelector('.vc-wu-msg');
+    const uiLang = (document.documentElement.lang || 'uk').slice(0, 2).toLowerCase();
+    const i18n = {
+        ru: { ok: 'Отлично! Вы уже схватываете на лету.', tryAgain: 'Почти! Попробуйте другой вариант — вы рядом.' },
+        uk: { ok: 'Чудово! Ви вже схоплюєте на льоту.', tryAgain: 'Майже! Спробуйте інший варіант — ви поруч.' },
+        en: { ok: 'Nice! You’re already picking it up fast.', tryAgain: 'Almost! Try another option — you’re right there.' },
+        fr: { ok: 'Bravo ! Vous progressez déjà très vite.', tryAgain: 'Presque ! Essayez une autre réponse.' },
+    }[uiLang] || { ok: 'Чудово!', tryAgain: 'Майже! Спробуйте ще.' };
+
+    wrap.querySelectorAll('.vc-wu-btn').forEach(b => b.classList.remove('ok', 'try'));
+    btn.classList.add(isOk ? 'ok' : 'try');
+    if (msgEl) {
+        msgEl.textContent = isOk ? i18n.ok : i18n.tryAgain;
+        msgEl.className = `vc-wu-msg ${isOk ? 'ok' : 'try'}`;
+    }
+    if (isOk) {
+        speakFrench(btn.textContent, btn);
+    }
 }
 
 function showQuizResults() {

@@ -3946,6 +3946,103 @@ input:checked + .slider:before {
     color: var(--text-secondary);
 }
 
+.vc-tile-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.vc-tile-audio {
+    transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.vc-tile-audio:hover {
+    border-color: var(--accent-blue);
+    transform: translateY(-1px);
+}
+
+.vc-warmup {
+    margin-top: 16px;
+    padding: 15px 16px;
+    border-radius: 14px;
+    background: rgba(16, 185, 129, 0.06);
+    border: 1px solid rgba(16, 185, 129, 0.22);
+}
+
+[data-theme="dark"] .vc-warmup {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(52, 211, 153, 0.26);
+}
+
+.vc-wu-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #059669;
+    margin-bottom: 4px;
+}
+
+[data-theme="dark"] .vc-wu-label { color: #34D399; }
+
+.vc-wu-q {
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.vc-wu-opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.vc-wu-btn {
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.36);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 0.94rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.vc-wu-btn:hover {
+    border-color: var(--accent-blue);
+}
+
+.vc-wu-btn.ok {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: #10B981;
+    color: #047857;
+}
+
+[data-theme="dark"] .vc-wu-btn.ok { color: #6EE7B7; }
+
+.vc-wu-btn.try {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: #F59E0B;
+    color: #92400E;
+}
+
+[data-theme="dark"] .vc-wu-btn.try { color: #FDE68A; }
+
+.vc-wu-msg {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    min-height: 1.2em;
+}
+
+.vc-wu-msg.ok { color: #059669; }
+.vc-wu-msg.try { color: #B45309; }
+[data-theme="dark"] .vc-wu-msg.ok { color: #34D399; }
+[data-theme="dark"] .vc-wu-msg.try { color: #FCD34D; }
+
 /* Commercial readability polish across all lesson body elements */
 .content-card .conjugation-grid > div {
     font-size: 0.98rem;

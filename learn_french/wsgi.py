@@ -52,6 +52,7 @@ if os.environ.get('VERCEL') or os.environ.get('AWS_LAMBDA_FUNCTION_NAME'):
             or 'data-quiz-prep="v1"' not in (lesson2.content_html_ru or '')
             or lesson1 is None
             or 'самолёт' in (lesson1.content_html_uk or '')
+            or 'data-first5-card="v1"' not in (lesson1.content_html_ru or '')
             or lesson_er is None
             or 'data-verb-diagram="v3"' not in (lesson_er.content_html_ru or '')
             or 'data-lesson-card="v3"' not in (lesson2.content_html_ru or '')
