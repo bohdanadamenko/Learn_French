@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 15:20+0000\n"
+"POT-Creation-Date: 2026-12-27 22:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -346,8 +346,8 @@ msgstr ""
 #: apps/core/templates/core/placement_test.html:15
 #: apps/core/templates/core/speech_trainer.html:212
 #: apps/core/templates/core/speech_trainer.html:329
-#: apps/core/templates/core/verbs_trainer.html:133
-#: apps/core/templates/core/verbs_trainer.html:194
+#: apps/core/templates/core/verbs_trainer.html:230
+#: apps/core/templates/core/verbs_trainer.html:347
 #: apps/users/templates/users/flashcards_srs.html:162
 msgid "К урокам"
 msgstr "До уроків"
@@ -857,13 +857,17 @@ msgstr "Не вдалося відкрити портал керування п�
 msgid ""
 "Возраст во французском выражается глаголом avoir: «J’ai ... ans», а не «Je "
 "suis»."
-msgstr "Вік у французькій виражається дієсловом avoir: «J’ai ... ans», а не «Je suis»."
+msgstr ""
+"Вік у французькій виражається дієсловом avoir: «J’ai ... ans», а не «Je "
+"suis»."
 
 #: apps/core/dialogue_views.py:117
 msgid ""
 "С ощущениями (faim, soif, froid, chaud, mal) используется глагол avoir: "
 "«J’ai ...»."
-msgstr "З відчуттями (faim, soif, froid, chaud, mal) використовується дієслово avoir: «J’ai ...»."
+msgstr ""
+"З відчуттями (faim, soif, froid, chaud, mal) використовується дієслово "
+"avoir: «J’ai ...»."
 
 #: apps/core/dialogue_views.py:122
 msgid "Слитный артикль: «à + le» всегда сливается в «au»."
@@ -885,23 +889,30 @@ msgstr "Злитий артикль: «de + les» завжди зливаєть�
 msgid ""
 "Глаголы движения (aller, venir, arriver, partir, rester) в Passé Composé "
 "спрягаются с être."
-msgstr "Дієслова руху (aller, venir, arriver, partir, rester) у Passé Composé відмінюються з être."
+msgstr ""
+"Дієслова руху (aller, venir, arriver, partir, rester) у Passé Composé "
+"відмінюються з être."
 
 #: apps/core/dialogue_views.py:147
 msgid "Элизия: перед гласной или немой h местоимение «je» сокращается до «j’»."
-msgstr "Елізія: перед голосною або німою h займенник «je» скорочується до «j’»."
+msgstr ""
+"Елізія: перед голосною або німою h займенник «je» скорочується до «j’»."
 
 #: apps/core/dialogue_views.py:152
 msgid ""
 "В магазине, кафе или учреждении вежливее использовать Conditionnel: «Je "
 "voudrais...»."
-msgstr "У магазині, кафе чи установі ввічливіше використовувати Conditionnel: «Je voudrais...»."
+msgstr ""
+"У магазині, кафе чи установі ввічливіше використовувати Conditionnel: «Je "
+"voudrais...»."
 
 #: apps/core/dialogue_views.py:157
 msgid ""
 "Перед странами женского рода (Belgique, France, Ukraine) используется "
 "предлог «en»."
-msgstr "Перед країнами жіночого роду (Belgique, France, Ukraine) використовується прийменник «en»."
+msgstr ""
+"Перед країнами жіночого роду (Belgique, France, Ukraine) використовується "
+"прийменник «en»."
 
 #: apps/core/dialogue_views.py:162
 msgid "Обратите внимание на апостроф и аксан: «s’il vous plaît»."
@@ -1270,7 +1281,7 @@ msgstr "Для вчителів"
 #: apps/core/templates/core/pricing.html:4
 #: apps/core/templates/core/pricing.html:213
 #: apps/core/templates/core/speech_trainer.html:218
-#: apps/core/templates/core/verbs_trainer.html:139
+#: apps/core/templates/core/verbs_trainer.html:236
 #: apps/users/templates/users/profile.html:498
 msgid "Подписка"
 msgstr "Підписка"
@@ -1771,8 +1782,8 @@ msgstr "Аудіювання"
 
 #: apps/core/templates/core/speech_trainer.html:245
 #: apps/core/templates/core/speech_trainer.html:342
-#: apps/core/templates/core/verbs_trainer.html:156
-#: apps/core/templates/core/verbs_trainer.html:206
+#: apps/core/templates/core/verbs_trainer.html:306
+#: apps/core/templates/core/verbs_trainer.html:360
 msgid "Очки"
 msgstr "Бали"
 
@@ -1819,7 +1830,7 @@ msgid "Следующая фраза"
 msgstr "Наступна фраза"
 
 #: apps/core/templates/core/speech_trainer.html:322
-#: apps/core/templates/core/verbs_trainer.html:189
+#: apps/core/templates/core/verbs_trainer.html:342
 msgid "Тренировка завершена!"
 msgstr "Тренування завершено!"
 
@@ -1865,53 +1876,191 @@ msgid "Не удалось получить доступ к микрофону. 
 msgstr "Не вдалося отримати доступ до мікрофона. Перевірте дозволи браузера."
 
 #: apps/core/templates/core/speech_trainer.html:353
-#: apps/core/templates/core/verbs_trainer.html:209
+#: apps/core/templates/core/verbs_trainer.html:363
 msgid "Ваш результат:"
 msgstr "Ваш результат:"
 
 #: apps/core/templates/core/speech_trainer.html:354
-#: apps/core/templates/core/verbs_trainer.html:210
+#: apps/core/templates/core/verbs_trainer.html:364
 msgid "Начислено"
 msgstr "Нараховано"
 
 #: apps/core/templates/core/verbs_trainer.html:4
-#: apps/core/templates/core/verbs_trainer.html:129
+#: apps/core/templates/core/verbs_trainer.html:226
 msgid "Тренажёр глаголов"
 msgstr "Тренажер дієслів"
 
-#: apps/core/templates/core/verbs_trainer.html:131
-msgid ""
-"Отработайте спряжение главных французских глаголов по временам с мгновенной "
-"проверкой и озвучкой."
-msgstr "Відпрацюйте відмінювання головних французьких дієслів за часами з миттєвою перевіркою та озвученням."
+#: apps/core/templates/core/verbs_trainer.html:228
+msgid "Изучите схему окончаний слева и сразу закрепите спряжение на практике."
+msgstr "Вивчіть схему закінчень ліворуч і одразу закріпіть відмінювання на практиці."
 
-#: apps/core/templates/core/verbs_trainer.html:138
+#: apps/core/templates/core/verbs_trainer.html:235
 msgid "Время Subjonctif (B1) доступно в подписке Pro. Сейчас открыто Présent."
 msgstr "Час Subjonctif (B1) доступний у підписці Pro. Зараз відкрито Présent."
 
-#: apps/core/templates/core/verbs_trainer.html:169
+#: apps/core/templates/core/verbs_trainer.html:255
+msgid "Схема окончаний"
+msgstr "Схема закінчень"
+
+#: apps/core/templates/core/verbs_trainer.html:274
+msgid "Лицо"
+msgstr "Особа"
+
+#: apps/core/templates/core/verbs_trainer.html:286
+msgid "Не читается"
+msgstr "Не читається"
+
+#: apps/core/templates/core/verbs_trainer.html:297
+msgid "Запомните:"
+msgstr "Запам’ятайте:"
+
+#: apps/core/templates/core/verbs_trainer.html:319
 msgid "Введите форму..."
 msgstr "Введіть форму..."
 
-#: apps/core/templates/core/verbs_trainer.html:179
+#: apps/core/templates/core/verbs_trainer.html:331 apps/users/models.py:155
+msgid "Подсказка"
+msgstr "Підказка"
+
+#: apps/core/templates/core/verbs_trainer.html:332
 msgid "Проверить"
 msgstr "Перевірити"
 
-#: apps/core/templates/core/verbs_trainer.html:180
+#: apps/core/templates/core/verbs_trainer.html:333
 msgid "Дальше"
 msgstr "Далі"
 
-#: apps/core/templates/core/verbs_trainer.html:193
+#: apps/core/templates/core/verbs_trainer.html:346
 msgid "Ещё 10 глаголов"
 msgstr "Ще 10 дієслів"
 
-#: apps/core/templates/core/verbs_trainer.html:207
+#: apps/core/templates/core/verbs_trainer.html:361
 msgid "Верно!"
 msgstr "Правильно!"
 
-#: apps/core/templates/core/verbs_trainer.html:208
+#: apps/core/templates/core/verbs_trainer.html:362
 msgid "Правильная форма:"
 msgstr "Правильна форма:"
+
+#: apps/core/templates/core/verbs_trainer.html:365
+msgid "Подсказка:"
+msgstr "Підказка:"
+
+#: apps/core/verbs_views.py:201
+msgid "Основа глагола"
+msgstr "Основа дієслова"
+
+#: apps/core/verbs_views.py:202
+msgid "Личное окончание"
+msgstr "Особове закінчення"
+
+#: apps/core/verbs_views.py:203
+msgid ""
+"Убираем окончание инфинитива (-er / -ir) и добавляем окончание лица. "
+"Окончания -e, -es, -ent не читаются!"
+msgstr "Прибираємо закінчення інфінітива (-er / -ir) і додаємо особове закінчення. Закінчення -e, -es, -ent не читаються!"
+
+#: apps/core/verbs_views.py:212
+msgid "1-я гр. (-ER)"
+msgstr "1-ша гр. (-ER)"
+
+#: apps/core/verbs_views.py:212
+msgid "2-я гр. (-IR)"
+msgstr "2-га гр. (-IR)"
+
+#: apps/core/verbs_views.py:212
+msgid "3-я гр."
+msgstr "3-тя гр."
+
+#: apps/core/verbs_views.py:213
+msgid ""
+"Лайфхак: 4 формы из 6 у глаголов на -ER (je, tu, il/elle, ils/elles) звучат "
+"совершенно одинаково: [парль]!"
+msgstr "Лайфхак: 4 форми з 6 у дієслів на -ER (je, tu, il/elle, ils/elles) звучать абсолютно однаково: [парль]!"
+
+#: apps/core/verbs_views.py:217
+msgid "avoir / être (в Présent)"
+msgstr "avoir / être (у Présent)"
+
+#: apps/core/verbs_views.py:218
+msgid "Participe Passé (-é / -i / -u)"
+msgstr "Participe Passé (-é / -i / -u)"
+
+#: apps/core/verbs_views.py:219
+msgid ""
+"Прошедшее завершённое действие состоит из 2 частей: вспомогательного глагола "
+"+ причастия."
+msgstr "Минула завершена дія складається з 2 частин: допоміжного дієслова + дієприкметника."
+
+#: apps/core/verbs_views.py:228
+msgid "Пример"
+msgstr "Приклад"
+
+#: apps/core/verbs_views.py:229
+msgid ""
+"С глаголом être (aller, venir, partir, arriver, rester...) причастие "
+"согласуется в роде и числе (+e, +s)!"
+msgstr "Із дієсловом être (aller, venir, partir, arriver, rester...) дієприкметник узгоджується в роді й числі (+e, +s)!"
+
+#: apps/core/verbs_views.py:233
+msgid "Основа NOUS (без -ons)"
+msgstr "Основа NOUS (без -ons)"
+
+#: apps/core/verbs_views.py:235
+msgid ""
+"Самое регулярное время! Берём форму nous в Présent (parlons → parl-), "
+"убираем -ons и добавляем окончания."
+msgstr "Найрегулярніший час! Беремо форму nous у Présent (parlons → parl-), прибираємо -ons і додаємо закінчення."
+
+#: apps/core/verbs_views.py:244 apps/core/verbs_views.py:260
+#: apps/core/verbs_views.py:275
+msgid "Окончание"
+msgstr "Закінчення"
+
+#: apps/core/verbs_views.py:245
+msgid ""
+"Единственное исключение во всём языке — глагол être (основа ét-). Окончания "
+"-ais, -ait, -aient звучат одинаково [э]!"
+msgstr "Єдиний виняток у всій мові — дієслово être (основа ét-). Закінчення -ais, -ait, -aient звучать однаково [е]!"
+
+#: apps/core/verbs_views.py:249
+msgid "Инфинитив (или основа + r)"
+msgstr "Інфінітив (або основа + r)"
+
+#: apps/core/verbs_views.py:251
+msgid ""
+"Берём целый инфинитив (parler, finir) и приклеиваем окончания глагола avoir!"
+msgstr "Беремо цілий інфінітив (parler, finir) і приклеюємо закінчення дієслова avoir!"
+
+#: apps/core/verbs_views.py:260
+msgid "Неправильные"
+msgstr "Неправильні"
+
+#: apps/core/verbs_views.py:261
+msgid ""
+"Запомните 4 главных основы: être → ser-, avoir → aur-, aller → ir-, faire → "
+"fer- (+ всегда есть буква R!)."
+msgstr "Запам’ятайте 4 головні основи: être → ser-, avoir → aur-, aller → ir-, faire → fer- (+ завжди є літера R!)."
+
+#: apps/core/verbs_views.py:264
+msgid "Основа ILS (без -ent)"
+msgstr "Основа ILS (без -ent)"
+
+#: apps/core/verbs_views.py:266
+msgid ""
+"Используется после «il faut que», эмоций и сомнений. Берём форму ils в "
+"Présent (parlent → parl-) и добавляем окончания."
+msgstr "Використовується після «il faut que», емоцій і сумнівів. Беремо форму ils у Présent (parlent → parl-) і додаємо закінчення."
+
+#: apps/core/verbs_views.py:275
+msgid "Исключения"
+msgstr "Винятки"
+
+#: apps/core/verbs_views.py:276
+msgid ""
+"Для nous и vous формы совпадают с Imparfait (-ions / -iez). Главные "
+"исключения: être (sois), avoir (aie), faire (fasse), pouvoir (puisse)."
+msgstr "Для nous і vous форми збігаються з Imparfait (-ions / -iez). Головні винятки: être (sois), avoir (aie), faire (fasse), pouvoir (puisse)."
 
 #: apps/lessons/admin.py:14 apps/lessons/admin.py:44
 msgid "Основные настройки"
@@ -2092,10 +2241,6 @@ msgstr "Лицьова сторона"
 #: apps/users/models.py:154
 msgid "Французский перевод"
 msgstr "Французький переклад"
-
-#: apps/users/models.py:155
-msgid "Подсказка"
-msgstr "Підказка"
 
 #: apps/users/models.py:156
 msgid "Интервал (дни)"
