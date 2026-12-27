@@ -3669,6 +3669,78 @@ input:checked + .slider:before {
     color: #A78BFA;
 }
 
+.vc-topic-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    background: rgba(37, 99, 235, 0.1);
+    color: #1D4ED8;
+    border: 1px solid rgba(37, 99, 235, 0.22);
+    white-space: nowrap;
+}
+
+[data-theme="dark"] .vc-topic-badge {
+    background: rgba(59, 130, 246, 0.18);
+    color: #93C5FD;
+    border-color: rgba(147, 197, 253, 0.28);
+}
+
+.vc-tile {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--bg-app);
+    border: 1px solid rgba(148, 163, 184, 0.26);
+    border-left: 3px solid #2563EB;
+}
+
+[data-theme="dark"] .vc-tile {
+    background: rgba(30, 41, 59, 0.68);
+    border-color: rgba(148, 163, 184, 0.18);
+    border-left-color: #3B82F6;
+}
+
+.vc-tile-head {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1.35;
+}
+
+.vc-tile-sub {
+    font-size: 0.93rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+}
+
+/* Commercial readability polish across all lesson body elements */
+.content-card .conjugation-grid > div {
+    font-size: 0.98rem;
+    line-height: 1.55;
+    padding: 14px 16px;
+    border-radius: 14px;
+}
+
+.content-card .example-box {
+    font-size: 1rem;
+    line-height: 1.6;
+    padding: 16px 18px;
+    border-radius: 14px;
+}
+
+.content-card p,
+.content-card li {
+    font-size: 1.01rem;
+    line-height: 1.65;
+}
+
 /* =========================================
    CUSTOM SLEEK SCROLLBAR
    ========================================= */
