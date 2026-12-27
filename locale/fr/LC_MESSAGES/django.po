@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 22:33+0000\n"
+"POT-Creation-Date: 2026-12-27 23:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -938,6 +938,9 @@ msgstr "Prononciation"
 msgid "Глаголы"
 msgstr "Verbes"
 
+msgid "Работа над ошибками"
+msgstr "Révision des erreurs"
+
 msgid "Тест уровня"
 msgstr "Test de niveau"
 
@@ -1306,6 +1309,48 @@ msgstr ""
 "Annulation à tout moment en un clic. Les 90 leçons A1–A2 restent toujours "
 "gratuites."
 
+msgid "Все сложные вопросы из квизов и тренажёра глаголов собираются здесь для быстрого повторения."
+msgstr "Toutes les questions difficiles des quiz et des verbes sont réunies ici pour réviser vite."
+
+msgid "Ошибок нет — отличный темп!"
+msgstr "Aucune erreur — excellent rythme !"
+
+msgid "Когда вы ошибётесь в квизе урока или в тренажёре глаголов, карточка автоматически появится здесь."
+msgstr "Dès que vous faites une erreur dans un quiz ou un verbe, la carte apparaît ici automatiquement."
+
+msgid "Перейти к урокам"
+msgstr "Aller aux leçons"
+
+msgid "Тренажёр глаголов"
+msgstr "Entraîneur de conjugaison"
+
+msgid "Очистить список"
+msgstr "Vider la liste"
+
+msgid "Показать ответ"
+msgstr "Afficher la réponse"
+
+msgid "Прослушать"
+msgstr "Écouter"
+
+msgid "Повторить позже"
+msgstr "Revoir plus tard"
+
+msgid "Запомнил — убрать"
+msgstr "Acquis — retirer"
+
+msgid "Список на повторение"
+msgstr "Liste à réviser"
+
+msgid "На повторении:"
+msgstr "À réviser :"
+
+msgid "Ваш ответ:"
+msgstr "Votre réponse :"
+
+msgid "Убрать"
+msgstr "Retirer"
+
 msgid "Частые вопросы"
 msgstr "Questions fréquentes"
 
@@ -1332,9 +1377,6 @@ msgstr "Score"
 
 msgid "Прослушайте фразу и выберите верный перевод"
 msgstr "Écoutez la phrase et choisissez la bonne traduction"
-
-msgid "Прослушать"
-msgstr "Écouter"
 
 msgid "Медленно"
 msgstr "Lentement"
@@ -1402,9 +1444,6 @@ msgstr "Votre score :"
 msgid "Начислено"
 msgstr "Gagné"
 
-msgid "Тренажёр глаголов"
-msgstr "Entraîneur de conjugaison"
-
 msgid "Изучите схему окончаний слева и сразу закрепите спряжение на практике."
 msgstr ""
 "Étudiez le schéma des terminaisons à gauche puis entraînez-vous "
@@ -1443,7 +1482,9 @@ msgstr "10 autres verbes"
 msgid "Полный список главных глаголов"
 msgstr "Liste complète des verbes essentiels"
 
-msgid "Все ключевые глаголы в одном месте — с формами для выбранного времени и озвучкой."
+msgid ""
+"Все ключевые глаголы в одном месте — с формами для выбранного времени и "
+"озвучкой."
 msgstr "Tous les verbes clés au même endroit — avec conjugaisons et audio."
 
 msgid "Поиск глагола..."
@@ -1780,9 +1821,6 @@ msgid ""
 "Пройдите новые уроки, чтобы их карточки автоматически добавились в тренажёр."
 msgstr ""
 "Terminez de nouvelles leçons pour ajouter automatiquement leurs cartes."
-
-msgid "Перейти к урокам"
-msgstr "Aller aux leçons"
 
 msgid "Новая карточка"
 msgstr "Nouvelle carte"

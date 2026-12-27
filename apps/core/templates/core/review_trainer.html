@@ -1,0 +1,309 @@
+{% extends "classrooms/base_classroom.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Работа над ошибками" %} — FrenchLessons{% endblock %}
+
+{% block content %}
+<style>
+    .rv-stats {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 18px;
+    }
+
+    .rv-drill-box {
+        padding: 26px 22px;
+        border-radius: 18px;
+        background: var(--cr-bg-soft);
+        border: 1px solid var(--cr-border);
+        text-align: center;
+    }
+
+    .rv-q {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: var(--cr-text);
+        margin: 0 0 12px;
+        line-height: 1.45;
+    }
+
+    .rv-user-wrong {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(239, 68, 68, 0.12);
+        color: #DC2626;
+        font-size: 0.88rem;
+        font-weight: 700;
+        margin-bottom: 16px;
+    }
+
+    [data-theme="dark"] .rv-user-wrong { color: #FCA5A5; }
+
+    .rv-answer {
+        display: none;
+        margin: 14px auto 18px;
+        max-width: 520px;
+        padding: 16px 18px;
+        border-radius: 14px;
+        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(16, 185, 129, 0.34);
+        color: #047857;
+        font-size: 1.15rem;
+        font-weight: 800;
+    }
+
+    [data-theme="dark"] .rv-answer { color: #6EE7B7; }
+
+    .rv-actions {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .rv-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-top: 14px;
+    }
+
+    .rv-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: var(--cr-bg-soft);
+        border: 1px solid var(--cr-border);
+        flex-wrap: wrap;
+    }
+
+    .rv-item-q {
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: var(--cr-text);
+        margin-bottom: 4px;
+    }
+
+    .rv-item-ans {
+        font-size: 0.95rem;
+        font-weight: 800;
+        color: #059669;
+    }
+
+    [data-theme="dark"] .rv-item-ans { color: #34D399; }
+</style>
+
+<div class="cr-top-nav">
+    <div>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--cr-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+            <h1 class="cr-title" style="margin:0;">{% trans "Работа над ошибками" %}</h1>
+        </div>
+        <p class="cr-subtitle">{% trans "Все сложные вопросы из квизов и тренажёра глаголов собираются здесь для быстрого повторения." %}</p>
+    </div>
+    <a href="{% url 'core:index' %}" class="cr-btn cr-btn-secondary">← {% trans "К урокам" %}</a>
+</div>
+
+<div class="cr-card" id="rvEmpty" style="display:none; text-align:center; padding:34px 20px;">
+    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:10px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+    <h2 style="margin:0 0 8px;">{% trans "Ошибок нет — отличный темп!" %}</h2>
+    <p class="cr-subtitle" style="margin:0 auto 20px; max-width:460px;">{% trans "Когда вы ошибётесь в квизе урока или в тренажёре глаголов, карточка автоматически появится здесь." %}</p>
+    <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <a href="{% url 'core:index' %}" class="cr-btn cr-btn-primary">{% trans "Перейти к урокам" %}</a>
+        <a href="{% url 'core:verbs_trainer' %}" class="cr-btn cr-btn-secondary">{% trans "Тренажёр глаголов" %}</a>
+    </div>
+</div>
+
+<div id="rvContent" style="display:none;">
+    <div class="cr-card">
+        <div class="rv-stats">
+            <span class="cr-badge" id="rvCountBadge">0</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="cr-btn cr-btn-secondary cr-btn-sm" id="rvSpeedBtn" onclick="rvToggleSpeed()">1×</button>
+                <button type="button" class="cr-btn cr-btn-secondary cr-btn-sm" onclick="rvClearAll()">{% trans "Очистить список" %}</button>
+            </div>
+        </div>
+
+        <div class="rv-drill-box">
+            <div class="rv-q" id="rvQuestion"></div>
+            <div class="rv-user-wrong" id="rvUserWrong" style="display:none;"></div>
+            <div class="rv-answer" id="rvAnswer"></div>
+
+            <div class="rv-actions">
+                <button type="button" class="cr-btn cr-btn-primary" id="rvRevealBtn" onclick="rvReveal()">{% trans "Показать ответ" %}</button>
+                <button type="button" class="cr-btn cr-btn-secondary" id="rvSpeakBtn" style="display:none;" onclick="rvSpeakCurrent()">{% trans "Прослушать" %}</button>
+                <button type="button" class="cr-btn cr-btn-secondary" id="rvLaterBtn" style="display:none;" onclick="rvNextLater()">{% trans "Повторить позже" %}</button>
+                <button type="button" class="cr-btn cr-btn-primary" id="rvMasteredBtn" style="display:none;" onclick="rvMarkMastered()">{% trans "Запомнил — убрать" %}</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="cr-card">
+        <h2 class="cr-card-title" style="margin:0 0 6px;">{% trans "Список на повторение" %}</h2>
+        <div class="rv-list" id="rvList"></div>
+    </div>
+</div>
+
+<script>
+const RV_I18N = {
+    countPrefix: "{% trans 'На повторении:' %}",
+    yourAns: "{% trans 'Ваш ответ:' %}",
+    remove: "{% trans 'Убрать' %}",
+};
+
+let rvItems = [];
+let rvIndex = 0;
+
+function rvLoad() {
+    try {
+        rvItems = JSON.parse(localStorage.getItem('fl_review_mistakes') || '[]');
+    } catch (_e) {
+        rvItems = [];
+    }
+    if (!Array.isArray(rvItems)) rvItems = [];
+    rvIndex = 0;
+    rvRender();
+}
+
+function rvSave() {
+    try { localStorage.setItem('fl_review_mistakes', JSON.stringify(rvItems)); } catch (_e) {}
+}
+
+function rvGetRate() {
+    try { return localStorage.getItem('fl_tts_rate') === 'slow' ? 0.72 : 0.95; } catch (_e) { return 0.95; }
+}
+
+function rvToggleSpeed() {
+    const next = rvGetRate() < 0.8 ? 'normal' : 'slow';
+    try { localStorage.setItem('fl_tts_rate', next); } catch (_e) {}
+    document.getElementById('rvSpeedBtn').textContent = next === 'slow' ? '0.75×' : '1×';
+}
+
+function rvSpeak(text) {
+    if (!('speechSynthesis' in window) || !text) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'fr-FR';
+    u.rate = rvGetRate();
+    window.speechSynthesis.speak(u);
+}
+
+function rvSpeakCurrent() {
+    const item = rvItems[rvIndex];
+    if (item) rvSpeak(item.correct);
+}
+
+function rvRender() {
+    document.getElementById('rvSpeedBtn').textContent = rvGetRate() < 0.8 ? '0.75×' : '1×';
+    const emptyEl = document.getElementById('rvEmpty');
+    const contentEl = document.getElementById('rvContent');
+    if (!rvItems.length) {
+        emptyEl.style.display = 'block';
+        contentEl.style.display = 'none';
+        return;
+    }
+    emptyEl.style.display = 'none';
+    contentEl.style.display = 'block';
+
+    if (rvIndex >= rvItems.length) rvIndex = 0;
+    const item = rvItems[rvIndex];
+
+    document.getElementById('rvCountBadge').textContent = `${RV_I18N.countPrefix} ${rvItems.length}`;
+    document.getElementById('rvQuestion').textContent = item.question;
+    const uw = document.getElementById('rvUserWrong');
+    if (item.user) {
+        uw.textContent = `${RV_I18N.yourAns} ${item.user}`;
+        uw.style.display = 'inline-block';
+    } else {
+        uw.style.display = 'none';
+    }
+
+    const ans = document.getElementById('rvAnswer');
+    ans.textContent = item.correct;
+    ans.style.display = 'none';
+    document.getElementById('rvRevealBtn').style.display = 'inline-flex';
+    document.getElementById('rvSpeakBtn').style.display = 'none';
+    document.getElementById('rvLaterBtn').style.display = 'none';
+    document.getElementById('rvMasteredBtn').style.display = 'none';
+
+    const listEl = document.getElementById('rvList');
+    listEl.innerHTML = '';
+    rvItems.forEach((it, idx) => {
+        const row = document.createElement('div');
+        row.className = 'rv-item';
+        const left = document.createElement('div');
+        const q = document.createElement('div');
+        q.className = 'rv-item-q';
+        q.textContent = it.question;
+        const a = document.createElement('div');
+        a.className = 'rv-item-ans';
+        a.textContent = it.correct;
+        left.appendChild(q);
+        left.appendChild(a);
+
+        const right = document.createElement('div');
+        right.style.display = 'flex';
+        right.style.gap = '6px';
+        const spBtn = document.createElement('button');
+        spBtn.type = 'button';
+        spBtn.className = 'cr-btn cr-btn-secondary cr-btn-sm';
+        spBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>';
+        spBtn.onclick = () => rvSpeak(it.correct);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'cr-btn cr-btn-secondary cr-btn-sm';
+        delBtn.textContent = RV_I18N.remove;
+        delBtn.onclick = () => {
+            rvItems.splice(idx, 1);
+            rvSave();
+            rvRender();
+        };
+
+        right.appendChild(spBtn);
+        right.appendChild(delBtn);
+        row.appendChild(left);
+        row.appendChild(right);
+        listEl.appendChild(row);
+    });
+}
+
+function rvReveal() {
+    document.getElementById('rvAnswer').style.display = 'block';
+    document.getElementById('rvRevealBtn').style.display = 'none';
+    document.getElementById('rvSpeakBtn').style.display = 'inline-flex';
+    document.getElementById('rvLaterBtn').style.display = 'inline-flex';
+    document.getElementById('rvMasteredBtn').style.display = 'inline-flex';
+    rvSpeakCurrent();
+}
+
+function rvNextLater() {
+    rvIndex = (rvIndex + 1) % rvItems.length;
+    rvRender();
+}
+
+function rvMarkMastered() {
+    rvItems.splice(rvIndex, 1);
+    rvSave();
+    rvRender();
+}
+
+function rvClearAll() {
+    rvItems = [];
+    rvSave();
+    rvRender();
+}
+
+rvLoad();
+</script>
+{% endblock %}

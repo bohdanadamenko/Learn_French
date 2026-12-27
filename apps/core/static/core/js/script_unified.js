@@ -1574,16 +1574,46 @@ function checkAnswer(btn) {
 
     // Clear inline feedback banner explaining the result
     const currentCardEl = btn.closest('.quiz-question-card');
+    const advanceQuizStep = () => {
+        if (!currentCardEl) return;
+        const nextCard = currentCardEl.nextElementSibling;
+        if (nextCard && nextCard.classList.contains('quiz-question-card') && nextCard.dataset.inRound === 'true') {
+            currentCardEl.classList.remove('active');
+            nextCard.classList.add('active');
+            quizState.currentQuestion++;
+            updateQuizProgress();
+        } else {
+            showQuizResults();
+        }
+    };
+
+    if (!isCorrect && currentCardEl) {
+        try {
+            const qText = (currentCardEl.querySelector('.quiz-question-text')?.textContent || '').replace(/^❓\s*/, '').trim();
+            const userText = (btn.textContent || '').trim();
+            const saved = JSON.parse(localStorage.getItem('fl_review_mistakes') || '[]');
+            const filtered = saved.filter(m => !(m.question === qText && m.correct === correctAnswerText));
+            filtered.unshift({
+                lessonId: quizState.activeLessonId || '',
+                question: qText,
+                correct: correctAnswerText,
+                user: userText,
+                ts: Date.now(),
+            });
+            localStorage.setItem('fl_review_mistakes', JSON.stringify(filtered.slice(0, 80)));
+        } catch (_e) {}
+    }
+
     if (currentCardEl) {
         const oldFb = currentCardEl.querySelector('.quiz-inline-feedback');
         if (oldFb) oldFb.remove();
         const uiLang = (document.documentElement.lang || 'uk').slice(0, 2).toLowerCase();
         const i18n = {
-            ru: { ok: 'Верно! Отличный ответ (+10 XP).', bad: 'Неверно. Правильный ответ:' },
-            uk: { ok: 'Вірно! Чудова відповідь (+10 XP).', bad: 'Невірно. Правильна відповідь:' },
-            en: { ok: 'Correct! Great answer (+10 XP).', bad: 'Not quite. Correct answer:' },
-            fr: { ok: 'Correct ! Bonne réponse (+10 XP).', bad: 'Incorrect. Bonne réponse :' },
-        }[uiLang] || { ok: 'Вірно! (+10 XP)', bad: 'Правильна відповідь:' };
+            ru: { ok: 'Верно! Отличный ответ (+10 XP).', bad: 'Неверно. Правильный ответ:', next: 'Понял, дальше →' },
+            uk: { ok: 'Вірно! Чудова відповідь (+10 XP).', bad: 'Невірно. Правильна відповідь:', next: 'Зрозумів, далі →' },
+            en: { ok: 'Correct! Great answer (+10 XP).', bad: 'Not quite. Correct answer:', next: 'Got it, next →' },
+            fr: { ok: 'Correct ! Bonne réponse (+10 XP).', bad: 'Incorrect. Bonne réponse :', next: 'Compris, suivant →' },
+        }[uiLang] || { ok: 'Вірно! (+10 XP)', bad: 'Правильна відповідь:', next: 'Далі →' };
 
         const fb = document.createElement('div');
         fb.className = `quiz-inline-feedback ${isCorrect ? 'ok' : 'bad'}`;
@@ -1591,30 +1621,32 @@ function checkAnswer(btn) {
         const iconSvg = isCorrect
             ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
             : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>';
+        const msgWrap = document.createElement('div');
+        msgWrap.className = 'quiz-fb-body';
         const msgSpan = document.createElement('span');
         msgSpan.textContent = isCorrect ? i18n.ok : `${i18n.bad} ${correctAnswerText}`;
+        msgWrap.appendChild(msgSpan);
         fb.innerHTML = iconSvg;
-        fb.appendChild(msgSpan);
+        fb.appendChild(msgWrap);
+
+        if (!isCorrect) {
+            const nextBtn = document.createElement('button');
+            nextBtn.type = 'button';
+            nextBtn.className = 'quiz-next-btn';
+            nextBtn.textContent = i18n.next;
+            nextBtn.addEventListener('click', advanceQuizStep);
+            fb.appendChild(nextBtn);
+        }
         currentCardEl.appendChild(fb);
     }
 
     // Disable all buttons in this card
     allBtns.forEach(b => b.disabled = true);
 
-    // Move to next question in this randomized round after delay (longer on mistakes so user reads the answer)
-    setTimeout(() => {
-        const currentCard = btn.closest('.quiz-question-card');
-        const nextCard = currentCard.nextElementSibling;
-
-        if (nextCard && nextCard.classList.contains('quiz-question-card') && nextCard.dataset.inRound === 'true') {
-            currentCard.classList.remove('active');
-            nextCard.classList.add('active');
-            quizState.currentQuestion++;
-            updateQuizProgress();
-        } else {
-            showQuizResults();
-        }
-    }, isCorrect ? 1300 : 2300);
+    // Auto-advance only on correct answers; on mistakes let user click "Got it, next" without rushing
+    if (isCorrect) {
+        setTimeout(advanceQuizStep, 1100);
+    }
 }
 
 function updateQuizProgress() {
@@ -1685,6 +1717,37 @@ function cleanFrenchForSpeech(rawText) {
         .trim();
 }
 
+function getTtsRate() {
+    try {
+        return localStorage.getItem('fl_tts_rate') === 'slow' ? 0.72 : 0.95;
+    } catch (_e) {
+        return 0.95;
+    }
+}
+
+function toggleTtsSpeed() {
+    const next = getTtsRate() < 0.8 ? 'normal' : 'slow';
+    try { localStorage.setItem('fl_tts_rate', next); } catch (_e) {}
+    document.querySelectorAll('.vc-speed-toggle').forEach(btn => {
+        btn.classList.toggle('is-slow', next === 'slow');
+        btn.textContent = next === 'slow' ? '0.75×' : '1×';
+    });
+}
+
+function pickBestFrenchVoice() {
+    const voices = window.speechSynthesis.getVoices() || [];
+    const preferredNames = ['Google français', 'Thomas', 'Amélie', 'Amelie', 'Audrey', 'Aurélie', 'Hortense'];
+    for (const name of preferredNames) {
+        const match = voices.find(v => v.name && v.name.toLowerCase().includes(name.toLowerCase()) && /^fr/i.test(v.lang));
+        if (match) return match;
+    }
+    return (
+        voices.find(v => /^fr[-_]BE/i.test(v.lang)) ||
+        voices.find(v => /^fr[-_]FR/i.test(v.lang)) ||
+        voices.find(v => /^fr/i.test(v.lang))
+    );
+}
+
 function speakFrench(text, btnEl) {
     if (!('speechSynthesis' in window)) return;
     const phrase = cleanFrenchForSpeech(text);
@@ -1693,19 +1756,15 @@ function speakFrench(text, btnEl) {
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(phrase);
     utterance.lang = 'fr-FR';
-    utterance.rate = 0.92;
+    utterance.rate = getTtsRate();
 
-    const voices = window.speechSynthesis.getVoices() || [];
-    const frVoice =
-        voices.find(v => /^fr[-_]BE/i.test(v.lang)) ||
-        voices.find(v => /^fr[-_]FR/i.test(v.lang)) ||
-        voices.find(v => /^fr/i.test(v.lang));
+    const frVoice = pickBestFrenchVoice();
     if (frVoice) {
         utterance.voice = frVoice;
         utterance.lang = frVoice.lang;
     }
 
-    document.querySelectorAll('.flip-audio-btn.speaking').forEach(b => b.classList.remove('speaking'));
+    document.querySelectorAll('.flip-audio-btn.speaking, .vc-audio-btn.speaking').forEach(b => b.classList.remove('speaking'));
     if (btnEl) {
         btnEl.classList.add('speaking');
         utterance.onend = () => btnEl.classList.remove('speaking');
@@ -1716,12 +1775,14 @@ function speakFrench(text, btnEl) {
 
 function attachFlashcardAudioButtons() {
     if (typeof window === 'undefined') return;
+    const SPEAKER_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>';
+
+    // 1. Flip cards
     document.querySelectorAll('.flip-card-back').forEach(back => {
         if (back.querySelector('.flip-audio-btn')) return;
         const strong = back.querySelector('strong');
         if (!strong) return;
         const raw = strong.textContent.trim();
-        // Skip purely phonetic IPA cards like "[ё] / [э]"
         if (!raw || raw.startsWith('[')) return;
 
         const btn = document.createElement('button');
@@ -1729,13 +1790,52 @@ function attachFlashcardAudioButtons() {
         btn.className = 'flip-audio-btn';
         btn.title = 'Écouter la prononciation';
         btn.setAttribute('aria-label', `Écouter : ${raw}`);
-        btn.textContent = '🔊';
+        btn.innerHTML = SPEAKER_SVG;
         btn.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
             speakFrench(raw, btn);
         });
         back.appendChild(btn);
+    });
+
+    // 2. Speed toggle + 1-click audio buttons inside .vc-card verb diagrams
+    const isSlow = getTtsRate() < 0.8;
+    document.querySelectorAll('.vc-card[data-verb-diagram]').forEach(card => {
+        const head = card.querySelector('.vc-head');
+        if (head && !head.querySelector('.vc-speed-toggle')) {
+            const sp = document.createElement('button');
+            sp.type = 'button';
+            sp.className = `vc-speed-toggle${isSlow ? ' is-slow' : ''}`;
+            sp.title = 'Audio speed (1x / 0.75x)';
+            sp.textContent = isSlow ? '0.75×' : '1×';
+            sp.addEventListener('click', toggleTtsSpeed);
+            head.appendChild(sp);
+        }
+
+        card.querySelectorAll('.vc-row, .vc-modal-row').forEach(row => {
+            if (row.querySelector('.vc-audio-btn')) return;
+            const pron = (row.querySelector('.vc-pron, .vc-modal-pron')?.textContent || '').split('/')[0].trim();
+            const word = (row.querySelector('.vc-word, .vc-modal-word')?.textContent || '').trim();
+            if (!word) return;
+            const phrase = pron && !pron.includes('(') ? `${pron} ${word}`.replace(/’\s+/, '’') : word;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'vc-audio-btn';
+            btn.title = `Écouter : ${phrase}`;
+            btn.setAttribute('aria-label', `Écouter : ${phrase}`);
+            btn.innerHTML = SPEAKER_SVG;
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                speakFrench(phrase, btn);
+            });
+            const right = row.querySelector('.vc-row-right');
+            if (right) {
+                right.appendChild(btn);
+            } else {
+                row.appendChild(btn);
+            }
+        });
     });
 }
 

@@ -626,7 +626,14 @@ function checkVerbAnswer(e) {
         fb.innerHTML = `<span>✅ <strong>${VB_I18N.correct}</strong> ${item.full}</span><button type="button" class="cr-btn cr-btn-secondary cr-btn-sm" onclick="speakVerb('${item.full.replace(/'/g, "\\'")}')">🔊</button>`;
     } else {
         fb.className = 'vb-feedback show bad';
-        fb.innerHTML = `<span>❌ ${VB_I18N.wrongPrefix} <strong>${item.full}</strong></span><button type="button" class="cr-btn cr-btn-secondary cr-btn-sm" onclick="speakVerb('${item.full.replace(/'/g, "\\'")}')">🔊</button>`;
+        fb.innerHTML = `<span>${VB_I18N.wrongPrefix} <strong>${item.full}</strong></span><button type="button" class="cr-btn cr-btn-secondary cr-btn-sm" onclick="speakVerb('${item.full.replace(/'/g, "\\'")}')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></button>`;
+        try {
+            const qText = `${item.inf} (${item.meaning}) — ${item.pronoun} …`;
+            const saved = JSON.parse(localStorage.getItem('fl_review_mistakes') || '[]');
+            const filtered = saved.filter(m => !(m.question === qText && m.correct === item.full));
+            filtered.unshift({ lessonId: 'verbs-trainer', question: qText, correct: item.full, user: inp.value.trim(), ts: Date.now() });
+            localStorage.setItem('fl_review_mistakes', JSON.stringify(filtered.slice(0, 80)));
+        } catch (_e) {}
     }
     speakVerb(item.full);
 }

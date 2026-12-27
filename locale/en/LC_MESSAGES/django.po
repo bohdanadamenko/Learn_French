@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 22:33+0000\n"
+"POT-Creation-Date: 2026-12-27 23:06+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -927,6 +927,9 @@ msgstr "Pronunciation"
 msgid "Глаголы"
 msgstr "Verbs"
 
+msgid "Работа над ошибками"
+msgstr "Mistakes Review"
+
 msgid "Тест уровня"
 msgstr "Level Test"
 
@@ -1295,6 +1298,48 @@ msgid ""
 "остаются бесплатными."
 msgstr "Cancel anytime in one click. All 90 A1–A2 lessons always remain free."
 
+msgid "Все сложные вопросы из квизов и тренажёра глаголов собираются здесь для быстрого повторения."
+msgstr "All tricky questions from lesson quizzes and the verb trainer are collected here for quick review."
+
+msgid "Ошибок нет — отличный темп!"
+msgstr "Zero mistakes — great pace!"
+
+msgid "Когда вы ошибётесь в квизе урока или в тренажёре глаголов, карточка автоматически появится здесь."
+msgstr "Whenever you miss a question in a lesson quiz or the verb trainer, a review card appears here automatically."
+
+msgid "Перейти к урокам"
+msgstr "Go to lessons"
+
+msgid "Тренажёр глаголов"
+msgstr "Verb Conjugation Trainer"
+
+msgid "Очистить список"
+msgstr "Clear list"
+
+msgid "Показать ответ"
+msgstr "Show answer"
+
+msgid "Прослушать"
+msgstr "Listen"
+
+msgid "Повторить позже"
+msgstr "Review later"
+
+msgid "Запомнил — убрать"
+msgstr "Mastered — remove"
+
+msgid "Список на повторение"
+msgstr "Review list"
+
+msgid "На повторении:"
+msgstr "To review:"
+
+msgid "Ваш ответ:"
+msgstr "Your answer:"
+
+msgid "Убрать"
+msgstr "Remove"
+
 msgid "Частые вопросы"
 msgstr "Frequently Asked Questions"
 
@@ -1319,9 +1364,6 @@ msgstr "Score"
 
 msgid "Прослушайте фразу и выберите верный перевод"
 msgstr "Listen to the phrase and choose the right translation"
-
-msgid "Прослушать"
-msgstr "Listen"
 
 msgid "Медленно"
 msgstr "Slowly"
@@ -1388,9 +1430,6 @@ msgstr "Your score:"
 msgid "Начислено"
 msgstr "Earned"
 
-msgid "Тренажёр глаголов"
-msgstr "Verb Conjugation Trainer"
-
 msgid "Изучите схему окончаний слева и сразу закрепите спряжение на практике."
 msgstr ""
 "Study the endings chart on the left and practice conjugating right away."
@@ -1429,8 +1468,12 @@ msgstr "10 More Verbs"
 msgid "Полный список главных глаголов"
 msgstr "Complete Essential Verbs List"
 
-msgid "Все ключевые глаголы в одном месте — с формами для выбранного времени и озвучкой."
-msgstr "All core French verbs in one place — with forms for the selected tense and audio."
+msgid ""
+"Все ключевые глаголы в одном месте — с формами для выбранного времени и "
+"озвучкой."
+msgstr ""
+"All core French verbs in one place — with forms for the selected tense and "
+"audio."
 
 msgid "Поиск глагола..."
 msgstr "Search a verb..."
@@ -1764,9 +1807,6 @@ msgid ""
 "Пройдите новые уроки, чтобы их карточки автоматически добавились в тренажёр."
 msgstr ""
 "Complete new lessons to automatically add their flashcards to your trainer."
-
-msgid "Перейти к урокам"
-msgstr "Go to lessons"
 
 msgid "Новая карточка"
 msgstr "New card"

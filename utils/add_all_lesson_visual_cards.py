@@ -129,19 +129,58 @@ def _strip_leading_emoji(s: str) -> str:
     return EMOJI_PREFIX_RE.sub('', s or '').strip()
 
 
+DECORATIVE_EMOJI_RE = re.compile(
+    r'[\U0001F300-\U0001FAFF\u2600-\u27BF\uFE0F]+'
+)
+HEADING_OR_CALLOUT_RE = re.compile(
+    r'(<(?:h2|h3)[^>]*>|<div[^>]*class="callout-title"[^>]*>)(.*?)(</(?:h2|h3)>|</div>)',
+    re.S | re.I,
+)
+
+SHORT_TOPIC = {
+    'ru': {1: 'Основы A1', 2: 'Грамматика A1–A2', 3: 'Глаголы и времена', 4: 'Лексика A1–A2', 5: 'Жизнь в Бельгии', 6: 'Живое общение', 7: 'Культура Бельгии', 8: 'Noël', 9: 'Уровень B1'},
+    'uk': {1: 'Основи A1', 2: 'Граматика A1–A2', 3: 'Дієслова та часи', 4: 'Лексика A1–A2', 5: 'Життя в Бельгії', 6: 'Живе спілкування', 7: 'Культура Бельгії', 8: 'Noël', 9: 'Рівень B1'},
+    'en': {1: 'Basics A1', 2: 'Grammar A1–A2', 3: 'Verbs & Tenses', 4: 'Vocabulary A1–A2', 5: 'Life in Belgium', 6: 'Real Dialogues', 7: 'Belgian Culture', 8: 'Noël', 9: 'Level B1'},
+    'fr': {1: 'Bases A1', 2: 'Grammaire A1–A2', 3: 'Verbes et temps', 4: 'Vocabulaire A1–A2', 5: 'Vie en Belgique', 6: 'Dialogues réels', 7: 'Culture belge', 8: 'Noël', 9: 'Niveau B1'},
+}
+
+
+def _clean_sentence(txt: str, max_len: int) -> str:
+    """Trim cleanly to a complete sentence or clause without awkward mid-word ellipsis."""
+    txt = SPACE_RE.sub(' ', (txt or '')).strip()
+    if len(txt) <= max_len:
+        return txt
+    # Prefer ending at a full sentence boundary
+    for sep in ('. ', '! ', '? '):
+        idx = txt.find(sep, 35, max_len)
+        if idx != -1:
+            return txt[:idx + 1].strip()
+    # Otherwise cut at semicolon, em-dash, or comma cleanly
+    for sep in ('; ', ' — ', ', '):
+        idx = txt.rfind(sep, 25, max_len)
+        if idx != -1:
+            return txt[:idx].strip(' ,;—–-')
+    return txt[:max_len].rsplit(' ', 1)[0].strip(' ,;—–-:')
+
+
+def _polish_headings_and_callouts(html_str: str) -> str:
+    """Remove cluttered decorative emojis from h2/h3/callout-title while keeping Belgian flag if present."""
+    def _repl(m):
+        open_tag, inner, close_tag = m.group(1), m.group(2), m.group(3)
+        # Keep Belgian flag 🇧🇪 if explicitly used in callout-belgium, strip other decorative clutter
+        cleaned_inner = DECORATIVE_EMOJI_RE.sub('', inner)
+        cleaned_inner = re.sub(r'^\s+', '', cleaned_inner)
+        return f'{open_tag}{cleaned_inner}{close_tag}'
+    return HEADING_OR_CALLOUT_RE.sub(_repl, html_str)
+
+
 def _extract_subtitle(body_html: str) -> str:
-    """Extract the first clean explanatory paragraph (<= 165 chars)."""
+    """Extract the first clean explanatory sentence without awkward truncation."""
     for m in re.finditer(r'<p[^>]*>(.*?)</p>', body_html, re.S | re.I):
         txt = _strip_leading_emoji(_clean_text(m.group(1)))
-        if len(txt) < 28 or txt.startswith('Нажимайте') or txt.startswith('Натискайте') or txt.startswith('Click'):
+        if len(txt) < 28 or txt.startswith(('Нажимайте', 'Натискайте', 'Click', 'Cliquez')):
             continue
-        if len(txt) > 165:
-            cut = txt[:162]
-            if '.' in cut[60:]:
-                txt = cut[:cut.rfind('.') + 1]
-            else:
-                txt = cut.rsplit(' ', 1)[0] + '…'
-        return txt
+        return _clean_sentence(txt, 155)
     return ''
 
 
@@ -166,8 +205,8 @@ def _extract_key_pairs(body_html: str) -> list[tuple[str, str]]:
         key = low[:28]
         if key in seen:
             return
-        if len(detail) > 92:
-            detail = detail[:89].rsplit(' ', 1)[0] + '…'
+        if len(detail) > 90:
+            detail = _clean_sentence(detail, 90)
         seen.add(key)
         pairs.append((head, detail))
 
@@ -243,7 +282,7 @@ def _render_summary_card(title: str, subtitle: str, items: list[tuple[str, str]]
     sub_html = f'<p class="vc-subtitle">{html_lib.escape(subtitle)}</p>' if subtitle else ''
     return (
         '<!--VC_AUTO_START-->'
-        '<section class="vc-card vc-card-summary" data-lesson-card="v2">'
+        '<section class="vc-card vc-card-summary" data-lesson-card="v3">'
         '<div class="vc-head">'
         '<div>'
         f'<h3 class="vc-title">{html_lib.escape(title)}</h3>'
@@ -266,17 +305,26 @@ def main():
     low_items = []
 
     for lesson in lessons:
-        # Skip the 20 lessons that already have bespoke conjugation/formula cards
-        if 'data-verb-diagram="v2"' in (lesson.content_html_ru or ''):
+        # Polish headings & callout titles in ALL 102 lessons (including the 20 bespoke verb lessons)
+        is_bespoke = 'data-verb-diagram="v3"' in (lesson.content_html_ru or '')
+        if is_bespoke:
+            for lang in ('ru', 'uk', 'en', 'fr'):
+                raw = getattr(lesson, f'content_html_{lang}', None) or ''
+                setattr(lesson, f'content_html_{lang}', _polish_headings_and_callouts(raw))
+            lesson.content_html = lesson.content_html_ru
+            lesson.save(update_fields=[
+                'content_html', 'content_html_ru', 'content_html_uk', 'content_html_en', 'content_html_fr'
+            ])
             skipped_bespoke += 1
             continue
 
         for lang in ('ru', 'uk', 'en', 'fr'):
             raw = getattr(lesson, f'content_html_{lang}', None) or ''
-            cleaned = AUTO_CARD_RE.sub('', raw).lstrip()
-            topic_title = _strip_leading_emoji(getattr(lesson.topic, f'title_{lang}', None) or lesson.topic.title_ru)
-            if len(topic_title) > 28:
-                topic_title = topic_title[:26].rstrip() + '…'
+            cleaned = _polish_headings_and_callouts(AUTO_CARD_RE.sub('', raw).lstrip())
+            topic_title = SHORT_TOPIC.get(lang, SHORT_TOPIC['ru']).get(
+                lesson.topic.order,
+                _strip_leading_emoji(getattr(lesson.topic, f'title_{lang}', None) or lesson.topic.title_ru)
+            )
 
             if lesson.data_lesson_id == 'lesson1':
                 card = _render_summary_card(
