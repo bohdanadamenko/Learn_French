@@ -1359,6 +1359,8 @@ function startQuiz() {
         const inRound = idx < roundSize;
         card.dataset.inRound = inRound ? 'true' : 'false';
         card.classList.toggle('active', idx === 0);
+        const prevFb = card.querySelector('.quiz-inline-feedback');
+        if (prevFb) prevFb.remove();
         const choicesWrap = card.querySelector('.quiz-choices');
         if (choicesWrap) {
             choicesWrap.classList.remove('answered');
@@ -1542,6 +1544,13 @@ function checkAnswer(btn) {
     const segments = quizContainer?.querySelectorAll('.quiz-segment');
     const currentSegment = segments ? segments[quizState.currentQuestion] : null;
     
+    let correctAnswerText = '';
+    allBtns.forEach(b => {
+        if (b.dataset.isCorrect === 'true') {
+            correctAnswerText = (b.textContent || '').trim();
+        }
+    });
+
     if (isCorrect) {
         btn.classList.add('correct');
         quizState.score++;
@@ -1563,10 +1572,36 @@ function checkAnswer(btn) {
         });
     }
 
+    // Clear inline feedback banner explaining the result
+    const currentCardEl = btn.closest('.quiz-question-card');
+    if (currentCardEl) {
+        const oldFb = currentCardEl.querySelector('.quiz-inline-feedback');
+        if (oldFb) oldFb.remove();
+        const uiLang = (document.documentElement.lang || 'uk').slice(0, 2).toLowerCase();
+        const i18n = {
+            ru: { ok: 'Верно! Отличный ответ (+10 XP).', bad: 'Неверно. Правильный ответ:' },
+            uk: { ok: 'Вірно! Чудова відповідь (+10 XP).', bad: 'Невірно. Правильна відповідь:' },
+            en: { ok: 'Correct! Great answer (+10 XP).', bad: 'Not quite. Correct answer:' },
+            fr: { ok: 'Correct ! Bonne réponse (+10 XP).', bad: 'Incorrect. Bonne réponse :' },
+        }[uiLang] || { ok: 'Вірно! (+10 XP)', bad: 'Правильна відповідь:' };
+
+        const fb = document.createElement('div');
+        fb.className = `quiz-inline-feedback ${isCorrect ? 'ok' : 'bad'}`;
+        fb.setAttribute('role', 'status');
+        const iconSvg = isCorrect
+            ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+            : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>';
+        const msgSpan = document.createElement('span');
+        msgSpan.textContent = isCorrect ? i18n.ok : `${i18n.bad} ${correctAnswerText}`;
+        fb.innerHTML = iconSvg;
+        fb.appendChild(msgSpan);
+        currentCardEl.appendChild(fb);
+    }
+
     // Disable all buttons in this card
     allBtns.forEach(b => b.disabled = true);
 
-    // Move to next question in this randomized round after delay
+    // Move to next question in this randomized round after delay (longer on mistakes so user reads the answer)
     setTimeout(() => {
         const currentCard = btn.closest('.quiz-question-card');
         const nextCard = currentCard.nextElementSibling;
@@ -1579,7 +1614,7 @@ function checkAnswer(btn) {
         } else {
             showQuizResults();
         }
-    }, 1500);
+    }, isCorrect ? 1300 : 2300);
 }
 
 function updateQuizProgress() {
@@ -1722,14 +1757,22 @@ function showQuizResults() {
 
     const percent = quizState.totalQuestions > 0 ? Math.round((quizState.score / quizState.totalQuestions) * 100) : 100;
     
-    // Dynamic badge based on result
+    // Dynamic localized badge based on result
     if (victoryBadge) {
+        const uiLang = (document.documentElement.lang || 'uk').slice(0, 2).toLowerCase();
+        const msgs = {
+            ru: { p100: 'Идеально (100%) — урок пройден', p70: 'Отличный результат — урок засчитан', low: 'Хорошая попытка — повторите сложные моменты' },
+            uk: { p100: 'Ідеально (100%) — урок пройдено', p70: 'Чудовий результат — урок зараховано', low: 'Гарна спроба — повторіть складні моменти' },
+            en: { p100: 'Perfect (100%) — Lesson Completed', p70: 'Great job — Lesson Completed', low: 'Good effort — review the tricky points' },
+            fr: { p100: 'Impeccable (100%) — Leçon validée', p70: 'Très bien — Leçon validée', low: 'Bon travail — révisez les points clés' },
+        }[uiLang] || { p100: 'Ідеально (100%)', p70: 'Чудовий результат', low: 'Гарна спроба' };
+
         if (percent === 100) {
-            victoryBadge.textContent = '🌟 Impeccable ! (100%)';
+            victoryBadge.textContent = msgs.p100;
         } else if (percent >= 70) {
-            victoryBadge.textContent = '👏 Très bien !';
+            victoryBadge.textContent = msgs.p70;
         } else {
-            victoryBadge.textContent = '💪 Bon travail !';
+            victoryBadge.textContent = msgs.low;
         }
     }
 

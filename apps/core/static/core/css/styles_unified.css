@@ -3098,91 +3098,192 @@ input:checked + .slider:before {
    MODERN CALLOUT CARDS & NOTICES
    ========================================= */
 .callout-box {
-    margin: 20px 0;
-    padding: 16px 20px;
-    border-radius: 14px;
-    border-left: 4px solid;
+    margin: 22px 0;
+    padding: 18px 22px;
+    border-radius: 16px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-left-width: 5px;
     position: relative;
+    box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.08);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .callout-box:hover {
-    transform: translateY(-2px);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.12);
 }
 
 .callout-title {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-weight: 700;
-    font-size: 1rem;
-    margin-bottom: 6px;
+    font-weight: 800;
+    font-size: 1.06rem;
+    letter-spacing: -0.01em;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.22);
 }
 
 .callout-content {
-    font-size: 0.95rem;
-    line-height: 1.55;
+    font-size: 1rem;
+    line-height: 1.65;
     color: var(--text-primary);
+}
+
+.callout-content p {
+    margin: 0 0 8px;
+}
+
+.callout-content p:last-child,
+.callout-content ul:last-child {
+    margin-bottom: 0;
+}
+
+.callout-content ul {
+    padding-left: 20px;
+    margin: 6px 0;
+}
+
+.callout-content li {
+    margin-bottom: 5px;
 }
 
 /* Tip / Astuce (Amber/Gold) */
 .callout-tip {
-    border-left-color: #F59E0B;
-    background: rgba(245, 158, 11, 0.08);
-    border: 1px solid rgba(245, 158, 11, 0.2);
-    border-left-width: 4px;
+    background: rgba(245, 158, 11, 0.09);
+    border-color: rgba(245, 158, 11, 0.28);
+    border-left-color: #D97706;
+}
+
+[data-theme="dark"] .callout-tip {
+    background: rgba(245, 158, 11, 0.13);
+    border-color: rgba(251, 191, 36, 0.26);
+    border-left-color: #FBBF24;
 }
 
 .callout-tip .callout-title {
-    color: #D97706;
+    color: #B45309;
+    border-bottom-color: rgba(245, 158, 11, 0.22);
 }
 
 [data-theme="dark"] .callout-tip .callout-title {
-    color: #FBBF24;
+    color: #FCD34D;
 }
 
 /* Belgium / Regional differences (Belgian Red) */
 .callout-belgium {
-    border-left-color: #EF4444;
     background: rgba(239, 68, 68, 0.08);
-    border: 1px solid rgba(239, 68, 68, 0.2);
-    border-left-width: 4px;
+    border-color: rgba(239, 68, 68, 0.26);
+    border-left-color: #DC2626;
+}
+
+[data-theme="dark"] .callout-belgium {
+    background: rgba(239, 68, 68, 0.13);
+    border-color: rgba(248, 113, 113, 0.26);
+    border-left-color: #F87171;
 }
 
 .callout-belgium .callout-title {
-    color: #DC2626;
+    color: #B91C1C;
+    border-bottom-color: rgba(239, 68, 68, 0.2);
 }
 
 [data-theme="dark"] .callout-belgium .callout-title {
-    color: #F87171;
+    color: #FCA5A5;
 }
 
-/* Warning / Faux amis (Pink/Rose) */
-.callout-warning {
-    border-left-color: #E11D48;
+/* Warning / Faux amis (Crimson/Rose) */
+.callout-warning,
+.example-box.warning {
     background: rgba(225, 29, 72, 0.08);
-    border: 1px solid rgba(225, 29, 72, 0.2);
-    border-left-width: 4px;
+    border: 1px solid rgba(225, 29, 72, 0.28);
+    border-left: 5px solid #E11D48;
+}
+
+[data-theme="dark"] .callout-warning,
+[data-theme="dark"] .example-box.warning {
+    background: rgba(225, 29, 72, 0.14);
+    border-color: rgba(251, 113, 133, 0.28);
+    border-left-color: #FB7185;
 }
 
 .callout-warning .callout-title {
-    color: #E11D48;
+    color: #BE123C;
+    border-bottom-color: rgba(225, 29, 72, 0.2);
 }
 
 [data-theme="dark"] .callout-warning .callout-title {
-    color: #FB7185;
+    color: #FDA4AF;
 }
 
 /* Grammar Rule (Blue) */
 .callout-rule {
-    border-left-color: var(--accent-blue);
-    background: rgba(59, 130, 246, 0.08);
-    border: 1px solid rgba(59, 130, 246, 0.2);
-    border-left-width: 4px;
+    background: rgba(37, 99, 235, 0.08);
+    border-color: rgba(37, 99, 235, 0.26);
+    border-left-color: #2563EB;
+}
+
+[data-theme="dark"] .callout-rule {
+    background: rgba(59, 130, 246, 0.13);
+    border-color: rgba(96, 165, 250, 0.28);
+    border-left-color: #60A5FA;
 }
 
 .callout-rule .callout-title {
-    color: var(--accent-blue);
+    color: #1D4ED8;
+    border-bottom-color: rgba(37, 99, 235, 0.2);
+}
+
+[data-theme="dark"] .callout-rule .callout-title {
+    color: #93C5FD;
+}
+
+/* Inline Quiz Answer Feedback Banner */
+.quiz-inline-feedback {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border: 1px solid transparent;
+    animation: vcFadeIn 0.2s ease;
+}
+
+.quiz-inline-feedback.ok {
+    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(16, 185, 129, 0.35);
+    color: #047857;
+}
+
+[data-theme="dark"] .quiz-inline-feedback.ok {
+    background: rgba(16, 185, 129, 0.18);
+    color: #6EE7B7;
+}
+
+.quiz-inline-feedback.bad {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.34);
+    color: #B91C1C;
+}
+
+[data-theme="dark"] .quiz-inline-feedback.bad {
+    background: rgba(239, 68, 68, 0.16);
+    color: #FCA5A5;
+}
+
+.quiz-inline-feedback svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+@keyframes vcFadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 /* =========================================
