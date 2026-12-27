@@ -103,6 +103,8 @@ class SignUpView(generic.CreateView):
                     self.request,
                     _('По приглашению друга вам начислено 14 дней Pro бесплатно!'),
                 )
+        from apps.core.retention_views import send_welcome_email
+        send_welcome_email(new_user, self.request)
         return response
 
 

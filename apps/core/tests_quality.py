@@ -67,7 +67,7 @@ class PlatformQualityTests(TestCase):
         self.assertTrue(fixture.exists())
         data = json.loads(fixture.read_text(encoding='utf-8'))
         lessons = [obj for obj in data if obj.get('model') == 'lessons_app.lesson']
-        self.assertGreaterEqual(len(lessons), 102)
+        self.assertGreaterEqual(len(lessons), 108)
         for obj in lessons:
             fields = obj['fields']
             slug = fields.get('data_lesson_id')
@@ -102,3 +102,7 @@ class PlatformQualityTests(TestCase):
         self.assertEqual(friend.referred_by_id, inviter.id)
         self.assertTrue(inviter.is_pro)
         self.assertTrue(friend.is_pro)
+
+    def test_retention_cron_endpoint_is_protected(self):
+        resp = self.client.get('/api/cron/retention/')
+        self.assertIn(resp.status_code, (401, 503))

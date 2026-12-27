@@ -2157,6 +2157,126 @@
   }
 },
 {
+  "model": "lessons_app.lesson",
+  "pk": 111,
+  "fields": {
+    "topic": 9,
+    "title": "Косвенная речь в прошедшем времени (Concordance des temps)",
+    "title_uk": "Косвенная речь в прошедшем времени (Concordance des temps)",
+    "title_ru": "Косвенная речь в прошедшем времени (Concordance des temps)",
+    "title_en": "Reported Speech in the Past (Concordance des temps)",
+    "title_fr": "Le discours rapporté au passé (Concordance des temps)",
+    "data_lesson_id": "lesson-b1-discours-rapporte",
+    "content_html": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Согласование времён после «Il a dit que…»</h3><p class=\"vc-subtitle\">Если вводный глагол стоит в прошлом (a dit, a demandé), время внутри придаточного сдвигается назад.</p></div><span class=\"vc-topic-badge\">Уровень B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">Présent → Imparfait</div><div class=\"vc-tile-sub\">«Je suis prêt» → Il a dit qu’il était prêt.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Passé Composé → Plus-que-parfait</div><div class=\"vc-tile-sub\">«J’ai fini» → Elle a dit qu’elle avait fini.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Futur Simple → Conditionnel</div><div class=\"vc-tile-sub\">«Je viendrai» → Il a promis qu’il viendrait.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Impératif → de + Infinitif</div><div class=\"vc-tile-sub\">«Viens !» → Elle m’a dit de venir.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">aujourd’hui → ce jour-là</div><div class=\"vc-tile-sub\">Сдвиг маркера времени в прошлом.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">demain → le lendemain</div><div class=\"vc-tile-sub\">«Завтра» становится «на следующий день».</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Если вводный глагол в настоящем (Il dit que…), время НЕ меняется: Il dit qu’il viendra.</span></div></section><!--VC_END-->\n<h2>Косвенная речь в прошедшем времени (Concordance des temps)</h2>\n<p>Если вводный глагол стоит в прошлом (a dit, a demandé), время внутри придаточного сдвигается назад.</p>\n<div class=\"example-box\"><ul><li><strong>Il a demandé si nous pouvions venir.</strong> — Он спросил, сможем ли мы прийти (вопрос без вопросительного слова → si).</li><li><strong>Elle a expliqué qu’elle avait déjà envoyé le dossier.</strong> — Она объяснила, что уже отправила документы.</li><li><strong>Le médecin m’a conseillé de me reposer.</strong> — Врач посоветовал мне отдохнуть.</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Правило экзамена DELF B1</div><div class=\"callout-content\"><p>Прямой вопрос «Qu’est-ce que tu fais ?» в косвенной речи всегда превращается в «ce que»: Il m’a demandé ce que je faisais.</p></div></div>\n",
+    "content_html_uk": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Согласование времён после «Il a dit que…»</h3><p class=\"vc-subtitle\">Если вводный глагол стоит в прошлом (a dit, a demandé), время внутри придаточного сдвигается назад.</p></div><span class=\"vc-topic-badge\">Уровень B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">Présent → Imparfait</div><div class=\"vc-tile-sub\">«Je suis prêt» → Il a dit qu’il était prêt.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Passé Composé → Plus-que-parfait</div><div class=\"vc-tile-sub\">«J’ai fini» → Elle a dit qu’elle avait fini.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Futur Simple → Conditionnel</div><div class=\"vc-tile-sub\">«Je viendrai» → Il a promis qu’il viendrait.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Impératif → de + Infinitif</div><div class=\"vc-tile-sub\">«Viens !» → Elle m’a dit de venir.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">aujourd’hui → ce jour-là</div><div class=\"vc-tile-sub\">Сдвиг маркера времени в прошлом.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">demain → le lendemain</div><div class=\"vc-tile-sub\">«Завтра» становится «на следующий день».</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Если вводный глагол в настоящем (Il dit que…), время НЕ меняется: Il dit qu’il viendra.</span></div></section><!--VC_END-->\n<h2>Косвенная речь в прошедшем времени (Concordance des temps)</h2>\n<p>Если вводный глагол стоит в прошлом (a dit, a demandé), время внутри придаточного сдвигается назад.</p>\n<div class=\"example-box\"><ul><li><strong>Il a demandé si nous pouvions venir.</strong> — Он спросил, сможем ли мы прийти (вопрос без вопросительного слова → si).</li><li><strong>Elle a expliqué qu’elle avait déjà envoyé le dossier.</strong> — Она объяснила, что уже отправила документы.</li><li><strong>Le médecin m’a conseillé de me reposer.</strong> — Врач посоветовал мне отдохнуть.</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Правило экзамена DELF B1</div><div class=\"callout-content\"><p>Прямой вопрос «Qu’est-ce que tu fais ?» в косвенной речи всегда превращается в «ce que»: Il m’a demandé ce que je faisais.</p></div></div>\n",
+    "content_html_ru": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Согласование времён после «Il a dit que…»</h3><p class=\"vc-subtitle\">Если вводный глагол стоит в прошлом (a dit, a demandé), время внутри придаточного сдвигается назад.</p></div><span class=\"vc-topic-badge\">Уровень B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">Présent → Imparfait</div><div class=\"vc-tile-sub\">«Je suis prêt» → Il a dit qu’il était prêt.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Passé Composé → Plus-que-parfait</div><div class=\"vc-tile-sub\">«J’ai fini» → Elle a dit qu’elle avait fini.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Futur Simple → Conditionnel</div><div class=\"vc-tile-sub\">«Je viendrai» → Il a promis qu’il viendrait.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Impératif → de + Infinitif</div><div class=\"vc-tile-sub\">«Viens !» → Elle m’a dit de venir.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">aujourd’hui → ce jour-là</div><div class=\"vc-tile-sub\">Сдвиг маркера времени в прошлом.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">demain → le lendemain</div><div class=\"vc-tile-sub\">«Завтра» становится «на следующий день».</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Если вводный глагол в настоящем (Il dit que…), время НЕ меняется: Il dit qu’il viendra.</span></div></section><!--VC_END-->\n<h2>Косвенная речь в прошедшем времени (Concordance des temps)</h2>\n<p>Если вводный глагол стоит в прошлом (a dit, a demandé), время внутри придаточного сдвигается назад.</p>\n<div class=\"example-box\"><ul><li><strong>Il a demandé si nous pouvions venir.</strong> — Он спросил, сможем ли мы прийти (вопрос без вопросительного слова → si).</li><li><strong>Elle a expliqué qu’elle avait déjà envoyé le dossier.</strong> — Она объяснила, что уже отправила документы.</li><li><strong>Le médecin m’a conseillé de me reposer.</strong> — Врач посоветовал мне отдохнуть.</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Правило экзамена DELF B1</div><div class=\"callout-content\"><p>Прямой вопрос «Qu’est-ce que tu fais ?» в косвенной речи всегда превращается в «ce que»: Il m’a demandé ce que je faisais.</p></div></div>\n",
+    "content_html_en": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Tense Shifts after “Il a dit que…”</h3><p class=\"vc-subtitle\">When the reporting verb is in the past (a dit, a demandé), the tense inside shifts back.</p></div><span class=\"vc-topic-badge\">Level B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">Présent → Imparfait</div><div class=\"vc-tile-sub\">“Je suis prêt” → Il a dit qu’il était prêt.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Passé Composé → Plus-que-parfait</div><div class=\"vc-tile-sub\">“J’ai fini” → Elle a dit qu’elle avait fini.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Futur Simple → Conditionnel</div><div class=\"vc-tile-sub\">“Je viendrai” → Il a promis qu’il viendrait.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Impératif → de + Infinitif</div><div class=\"vc-tile-sub\">“Viens !” → Elle m’a dit de venir.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">aujourd’hui → ce jour-là</div><div class=\"vc-tile-sub\">Time marker shifts to “that day”.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">demain → le lendemain</div><div class=\"vc-tile-sub\">“Tomorrow” becomes “the next day”.</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>If the reporting verb is in the present (Il dit que…), tenses do NOT shift.</span></div></section><!--VC_END-->\n<h2>Reported Speech in the Past (Concordance des temps)</h2>\n<p>When the reporting verb is in the past (a dit, a demandé), the tense inside shifts back.</p>\n<div class=\"example-box\"><ul><li><strong>Il a demandé si nous pouvions venir.</strong> — He asked whether we could come (yes/no question → si).</li><li><strong>Elle a expliqué qu’elle avait déjà envoyé le dossier.</strong> — She explained that she had already sent the file.</li><li><strong>Le médecin m’a conseillé de me reposer.</strong> — The doctor advised me to rest.</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">DELF B1 Exam Rule</div><div class=\"callout-content\"><p>Direct “Qu’est-ce que tu fais ?” always becomes “ce que”: Il m’a demandé ce que je faisais.</p></div></div>\n",
+    "content_html_fr": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Changements de temps après « Il a dit que… »</h3><p class=\"vc-subtitle\">Quand le verbe introducteur est au passé, le temps de la subordonnée recule.</p></div><span class=\"vc-topic-badge\">Niveau B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">Présent → Imparfait</div><div class=\"vc-tile-sub\">« Je suis prêt » → Il a dit qu’il était prêt.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Passé Composé → Plus-que-parfait</div><div class=\"vc-tile-sub\">« J’ai fini » → Elle a dit qu’elle avait fini.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Futur Simple → Conditionnel</div><div class=\"vc-tile-sub\">« Je viendrai » → Il a promis qu’il viendrait.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Impératif → de + Infinitif</div><div class=\"vc-tile-sub\">« Viens ! » → Elle m’a dit de venir.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">aujourd’hui → ce jour-là</div><div class=\"vc-tile-sub\">Changement de repère temporel.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">demain → le lendemain</div><div class=\"vc-tile-sub\">Hier → la veille ; demain → le lendemain.</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Au présent (Il dit que…), les temps ne changent pas.</span></div></section><!--VC_END-->\n<h2>Le discours rapporté au passé (Concordance des temps)</h2>\n<p>Quand le verbe introducteur est au passé, le temps de la subordonnée recule.</p>\n<div class=\"example-box\"><ul><li><strong>Il a demandé si nous pouvions venir.</strong> — Question fermée → si + Imparfait.</li><li><strong>Elle a expliqué qu’elle avait déjà envoyé le dossier.</strong> — Antériorité → Plus-que-parfait.</li><li><strong>Le médecin m’a conseillé de me reposer.</strong> — Conseil / ordre → de + infinitif.</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Règle clé DELF B1</div><div class=\"callout-content\"><p>« Qu’est-ce que » devient toujours « ce que » : Il m’a demandé ce que je faisais.</p></div></div>\n",
+    "order": 103,
+    "date_added": "2026-12-27T23:25:01.207Z"
+  }
+},
+{
+  "model": "lessons_app.lesson",
+  "pk": 112,
+  "fields": {
+    "topic": 9,
+    "title": "Двойные местоимения (Je le lui donne / Il m’en parle)",
+    "title_uk": "Двойные местоимения (Je le lui donne / Il m’en parle)",
+    "title_ru": "Двойные местоимения (Je le lui donne / Il m’en parle)",
+    "title_en": "Double Object Pronouns (Je le lui donne / Il m’en parle)",
+    "title_fr": "Les pronoms doubles (Je le lui donne / Il m’en parle)",
+    "data_lesson_id": "lesson-b1-pronoms-doubles",
+    "content_html": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Порядок двух местоимений перед глаголом</h3><p class=\"vc-subtitle\">Когда в одной фразе два местоимения («я даю это ему»), их порядок строго фиксирован.</p></div><span class=\"vc-topic-badge\">Уровень B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">1. me / te / nous / vous</div><div class=\"vc-tile-sub\">Всегда ПЕРЕД le / la / les (Il me le donne).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">2. le / la / les</div><div class=\"vc-tile-sub\">Всегда ПЕРЕД lui / leur (Je le lui donne).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">3. lui / leur</div><div class=\"vc-tile-sub\">После le/la/les, но перед y / en (Je lui en parle).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">4. y → 5. en</div><div class=\"vc-tile-sub\">Y и EN всегда в самом конце (Il y en a).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Отрицание</div><div class=\"vc-tile-sub\">Ne стоит перед обоими: Je ne le lui ai pas dit.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Утвердительный Impératif</div><div class=\"vc-tile-sub\">После глагола через дефис: Donne-le-moi !</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Запомните простую пару: «me le» (мне его), но «le lui» (его ему)!</span></div></section><!--VC_END-->\n<h2>Двойные местоимения (Je le lui donne / Il m’en parle)</h2>\n<p>Когда в одной фразе два местоимения («я даю это ему»), их порядок строго фиксирован.</p>\n<div class=\"example-box\"><ul><li><strong>Tu m’envoies le rapport ? — Oui, je te l’envoie.</strong> — Ты отправишь мне отчёт? — Да, я тебе его отправляю.</li><li><strong>Tu as parlé du projet à Paul ? — Oui, je lui en ai parlé.</strong> — Ты говорил о проекте Полю? — Да, я ему об этом говорил.</li><li><strong>Passe-le-moi, s’il te plaît !</strong> — Передай мне его, пожалуйста!</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Главный маркер живого B1</div><div class=\"callout-content\"><p>В Passé Composé оба местоимения стоят перед вспомогательным глаголом: «Je le lui ai donné» (а НЕ «J’ai le lui donné»).</p></div></div>\n",
+    "content_html_uk": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Порядок двух местоимений перед глаголом</h3><p class=\"vc-subtitle\">Когда в одной фразе два местоимения («я даю это ему»), их порядок строго фиксирован.</p></div><span class=\"vc-topic-badge\">Уровень B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">1. me / te / nous / vous</div><div class=\"vc-tile-sub\">Всегда ПЕРЕД le / la / les (Il me le donne).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">2. le / la / les</div><div class=\"vc-tile-sub\">Всегда ПЕРЕД lui / leur (Je le lui donne).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">3. lui / leur</div><div class=\"vc-tile-sub\">После le/la/les, но перед y / en (Je lui en parle).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">4. y → 5. en</div><div class=\"vc-tile-sub\">Y и EN всегда в самом конце (Il y en a).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Отрицание</div><div class=\"vc-tile-sub\">Ne стоит перед обоими: Je ne le lui ai pas dit.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Утвердительный Impératif</div><div class=\"vc-tile-sub\">После глагола через дефис: Donne-le-moi !</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Запомните простую пару: «me le» (мне его), но «le lui» (его ему)!</span></div></section><!--VC_END-->\n<h2>Двойные местоимения (Je le lui donne / Il m’en parle)</h2>\n<p>Когда в одной фразе два местоимения («я даю это ему»), их порядок строго фиксирован.</p>\n<div class=\"example-box\"><ul><li><strong>Tu m’envoies le rapport ? — Oui, je te l’envoie.</strong> — Ты отправишь мне отчёт? — Да, я тебе его отправляю.</li><li><strong>Tu as parlé du projet à Paul ? — Oui, je lui en ai parlé.</strong> — Ты говорил о проекте Полю? — Да, я ему об этом говорил.</li><li><strong>Passe-le-moi, s’il te plaît !</strong> — Передай мне его, пожалуйста!</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Главный маркер живого B1</div><div class=\"callout-content\"><p>В Passé Composé оба местоимения стоят перед вспомогательным глаголом: «Je le lui ai donné» (а НЕ «J’ai le lui donné»).</p></div></div>\n",
+    "content_html_ru": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Порядок двух местоимений перед глаголом</h3><p class=\"vc-subtitle\">Когда в одной фразе два местоимения («я даю это ему»), их порядок строго фиксирован.</p></div><span class=\"vc-topic-badge\">Уровень B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">1. me / te / nous / vous</div><div class=\"vc-tile-sub\">Всегда ПЕРЕД le / la / les (Il me le donne).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">2. le / la / les</div><div class=\"vc-tile-sub\">Всегда ПЕРЕД lui / leur (Je le lui donne).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">3. lui / leur</div><div class=\"vc-tile-sub\">После le/la/les, но перед y / en (Je lui en parle).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">4. y → 5. en</div><div class=\"vc-tile-sub\">Y и EN всегда в самом конце (Il y en a).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Отрицание</div><div class=\"vc-tile-sub\">Ne стоит перед обоими: Je ne le lui ai pas dit.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Утвердительный Impératif</div><div class=\"vc-tile-sub\">После глагола через дефис: Donne-le-moi !</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Запомните простую пару: «me le» (мне его), но «le lui» (его ему)!</span></div></section><!--VC_END-->\n<h2>Двойные местоимения (Je le lui donne / Il m’en parle)</h2>\n<p>Когда в одной фразе два местоимения («я даю это ему»), их порядок строго фиксирован.</p>\n<div class=\"example-box\"><ul><li><strong>Tu m’envoies le rapport ? — Oui, je te l’envoie.</strong> — Ты отправишь мне отчёт? — Да, я тебе его отправляю.</li><li><strong>Tu as parlé du projet à Paul ? — Oui, je lui en ai parlé.</strong> — Ты говорил о проекте Полю? — Да, я ему об этом говорил.</li><li><strong>Passe-le-moi, s’il te plaît !</strong> — Передай мне его, пожалуйста!</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Главный маркер живого B1</div><div class=\"callout-content\"><p>В Passé Composé оба местоимения стоят перед вспомогательным глаголом: «Je le lui ai donné» (а НЕ «J’ai le lui donné»).</p></div></div>\n",
+    "content_html_en": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Order of Two Pronouns Before the Verb</h3><p class=\"vc-subtitle\">When two object pronouns appear together (“I give it to him”), their order is strictly fixed.</p></div><span class=\"vc-topic-badge\">Level B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">1. me / te / nous / vous</div><div class=\"vc-tile-sub\">Always BEFORE le / la / les (Il me le donne).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">2. le / la / les</div><div class=\"vc-tile-sub\">Always BEFORE lui / leur (Je le lui donne).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">3. lui / leur</div><div class=\"vc-tile-sub\">After le/la/les, before y / en (Je lui en parle).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">4. y → 5. en</div><div class=\"vc-tile-sub\">Y and EN always come last (Il y en a).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Negation</div><div class=\"vc-tile-sub\">Ne goes before both: Je ne le lui ai pas dit.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Affirmative Impératif</div><div class=\"vc-tile-sub\">After verb with hyphens: Donne-le-moi !</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Easy shortcut: “me le” (it to me), but “le lui” (it to him/her)!</span></div></section><!--VC_END-->\n<h2>Double Object Pronouns (Je le lui donne / Il m’en parle)</h2>\n<p>When two object pronouns appear together (“I give it to him”), their order is strictly fixed.</p>\n<div class=\"example-box\"><ul><li><strong>Tu m’envoies le rapport ? — Oui, je te l’envoie.</strong> — Are you sending me the report? — Yes, I’m sending it to you.</li><li><strong>Tu as parlé du projet à Paul ? — Oui, je lui en ai parlé.</strong> — Did you tell Paul about the project? — Yes, I told him about it.</li><li><strong>Passe-le-moi, s’il te plaît !</strong> — Pass it to me, please!</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Key Fluency Marker at B1</div><div class=\"callout-content\"><p>In Passé Composé both pronouns go before the auxiliary: “Je le lui ai donné”.</p></div></div>\n",
+    "content_html_fr": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Ordre des pronoms doubles avant le verbe</h3><p class=\"vc-subtitle\">Quand deux pronoms se suivent, leur ordre obéit à une règle stricte.</p></div><span class=\"vc-topic-badge\">Niveau B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">1. me / te / nous / vous</div><div class=\"vc-tile-sub\">Toujours AVANT le / la / les (Il me le donne).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">2. le / la / les</div><div class=\"vc-tile-sub\">Toujours AVANT lui / leur (Je le lui donne).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">3. lui / leur</div><div class=\"vc-tile-sub\">Après le/la/les, avant y / en (Je lui en parle).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">4. y → 5. en</div><div class=\"vc-tile-sub\">Y et EN toujours en dernier (Il y en a).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Négation</div><div class=\"vc-tile-sub\">Ne précède le bloc : Je ne le lui ai pas dit.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Impératif affirmatif</div><div class=\"vc-tile-sub\">Après le verbe : Donne-le-moi !</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Astuce : « me le » mais « le lui » !</span></div></section><!--VC_END-->\n<h2>Les pronoms doubles (Je le lui donne / Il m’en parle)</h2>\n<p>Quand deux pronoms se suivent, leur ordre obéit à une règle stricte.</p>\n<div class=\"example-box\"><ul><li><strong>Oui, je te l’envoie tout de suite.</strong> — te + le → te l’</li><li><strong>Oui, je lui en ai parlé hier.</strong> — lui + en → lui en</li><li><strong>Passe-le-moi, s’il te plaît !</strong> — Impératif affirmatif : le-moi</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Marqueur clé du niveau B1</div><div class=\"callout-content\"><p>Au Passé Composé, le bloc se place avant l’auxiliaire : « Je le lui ai donné ».</p></div></div>\n",
+    "order": 104,
+    "date_added": "2026-12-27T23:25:01.227Z"
+  }
+},
+{
+  "model": "lessons_app.lesson",
+  "pk": 113,
+  "fields": {
+    "topic": 9,
+    "title": "Все 3 типа условий с SI (Гипотезы и сожаления)",
+    "title_uk": "Все 3 типа условий с SI (Гипотезы и сожаления)",
+    "title_ru": "Все 3 типа условий с SI (Гипотезы и сожаления)",
+    "title_en": "All 3 SI-Clause Conditionals (Hypotheses & Regrets)",
+    "title_fr": "Les 3 types d’hypothèses avec SI",
+    "data_lesson_id": "lesson-b1-hypotheses-si",
+    "content_html": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Золотая формула всех 3 условий с SI</h3><p class=\"vc-subtitle\">Главное правило: после SI никогда не ставится Futur Simple и никогда не ставится Conditionnel!</p></div><span class=\"vc-topic-badge\">Уровень B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">Тип 1: Реальное будущее</div><div class=\"vc-tile-sub\">Si + Présent → Futur Simple / Impératif</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Пример (Тип 1)</div><div class=\"vc-tile-sub\">S’il fait beau, nous irons à Bruges.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Тип 2: Мечта / Гипотеза сейчас</div><div class=\"vc-tile-sub\">Si + Imparfait → Conditionnel Présent</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Пример (Тип 2)</div><div class=\"vc-tile-sub\">Si j’avais le temps, j’apprendrais le néerlandais.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Тип 3: Сожаление о прошлом</div><div class=\"vc-tile-sub\">Si + Plus-que-parfait → Conditionnel Passé</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Пример (Тип 3)</div><div class=\"vc-tile-sub\">Si j’avais su, je serais venu plus tôt.</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Перед «il / ils» слово si сокращается до s’ (s’il pleut), но перед «elle» НЕ сокращается (si elle vient).</span></div></section><!--VC_END-->\n<h2>Все 3 типа условий с SI (Гипотезы и сожаления)</h2>\n<p>Главное правило: после SI никогда не ставится Futur Simple и никогда не ставится Conditionnel!</p>\n<div class=\"example-box\"><ul><li><strong>Si tu as besoin d’aide, appelle-moi.</strong> — Если тебе нужна помощь, позвони мне (Тип 1).</li><li><strong>Si j’étais à ta place, j’accepterais ce poste.</strong> — На твоём месте я бы принял эту должность (Тип 2).</li><li><strong>S’ils avaient réservé plus tôt, ils auraient payé moins cher.</strong> — Если бы они забронировали раньше, заплатили бы меньше (Тип 3).</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Типичная ошибка на экзамене</div><div class=\"callout-content\"><p>Никогда не говорите «Si j’aurais su»! После SI в 3-м типе всегда Plus-que-parfait: «Si j’avais su».</p></div></div>\n",
+    "content_html_uk": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Золотая формула всех 3 условий с SI</h3><p class=\"vc-subtitle\">Главное правило: после SI никогда не ставится Futur Simple и никогда не ставится Conditionnel!</p></div><span class=\"vc-topic-badge\">Уровень B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">Тип 1: Реальное будущее</div><div class=\"vc-tile-sub\">Si + Présent → Futur Simple / Impératif</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Пример (Тип 1)</div><div class=\"vc-tile-sub\">S’il fait beau, nous irons à Bruges.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Тип 2: Мечта / Гипотеза сейчас</div><div class=\"vc-tile-sub\">Si + Imparfait → Conditionnel Présent</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Пример (Тип 2)</div><div class=\"vc-tile-sub\">Si j’avais le temps, j’apprendrais le néerlandais.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Тип 3: Сожаление о прошлом</div><div class=\"vc-tile-sub\">Si + Plus-que-parfait → Conditionnel Passé</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Пример (Тип 3)</div><div class=\"vc-tile-sub\">Si j’avais su, je serais venu plus tôt.</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Перед «il / ils» слово si сокращается до s’ (s’il pleut), но перед «elle» НЕ сокращается (si elle vient).</span></div></section><!--VC_END-->\n<h2>Все 3 типа условий с SI (Гипотезы и сожаления)</h2>\n<p>Главное правило: после SI никогда не ставится Futur Simple и никогда не ставится Conditionnel!</p>\n<div class=\"example-box\"><ul><li><strong>Si tu as besoin d’aide, appelle-moi.</strong> — Если тебе нужна помощь, позвони мне (Тип 1).</li><li><strong>Si j’étais à ta place, j’accepterais ce poste.</strong> — На твоём месте я бы принял эту должность (Тип 2).</li><li><strong>S’ils avaient réservé plus tôt, ils auraient payé moins cher.</strong> — Если бы они забронировали раньше, заплатили бы меньше (Тип 3).</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Типичная ошибка на экзамене</div><div class=\"callout-content\"><p>Никогда не говорите «Si j’aurais su»! После SI в 3-м типе всегда Plus-que-parfait: «Si j’avais su».</p></div></div>\n",
+    "content_html_ru": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Золотая формула всех 3 условий с SI</h3><p class=\"vc-subtitle\">Главное правило: после SI никогда не ставится Futur Simple и никогда не ставится Conditionnel!</p></div><span class=\"vc-topic-badge\">Уровень B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">Тип 1: Реальное будущее</div><div class=\"vc-tile-sub\">Si + Présent → Futur Simple / Impératif</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Пример (Тип 1)</div><div class=\"vc-tile-sub\">S’il fait beau, nous irons à Bruges.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Тип 2: Мечта / Гипотеза сейчас</div><div class=\"vc-tile-sub\">Si + Imparfait → Conditionnel Présent</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Пример (Тип 2)</div><div class=\"vc-tile-sub\">Si j’avais le temps, j’apprendrais le néerlandais.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Тип 3: Сожаление о прошлом</div><div class=\"vc-tile-sub\">Si + Plus-que-parfait → Conditionnel Passé</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Пример (Тип 3)</div><div class=\"vc-tile-sub\">Si j’avais su, je serais venu plus tôt.</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Перед «il / ils» слово si сокращается до s’ (s’il pleut), но перед «elle» НЕ сокращается (si elle vient).</span></div></section><!--VC_END-->\n<h2>Все 3 типа условий с SI (Гипотезы и сожаления)</h2>\n<p>Главное правило: после SI никогда не ставится Futur Simple и никогда не ставится Conditionnel!</p>\n<div class=\"example-box\"><ul><li><strong>Si tu as besoin d’aide, appelle-moi.</strong> — Если тебе нужна помощь, позвони мне (Тип 1).</li><li><strong>Si j’étais à ta place, j’accepterais ce poste.</strong> — На твоём месте я бы принял эту должность (Тип 2).</li><li><strong>S’ils avaient réservé plus tôt, ils auraient payé moins cher.</strong> — Если бы они забронировали раньше, заплатили бы меньше (Тип 3).</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Типичная ошибка на экзамене</div><div class=\"callout-content\"><p>Никогда не говорите «Si j’aurais su»! После SI в 3-м типе всегда Plus-que-parfait: «Si j’avais su».</p></div></div>\n",
+    "content_html_en": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Golden Formula of All 3 SI-Clauses</h3><p class=\"vc-subtitle\">Golden rule: NEVER put Futur Simple or Conditionnel directly after SI!</p></div><span class=\"vc-topic-badge\">Level B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">Type 1: Real future</div><div class=\"vc-tile-sub\">Si + Présent → Futur Simple / Impératif</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Example (Type 1)</div><div class=\"vc-tile-sub\">S’il fait beau, nous irons à Bruges.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Type 2: Present hypothetical</div><div class=\"vc-tile-sub\">Si + Imparfait → Conditionnel Présent</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Example (Type 2)</div><div class=\"vc-tile-sub\">Si j’avais le temps, j’apprendrais le néerlandais.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Type 3: Past regret</div><div class=\"vc-tile-sub\">Si + Plus-que-parfait → Conditionnel Passé</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Example (Type 3)</div><div class=\"vc-tile-sub\">Si j’avais su, je serais venu plus tôt.</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Si contracts to s’ ONLY before il / ils (s’il pleut), NEVER before elle (si elle vient).</span></div></section><!--VC_END-->\n<h2>All 3 SI-Clause Conditionals (Hypotheses & Regrets)</h2>\n<p>Golden rule: NEVER put Futur Simple or Conditionnel directly after SI!</p>\n<div class=\"example-box\"><ul><li><strong>Si tu as besoin d’aide, appelle-moi.</strong> — If you need help, call me (Type 1).</li><li><strong>Si j’étais à ta place, j’accepterais ce poste.</strong> — If I were you, I would accept this job (Type 2).</li><li><strong>S’ils avaient réservé plus tôt, ils auraient payé moins cher.</strong> — If they had booked earlier, they would have paid less (Type 3).</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Most Common Exam Trap</div><div class=\"callout-content\"><p>Never say “Si j’aurais su”! Always use Plus-que-parfait after SI: “Si j’avais su”.</p></div></div>\n",
+    "content_html_fr": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Les 3 formules d’or avec SI</h3><p class=\"vc-subtitle\">Règle d’or : jamais de Futur ni de Conditionnel juste après SI !</p></div><span class=\"vc-topic-badge\">Niveau B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">Type 1 : Réel / Futur</div><div class=\"vc-tile-sub\">Si + Présent → Futur Simple / Impératif</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Exemple (Type 1)</div><div class=\"vc-tile-sub\">S’il fait beau, nous irons à Bruges.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Type 2 : Hypothèse présente</div><div class=\"vc-tile-sub\">Si + Imparfait → Conditionnel Présent</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Exemple (Type 2)</div><div class=\"vc-tile-sub\">Si j’avais le temps, j’apprendrais le néerlandais.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Type 3 : Regret passé</div><div class=\"vc-tile-sub\">Si + Plus-que-parfait → Conditionnel Passé</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Exemple (Type 3)</div><div class=\"vc-tile-sub\">Si j’avais su, je serais venu plus tôt.</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Élision uniquement devant il / ils (s’il vient), jamais devant elle (si elle vient).</span></div></section><!--VC_END-->\n<h2>Les 3 types d’hypothèses avec SI</h2>\n<p>Règle d’or : jamais de Futur ni de Conditionnel juste après SI !</p>\n<div class=\"example-box\"><ul><li><strong>Si tu as besoin d’aide, appelle-moi.</strong> — Condition réelle (Type 1).</li><li><strong>Si j’étais à ta place, j’accepterais ce poste.</strong> — Conseil hypothétique (Type 2).</li><li><strong>S’ils avaient réservé plus tôt, ils auraient payé moins cher.</strong> — Regret dans le passé (Type 3).</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Piège classique à l’examen</div><div class=\"callout-content\"><p>Ne dites jamais « Si j’aurais su » ! Utilisez toujours « Si j’avais su ».</p></div></div>\n",
+    "order": 105,
+    "date_added": "2026-12-27T23:25:01.242Z"
+  }
+},
+{
+  "model": "lessons_app.lesson",
+  "pk": 114,
+  "fields": {
+    "topic": 9,
+    "title": "Медицина, Mutuelle и больничный в Бельгии (B1)",
+    "title_uk": "Медицина, Mutuelle и больничный в Бельгии (B1)",
+    "title_ru": "Медицина, Mutuelle и больничный в Бельгии (B1)",
+    "title_en": "Healthcare, Mutuelle & Sick Leave in Belgium (B1)",
+    "title_fr": "Santé, Mutuelle et certificat médical en Belgique (B1)",
+    "data_lesson_id": "lesson-b1-sante-mutuelle-be",
+    "content_html": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Ключевая лексика бельгийской медицины (B1)</h3><p class=\"vc-subtitle\">Как оформить возмещение в Mutuelle, взять больничный и объяснить симптомы специалисту.</p></div><span class=\"vc-topic-badge\">Уровень B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">La mutuelle</div><div class=\"vc-tile-sub\">Обязательная медицинская страховка в Бельгии.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">La vignette jaune / bleue</div><div class=\"vc-tile-sub\">Наклейка mutuelle для возмещения визита.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le certificat médical</div><div class=\"vc-tile-sub\">Больничный лист для работодателя.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le médecin traitant (DMG)</div><div class=\"vc-tile-sub\">Семейный врач с глобальным меддосье.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le ticket modérateur</div><div class=\"vc-tile-sub\">Небольшая часть стоимости, которую платит пациент.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le tiers payant</div><div class=\"vc-tile-sub\">Прямая оплата через mutuelle (платите только остаток).</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Оформив DMG (Dossier Médical Global) у семейного врача, вы получаете до 30% больше возмещения от Mutuelle.</span></div></section><!--VC_END-->\n<h2>Медицина, Mutuelle и больничный в Бельгии (B1)</h2>\n<p>Как оформить возмещение в Mutuelle, взять больничный и объяснить симптомы специалисту.</p>\n<div class=\"example-box\"><ul><li><strong>Je souhaite ouvrir mon Dossier Médical Global chez vous.</strong> — Я хотел бы открыть у вас своё глобальное меддосье (DMG).</li><li><strong>Pouvez-vous m’établir un certificat médical pour mon employeur ?</strong> — Можете выписать мне больничный для работодателя?</li><li><strong>Appliquez-vous le système du tiers payant ?</strong> — Вы применяете систему прямой оплаты через mutuelle?</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Практика в Бельгии</div><div class=\"callout-content\"><p>Большинство врачей в Бельгии отправляют e-Attest в Mutuelle электронно — бумажную справку относить уже не нужно.</p></div></div>\n",
+    "content_html_uk": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Ключевая лексика бельгийской медицины (B1)</h3><p class=\"vc-subtitle\">Как оформить возмещение в Mutuelle, взять больничный и объяснить симптомы специалисту.</p></div><span class=\"vc-topic-badge\">Уровень B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">La mutuelle</div><div class=\"vc-tile-sub\">Обязательная медицинская страховка в Бельгии.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">La vignette jaune / bleue</div><div class=\"vc-tile-sub\">Наклейка mutuelle для возмещения визита.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le certificat médical</div><div class=\"vc-tile-sub\">Больничный лист для работодателя.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le médecin traitant (DMG)</div><div class=\"vc-tile-sub\">Семейный врач с глобальным меддосье.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le ticket modérateur</div><div class=\"vc-tile-sub\">Небольшая часть стоимости, которую платит пациент.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le tiers payant</div><div class=\"vc-tile-sub\">Прямая оплата через mutuelle (платите только остаток).</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Оформив DMG (Dossier Médical Global) у семейного врача, вы получаете до 30% больше возмещения от Mutuelle.</span></div></section><!--VC_END-->\n<h2>Медицина, Mutuelle и больничный в Бельгии (B1)</h2>\n<p>Как оформить возмещение в Mutuelle, взять больничный и объяснить симптомы специалисту.</p>\n<div class=\"example-box\"><ul><li><strong>Je souhaite ouvrir mon Dossier Médical Global chez vous.</strong> — Я хотел бы открыть у вас своё глобальное меддосье (DMG).</li><li><strong>Pouvez-vous m’établir un certificat médical pour mon employeur ?</strong> — Можете выписать мне больничный для работодателя?</li><li><strong>Appliquez-vous le système du tiers payant ?</strong> — Вы применяете систему прямой оплаты через mutuelle?</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Практика в Бельгии</div><div class=\"callout-content\"><p>Большинство врачей в Бельгии отправляют e-Attest в Mutuelle электронно — бумажную справку относить уже не нужно.</p></div></div>\n",
+    "content_html_ru": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Ключевая лексика бельгийской медицины (B1)</h3><p class=\"vc-subtitle\">Как оформить возмещение в Mutuelle, взять больничный и объяснить симптомы специалисту.</p></div><span class=\"vc-topic-badge\">Уровень B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">La mutuelle</div><div class=\"vc-tile-sub\">Обязательная медицинская страховка в Бельгии.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">La vignette jaune / bleue</div><div class=\"vc-tile-sub\">Наклейка mutuelle для возмещения визита.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le certificat médical</div><div class=\"vc-tile-sub\">Больничный лист для работодателя.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le médecin traitant (DMG)</div><div class=\"vc-tile-sub\">Семейный врач с глобальным меддосье.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le ticket modérateur</div><div class=\"vc-tile-sub\">Небольшая часть стоимости, которую платит пациент.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le tiers payant</div><div class=\"vc-tile-sub\">Прямая оплата через mutuelle (платите только остаток).</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Оформив DMG (Dossier Médical Global) у семейного врача, вы получаете до 30% больше возмещения от Mutuelle.</span></div></section><!--VC_END-->\n<h2>Медицина, Mutuelle и больничный в Бельгии (B1)</h2>\n<p>Как оформить возмещение в Mutuelle, взять больничный и объяснить симптомы специалисту.</p>\n<div class=\"example-box\"><ul><li><strong>Je souhaite ouvrir mon Dossier Médical Global chez vous.</strong> — Я хотел бы открыть у вас своё глобальное меддосье (DMG).</li><li><strong>Pouvez-vous m’établir un certificat médical pour mon employeur ?</strong> — Можете выписать мне больничный для работодателя?</li><li><strong>Appliquez-vous le système du tiers payant ?</strong> — Вы применяете систему прямой оплаты через mutuelle?</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Практика в Бельгии</div><div class=\"callout-content\"><p>Большинство врачей в Бельгии отправляют e-Attest в Mutuelle электронно — бумажную справку относить уже не нужно.</p></div></div>\n",
+    "content_html_en": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Essential Belgian Healthcare Vocabulary (B1)</h3><p class=\"vc-subtitle\">How to claim Mutuelle reimbursements, submit sick leave, and describe symptoms clearly.</p></div><span class=\"vc-topic-badge\">Level B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">La mutuelle</div><div class=\"vc-tile-sub\">Mandatory Belgian health insurance fund.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">La vignette</div><div class=\"vc-tile-sub\">Mutuelle sticker used for reimbursement.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le certificat médical</div><div class=\"vc-tile-sub\">Official sick note for your employer.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le médecin traitant (DMG)</div><div class=\"vc-tile-sub\">Family doctor holding your global medical file.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le ticket modérateur</div><div class=\"vc-tile-sub\">Small co-pay portion paid by the patient.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le tiers payant</div><div class=\"vc-tile-sub\">Third-party payer system (mutuelle pays directly).</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Opening a DMG with your family doctor increases your Mutuelle reimbursement by up to 30%.</span></div></section><!--VC_END-->\n<h2>Healthcare, Mutuelle & Sick Leave in Belgium (B1)</h2>\n<p>How to claim Mutuelle reimbursements, submit sick leave, and describe symptoms clearly.</p>\n<div class=\"example-box\"><ul><li><strong>Je souhaite ouvrir mon Dossier Médical Global chez vous.</strong> — I would like to open my Global Medical File (DMG) with you.</li><li><strong>Pouvez-vous m’établir un certificat médical pour mon employeur ?</strong> — Can you issue a sick note for my employer?</li><li><strong>Appliquez-vous le système du tiers payant ?</strong> — Do you apply the third-party payer system?</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Belgian Practice</div><div class=\"callout-content\"><p>Most Belgian doctors submit e-Attest digitally directly to your Mutuelle — no paper form needed.</p></div></div>\n",
+    "content_html_fr": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Vocabulaire clé de la santé en Belgique (B1)</h3><p class=\"vc-subtitle\">Gérer les remboursements de mutuelle, le certificat médical et les rendez-vous.</p></div><span class=\"vc-topic-badge\">Niveau B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">La mutuelle</div><div class=\"vc-tile-sub\">Assurance maladie obligatoire en Belgique.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">La vignette</div><div class=\"vc-tile-sub\">Vignette d’identification pour le remboursement.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le certificat médical</div><div class=\"vc-tile-sub\">Justificatif d’incapacité de travail.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le DMG</div><div class=\"vc-tile-sub\">Dossier Médical Global chez le médecin traitant.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le ticket modérateur</div><div class=\"vc-tile-sub\">Part personnelle restant à charge du patient.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le tiers payant</div><div class=\"vc-tile-sub\">Paiement direct par la mutuelle.</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Ouvrir un DMG chez votre généraliste augmente vos remboursements jusqu’à 30 %.</span></div></section><!--VC_END-->\n<h2>Santé, Mutuelle et certificat médical en Belgique (B1)</h2>\n<p>Gérer les remboursements de mutuelle, le certificat médical et les rendez-vous.</p>\n<div class=\"example-box\"><ul><li><strong>Je souhaite ouvrir mon DMG chez vous.</strong> — Demande de Dossier Médical Global.</li><li><strong>Pouvez-vous m’établir un certificat médical ?</strong> — Demande de certificat d’incapacité.</li><li><strong>Appliquez-vous le tiers payant ?</strong> — Question pratique en consultation.</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Pratique en Belgique</div><div class=\"callout-content\"><p>La plupart des médecins utilisent l’e-Attest : le remboursement est automatique.</p></div></div>\n",
+    "order": 106,
+    "date_added": "2026-12-27T23:25:01.258Z"
+  }
+},
+{
+  "model": "lessons_app.lesson",
+  "pk": 115,
+  "fields": {
+    "topic": 9,
+    "title": "Жильё в Бельгии: права арендатора, индексация и споры (B1)",
+    "title_uk": "Жильё в Бельгии: права арендатора, индексация и споры (B1)",
+    "title_ru": "Жильё в Бельгии: права арендатора, индексация и споры (B1)",
+    "title_en": "Housing in Belgium: Tenant Rights, Indexation & Disputes (B1)",
+    "title_fr": "Logement en Belgique : droits du locataire et indexation (B1)",
+    "data_lesson_id": "lesson-b1-logement-droits-be",
+    "content_html": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Ключевые термины аренды в Бельгии (B1)</h3><p class=\"vc-subtitle\">Как уверенно общаться с арендодателем (propriétaire) по поводу ремонта, залога и расторжения договора.</p></div><span class=\"vc-topic-badge\">Уровень B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le préavis</div><div class=\"vc-tile-sub\">Уведомление о выезде (обычно за 3 месяца заказным письмом).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">La garantie locative</div><div class=\"vc-tile-sub\">Залог (2–3 месяца) на заблокированном счёте.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">L’état des lieux</div><div class=\"vc-tile-sub\">Опись состояния квартиры при въезде и выезде.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">L’indexation du loyer</div><div class=\"vc-tile-sub\">Ежегодная индексация аренды (зависит от PEB).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le certificat PEB</div><div class=\"vc-tile-sub\">Энергетический класс жилья (A–G).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Lettre recommandée</div><div class=\"vc-tile-sub\">Заказное письмо — юридически значимый документ.</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Никогда не переводите залог (garantie locative) на личный счёт хозяина — по закону Бельгии он кладётся на заблокированный счёт на ваше имя.</span></div></section><!--VC_END-->\n<h2>Жильё в Бельгии: права арендатора, индексация и споры (B1)</h2>\n<p>Как уверенно общаться с арендодателем (propriétaire) по поводу ремонта, залога и расторжения договора.</p>\n<div class=\"example-box\"><ul><li><strong>Je vous envoie mon préavis de trois mois par lettre recommandée.</strong> — Я направляю вам уведомление о выезде за 3 месяца заказным письмом.</li><li><strong>Pourriez-vous me transmettre le certificat PEB avant l’indexation ?</strong> — Не могли бы вы прислать сертификат PEB перед индексацией?</li><li><strong>Le chauffage ne fonctionne plus, une réparation urgente est nécessaire.</strong> — Отопление не работает, необходим срочный ремонт.</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Важно знать в Бельгии</div><div class=\"callout-content\"><p>Если договор аренды (bail) не зарегистрирован хозяином, в ряде случаев арендатор может выехать без штрафа — всегда проверяйте регистрацию на MyMinfin.</p></div></div>\n",
+    "content_html_uk": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Ключевые термины аренды в Бельгии (B1)</h3><p class=\"vc-subtitle\">Как уверенно общаться с арендодателем (propriétaire) по поводу ремонта, залога и расторжения договора.</p></div><span class=\"vc-topic-badge\">Уровень B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le préavis</div><div class=\"vc-tile-sub\">Уведомление о выезде (обычно за 3 месяца заказным письмом).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">La garantie locative</div><div class=\"vc-tile-sub\">Залог (2–3 месяца) на заблокированном счёте.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">L’état des lieux</div><div class=\"vc-tile-sub\">Опись состояния квартиры при въезде и выезде.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">L’indexation du loyer</div><div class=\"vc-tile-sub\">Ежегодная индексация аренды (зависит от PEB).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le certificat PEB</div><div class=\"vc-tile-sub\">Энергетический класс жилья (A–G).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Lettre recommandée</div><div class=\"vc-tile-sub\">Заказное письмо — юридически значимый документ.</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Никогда не переводите залог (garantie locative) на личный счёт хозяина — по закону Бельгии он кладётся на заблокированный счёт на ваше имя.</span></div></section><!--VC_END-->\n<h2>Жильё в Бельгии: права арендатора, индексация и споры (B1)</h2>\n<p>Как уверенно общаться с арендодателем (propriétaire) по поводу ремонта, залога и расторжения договора.</p>\n<div class=\"example-box\"><ul><li><strong>Je vous envoie mon préavis de trois mois par lettre recommandée.</strong> — Я направляю вам уведомление о выезде за 3 месяца заказным письмом.</li><li><strong>Pourriez-vous me transmettre le certificat PEB avant l’indexation ?</strong> — Не могли бы вы прислать сертификат PEB перед индексацией?</li><li><strong>Le chauffage ne fonctionne plus, une réparation urgente est nécessaire.</strong> — Отопление не работает, необходим срочный ремонт.</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Важно знать в Бельгии</div><div class=\"callout-content\"><p>Если договор аренды (bail) не зарегистрирован хозяином, в ряде случаев арендатор может выехать без штрафа — всегда проверяйте регистрацию на MyMinfin.</p></div></div>\n",
+    "content_html_ru": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Ключевые термины аренды в Бельгии (B1)</h3><p class=\"vc-subtitle\">Как уверенно общаться с арендодателем (propriétaire) по поводу ремонта, залога и расторжения договора.</p></div><span class=\"vc-topic-badge\">Уровень B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le préavis</div><div class=\"vc-tile-sub\">Уведомление о выезде (обычно за 3 месяца заказным письмом).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">La garantie locative</div><div class=\"vc-tile-sub\">Залог (2–3 месяца) на заблокированном счёте.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">L’état des lieux</div><div class=\"vc-tile-sub\">Опись состояния квартиры при въезде и выезде.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">L’indexation du loyer</div><div class=\"vc-tile-sub\">Ежегодная индексация аренды (зависит от PEB).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le certificat PEB</div><div class=\"vc-tile-sub\">Энергетический класс жилья (A–G).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Lettre recommandée</div><div class=\"vc-tile-sub\">Заказное письмо — юридически значимый документ.</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Никогда не переводите залог (garantie locative) на личный счёт хозяина — по закону Бельгии он кладётся на заблокированный счёт на ваше имя.</span></div></section><!--VC_END-->\n<h2>Жильё в Бельгии: права арендатора, индексация и споры (B1)</h2>\n<p>Как уверенно общаться с арендодателем (propriétaire) по поводу ремонта, залога и расторжения договора.</p>\n<div class=\"example-box\"><ul><li><strong>Je vous envoie mon préavis de trois mois par lettre recommandée.</strong> — Я направляю вам уведомление о выезде за 3 месяца заказным письмом.</li><li><strong>Pourriez-vous me transmettre le certificat PEB avant l’indexation ?</strong> — Не могли бы вы прислать сертификат PEB перед индексацией?</li><li><strong>Le chauffage ne fonctionne plus, une réparation urgente est nécessaire.</strong> — Отопление не работает, необходим срочный ремонт.</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Важно знать в Бельгии</div><div class=\"callout-content\"><p>Если договор аренды (bail) не зарегистрирован хозяином, в ряде случаев арендатор может выехать без штрафа — всегда проверяйте регистрацию на MyMinfin.</p></div></div>\n",
+    "content_html_en": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Key Belgian Rental & Tenant Rights Terms (B1)</h3><p class=\"vc-subtitle\">How to negotiate confidently with your landlord about repairs, deposit, indexation, and notice.</p></div><span class=\"vc-topic-badge\">Level B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le préavis</div><div class=\"vc-tile-sub\">Notice period to end a lease (usually 3 months by registered mail).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">La garantie locative</div><div class=\"vc-tile-sub\">Rental deposit held in a blocked bank account.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">L’état des lieux</div><div class=\"vc-tile-sub\">Detailed entry/exit property inventory.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">L’indexation du loyer</div><div class=\"vc-tile-sub\">Annual rent indexation (linked to PEB energy rating).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le certificat PEB</div><div class=\"vc-tile-sub\">Energy performance certificate (A–G).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Lettre recommandée</div><div class=\"vc-tile-sub\">Registered letter with legal proof of delivery.</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Never wire the deposit to a landlord’s personal account — Belgian law requires a blocked account in your name.</span></div></section><!--VC_END-->\n<h2>Housing in Belgium: Tenant Rights, Indexation & Disputes (B1)</h2>\n<p>How to negotiate confidently with your landlord about repairs, deposit, indexation, and notice.</p>\n<div class=\"example-box\"><ul><li><strong>Je vous envoie mon préavis de trois mois par lettre recommandée.</strong> — I am sending you my 3-month notice by registered letter.</li><li><strong>Pourriez-vous me transmettre le certificat PEB avant l’indexation ?</strong> — Could you send me the PEB certificate prior to indexation?</li><li><strong>Le chauffage ne fonctionne plus, une réparation urgente est nécessaire.</strong> — The heating stopped working; an urgent repair is needed.</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Important in Belgium</div><div class=\"callout-content\"><p>Always verify your lease registration on MyMinfin — unregistered leases give tenants extra legal protection.</p></div></div>\n",
+    "content_html_fr": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Termes clés du bail et droits en Belgique (B1)</h3><p class=\"vc-subtitle\">Dialoguer avec le propriétaire sur l’indexation, le préavis, la garantie et les travaux.</p></div><span class=\"vc-topic-badge\">Niveau B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le préavis</div><div class=\"vc-tile-sub\">Délai de résiliation du bail (souvent 3 mois par recommandé).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">La garantie locative</div><div class=\"vc-tile-sub\">Caution bloquée sur un compte dédié.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">L’état des lieux</div><div class=\"vc-tile-sub\">Constat détaillé d’entrée et de sortie.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">L’indexation du loyer</div><div class=\"vc-tile-sub\">Adaptation annuelle liée au certificat PEB.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Le certificat PEB</div><div class=\"vc-tile-sub\">Performance énergétique du bâtiment (A–G).</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Lettre recommandée</div><div class=\"vc-tile-sub\">Courrier officiel avec valeur juridique.</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>La garantie locative doit toujours être placée sur un compte bloqué à votre nom.</span></div></section><!--VC_END-->\n<h2>Logement en Belgique : droits du locataire et indexation (B1)</h2>\n<p>Dialoguer avec le propriétaire sur l’indexation, le préavis, la garantie et les travaux.</p>\n<div class=\"example-box\"><ul><li><strong>Je vous notifie mon préavis de trois mois par recommandé.</strong> — Résiliation officielle du bail.</li><li><strong>Merci de me communiquer le certificat PEB.</strong> — Vérification légale d’indexation.</li><li><strong>Une intervention urgente est nécessaire pour le chauffage.</strong> — Signalement de panne au bailleur.</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Bon à savoir en Belgique</div><div class=\"callout-content\"><p>Vérifiez l’enregistrement de votre bail sur MyMinfin : cela protège vos droits.</p></div></div>\n",
+    "order": 107,
+    "date_added": "2026-12-27T23:25:01.274Z"
+  }
+},
+{
+  "model": "lessons_app.lesson",
+  "pk": 116,
+  "fields": {
+    "topic": 9,
+    "title": "Пресса, новости Бельгии (RTBF / Le Soir) и выражение позиции (B1)",
+    "title_uk": "Пресса, новости Бельгии (RTBF / Le Soir) и выражение позиции (B1)",
+    "title_ru": "Пресса, новости Бельгии (RTBF / Le Soir) и выражение позиции (B1)",
+    "title_en": "Belgian News (RTBF / Le Soir) & Expressing Your Viewpoint (B1)",
+    "title_fr": "Presse belge (RTBF / Le Soir) et débat d’actualité (B1)",
+    "data_lesson_id": "lesson-b1-presse-medias-be",
+    "content_html": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Фразы для обсуждения новостей и дебатов (B1)</h3><p class=\"vc-subtitle\">Как пересказать статью из Le Soir / RTBF и грамотно высказать своё мнение на устной части DELF B1.</p></div><span class=\"vc-topic-badge\">Уровень B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">Cet article porte sur…</div><div class=\"vc-tile-sub\">Эта статья посвящена…</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Selon les journalistes…</div><div class=\"vc-tile-sub\">По данным журналистов…</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">D’un côté… de l’autre…</div><div class=\"vc-tile-sub\">С одной стороны… с другой стороны…</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Il convient de souligner que…</div><div class=\"vc-tile-sub\">Стоит подчеркнуть, что…</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">En ce qui me concerne…</div><div class=\"vc-tile-sub\">Что касается меня…</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">En conclusion, je suis convaincu(e) que…</div><div class=\"vc-tile-sub\">В заключение я убеждён(а), что…</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Отличный бесплатный ресурс для практики B1 в Бельгии: новости RTBF Info (Auvio) и газета Le Soir.</span></div></section><!--VC_END-->\n<h2>Пресса, новости Бельгии (RTBF / Le Soir) и выражение позиции (B1)</h2>\n<p>Как пересказать статью из Le Soir / RTBF и грамотно высказать своё мнение на устной части DELF B1.</p>\n<div class=\"example-box\"><ul><li><strong>Cet article de la RTBF porte sur la mobilité douce à Bruxelles.</strong> — Эта статья RTBF посвящена экологичному транспорту в Брюсселе.</li><li><strong>D’un côté, les pistes cyclables réduisent la pollution ; de l’autre, les automobilistes se plaignent.</strong> — С одной стороны, велодорожки снижают загрязнение; с другой — водители жалуются.</li><li><strong>En ce qui me concerne, je suis favorable à cette mesure.</strong> — Что касается меня, я поддерживаю эту меру.</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Секрет высокого балла на устном DELF B1</div><div class=\"callout-content\"><p>Всегда стройте монолог по схеме из 3 частей: 1) Тема статьи (Cet article porte sur…), 2) Плюсы и минусы (D’un côté / de l’autre), 3) Личный вывод (En conclusion…).</p></div></div>\n",
+    "content_html_uk": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Фразы для обсуждения новостей и дебатов (B1)</h3><p class=\"vc-subtitle\">Как пересказать статью из Le Soir / RTBF и грамотно высказать своё мнение на устной части DELF B1.</p></div><span class=\"vc-topic-badge\">Уровень B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">Cet article porte sur…</div><div class=\"vc-tile-sub\">Эта статья посвящена…</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Selon les journalistes…</div><div class=\"vc-tile-sub\">По данным журналистов…</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">D’un côté… de l’autre…</div><div class=\"vc-tile-sub\">С одной стороны… с другой стороны…</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Il convient de souligner que…</div><div class=\"vc-tile-sub\">Стоит подчеркнуть, что…</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">En ce qui me concerne…</div><div class=\"vc-tile-sub\">Что касается меня…</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">En conclusion, je suis convaincu(e) que…</div><div class=\"vc-tile-sub\">В заключение я убеждён(а), что…</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Отличный бесплатный ресурс для практики B1 в Бельгии: новости RTBF Info (Auvio) и газета Le Soir.</span></div></section><!--VC_END-->\n<h2>Пресса, новости Бельгии (RTBF / Le Soir) и выражение позиции (B1)</h2>\n<p>Как пересказать статью из Le Soir / RTBF и грамотно высказать своё мнение на устной части DELF B1.</p>\n<div class=\"example-box\"><ul><li><strong>Cet article de la RTBF porte sur la mobilité douce à Bruxelles.</strong> — Эта статья RTBF посвящена экологичному транспорту в Брюсселе.</li><li><strong>D’un côté, les pistes cyclables réduisent la pollution ; de l’autre, les automobilistes se plaignent.</strong> — С одной стороны, велодорожки снижают загрязнение; с другой — водители жалуются.</li><li><strong>En ce qui me concerne, je suis favorable à cette mesure.</strong> — Что касается меня, я поддерживаю эту меру.</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Секрет высокого балла на устном DELF B1</div><div class=\"callout-content\"><p>Всегда стройте монолог по схеме из 3 частей: 1) Тема статьи (Cet article porte sur…), 2) Плюсы и минусы (D’un côté / de l’autre), 3) Личный вывод (En conclusion…).</p></div></div>\n",
+    "content_html_ru": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Фразы для обсуждения новостей и дебатов (B1)</h3><p class=\"vc-subtitle\">Как пересказать статью из Le Soir / RTBF и грамотно высказать своё мнение на устной части DELF B1.</p></div><span class=\"vc-topic-badge\">Уровень B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">Cet article porte sur…</div><div class=\"vc-tile-sub\">Эта статья посвящена…</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Selon les journalistes…</div><div class=\"vc-tile-sub\">По данным журналистов…</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">D’un côté… de l’autre…</div><div class=\"vc-tile-sub\">С одной стороны… с другой стороны…</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Il convient de souligner que…</div><div class=\"vc-tile-sub\">Стоит подчеркнуть, что…</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">En ce qui me concerne…</div><div class=\"vc-tile-sub\">Что касается меня…</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">En conclusion, je suis convaincu(e) que…</div><div class=\"vc-tile-sub\">В заключение я убеждён(а), что…</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Отличный бесплатный ресурс для практики B1 в Бельгии: новости RTBF Info (Auvio) и газета Le Soir.</span></div></section><!--VC_END-->\n<h2>Пресса, новости Бельгии (RTBF / Le Soir) и выражение позиции (B1)</h2>\n<p>Как пересказать статью из Le Soir / RTBF и грамотно высказать своё мнение на устной части DELF B1.</p>\n<div class=\"example-box\"><ul><li><strong>Cet article de la RTBF porte sur la mobilité douce à Bruxelles.</strong> — Эта статья RTBF посвящена экологичному транспорту в Брюсселе.</li><li><strong>D’un côté, les pistes cyclables réduisent la pollution ; de l’autre, les automobilistes se plaignent.</strong> — С одной стороны, велодорожки снижают загрязнение; с другой — водители жалуются.</li><li><strong>En ce qui me concerne, je suis favorable à cette mesure.</strong> — Что касается меня, я поддерживаю эту меру.</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Секрет высокого балла на устном DELF B1</div><div class=\"callout-content\"><p>Всегда стройте монолог по схеме из 3 частей: 1) Тема статьи (Cet article porte sur…), 2) Плюсы и минусы (D’un côté / de l’autre), 3) Личный вывод (En conclusion…).</p></div></div>\n",
+    "content_html_en": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Key Phrases for Discussing News & Debates (B1)</h3><p class=\"vc-subtitle\">How to summarize an article from Le Soir / RTBF and defend your opinion on the DELF B1 speaking exam.</p></div><span class=\"vc-topic-badge\">Level B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">Cet article porte sur…</div><div class=\"vc-tile-sub\">This article focuses on…</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Selon les journalistes…</div><div class=\"vc-tile-sub\">According to journalists…</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">D’un côté… de l’autre…</div><div class=\"vc-tile-sub\">On one hand… on the other hand…</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Il convient de souligner que…</div><div class=\"vc-tile-sub\">It is worth emphasizing that…</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">En ce qui me concerne…</div><div class=\"vc-tile-sub\">As far as I am concerned…</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">En conclusion, je suis convaincu(e) que…</div><div class=\"vc-tile-sub\">In conclusion, I am convinced that…</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Top free Belgian B1 resources: RTBF Info (Auvio) and Le Soir newspaper.</span></div></section><!--VC_END-->\n<h2>Belgian News (RTBF / Le Soir) & Expressing Your Viewpoint (B1)</h2>\n<p>How to summarize an article from Le Soir / RTBF and defend your opinion on the DELF B1 speaking exam.</p>\n<div class=\"example-box\"><ul><li><strong>Cet article de la RTBF porte sur la mobilité douce à Bruxelles.</strong> — This RTBF article focuses on soft mobility in Brussels.</li><li><strong>D’un côté, les pistes cyclables réduisent la pollution ; de l’autre, les automobilistes se plaignent.</strong> — On one hand bike lanes cut pollution; on the other, drivers complain.</li><li><strong>En ce qui me concerne, je suis favorable à cette mesure.</strong> — As for me, I am in favor of this measure.</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Secret to a High DELF B1 Speaking Score</div><div class=\"callout-content\"><p>Always structure your monologue in 3 parts: 1) Article topic, 2) Pros & cons, 3) Personal conclusion.</p></div></div>\n",
+    "content_html_fr": "<!--VC_START--><section class=\"vc-card\" data-verb-diagram=\"v3\" data-lesson-card=\"v3\"><div class=\"vc-head\"><div><h3 class=\"vc-title\">Expressions clés pour commenter l’actualité (B1)</h3><p class=\"vc-subtitle\">Résumer un article de presse et structurer son point de vue au DELF B1.</p></div><span class=\"vc-topic-badge\">Niveau B1</span></div><div class=\"vc-grid\"><div class=\"vc-tile\"><div class=\"vc-tile-head\">Cet article porte sur…</div><div class=\"vc-tile-sub\">Présenter le thème principal.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Selon les journalistes…</div><div class=\"vc-tile-sub\">Citer une source de presse.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">D’un côté… de l’autre…</div><div class=\"vc-tile-sub\">Nuancer deux arguments.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">Il convient de souligner que…</div><div class=\"vc-tile-sub\">Mettre un point en valeur.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">En ce qui me concerne…</div><div class=\"vc-tile-sub\">Introduire son avis personnel.</div></div><div class=\"vc-tile\"><div class=\"vc-tile-head\">En conclusion, je suis convaincu(e) que…</div><div class=\"vc-tile-sub\">Conclure avec assurance.</div></div></div><div class=\"vc-note\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><line x1=\"12\" y1=\"16\" x2=\"12\" y2=\"12\"></line><line x1=\"12\" y1=\"8\" x2=\"12.01\" y2=\"8\"></line></svg><span>Ressources belges idéales pour le B1 : RTBF Info (Auvio) et Le Soir.</span></div></section><!--VC_END-->\n<h2>Presse belge (RTBF / Le Soir) et débat d’actualité (B1)</h2>\n<p>Résumer un article de presse et structurer son point de vue au DELF B1.</p>\n<div class=\"example-box\"><ul><li><strong>Cet article de la RTBF porte sur la mobilité douce à Bruxelles.</strong> — Introduction claire du sujet.</li><li><strong>D’un côté…, de l’autre…</strong> — Structure équilibrée pour le débat.</li><li><strong>En ce qui me concerne, je suis favorable à cette mesure.</strong> — Prise de position nette.</li></ul></div>\n<div class=\"callout-box callout-rule\"><div class=\"callout-title\">Clé de réussite à l’oral DELF B1</div><div class=\"callout-content\"><p>Structurez en 3 temps : 1) Thème, 2) Arguments pour/contre, 3) Conclusion personnelle.</p></div></div>\n",
+    "order": 108,
+    "date_added": "2026-12-27T23:25:01.289Z"
+  }
+},
+{
   "model": "quizzes.question",
   "pk": 18,
   "fields": {
@@ -11774,6 +11894,396 @@
     "text_en": "How do you say “Thank you in advance for your reply”?",
     "text_fr": "Comment remercier poliment avant la réponse ?",
     "order": 6
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 778,
+  "fields": {
+    "lesson": 111,
+    "text": "«Je viens demain» → Il a dit qu’il ___ le lendemain.",
+    "text_uk": "«Je viens demain» → Il a dit qu’il ___ le lendemain.",
+    "text_ru": "«Je viens demain» → Il a dit qu’il ___ le lendemain.",
+    "text_en": "“Je viens demain” → Il a dit qu’il ___ le lendemain.",
+    "text_fr": "« Je viens demain » → Il a dit qu’il ___ le lendemain.",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 779,
+  "fields": {
+    "lesson": 111,
+    "text": "«J’ai envoyé le mail» → Elle a dit qu’elle ___ le mail.",
+    "text_uk": "«J’ai envoyé le mail» → Elle a dit qu’elle ___ le mail.",
+    "text_ru": "«J’ai envoyé le mail» → Elle a dit qu’elle ___ le mail.",
+    "text_en": "“J’ai envoyé le mail” → Elle a dit qu’elle ___ le mail.",
+    "text_fr": "« J’ai envoyé le mail » → Elle a dit qu’elle ___ le mail.",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 780,
+  "fields": {
+    "lesson": 111,
+    "text": "«Je t’appellerai» → Il m’a promis qu’il m’___.",
+    "text_uk": "«Je t’appellerai» → Il m’a promis qu’il m’___.",
+    "text_ru": "«Je t’appellerai» → Il m’a promis qu’il m’___.",
+    "text_en": "“Je t’appellerai” → Il m’a promis qu’il m’___.",
+    "text_fr": "« Je t’appellerai » → Il m’a promis qu’il m’___.",
+    "order": 3
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 781,
+  "fields": {
+    "lesson": 111,
+    "text": "«Attends ici !» → Elle m’a dit ___ ici.",
+    "text_uk": "«Attends ici !» → Elle m’a dit ___ ici.",
+    "text_ru": "«Attends ici !» → Elle m’a dit ___ ici.",
+    "text_en": "“Attends ici !” → Elle m’a dit ___ ici.",
+    "text_fr": "« Attends ici ! » → Elle m’a dit ___ ici.",
+    "order": 4
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 782,
+  "fields": {
+    "lesson": 111,
+    "text": "«Qu’est-ce que tu cherches ?» → Il a demandé ___ je cherchais.",
+    "text_uk": "«Qu’est-ce que tu cherches ?» → Il a demandé ___ je cherchais.",
+    "text_ru": "«Qu’est-ce que tu cherches ?» → Il a demandé ___ je cherchais.",
+    "text_en": "“Qu’est-ce que tu cherches ?” → Il a demandé ___ je cherchais.",
+    "text_fr": "« Qu’est-ce que tu cherches ? » → Il a demandé ___ je cherchais.",
+    "order": 5
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 783,
+  "fields": {
+    "lesson": 112,
+    "text": "«Je donne le livre à Marie» → Je ___ donne.",
+    "text_uk": "«Je donne le livre à Marie» → Je ___ donne.",
+    "text_ru": "«Je donne le livre à Marie» → Je ___ donne.",
+    "text_en": "“Je donne le livre à Marie” → Je ___ donne.",
+    "text_fr": "« Je donne le livre à Marie » → Je ___ donne.",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 784,
+  "fields": {
+    "lesson": 112,
+    "text": "«Il m’explique la règle» → Il ___ explique.",
+    "text_uk": "«Il m’explique la règle» → Il ___ explique.",
+    "text_ru": "«Il m’explique la règle» → Il ___ explique.",
+    "text_en": "“Il m’explique la règle” → Il ___ explique.",
+    "text_fr": "« Il m’explique la règle » → Il ___ explique.",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 785,
+  "fields": {
+    "lesson": 112,
+    "text": "«Je parle de ce voyage à Luc» → Je ___ parle.",
+    "text_uk": "«Je parle de ce voyage à Luc» → Je ___ parle.",
+    "text_ru": "«Je parle de ce voyage à Luc» → Je ___ parle.",
+    "text_en": "“Je parle de ce voyage à Luc” → Je ___ parle.",
+    "text_fr": "« Je parle de ce voyage à Luc » → Je ___ parle.",
+    "order": 3
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 786,
+  "fields": {
+    "lesson": 112,
+    "text": "Як сказати «Дай мені це!» в Impératif?",
+    "text_uk": "Як сказати «Дай мені це!» в Impératif?",
+    "text_ru": "Как сказать «Дай мне это!» в Impératif?",
+    "text_en": "How do you say “Give it to me!” in Impératif?",
+    "text_fr": "Impératif affirmatif : « ___ ! »",
+    "order": 4
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 787,
+  "fields": {
+    "lesson": 112,
+    "text": "Оберіть правильне місце у Passé Composé:",
+    "text_uk": "Оберіть правильне місце у Passé Composé:",
+    "text_ru": "Выберите правильное место в Passé Composé:",
+    "text_en": "Choose the correct Passé Composé placement:",
+    "text_fr": "Place correcte au Passé Composé :",
+    "order": 5
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 788,
+  "fields": {
+    "lesson": 113,
+    "text": "Тип 2: Si j’___ riche, j’achèterais une maison à Gand.",
+    "text_uk": "Тип 2: Si j’___ riche, j’achèterais une maison à Gand.",
+    "text_ru": "Тип 2: Si j’___ riche, j’achèterais une maison à Gand.",
+    "text_en": "Type 2: Si j’___ riche, j’achèterais une maison à Gand.",
+    "text_fr": "Type 2 : Si j’___ riche, j’achèterais une maison à Gand.",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 789,
+  "fields": {
+    "lesson": 113,
+    "text": "Тип 1: S’il ___ demain, nous resterons à la maison.",
+    "text_uk": "Тип 1: S’il ___ demain, nous resterons à la maison.",
+    "text_ru": "Тип 1: S’il ___ demain, nous resterons à la maison.",
+    "text_en": "Type 1: S’il ___ demain, nous resterons à la maison.",
+    "text_fr": "Type 1 : S’il ___ demain, nous resterons à la maison.",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 790,
+  "fields": {
+    "lesson": 113,
+    "text": "Тип 3: Si tu m’___ prévenu, je serais venu.",
+    "text_uk": "Тип 3: Si tu m’___ prévenu, je serais venu.",
+    "text_ru": "Тип 3: Si tu m’___ prévenu, je serais venu.",
+    "text_en": "Type 3: Si tu m’___ prévenu, je serais venu.",
+    "text_fr": "Type 3 : Si tu m’___ prévenu, je serais venu.",
+    "order": 3
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 791,
+  "fields": {
+    "lesson": 113,
+    "text": "Яка форма правильна перед «elle»?",
+    "text_uk": "Яка форма правильна перед «elle»?",
+    "text_ru": "Какая форма правильная перед «elle»?",
+    "text_en": "Which form is correct before “elle”?",
+    "text_fr": "Quelle forme est correcte devant « elle » ?",
+    "order": 4
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 792,
+  "fields": {
+    "lesson": 113,
+    "text": "Si nous avions plus de temps, nous ___ en train.",
+    "text_uk": "Si nous avions plus de temps, nous ___ en train.",
+    "text_ru": "Si nous avions plus de temps, nous ___ en train.",
+    "text_en": "Si nous avions plus de temps, nous ___ en train.",
+    "text_fr": "Si nous avions plus de temps, nous ___ en train.",
+    "order": 5
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 793,
+  "fields": {
+    "lesson": 114,
+    "text": "Що таке «le certificat médical» у Бельгії?",
+    "text_uk": "Що таке «le certificat médical» у Бельгії?",
+    "text_ru": "Что такое «le certificat médical» в Бельгии?",
+    "text_en": "What is “le certificat médical” in Belgium?",
+    "text_fr": "Qu’est-ce qu’un « certificat médical » ?",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 794,
+  "fields": {
+    "lesson": 114,
+    "text": "Що дає відкриття DMG у сімейного лікаря?",
+    "text_uk": "Що дає відкриття DMG у сімейного лікаря?",
+    "text_ru": "Что даёт открытие DMG у семейного врача?",
+    "text_en": "What benefit does opening a DMG give you?",
+    "text_fr": "Quel est l’avantage du DMG ?",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 795,
+  "fields": {
+    "lesson": 114,
+    "text": "Як називається частка оплати, що залишається на пацієнті?",
+    "text_uk": "Як називається частка оплати, що залишається на пацієнті?",
+    "text_ru": "Как называется часть оплаты, которая остаётся на пациенте?",
+    "text_en": "What is the patient’s co-pay called in Belgium?",
+    "text_fr": "Comment s’appelle la part restant à charge du patient ?",
+    "order": 3
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 796,
+  "fields": {
+    "lesson": 114,
+    "text": "Що означає «le tiers payant»?",
+    "text_uk": "Що означає «le tiers payant»?",
+    "text_ru": "Что означает «le tiers payant»?",
+    "text_en": "What does “le tiers payant” mean?",
+    "text_fr": "Que signifie « le tiers payant » ?",
+    "order": 4
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 797,
+  "fields": {
+    "lesson": 114,
+    "text": "Навіщо потрібна «la vignette» від Mutuelle?",
+    "text_uk": "Навіщо потрібна «la vignette» від Mutuelle?",
+    "text_ru": "Зачем нужна «la vignette» от Mutuelle?",
+    "text_en": "What is a Mutuelle “vignette” sticker used for?",
+    "text_fr": "À quoi sert la vignette de mutuelle ?",
+    "order": 5
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 798,
+  "fields": {
+    "lesson": 115,
+    "text": "Як потрібно надсилати повідомлення про виїзд (préavis) у Бельгії?",
+    "text_uk": "Як потрібно надсилати повідомлення про виїзд (préavis) у Бельгії?",
+    "text_ru": "Как нужно отправлять уведомление о выезде (préavis) в Бельгии?",
+    "text_en": "How should you send your lease notice (préavis) in Belgium?",
+    "text_fr": "Comment envoyer un préavis officiel en Belgique ?",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 799,
+  "fields": {
+    "lesson": 115,
+    "text": "Де має зберігатися «la garantie locative»?",
+    "text_uk": "Де має зберігатися «la garantie locative»?",
+    "text_ru": "Где должна храниться «la garantie locative»?",
+    "text_en": "Where should “la garantie locative” be kept?",
+    "text_fr": "Où doit être déposée la garantie locative ?",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 800,
+  "fields": {
+    "lesson": 115,
+    "text": "Що таке «l’état des lieux»?",
+    "text_uk": "Що таке «l’état des lieux»?",
+    "text_ru": "Что такое «l’état des lieux»?",
+    "text_en": "What is “l’état des lieux”?",
+    "text_fr": "Qu’est-ce que l’état des lieux ?",
+    "order": 3
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 801,
+  "fields": {
+    "lesson": 115,
+    "text": "Що показує «le certificat PEB»?",
+    "text_uk": "Що показує «le certificat PEB»?",
+    "text_ru": "Что показывает «le certificat PEB»?",
+    "text_en": "What does “le certificat PEB” show?",
+    "text_fr": "Qu’indique le certificat PEB ?",
+    "order": 4
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 802,
+  "fields": {
+    "lesson": 115,
+    "text": "Що означає «le préavis»?",
+    "text_uk": "Що означає «le préavis»?",
+    "text_ru": "Что означает «le préavis»?",
+    "text_en": "What does “le préavis” mean?",
+    "text_fr": "Que signifie « le préavis » ?",
+    "order": 5
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 803,
+  "fields": {
+    "lesson": 116,
+    "text": "Як красиво ввести тему статті на B1?",
+    "text_uk": "Як красиво ввести тему статті на B1?",
+    "text_ru": "Как красиво ввести тему статьи на B1?",
+    "text_en": "How do you introduce an article’s topic at B1?",
+    "text_fr": "Comment présenter le sujet d’un article au B1 ?",
+    "order": 1
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 804,
+  "fields": {
+    "lesson": 116,
+    "text": "Що означає зв’язка «D’un côté… de l’autre…»?",
+    "text_uk": "Що означає зв’язка «D’un côté… de l’autre…»?",
+    "text_ru": "Что означает связка «D’un côté… de l’autre…»?",
+    "text_en": "What does “D’un côté… de l’autre…” mean?",
+    "text_fr": "À quoi sert « D’un côté… de l’autre… » ?",
+    "order": 2
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 805,
+  "fields": {
+    "lesson": 116,
+    "text": "Який вираз означає «За даними журналістів»?",
+    "text_uk": "Який вираз означає «За даними журналістів»?",
+    "text_ru": "Какое выражение означает «По данным журналистов»?",
+    "text_en": "Which phrase means “According to journalists”?",
+    "text_fr": "Quelle expression cite une source ?",
+    "order": 3
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 806,
+  "fields": {
+    "lesson": 116,
+    "text": "Що означає «Je suis favorable à cette mesure»?",
+    "text_uk": "Що означає «Je suis favorable à cette mesure»?",
+    "text_ru": "Что означает «Je suis favorable à cette mesure»?",
+    "text_en": "What does “Je suis favorable à cette mesure” mean?",
+    "text_fr": "Que signifie « Je suis favorable à cette mesure » ?",
+    "order": 4
+  }
+},
+{
+  "model": "quizzes.question",
+  "pk": 807,
+  "fields": {
+    "lesson": 116,
+    "text": "Як сказати «Щодо мене…» на рівні B1?",
+    "text_uk": "Як сказати «Щодо мене…» на рівні B1?",
+    "text_ru": "Как сказать «Что касается меня…» на уровне B1?",
+    "text_en": "How do you say “As far as I am concerned…” at B1?",
+    "text_fr": "Comment introduire son avis personnel ?",
+    "order": 5
   }
 },
 {
@@ -49109,6 +49619,1566 @@
     "text_ru": "De rien pour le message.",
     "text_en": "De rien pour le message.",
     "text_fr": "De rien pour le message.",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3000,
+  "fields": {
+    "question": 778,
+    "text": "venait",
+    "text_uk": "venait",
+    "text_ru": "venait",
+    "text_en": "venait",
+    "text_fr": "venait",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3001,
+  "fields": {
+    "question": 778,
+    "text": "vient",
+    "text_uk": "vient",
+    "text_ru": "vient",
+    "text_en": "vient",
+    "text_fr": "vient",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3002,
+  "fields": {
+    "question": 778,
+    "text": "est venu",
+    "text_uk": "est venu",
+    "text_ru": "est venu",
+    "text_en": "est venu",
+    "text_fr": "est venu",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3003,
+  "fields": {
+    "question": 778,
+    "text": "vienne",
+    "text_uk": "vienne",
+    "text_ru": "vienne",
+    "text_en": "vienne",
+    "text_fr": "vienne",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3004,
+  "fields": {
+    "question": 779,
+    "text": "avait envoyé",
+    "text_uk": "avait envoyé",
+    "text_ru": "avait envoyé",
+    "text_en": "avait envoyé",
+    "text_fr": "avait envoyé",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3005,
+  "fields": {
+    "question": 779,
+    "text": "a envoyé",
+    "text_uk": "a envoyé",
+    "text_ru": "a envoyé",
+    "text_en": "a envoyé",
+    "text_fr": "a envoyé",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3006,
+  "fields": {
+    "question": 779,
+    "text": "enverrait",
+    "text_uk": "enverrait",
+    "text_ru": "enverrait",
+    "text_en": "enverrait",
+    "text_fr": "enverrait",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3007,
+  "fields": {
+    "question": 779,
+    "text": "envoie",
+    "text_uk": "envoie",
+    "text_ru": "envoie",
+    "text_en": "envoie",
+    "text_fr": "envoie",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3008,
+  "fields": {
+    "question": 780,
+    "text": "appellerait",
+    "text_uk": "appellerait",
+    "text_ru": "appellerait",
+    "text_en": "appellerait",
+    "text_fr": "appellerait",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3009,
+  "fields": {
+    "question": 780,
+    "text": "appellera",
+    "text_uk": "appellera",
+    "text_ru": "appellera",
+    "text_en": "appellera",
+    "text_fr": "appellera",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3010,
+  "fields": {
+    "question": 780,
+    "text": "appelle",
+    "text_uk": "appelle",
+    "text_ru": "appelle",
+    "text_en": "appelle",
+    "text_fr": "appelle",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3011,
+  "fields": {
+    "question": 780,
+    "text": "a appelé",
+    "text_uk": "a appelé",
+    "text_ru": "a appelé",
+    "text_en": "a appelé",
+    "text_fr": "a appelé",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3012,
+  "fields": {
+    "question": 781,
+    "text": "d’attendre",
+    "text_uk": "d’attendre",
+    "text_ru": "d’attendre",
+    "text_en": "d’attendre",
+    "text_fr": "d’attendre",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3013,
+  "fields": {
+    "question": 781,
+    "text": "que j’attends",
+    "text_uk": "que j’attends",
+    "text_ru": "que j’attends",
+    "text_en": "que j’attends",
+    "text_fr": "que j’attends",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3014,
+  "fields": {
+    "question": 781,
+    "text": "attendre",
+    "text_uk": "attendre",
+    "text_ru": "attendre",
+    "text_en": "attendre",
+    "text_fr": "attendre",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3015,
+  "fields": {
+    "question": 781,
+    "text": "si j’attends",
+    "text_uk": "si j’attends",
+    "text_ru": "si j’attends",
+    "text_en": "si j’attends",
+    "text_fr": "si j’attends",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3016,
+  "fields": {
+    "question": 782,
+    "text": "ce que",
+    "text_uk": "ce que",
+    "text_ru": "ce que",
+    "text_en": "ce que",
+    "text_fr": "ce que",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3017,
+  "fields": {
+    "question": 782,
+    "text": "qu’est-ce que",
+    "text_uk": "qu’est-ce que",
+    "text_ru": "qu’est-ce que",
+    "text_en": "qu’est-ce que",
+    "text_fr": "qu’est-ce que",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3018,
+  "fields": {
+    "question": 782,
+    "text": "si",
+    "text_uk": "si",
+    "text_ru": "si",
+    "text_en": "si",
+    "text_fr": "si",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3019,
+  "fields": {
+    "question": 782,
+    "text": "dont",
+    "text_uk": "dont",
+    "text_ru": "dont",
+    "text_en": "dont",
+    "text_fr": "dont",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3020,
+  "fields": {
+    "question": 783,
+    "text": "le lui",
+    "text_uk": "le lui",
+    "text_ru": "le lui",
+    "text_en": "le lui",
+    "text_fr": "le lui",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3021,
+  "fields": {
+    "question": 783,
+    "text": "lui le",
+    "text_uk": "lui le",
+    "text_ru": "lui le",
+    "text_en": "lui le",
+    "text_fr": "lui le",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3022,
+  "fields": {
+    "question": 783,
+    "text": "la lui",
+    "text_uk": "la lui",
+    "text_ru": "la lui",
+    "text_en": "la lui",
+    "text_fr": "la lui",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3023,
+  "fields": {
+    "question": 783,
+    "text": "me le",
+    "text_uk": "me le",
+    "text_ru": "me le",
+    "text_en": "me le",
+    "text_fr": "me le",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3024,
+  "fields": {
+    "question": 784,
+    "text": "me l’",
+    "text_uk": "me l’",
+    "text_ru": "me l’",
+    "text_en": "me l’",
+    "text_fr": "me l’",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3025,
+  "fields": {
+    "question": 784,
+    "text": "la m’",
+    "text_uk": "la m’",
+    "text_ru": "la m’",
+    "text_en": "la m’",
+    "text_fr": "la m’",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3026,
+  "fields": {
+    "question": 784,
+    "text": "lui l’",
+    "text_uk": "lui l’",
+    "text_ru": "lui l’",
+    "text_en": "lui l’",
+    "text_fr": "lui l’",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3027,
+  "fields": {
+    "question": 784,
+    "text": "l’en",
+    "text_uk": "l’en",
+    "text_ru": "l’en",
+    "text_en": "l’en",
+    "text_fr": "l’en",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3028,
+  "fields": {
+    "question": 785,
+    "text": "lui en",
+    "text_uk": "lui en",
+    "text_ru": "lui en",
+    "text_en": "lui en",
+    "text_fr": "lui en",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3029,
+  "fields": {
+    "question": 785,
+    "text": "en lui",
+    "text_uk": "en lui",
+    "text_ru": "en lui",
+    "text_en": "en lui",
+    "text_fr": "en lui",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3030,
+  "fields": {
+    "question": 785,
+    "text": "le lui",
+    "text_uk": "le lui",
+    "text_ru": "le lui",
+    "text_en": "le lui",
+    "text_fr": "le lui",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3031,
+  "fields": {
+    "question": 785,
+    "text": "lui y",
+    "text_uk": "lui y",
+    "text_ru": "lui y",
+    "text_en": "lui y",
+    "text_fr": "lui y",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3032,
+  "fields": {
+    "question": 786,
+    "text": "Donne-le-moi",
+    "text_uk": "Donne-le-moi",
+    "text_ru": "Donne-le-moi",
+    "text_en": "Donne-le-moi",
+    "text_fr": "Donne-le-moi",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3033,
+  "fields": {
+    "question": 786,
+    "text": "Donne-moi-le",
+    "text_uk": "Donne-moi-le",
+    "text_ru": "Donne-moi-le",
+    "text_en": "Donne-moi-le",
+    "text_fr": "Donne-moi-le",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3034,
+  "fields": {
+    "question": 786,
+    "text": "Me le donne",
+    "text_uk": "Me le donne",
+    "text_ru": "Me le donne",
+    "text_en": "Me le donne",
+    "text_fr": "Me le donne",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3035,
+  "fields": {
+    "question": 786,
+    "text": "Le me donne",
+    "text_uk": "Le me donne",
+    "text_ru": "Le me donne",
+    "text_en": "Le me donne",
+    "text_fr": "Le me donne",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3036,
+  "fields": {
+    "question": 787,
+    "text": "Je ne le lui ai pas dit.",
+    "text_uk": "Je ne le lui ai pas dit.",
+    "text_ru": "Je ne le lui ai pas dit.",
+    "text_en": "Je ne le lui ai pas dit.",
+    "text_fr": "Je ne le lui ai pas dit.",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3037,
+  "fields": {
+    "question": 787,
+    "text": "Je n’ai pas le lui dit.",
+    "text_uk": "Je n’ai pas le lui dit.",
+    "text_ru": "Je n’ai pas le lui dit.",
+    "text_en": "Je n’ai pas le lui dit.",
+    "text_fr": "Je n’ai pas le lui dit.",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3038,
+  "fields": {
+    "question": 787,
+    "text": "Je ne lui le ai pas dit.",
+    "text_uk": "Je ne lui le ai pas dit.",
+    "text_ru": "Je ne lui le ai pas dit.",
+    "text_en": "Je ne lui le ai pas dit.",
+    "text_fr": "Je ne lui le ai pas dit.",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3039,
+  "fields": {
+    "question": 787,
+    "text": "Je le lui n’ai pas dit.",
+    "text_uk": "Je le lui n’ai pas dit.",
+    "text_ru": "Je le lui n’ai pas dit.",
+    "text_en": "Je le lui n’ai pas dit.",
+    "text_fr": "Je le lui n’ai pas dit.",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3040,
+  "fields": {
+    "question": 788,
+    "text": "étais",
+    "text_uk": "étais",
+    "text_ru": "étais",
+    "text_en": "étais",
+    "text_fr": "étais",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3041,
+  "fields": {
+    "question": 788,
+    "text": "serais",
+    "text_uk": "serais",
+    "text_ru": "serais",
+    "text_en": "serais",
+    "text_fr": "serais",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3042,
+  "fields": {
+    "question": 788,
+    "text": "suis",
+    "text_uk": "suis",
+    "text_ru": "suis",
+    "text_en": "suis",
+    "text_fr": "suis",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3043,
+  "fields": {
+    "question": 788,
+    "text": "serai",
+    "text_uk": "serai",
+    "text_ru": "serai",
+    "text_en": "serai",
+    "text_fr": "serai",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3044,
+  "fields": {
+    "question": 789,
+    "text": "pleut",
+    "text_uk": "pleut",
+    "text_ru": "pleut",
+    "text_en": "pleut",
+    "text_fr": "pleut",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3045,
+  "fields": {
+    "question": 789,
+    "text": "pleuvra",
+    "text_uk": "pleuvra",
+    "text_ru": "pleuvra",
+    "text_en": "pleuvra",
+    "text_fr": "pleuvra",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3046,
+  "fields": {
+    "question": 789,
+    "text": "pleuvrait",
+    "text_uk": "pleuvrait",
+    "text_ru": "pleuvrait",
+    "text_en": "pleuvrait",
+    "text_fr": "pleuvrait",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3047,
+  "fields": {
+    "question": 789,
+    "text": "pleuve",
+    "text_uk": "pleuve",
+    "text_ru": "pleuve",
+    "text_en": "pleuve",
+    "text_fr": "pleuve",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3048,
+  "fields": {
+    "question": 790,
+    "text": "avais",
+    "text_uk": "avais",
+    "text_ru": "avais",
+    "text_en": "avais",
+    "text_fr": "avais",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3049,
+  "fields": {
+    "question": 790,
+    "text": "aurais",
+    "text_uk": "aurais",
+    "text_ru": "aurais",
+    "text_en": "aurais",
+    "text_fr": "aurais",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3050,
+  "fields": {
+    "question": 790,
+    "text": "as",
+    "text_uk": "as",
+    "text_ru": "as",
+    "text_en": "as",
+    "text_fr": "as",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3051,
+  "fields": {
+    "question": 790,
+    "text": "auras",
+    "text_uk": "auras",
+    "text_ru": "auras",
+    "text_en": "auras",
+    "text_fr": "auras",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3052,
+  "fields": {
+    "question": 791,
+    "text": "Si elle vient",
+    "text_uk": "Si elle vient",
+    "text_ru": "Si elle vient",
+    "text_en": "Si elle vient",
+    "text_fr": "Si elle vient",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3053,
+  "fields": {
+    "question": 791,
+    "text": "S’elle vient",
+    "text_uk": "S’elle vient",
+    "text_ru": "S’elle vient",
+    "text_en": "S’elle vient",
+    "text_fr": "S’elle vient",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3054,
+  "fields": {
+    "question": 791,
+    "text": "Si elle viendra",
+    "text_uk": "Si elle viendra",
+    "text_ru": "Si elle viendra",
+    "text_en": "Si elle viendra",
+    "text_fr": "Si elle viendra",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3055,
+  "fields": {
+    "question": 791,
+    "text": "Si elle viendrait",
+    "text_uk": "Si elle viendrait",
+    "text_ru": "Si elle viendrait",
+    "text_en": "Si elle viendrait",
+    "text_fr": "Si elle viendrait",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3056,
+  "fields": {
+    "question": 792,
+    "text": "voyagerions",
+    "text_uk": "voyagerions",
+    "text_ru": "voyagerions",
+    "text_en": "voyagerions",
+    "text_fr": "voyagerions",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3057,
+  "fields": {
+    "question": 792,
+    "text": "voyagerons",
+    "text_uk": "voyagerons",
+    "text_ru": "voyagerons",
+    "text_en": "voyagerons",
+    "text_fr": "voyagerons",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3058,
+  "fields": {
+    "question": 792,
+    "text": "voyageons",
+    "text_uk": "voyageons",
+    "text_ru": "voyageons",
+    "text_en": "voyageons",
+    "text_fr": "voyageons",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3059,
+  "fields": {
+    "question": 792,
+    "text": "voyagions",
+    "text_uk": "voyagions",
+    "text_ru": "voyagions",
+    "text_en": "voyagions",
+    "text_fr": "voyagions",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3060,
+  "fields": {
+    "question": 793,
+    "text": "Больничный лист / справка для работы",
+    "text_uk": "Больничный лист / справка для работы",
+    "text_ru": "Больничный лист / справка для работы",
+    "text_en": "Больничный лист / справка для работы",
+    "text_fr": "Больничный лист / справка для работы",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3061,
+  "fields": {
+    "question": 793,
+    "text": "Рецепт на очки",
+    "text_uk": "Рецепт на очки",
+    "text_ru": "Рецепт на очки",
+    "text_en": "Рецепт на очки",
+    "text_fr": "Рецепт на очки",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3062,
+  "fields": {
+    "question": 793,
+    "text": "Договор аренды",
+    "text_uk": "Договор аренды",
+    "text_ru": "Договор аренды",
+    "text_en": "Договор аренды",
+    "text_fr": "Договор аренды",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3063,
+  "fields": {
+    "question": 793,
+    "text": "Банковская выписка",
+    "text_uk": "Банковская выписка",
+    "text_ru": "Банковская выписка",
+    "text_en": "Банковская выписка",
+    "text_fr": "Банковская выписка",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3064,
+  "fields": {
+    "question": 794,
+    "text": "Более высокое возмещение от Mutuelle",
+    "text_uk": "Более высокое возмещение от Mutuelle",
+    "text_ru": "Более высокое возмещение от Mutuelle",
+    "text_en": "Более высокое возмещение от Mutuelle",
+    "text_fr": "Более высокое возмещение от Mutuelle",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3065,
+  "fields": {
+    "question": 794,
+    "text": "Бесплатный транспорт",
+    "text_uk": "Бесплатный транспорт",
+    "text_ru": "Бесплатный транспорт",
+    "text_en": "Бесплатный транспорт",
+    "text_fr": "Бесплатный транспорт",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3066,
+  "fields": {
+    "question": 794,
+    "text": "Скидку в супермаркете",
+    "text_uk": "Скидку в супермаркете",
+    "text_ru": "Скидку в супермаркете",
+    "text_en": "Скидку в супермаркете",
+    "text_fr": "Скидку в супермаркете",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3067,
+  "fields": {
+    "question": 794,
+    "text": "Отмену налогов",
+    "text_uk": "Отмену налогов",
+    "text_ru": "Отмену налогов",
+    "text_en": "Отмену налогов",
+    "text_fr": "Отмену налогов",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3068,
+  "fields": {
+    "question": 795,
+    "text": "Le ticket modérateur",
+    "text_uk": "Le ticket modérateur",
+    "text_ru": "Le ticket modérateur",
+    "text_en": "Le ticket modérateur",
+    "text_fr": "Le ticket modérateur",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3069,
+  "fields": {
+    "question": 795,
+    "text": "Le bail",
+    "text_uk": "Le bail",
+    "text_ru": "Le bail",
+    "text_en": "Le bail",
+    "text_fr": "Le bail",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3070,
+  "fields": {
+    "question": 795,
+    "text": "Le préavis",
+    "text_uk": "Le préavis",
+    "text_ru": "Le préavis",
+    "text_en": "Le préavis",
+    "text_fr": "Le préavis",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3071,
+  "fields": {
+    "question": 795,
+    "text": "La caution",
+    "text_uk": "La caution",
+    "text_ru": "La caution",
+    "text_en": "La caution",
+    "text_fr": "La caution",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3072,
+  "fields": {
+    "question": 796,
+    "text": "Mutuelle оплачивает свою долю врачу напрямую",
+    "text_uk": "Mutuelle оплачивает свою долю врачу напрямую",
+    "text_ru": "Mutuelle оплачивает свою долю врачу напрямую",
+    "text_en": "Mutuelle оплачивает свою долю врачу напрямую",
+    "text_fr": "Mutuelle оплачивает свою долю врачу напрямую",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3073,
+  "fields": {
+    "question": 796,
+    "text": "Оплата тремя частями",
+    "text_uk": "Оплата тремя частями",
+    "text_ru": "Оплата тремя частями",
+    "text_en": "Оплата тремя частями",
+    "text_fr": "Оплата тремя частями",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3074,
+  "fields": {
+    "question": 796,
+    "text": "Оплата только наличными",
+    "text_uk": "Оплата только наличными",
+    "text_ru": "Оплата только наличными",
+    "text_en": "Оплата только наличными",
+    "text_fr": "Оплата только наличными",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3075,
+  "fields": {
+    "question": 796,
+    "text": "Визит без записи",
+    "text_uk": "Визит без записи",
+    "text_ru": "Визит без записи",
+    "text_en": "Визит без записи",
+    "text_fr": "Визит без записи",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3076,
+  "fields": {
+    "question": 797,
+    "text": "Для идентификации и возмещения расходов",
+    "text_uk": "Для идентификации и возмещения расходов",
+    "text_ru": "Для идентификации и возмещения расходов",
+    "text_en": "Для идентификации и возмещения расходов",
+    "text_fr": "Для идентификации и возмещения расходов",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3077,
+  "fields": {
+    "question": 797,
+    "text": "Для парковки",
+    "text_uk": "Для парковки",
+    "text_ru": "Для парковки",
+    "text_en": "Для парковки",
+    "text_fr": "Для парковки",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3078,
+  "fields": {
+    "question": 797,
+    "text": "Для оплаты поезда",
+    "text_uk": "Для оплаты поезда",
+    "text_ru": "Для оплаты поезда",
+    "text_en": "Для оплаты поезда",
+    "text_fr": "Для оплаты поезда",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3079,
+  "fields": {
+    "question": 797,
+    "text": "Для открытия счёта",
+    "text_uk": "Для открытия счёта",
+    "text_ru": "Для открытия счёта",
+    "text_en": "Для открытия счёта",
+    "text_fr": "Для открытия счёта",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3080,
+  "fields": {
+    "question": 798,
+    "text": "Заказным письмом (par lettre recommandée)",
+    "text_uk": "Заказным письмом (par lettre recommandée)",
+    "text_ru": "Заказным письмом (par lettre recommandée)",
+    "text_en": "Заказным письмом (par lettre recommandée)",
+    "text_fr": "Заказным письмом (par lettre recommandée)",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3081,
+  "fields": {
+    "question": 798,
+    "text": "Обычным SMS",
+    "text_uk": "Обычным SMS",
+    "text_ru": "Обычным SMS",
+    "text_en": "Обычным SMS",
+    "text_fr": "Обычным SMS",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3082,
+  "fields": {
+    "question": 798,
+    "text": "Устно по телефону",
+    "text_uk": "Устно по телефону",
+    "text_ru": "Устно по телефону",
+    "text_en": "Устно по телефону",
+    "text_fr": "Устно по телефону",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3083,
+  "fields": {
+    "question": 798,
+    "text": "Запиской в ящик",
+    "text_uk": "Запиской в ящик",
+    "text_ru": "Запиской в ящик",
+    "text_en": "Запиской в ящик",
+    "text_fr": "Запиской в ящик",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3084,
+  "fields": {
+    "question": 799,
+    "text": "На заблокированном счёте в банке",
+    "text_uk": "На заблокированном счёте в банке",
+    "text_ru": "На заблокированном счёте в банке",
+    "text_en": "На заблокированном счёте в банке",
+    "text_fr": "На заблокированном счёте в банке",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3085,
+  "fields": {
+    "question": 799,
+    "text": "Наличными у хозяина",
+    "text_uk": "Наличными у хозяина",
+    "text_ru": "Наличными у хозяина",
+    "text_en": "Наличными у хозяина",
+    "text_fr": "Наличными у хозяина",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3086,
+  "fields": {
+    "question": 799,
+    "text": "На личной карте агента",
+    "text_uk": "На личной карте агента",
+    "text_ru": "На личной карте агента",
+    "text_en": "На личной карте агента",
+    "text_fr": "На личной карте агента",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3087,
+  "fields": {
+    "question": 799,
+    "text": "В коммуне",
+    "text_uk": "В коммуне",
+    "text_ru": "В коммуне",
+    "text_en": "В коммуне",
+    "text_fr": "В коммуне",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3088,
+  "fields": {
+    "question": 800,
+    "text": "Подробная опись состояния квартиры",
+    "text_uk": "Подробная опись состояния квартиры",
+    "text_ru": "Подробная опись состояния квартиры",
+    "text_en": "Подробная опись состояния квартиры",
+    "text_fr": "Подробная опись состояния квартиры",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3089,
+  "fields": {
+    "question": 800,
+    "text": "Счёт за электричество",
+    "text_uk": "Счёт за электричество",
+    "text_ru": "Счёт за электричество",
+    "text_en": "Счёт за электричество",
+    "text_fr": "Счёт за электричество",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3090,
+  "fields": {
+    "question": 800,
+    "text": "Страховка от пожара",
+    "text_uk": "Страховка от пожара",
+    "text_ru": "Страховка от пожара",
+    "text_en": "Страховка от пожара",
+    "text_fr": "Страховка от пожара",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3091,
+  "fields": {
+    "question": 800,
+    "text": "План города",
+    "text_uk": "План города",
+    "text_ru": "План города",
+    "text_en": "План города",
+    "text_fr": "План города",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3092,
+  "fields": {
+    "question": 801,
+    "text": "Энергоэффективность жилья (A–G)",
+    "text_uk": "Энергоэффективность жилья (A–G)",
+    "text_ru": "Энергоэффективность жилья (A–G)",
+    "text_en": "Энергоэффективность жилья (A–G)",
+    "text_fr": "Энергоэффективность жилья (A–G)",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3093,
+  "fields": {
+    "question": 801,
+    "text": "Стоимость интернета",
+    "text_uk": "Стоимость интернета",
+    "text_ru": "Стоимость интернета",
+    "text_en": "Стоимость интернета",
+    "text_fr": "Стоимость интернета",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3094,
+  "fields": {
+    "question": 801,
+    "text": "Количество соседей",
+    "text_uk": "Количество соседей",
+    "text_ru": "Количество соседей",
+    "text_en": "Количество соседей",
+    "text_fr": "Количество соседей",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3095,
+  "fields": {
+    "question": 801,
+    "text": "Размер налога на авто",
+    "text_uk": "Размер налога на авто",
+    "text_ru": "Размер налога на авто",
+    "text_en": "Размер налога на авто",
+    "text_fr": "Размер налога на авто",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3096,
+  "fields": {
+    "question": 802,
+    "text": "Срок предварительного уведомления о расторжении",
+    "text_uk": "Срок предварительного уведомления о расторжении",
+    "text_ru": "Срок предварительного уведомления о расторжении",
+    "text_en": "Срок предварительного уведомления о расторжении",
+    "text_fr": "Срок предварительного уведомления о расторжении",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3097,
+  "fields": {
+    "question": 802,
+    "text": "Ежемесячная коммуналка",
+    "text_uk": "Ежемесячная коммуналка",
+    "text_ru": "Ежемесячная коммуналка",
+    "text_en": "Ежемесячная коммуналка",
+    "text_fr": "Ежемесячная коммуналка",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3098,
+  "fields": {
+    "question": 802,
+    "text": "Скидка на аренду",
+    "text_uk": "Скидка на аренду",
+    "text_ru": "Скидка на аренду",
+    "text_en": "Скидка на аренду",
+    "text_fr": "Скидка на аренду",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3099,
+  "fields": {
+    "question": 802,
+    "text": "Мебель в квартире",
+    "text_uk": "Мебель в квартире",
+    "text_ru": "Мебель в квартире",
+    "text_en": "Мебель в квартире",
+    "text_fr": "Мебель в квартире",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3100,
+  "fields": {
+    "question": 803,
+    "text": "Cet article porte sur…",
+    "text_uk": "Cet article porte sur…",
+    "text_ru": "Cet article porte sur…",
+    "text_en": "Cet article porte sur…",
+    "text_fr": "Cet article porte sur…",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3101,
+  "fields": {
+    "question": 803,
+    "text": "Cet article mange…",
+    "text_uk": "Cet article mange…",
+    "text_ru": "Cet article mange…",
+    "text_en": "Cet article mange…",
+    "text_fr": "Cet article mange…",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3102,
+  "fields": {
+    "question": 803,
+    "text": "Cet article fait…",
+    "text_uk": "Cet article fait…",
+    "text_ru": "Cet article fait…",
+    "text_en": "Cet article fait…",
+    "text_fr": "Cet article fait…",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3103,
+  "fields": {
+    "question": 803,
+    "text": "Cet article est sur de…",
+    "text_uk": "Cet article est sur de…",
+    "text_ru": "Cet article est sur de…",
+    "text_en": "Cet article est sur de…",
+    "text_fr": "Cet article est sur de…",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3104,
+  "fields": {
+    "question": 804,
+    "text": "С одной стороны… с другой стороны…",
+    "text_uk": "С одной стороны… с другой стороны…",
+    "text_ru": "С одной стороны… с другой стороны…",
+    "text_en": "С одной стороны… с другой стороны…",
+    "text_fr": "С одной стороны… с другой стороны…",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3105,
+  "fields": {
+    "question": 804,
+    "text": "Потому что… следовательно…",
+    "text_uk": "Потому что… следовательно…",
+    "text_ru": "Потому что… следовательно…",
+    "text_en": "Потому что… следовательно…",
+    "text_fr": "Потому что… следовательно…",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3106,
+  "fields": {
+    "question": 804,
+    "text": "Вчера… завтра…",
+    "text_uk": "Вчера… завтра…",
+    "text_ru": "Вчера… завтра…",
+    "text_en": "Вчера… завтра…",
+    "text_fr": "Вчера… завтра…",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3107,
+  "fields": {
+    "question": 804,
+    "text": "Никогда… всегда…",
+    "text_uk": "Никогда… всегда…",
+    "text_ru": "Никогда… всегда…",
+    "text_en": "Никогда… всегда…",
+    "text_fr": "Никогда… всегда…",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3108,
+  "fields": {
+    "question": 805,
+    "text": "Selon les journalistes",
+    "text_uk": "Selon les journalistes",
+    "text_ru": "Selon les journalistes",
+    "text_en": "Selon les journalistes",
+    "text_fr": "Selon les journalistes",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3109,
+  "fields": {
+    "question": 805,
+    "text": "Malgré les journalistes",
+    "text_uk": "Malgré les journalistes",
+    "text_ru": "Malgré les journalistes",
+    "text_en": "Malgré les journalistes",
+    "text_fr": "Malgré les journalistes",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3110,
+  "fields": {
+    "question": 805,
+    "text": "Sans les journalistes",
+    "text_uk": "Sans les journalistes",
+    "text_ru": "Sans les journalistes",
+    "text_en": "Sans les journalistes",
+    "text_fr": "Sans les journalistes",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3111,
+  "fields": {
+    "question": 805,
+    "text": "Contre les journalistes",
+    "text_uk": "Contre les journalistes",
+    "text_ru": "Contre les journalistes",
+    "text_en": "Contre les journalistes",
+    "text_fr": "Contre les journalistes",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3112,
+  "fields": {
+    "question": 806,
+    "text": "Я поддерживаю эту меру",
+    "text_uk": "Я поддерживаю эту меру",
+    "text_ru": "Я поддерживаю эту меру",
+    "text_en": "Я поддерживаю эту меру",
+    "text_fr": "Я поддерживаю эту меру",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3113,
+  "fields": {
+    "question": 806,
+    "text": "Я против этой меры",
+    "text_uk": "Я против этой меры",
+    "text_ru": "Я против этой меры",
+    "text_en": "Я против этой меры",
+    "text_fr": "Я против этой меры",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3114,
+  "fields": {
+    "question": 806,
+    "text": "Я не понимаю эту меру",
+    "text_uk": "Я не понимаю эту меру",
+    "text_ru": "Я не понимаю эту меру",
+    "text_en": "Я не понимаю эту меру",
+    "text_fr": "Я не понимаю эту меру",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3115,
+  "fields": {
+    "question": 806,
+    "text": "Я забыл об этой мере",
+    "text_uk": "Я забыл об этой мере",
+    "text_ru": "Я забыл об этой мере",
+    "text_en": "Я забыл об этой мере",
+    "text_fr": "Я забыл об этой мере",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3116,
+  "fields": {
+    "question": 807,
+    "text": "En ce qui me concerne…",
+    "text_uk": "En ce qui me concerne…",
+    "text_ru": "En ce qui me concerne…",
+    "text_en": "En ce qui me concerne…",
+    "text_fr": "En ce qui me concerne…",
+    "is_correct": true
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3117,
+  "fields": {
+    "question": 807,
+    "text": "Parce que moi…",
+    "text_uk": "Parce que moi…",
+    "text_ru": "Parce que moi…",
+    "text_en": "Parce que moi…",
+    "text_fr": "Parce que moi…",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3118,
+  "fields": {
+    "question": 807,
+    "text": "Pour je…",
+    "text_uk": "Pour je…",
+    "text_ru": "Pour je…",
+    "text_en": "Pour je…",
+    "text_fr": "Pour je…",
+    "is_correct": false
+  }
+},
+{
+  "model": "quizzes.choice",
+  "pk": 3119,
+  "fields": {
+    "question": 807,
+    "text": "Avec moi…",
+    "text_uk": "Avec moi…",
+    "text_ru": "Avec moi…",
+    "text_en": "Avec moi…",
+    "text_fr": "Avec moi…",
     "is_correct": false
   }
 }

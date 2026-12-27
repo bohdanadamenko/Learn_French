@@ -1,5 +1,5 @@
 from django.urls import path, register_converter
-from . import views, growth_views, billing_views, dialogue_views, speech_views, seo_views, verbs_views, review_views, legal_views, sentence_views
+from . import views, growth_views, billing_views, dialogue_views, speech_views, seo_views, verbs_views, review_views, legal_views, sentence_views, retention_views
 
 
 class LangCodeConverter:
@@ -49,6 +49,7 @@ urlpatterns = [
     path('review/', review_views.review_trainer, name='review_trainer'),
     path('sentence-builder/', sentence_views.sentence_builder, name='sentence_builder'),
     path('api/sentence/complete/', sentence_views.sentence_complete_api, name='api_sentence_complete'),
+    path('api/cron/retention/', retention_views.retention_cron_view, name='api_cron_retention'),
     path('legal/privacy/', legal_views.legal_privacy, name='legal_privacy'),
     path('legal/terms/', legal_views.legal_terms, name='legal_terms'),
     path('legal/refund/', legal_views.legal_refund, name='legal_refund'),
