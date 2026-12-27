@@ -47,26 +47,24 @@ def _visual_card(
     for pron, stem, ending, is_silent in rows:
         silent_badge = f'<span class="vc-silent">{silent_txt}</span>' if is_silent else ''
         badge_txt = ending.strip()
-        if badge_txt and not badge_txt.startswith('-') and len(badge_txt) <= 8 and stem:
-            badge_display = f'-{badge_txt}'
-        else:
-            badge_display = badge_txt
+        badge_html = ''
+        if stem and badge_txt:
+            badge_display = badge_txt if badge_txt.startswith('-') or len(badge_txt) > 8 else f'-{badge_txt}'
+            badge_html = f'<span class="vc-end-badge">{badge_display}</span>'
+        right_html = f'<div class="vc-row-right">{silent_badge}{badge_html}</div>' if (silent_badge or badge_html) else ''
         row_items.append(
             '<div class="vc-row">'
             '<div class="vc-row-left">'
             f'<span class="vc-pron">{pron}</span>'
             f'<span class="vc-word">{stem}<span class="vc-word-end">{ending}</span></span>'
             '</div>'
-            '<div class="vc-row-right">'
-            f'{silent_badge}'
-            f'<span class="vc-end-badge">{badge_display}</span>'
-            '</div>'
+            f'{right_html}'
             '</div>'
         )
 
     return (
         '<!--VC_START-->'
-        '<section class="vc-card" data-verb-diagram="v2">'
+        '<section class="vc-card" data-verb-diagram="v3">'
         '<div class="vc-head">'
         '<div>'
         f'<h3 class="vc-title">{title}</h3>'
@@ -209,33 +207,40 @@ DIAGRAMS = {
         },
     },
     'lesson-modals': {
+        'custom_modals': True,
         'title': {
             'ru': 'Схема модальных глаголов: POUVOIR · VOULOIR · DEVOIR',
             'uk': 'Схема модальних дієслів: POUVOIR · VOULOIR · DEVOIR',
-            'en': 'Modal Verbs Formula: POUVOIR · VOULOIR · DEVOIR',
+            'en': 'Modal Verbs Chart: POUVOIR · VOULOIR · DEVOIR',
             'fr': 'Schéma des verbes modaux : POUVOIR · VOULOIR · DEVOIR',
         },
         'subtitle': {
-            'ru': 'Спрягается только первый (модальный) глагол, второй всегда остаётся в инфинитиве!',
-            'uk': 'Відмінюється лише перше (модальне) дієслово, друге завжди залишається в інфінітиві!',
-            'en': 'Conjugate only the modal verb; the second verb always stays in the infinitive!',
-            'fr': 'On conjugue seulement le verbe modal ; le second reste toujours à l’infinitif !',
+            'ru': 'Спрягается только первый (модальный) глагол, а второй всегда остаётся в инфинитиве (Je veux parler).',
+            'uk': 'Відмінюється лише перше (модальне) дієслово, а друге завжди залишається в інфінітиві (Je veux parler).',
+            'en': 'Conjugate only the modal verb; the second verb always stays in the infinitive (Je veux parler).',
+            'fr': 'On conjugue seulement le verbe modal ; le second reste toujours à l’infinitif (Je veux parler).',
         },
         'formula_left': {'ru': 'Модальный (Présent)', 'uk': 'Модальне (Présent)', 'en': 'Modal (Présent)', 'fr': 'Modal (Présent)'},
         'formula_right': 'Infinitif (parler, venir...)',
-        'rows': [
-            ('Pouvoir (je/tu/il)', 'peu', 'x / x / t', False),
-            ('Pouvoir (nous/vous/ils)', 'pouv', 'ons / ez / peuvent', False),
-            ('Vouloir (je/tu/il)', 'veu', 'x / x / t', False),
-            ('Vouloir (nous/vous/ils)', 'voul', 'ons / ez / veulent', False),
-            ('Devoir (je/tu/il)', 'doi', 's / s / t', False),
-            ('Devoir (nous/vous/ils)', 'dev', 'ons / ez / doivent', False),
+        'columns': [
+            {
+                'head': {'ru': 'POUVOIR (мочь)', 'uk': 'POUVOIR (могти)', 'en': 'POUVOIR (can)', 'fr': 'POUVOIR'},
+                'forms': [('Je', 'peu', 'x'), ('Tu', 'peu', 'x'), ('Il / Elle', 'peu', 't'), ('Nous', 'pouv', 'ons'), ('Vous', 'pouv', 'ez'), ('Ils / Elles', 'peuv', 'ent')],
+            },
+            {
+                'head': {'ru': 'VOULOIR (хотеть)', 'uk': 'VOULOIR (хотіти)', 'en': 'VOULOIR (want)', 'fr': 'VOULOIR'},
+                'forms': [('Je', 'veu', 'x'), ('Tu', 'veu', 'x'), ('Il / Elle', 'veu', 't'), ('Nous', 'voul', 'ons'), ('Vous', 'voul', 'ez'), ('Ils / Elles', 'veul', 'ent')],
+            },
+            {
+                'head': {'ru': 'DEVOIR (должен)', 'uk': 'DEVOIR (мусити)', 'en': 'DEVOIR (must)', 'fr': 'DEVOIR'},
+                'forms': [('Je', 'doi', 's'), ('Tu', 'doi', 's'), ('Il / Elle', 'doi', 't'), ('Nous', 'dev', 'ons'), ('Vous', 'dev', 'ez'), ('Ils / Elles', 'doiv', 'ent')],
+            },
         ],
         'footer': {
-            'ru': 'Единственное число у pouvoir/vouloir заканчивается на -x, -x, -t; у devoir — на -s, -s, -t.',
-            'uk': 'Однина у pouvoir/vouloir закінчується на -x, -x, -t; у devoir — на -s, -s, -t.',
-            'en': 'Singular endings: pouvoir & vouloir take -x, -x, -t; devoir takes -s, -s, -t.',
-            'fr': 'Au singulier : -x, -x, -t pour pouvoir/vouloir ; -s, -s, -t pour devoir.',
+            'ru': 'Обратите внимание на окончания в единственном числе: pouvoir / vouloir → -x, -x, -t; devoir → -s, -s, -t.',
+            'uk': 'Зверніть увагу на закінчення в однині: pouvoir / vouloir → -x, -x, -t; devoir → -s, -s, -t.',
+            'en': 'Notice singular endings: pouvoir & vouloir take -x, -x, -t; devoir takes -s, -s, -t.',
+            'fr': 'Au singulier : -x, -x, -t pour pouvoir et vouloir ; -s, -s, -t pour devoir.',
         },
     },
     'lesson-er-verbs': {
@@ -344,12 +349,12 @@ DIAGRAMS = {
         'formula_left': {'ru': 'Форма Présent (без Tu/Nous/Vous)', 'uk': 'Форма Présent (без Tu/Nous/Vous)', 'en': 'Présent form (no subject)', 'fr': 'Présent (sans sujet)'},
         'formula_right': '-e / -ons / -ez',
         'rows': [
-            ('Tu (-ER)', 'Parl', 'e !', True),
-            ('Nous (-ER)', 'Parl', 'ons !', False),
-            ('Vous (-ER)', 'Parl', 'ez !', False),
-            ('Être (исключ.)', '', 'Sois / Soyons / Soyez', False),
-            ('Avoir (исключ.)', '', 'Aie / Ayons / Ayez', False),
-            ('Aller (Tu)', 'V', 'a !', False),
+            ('Tu (-ER)', 'Parl', 'e', True),
+            ('Nous (-ER)', 'Parl', 'ons', False),
+            ('Vous (-ER)', 'Parl', 'ez', False),
+            ('Être (Tu)', '', 'Sois', False),
+            ('Avoir (Tu)', '', 'Aie', False),
+            ('Aller (Tu)', 'V', 'a', False),
         ],
         'footer': {
             'ru': 'Главное правило экзаменов: Tu parles → Parle ! (без -s), Tu vas → Va ! (без -s).',
@@ -691,6 +696,43 @@ DIAGRAMS = {
 }
 
 
+def _modals_card(cfg: dict, lang: str) -> str:
+    cols_html = []
+    for col in cfg['columns']:
+        rows_html = ''.join(
+            '<div class="vc-modal-row">'
+            f'<span class="vc-modal-pron">{pron}</span>'
+            f'<span class="vc-modal-word">{stem}<span class="vc-word-end">{end}</span></span>'
+            '</div>'
+            for pron, stem, end in col['forms']
+        )
+        cols_html.append(
+            '<div class="vc-modal-col">'
+            f'<div class="vc-modal-head">{col["head"][lang]}</div>'
+            f'{rows_html}'
+            '</div>'
+        )
+    return (
+        '<!--VC_START-->'
+        '<section class="vc-card" data-verb-diagram="v3">'
+        '<div class="vc-head"><div>'
+        f'<h3 class="vc-title">{cfg["title"][lang]}</h3>'
+        f'<p class="vc-subtitle">{cfg["subtitle"][lang]}</p>'
+        '</div></div>'
+        '<div class="vc-formula">'
+        f'<span class="vc-chip-stem">{cfg["formula_left"][lang]}</span>'
+        '<span class="vc-plus">+</span>'
+        f'<span class="vc-chip-end">{cfg["formula_right"]}</span>'
+        '</div>'
+        '<div class="vc-modals-grid">'
+        + ''.join(cols_html) +
+        '</div>'
+        f'<div class="vc-note">{INFO_ICON}<span>{cfg["footer"][lang]}</span></div>'
+        '</section>'
+        '<!--VC_END-->\n'
+    )
+
+
 def main():
     updated = 0
     for slug, cfg in DIAGRAMS.items():
@@ -702,15 +744,18 @@ def main():
             raw = getattr(lesson, f'content_html_{lang}', None) or ''
             cleaned = TOP_RE.sub('', raw)
             cleaned = OLD_SVG_RE.sub('', cleaned).lstrip()
-            card_html = _visual_card(
-                cfg['title'][lang],
-                cfg['subtitle'][lang],
-                cfg['formula_left'][lang],
-                cfg['formula_right'],
-                cfg['rows'],
-                cfg['footer'][lang],
-                lang,
-            )
+            if cfg.get('custom_modals'):
+                card_html = _modals_card(cfg, lang)
+            else:
+                card_html = _visual_card(
+                    cfg['title'][lang],
+                    cfg['subtitle'][lang],
+                    cfg['formula_left'][lang],
+                    cfg['formula_right'],
+                    cfg['rows'],
+                    cfg['footer'][lang],
+                    lang,
+                )
             setattr(lesson, f'content_html_{lang}', card_html + cleaned)
         lesson.content_html = lesson.content_html_ru
         lesson.save(update_fields=[
