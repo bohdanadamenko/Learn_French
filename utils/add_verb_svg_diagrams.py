@@ -1,4 +1,4 @@
-"""Idempotent script adding crisp responsive SVG conjugation ending diagrams to core verb lessons."""
+"""Idempotent script adding crisp, native responsive HTML/CSS conjugation ending cards to core verb lessons."""
 import os
 import re
 import sys
@@ -13,48 +13,75 @@ django.setup()
 
 from apps.lessons.models import Lesson
 
-DIAGRAM_RE = re.compile(r'<div[^>]*data-verb-diagram="v1"[^>]*>.*?</div>\s*', re.S | re.I)
+DIAGRAM_RE = re.compile(r'<div[^>]*data-verb-diagram="v[12]"[^>]*>.*?</div>\s*(?:</div>\s*)?', re.S | re.I)
+# Safer balanced remover for our top-level wrapper
+TOP_RE = re.compile(r'<!--VC_START-->.*?<!--VC_END-->\s*', re.S)
+OLD_SVG_RE = re.compile(r'<div[^>]*data-verb-diagram="v1"[^>]*>.*?</svg></div>\s*', re.S | re.I)
+
+SILENT_LABEL = {
+    'ru': 'немой',
+    'uk': 'німий',
+    'en': 'silent',
+    'fr': 'muet',
+}
+
+INFO_ICON = (
+    '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<circle cx="12" cy="12" r="10"></circle>'
+    '<line x1="12" y1="16" x2="12" y2="12"></line>'
+    '<line x1="12" y1="8" x2="12.01" y2="8"></line></svg>'
+)
 
 
-def _svg_card(title: str, subtitle: str, stem_label: str, rows: list[tuple[str, str, str, bool]], footer_note: str) -> str:
-    """Build a crisp dark-glass responsive SVG infographic highlighting stem + colored endings."""
-    # 2 columns x 3 rows of pronoun cards inside viewBox 0 0 680 286
-    boxes = []
-    for idx, (pron, stem, ending, is_silent) in enumerate(rows):
-        col = idx // 3
-        row = idx % 3
-        x = 24 + col * 322
-        y = 92 + row * 48
-        badge = '<text x="{bx}" y="{by}" fill="#FBBF24" font-size="11" font-weight="700" font-family="system-ui,sans-serif">🔇</text>'.format(
-            bx=x + 280, by=y + 25
-        ) if is_silent else ''
-        boxes.append(
-            f'<rect x="{x}" y="{y}" width="306" height="38" rx="10" fill="#1E293B" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>'
-            f'<text x="{x + 14}" y="{y + 24}" fill="#94A3B8" font-size="13.5" font-weight="700" font-family="system-ui,sans-serif">{pron}</text>'
-            f'<text x="{x + 112}" y="{y + 24}" fill="#E2E8F0" font-size="15" font-weight="700" font-family="system-ui,sans-serif">{stem}<tspan fill="#34D399" font-weight="800">{ending}</tspan></text>'
-            f'<rect x="{x + 216}" y="{y + 7}" width="58" height="24" rx="7" fill="rgba(16,185,129,0.18)" stroke="rgba(52,211,153,0.45)" stroke-width="1"/>'
-            f'<text x="{x + 245}" y="{y + 23}" text-anchor="middle" fill="#34D399" font-size="12.5" font-weight="800" font-family="ui-monospace,monospace">-{ending.strip()}</text>'
-            f'{badge}'
+def _visual_card(
+    title: str,
+    subtitle: str,
+    formula_left: str,
+    formula_right: str,
+    rows: list[tuple[str, str, str, bool]],
+    footer_note: str,
+    lang: str,
+) -> str:
+    """Build a crisp, large-type, light/dark-adaptive HTML/CSS conjugation card."""
+    silent_txt = SILENT_LABEL[lang]
+    row_items = []
+    for pron, stem, ending, is_silent in rows:
+        silent_badge = f'<span class="vc-silent">{silent_txt}</span>' if is_silent else ''
+        row_items.append(
+            '<div class="vc-row">'
+            '<div class="vc-row-left">'
+            f'<span class="vc-pron">{pron}</span>'
+            f'<span class="vc-word">{stem}<span class="vc-word-end">{ending}</span></span>'
+            '</div>'
+            '<div class="vc-row-right">'
+            f'{silent_badge}'
+            f'<span class="vc-end-badge">-{ending.strip()}</span>'
+            '</div>'
+            '</div>'
         )
 
-    svg = (
-        '<svg viewBox="0 0 680 282" xmlns="http://www.w3.org/2000/svg" '
-        'style="width:100%; max-width:680px; height:auto; display:block; margin:0 auto; border-radius:18px; '
-        'box-shadow:0 12px 30px rgba(15,23,42,0.22);">'
-        '<defs><linearGradient id="vgBg" x1="0%" y1="0%" x2="100%" y2="100%">'
-        '<stop offset="0%" stop-color="#0F172A"/><stop offset="100%" stop-color="#1E1B4B"/>'
-        '</linearGradient></defs>'
-        '<rect width="680" height="282" rx="18" fill="url(#vgBg)"/>'
-        '<rect x="0" y="0" width="680" height="5" fill="#3B82F6"/>'
-        f'<text x="24" y="34" fill="#F8FAFC" font-size="17" font-weight="800" font-family="system-ui,sans-serif">{title}</text>'
-        f'<text x="24" y="55" fill="#94A3B8" font-size="12.5" font-weight="600" font-family="system-ui,sans-serif">{subtitle}</text>'
-        f'<rect x="24" y="64" width="632" height="20" rx="6" fill="rgba(59,130,246,0.15)"/>'
-        f'<text x="340" y="78" text-anchor="middle" fill="#93C5FD" font-size="12" font-weight="700" font-family="system-ui,sans-serif">{stem_label}</text>'
-        + ''.join(boxes) +
-        f'<text x="24" y="264" fill="#CBD5E1" font-size="12" font-weight="600" font-family="system-ui,sans-serif">💡 {footer_note}</text>'
-        '</svg>'
+    return (
+        '<!--VC_START-->'
+        '<section class="vc-card" data-verb-diagram="v2">'
+        '<div class="vc-head">'
+        '<div>'
+        f'<h3 class="vc-title">{title}</h3>'
+        f'<p class="vc-subtitle">{subtitle}</p>'
+        '</div>'
+        '</div>'
+        '<div class="vc-formula">'
+        f'<span class="vc-chip-stem">{formula_left}</span>'
+        '<span class="vc-plus">+</span>'
+        f'<span class="vc-chip-end">{formula_right}</span>'
+        '</div>'
+        '<div class="vc-grid">'
+        + ''.join(row_items) +
+        '</div>'
+        f'<div class="vc-note">{INFO_ICON}<span>{footer_note}</span></div>'
+        '</section>'
+        '<!--VC_END-->\n'
     )
-    return f'<div data-verb-diagram="v1" style="margin:18px 0 24px;">{svg}</div>\n'
 
 
 DIAGRAMS = {
@@ -66,12 +93,18 @@ DIAGRAMS = {
             'fr': 'Schéma des terminaisons : 1er groupe (-ER) · Présent',
         },
         'subtitle': {
-            'ru': 'Пример: PARLER → убираем -er, остаётся основа PARL- + окончание',
-            'uk': 'Приклад: PARLER → прибираємо -er, залишається основа PARL- + закінчення',
-            'en': 'Example: PARLER → drop -er, keep stem PARL- + personal ending',
-            'fr': 'Exemple : PARLER → on retire -er, radical PARL- + terminaison',
+            'ru': 'Убираем -er от инфинитива (PARLER → PARL-) и добавляем окончание лица.',
+            'uk': 'Прибираємо -er від інфінітива (PARLER → PARL-) і додаємо закінчення особи.',
+            'en': 'Drop -er from the infinitive (PARLER → PARL-) and add the personal ending.',
+            'fr': 'Retirez -er de l’infinitif (PARLER → PARL-) et ajoutez la terminaison.',
         },
-        'stem_label': 'PARLER  →  PARL-  +  [-e, -es, -e, -ons, -ez, -ent]',
+        'formula_left': {
+            'ru': 'Основа: PARL-',
+            'uk': 'Основа: PARL-',
+            'en': 'Stem: PARL-',
+            'fr': 'Radical : PARL-',
+        },
+        'formula_right': '-e / -es / -e / -ons / -ez / -ent',
         'rows': [
             ('Je', 'parl', 'e', True),
             ('Tu', 'parl', 'es', True),
@@ -81,10 +114,10 @@ DIAGRAMS = {
             ('Ils / Elles', 'parl', 'ent', True),
         ],
         'footer': {
-            'ru': '🔇 Окончания -e, -es, -ent НЕ читаются! Je/Tu/Il/Ils звучат одинаково: [парль].',
-            'uk': '🔇 Закінчення -e, -es, -ent НЕ читаються! Je/Tu/Il/Ils звучать однаково: [парль].',
-            'en': '🔇 -e, -es, -ent are SILENT! Je / Tu / Il / Ils all sound identical: [parl].',
-            'fr': '🔇 -e, -es, -ent sont MUETS ! Je / Tu / Il / Ils se prononcent [parl].',
+            'ru': 'Окончания -e, -es, -ent не читаются: формы Je, Tu, Il/Elle и Ils/Elles звучат одинаково — [парль].',
+            'uk': 'Закінчення -e, -es, -ent не читаються: форми Je, Tu, Il/Elle та Ils/Elles звучать однаково — [парль].',
+            'en': 'The endings -e, -es, -ent are silent: Je, Tu, Il/Elle, and Ils/Elles all sound identical — [parl].',
+            'fr': 'Les terminaisons -e, -es, -ent sont muettes : Je, Tu, Il/Elle et Ils/Elles se prononcent [parl].',
         },
     },
     'lesson-ir-verbs': {
@@ -95,12 +128,18 @@ DIAGRAMS = {
             'fr': 'Schéma des terminaisons : 2e groupe (-IR) · Présent',
         },
         'subtitle': {
-            'ru': 'Пример: FINIR → основа FIN- + суффикс -iss- во множественном числе',
-            'uk': 'Приклад: FINIR → основа FIN- + суфікс -iss- у множині',
-            'en': 'Example: FINIR → stem FIN- + plural infix -iss-',
-            'fr': 'Exemple : FINIR → radical FIN- + suffixe -iss- au pluriel',
+            'ru': 'Убираем -ir (FINIR → FIN-) и во множественном числе всегда добавляем суффикс -iss-.',
+            'uk': 'Прибираємо -ir (FINIR → FIN-) і у множині завжди додаємо суфікс -iss-.',
+            'en': 'Drop -ir (FINIR → FIN-) and always insert -iss- in plural forms.',
+            'fr': 'Retirez -ir (FINIR → FIN-) et ajoutez toujours -iss- au pluriel.',
         },
-        'stem_label': 'FINIR  →  FIN-  +  [-is, -is, -it, -issons, -issez, -issent]',
+        'formula_left': {
+            'ru': 'Основа: FIN-',
+            'uk': 'Основа: FIN-',
+            'en': 'Stem: FIN-',
+            'fr': 'Radical : FIN-',
+        },
+        'formula_right': '-is / -is / -it / -issons / -issez / -issent',
         'rows': [
             ('Je', 'fin', 'is', False),
             ('Tu', 'fin', 'is', False),
@@ -110,10 +149,10 @@ DIAGRAMS = {
             ('Ils / Elles', 'fin', 'issent', True),
         ],
         'footer': {
-            'ru': 'Единственное число звучит одинаково [фини], а во мн. ч. всегда добавляется -iss-.',
-            'uk': 'Однина звучить однаково [фіні], а у множині завжди додається -iss-.',
-            'en': 'Singular forms sound identical [fini]; plural forms always add -iss-.',
-            'fr': 'Le singulier se prononce [fini] ; le pluriel ajoute toujours -iss-.',
+            'ru': 'Единственное число звучит одинаково [фини], а во множественном числе всегда появляется -iss-.',
+            'uk': 'Однина звучить однаково [фіні], а у множині завжди з’являється -iss-.',
+            'en': 'Singular forms all sound identical [fini]; plural forms always include -iss-.',
+            'fr': 'Le singulier se prononce [fini] ; le pluriel comporte toujours -iss-.',
         },
     },
     'lesson-passe-compose': {
@@ -124,12 +163,18 @@ DIAGRAMS = {
             'fr': 'Schéma du Passé Composé : AVOIR / ÊTRE + Participe Passé',
         },
         'subtitle': {
-            'ru': 'Окончания причастий: -er → -é (parlé), -ir → -i (fini), -re → -u (vendu)',
-            'uk': 'Закінчення дієприкметників: -er → -é (parlé), -ir → -i (fini), -re → -u (vendu)',
-            'en': 'Participle endings: -er → -é (parlé), -ir → -i (fini), -re → -u (vendu)',
-            'fr': 'Terminaisons : -er → -é (parlé), -ir → -i (fini), -re → -u (vendu)',
+            'ru': 'Окончания причастий: -er → -é (parlé), -ir → -i (fini), -re → -u (vendu).',
+            'uk': 'Закінчення дієприкметників: -er → -é (parlé), -ir → -i (fini), -re → -u (vendu).',
+            'en': 'Participle endings: -er → -é (parlé), -ir → -i (fini), -re → -u (vendu).',
+            'fr': 'Terminaisons : -er → -é (parlé), -ir → -i (fini), -re → -u (vendu).',
         },
-        'stem_label': '[AVOIR / ÊTRE au présent]  +  [Participe Passé]',
+        'formula_left': {
+            'ru': 'AVOIR / ÊTRE (Présent)',
+            'uk': 'AVOIR / ÊTRE (Présent)',
+            'en': 'AVOIR / ÊTRE (Présent)',
+            'fr': 'AVOIR / ÊTRE (Présent)',
+        },
+        'formula_right': 'Participe passé (-é / -i / -u)',
         'rows': [
             ('J’', 'ai parl', 'é', False),
             ('Tu', 'as parl', 'é', False),
@@ -139,26 +184,32 @@ DIAGRAMS = {
             ('Ils / Elles', 'ont parl', 'é', False),
         ],
         'footer': {
-            'ru': 'С глаголами движения (aller, venir, partir, arriver) нужен ÊTRE + согласование (+e/+s).',
-            'uk': 'Із дієсловами руху (aller, venir, partir, arriver) потрібен ÊTRE + узгодження (+e/+s).',
-            'en': 'Movement verbs (aller, venir, partir, arriver) use ÊTRE + gender/plural agreement.',
-            'fr': 'Avec les verbes de mouvement (aller, venir, partir...), on utilise ÊTRE + accord.',
+            'ru': 'С глаголами движения (aller, venir, partir, arriver) используется ÊTRE + согласование по роду и числу (+e / +s).',
+            'uk': 'Із дієсловами руху (aller, venir, partir, arriver) використовується ÊTRE + узгодження за родом і числом (+e / +s).',
+            'en': 'Movement verbs (aller, venir, partir, arriver) take ÊTRE + gender and plural agreement (+e / +s).',
+            'fr': 'Avec les verbes de mouvement (aller, venir, partir, arriver), on utilise ÊTRE + accord (+e / +s).',
         },
     },
     'lesson-imparfait': {
         'title': {
-            'ru': 'Схема окончаний: L’Imparfait (Прошедшее описания)',
-            'uk': 'Схема закінчень: L’Imparfait (Минулий опису)',
-            'en': 'Endings Chart: L’Imparfait (Past Habits & Descriptions)',
+            'ru': 'Схема окончаний: L’Imparfait',
+            'uk': 'Схема закінчень: L’Imparfait',
+            'en': 'Endings Chart: L’Imparfait',
             'fr': 'Schéma des terminaisons : L’Imparfait',
         },
         'subtitle': {
-            'ru': 'Берём форму NOUS в Présent (parlons → parl-) + единые окончания для ВСЕХ глаголов!',
-            'uk': 'Беремо форму NOUS у Présent (parlons → parl-) + єдині закінчення для ВСІХ дієслів!',
-            'en': 'Take the NOUS present stem (parlons → parl-) + same endings for EVERY verb!',
-            'fr': 'Radical de NOUS au présent (parlons → parl-) + terminaisons uniques !',
+            'ru': 'Берём форму NOUS в Présent (nous parlons → parl-) и добавляем единые окончания для всех глаголов.',
+            'uk': 'Беремо форму NOUS у Présent (nous parlons → parl-) і додаємо єдині закінчення для всіх дієслів.',
+            'en': 'Take the NOUS present stem (nous parlons → parl-) and add the same endings for every verb.',
+            'fr': 'Prenez le radical de NOUS au présent (parlons → parl-) et ajoutez ces terminaisons uniques.',
         },
-        'stem_label': 'NOUS PARLONS → PARL-  +  [-ais, -ais, -ait, -ions, -iez, -aient]',
+        'formula_left': {
+            'ru': 'Основа от NOUS: PARL-',
+            'uk': 'Основа від NOUS: PARL-',
+            'en': 'NOUS Stem: PARL-',
+            'fr': 'Radical de NOUS : PARL-',
+        },
+        'formula_right': '-ais / -ais / -ait / -ions / -iez / -aient',
         'rows': [
             ('Je', 'parl', 'ais', False),
             ('Tu', 'parl', 'ais', False),
@@ -168,26 +219,32 @@ DIAGRAMS = {
             ('Ils / Elles', 'parl', 'aient', False),
         ],
         'footer': {
-            'ru': 'Единственное исключение во всём языке: ÊTRE → основа ét- (j’étais, nous étions).',
-            'uk': 'Єдиний виняток у всій мові: ÊTRE → основа ét- (j’étais, nous étions).',
-            'en': 'Only irregular stem in French: ÊTRE → ét- (j’étais, nous étions).',
-            'fr': 'Seule exception : ÊTRE → radical ét- (j’étais, nous étions).',
+            'ru': 'Единственное исключение по основе во всём языке: ÊTRE → ét- (j’étais, nous étions).',
+            'uk': 'Єдиний виняток за основою у всій мові: ÊTRE → ét- (j’étais, nous étions).',
+            'en': 'The only irregular stem in French: ÊTRE → ét- (j’étais, nous étions).',
+            'fr': 'Seule exception de radical : ÊTRE → ét- (j’étais, nous étions).',
         },
     },
     'lesson-futur-simple': {
         'title': {
-            'ru': 'Схема окончаний: Le Futur Simple (Будущее время)',
-            'uk': 'Схема закінчень: Le Futur Simple (Майбутній час)',
-            'en': 'Endings Chart: Le Futur Simple (Future Tense)',
+            'ru': 'Схема окончаний: Le Futur Simple',
+            'uk': 'Схема закінчень: Le Futur Simple',
+            'en': 'Endings Chart: Le Futur Simple',
             'fr': 'Schéma des terminaisons : Le Futur Simple',
         },
         'subtitle': {
-            'ru': 'Берём целый ИНФИНИТИВ (parler) + окончания глагола AVOIR!',
-            'uk': 'Беремо цілий ІНФІНІТИВ (parler) + закінчення дієслова AVOIR!',
-            'en': 'Take the full INFINITIVE (parler) + AVOIR endings!',
-            'fr': 'Infinitif complet (parler) + terminaisons du verbe AVOIR !',
+            'ru': 'Берём целый инфинитив (parler) и добавляем окончания глагола AVOIR.',
+            'uk': 'Беремо цілий інфінітив (parler) і додаємо закінчення дієслова AVOIR.',
+            'en': 'Take the full infinitive (parler) and add the AVOIR endings.',
+            'fr': 'Prenez l’infinitif complet (parler) et ajoutez les terminaisons de AVOIR.',
         },
-        'stem_label': 'INFINITIF (PARLER)  +  [-ai, -as, -a, -ons, -ez, -ont]',
+        'formula_left': {
+            'ru': 'Инфинитив: PARLER',
+            'uk': 'Інфінітив: PARLER',
+            'en': 'Infinitive: PARLER',
+            'fr': 'Infinitif : PARLER',
+        },
+        'formula_right': '-ai / -as / -a / -ons / -ez / -ont',
         'rows': [
             ('Je', 'parler', 'ai', False),
             ('Tu', 'parler', 'as', False),
@@ -197,10 +254,10 @@ DIAGRAMS = {
             ('Ils / Elles', 'parler', 'ont', False),
         ],
         'footer': {
-            'ru': 'Главные основы: être → ser-, avoir → aur-, aller → ir-, faire → fer- (всегда с R!).',
-            'uk': 'Головні основи: être → ser-, avoir → aur-, aller → ir-, faire → fer- (завжди з R!).',
-            'en': 'Key irregular stems: être → ser-, avoir → aur-, aller → ir-, faire → fer- (always R!).',
-            'fr': 'Radicaux clés : être → ser-, avoir → aur-, aller → ir-, faire → fer- (toujours R !).',
+            'ru': 'Ключевые особые основы: être → ser-, avoir → aur-, aller → ir-, faire → fer- (всегда заканчиваются на R).',
+            'uk': 'Ключові особливі основи: être → ser-, avoir → aur-, aller → ir-, faire → fer- (завжди закінчуються на R).',
+            'en': 'Key irregular stems: être → ser-, avoir → aur-, aller → ir-, faire → fer- (always end in R).',
+            'fr': 'Radicaux clés : être → ser-, avoir → aur-, aller → ir-, faire → fer- (toujours terminés par R).',
         },
     },
 }
@@ -215,21 +272,24 @@ def main():
             continue
         for lang in ('ru', 'uk', 'en', 'fr'):
             raw = getattr(lesson, f'content_html_{lang}', None) or ''
-            cleaned = DIAGRAM_RE.sub('', raw).lstrip()
-            diagram_html = _svg_card(
+            cleaned = TOP_RE.sub('', raw)
+            cleaned = OLD_SVG_RE.sub('', cleaned).lstrip()
+            card_html = _visual_card(
                 cfg['title'][lang],
                 cfg['subtitle'][lang],
-                cfg['stem_label'],
+                cfg['formula_left'][lang],
+                cfg['formula_right'],
                 cfg['rows'],
                 cfg['footer'][lang],
+                lang,
             )
-            setattr(lesson, f'content_html_{lang}', diagram_html + cleaned)
+            setattr(lesson, f'content_html_{lang}', card_html + cleaned)
         lesson.content_html = lesson.content_html_ru
         lesson.save(update_fields=[
             'content_html', 'content_html_ru', 'content_html_uk', 'content_html_en', 'content_html_fr'
         ])
         updated += 1
-    print(f'Injected responsive SVG verb ending diagrams into {updated} core verb lessons (x4 languages).')
+    print(f'Injected native responsive HTML/CSS conjugation cards into {updated} core verb lessons (x4 languages).')
 
 
 if __name__ == '__main__':

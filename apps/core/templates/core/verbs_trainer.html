@@ -53,89 +53,126 @@
     .vb-formula-svg {
         display: flex;
         align-items: center;
-        justify-content: center;
+        justify-content: flex-start;
         gap: 10px;
         flex-wrap: wrap;
-        padding: 14px;
-        border-radius: 16px;
-        background: var(--cr-bg-soft);
-        border: 1px solid var(--cr-border);
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: rgba(37, 99, 235, 0.05);
+        border: 1px solid rgba(37, 99, 235, 0.16);
         margin-bottom: 14px;
     }
 
-    .vb-chip-stem {
-        padding: 7px 13px;
-        border-radius: 10px;
-        font-weight: 800;
-        font-size: 0.88rem;
-        background: rgba(59, 130, 246, 0.14);
-        color: #2563EB;
-        border: 1px solid rgba(59, 130, 246, 0.28);
+    [data-theme="dark"] .vb-formula-svg {
+        background: rgba(59, 130, 246, 0.1);
+        border-color: rgba(96, 165, 250, 0.24);
     }
 
-    [data-theme="dark"] .vb-chip-stem { color: #93C5FD; }
+    .vb-chip-stem {
+        padding: 7px 14px;
+        border-radius: 10px;
+        font-weight: 800;
+        font-size: 0.96rem;
+        background: rgba(37, 99, 235, 0.12);
+        color: #1D4ED8;
+        border: 1px solid rgba(37, 99, 235, 0.26);
+    }
+
+    [data-theme="dark"] .vb-chip-stem { color: #93C5FD; background: rgba(59, 130, 246, 0.2); }
 
     .vb-chip-end {
-        padding: 7px 13px;
+        padding: 7px 14px;
         border-radius: 10px;
         font-weight: 800;
-        font-size: 0.88rem;
-        background: rgba(16, 185, 129, 0.15);
-        color: #059669;
-        border: 1px solid rgba(16, 185, 129, 0.3);
+        font-size: 0.96rem;
+        background: rgba(5, 150, 105, 0.12);
+        color: #047857;
+        border: 1px solid rgba(5, 150, 105, 0.28);
     }
 
-    [data-theme="dark"] .vb-chip-end { color: #34D399; }
+    [data-theme="dark"] .vb-chip-end { color: #34D399; background: rgba(16, 185, 129, 0.18); }
 
     .vb-endings-table {
         width: 100%;
-        border-collapse: collapse;
-        font-size: 0.86rem;
+        border-collapse: separate;
+        border-spacing: 0 8px;
+        font-size: 0.96rem;
     }
 
     .vb-endings-table th {
         text-align: left;
-        padding: 8px 8px;
-        font-size: 0.74rem;
+        padding: 4px 10px 6px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.03em;
         text-transform: uppercase;
         color: var(--cr-muted);
-        border-bottom: 1px solid var(--cr-border);
     }
 
     .vb-endings-table td {
-        padding: 8px 8px;
+        padding: 11px 10px;
+        background: var(--cr-bg-soft);
+        border-top: 1px solid var(--cr-border);
         border-bottom: 1px solid var(--cr-border);
     }
 
-    .vb-endings-table tr:last-child td { border-bottom: none; }
+    .vb-endings-table td:first-child {
+        border-left: 1px solid var(--cr-border);
+        border-radius: 12px 0 0 12px;
+        font-size: 0.96rem;
+        white-space: nowrap;
+    }
+
+    .vb-endings-table td:last-child {
+        border-right: 1px solid var(--cr-border);
+        border-radius: 0 12px 12px 0;
+        font-size: 0.95rem;
+        color: var(--cr-text);
+    }
 
     .vb-end-pill {
-        display: inline-block;
-        padding: 2px 8px;
-        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 50px;
+        padding: 4px 10px;
+        border-radius: 9px;
         font-weight: 800;
+        font-size: 0.96rem;
         font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
         background: rgba(16, 185, 129, 0.14);
-        color: #059669;
+        color: #047857;
+        border: 1px solid rgba(16, 185, 129, 0.28);
     }
 
-    [data-theme="dark"] .vb-end-pill { color: #34D399; }
+    [data-theme="dark"] .vb-end-pill { color: #34D399; background: rgba(16, 185, 129, 0.2); }
 
     .vb-silent-tag {
-        display: inline-block;
-        margin-left: 4px;
-        font-size: 0.72rem;
-        opacity: 0.7;
+        display: inline-flex;
+        align-items: center;
+        margin-left: 6px;
+        padding: 2px 7px;
+        border-radius: 999px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        background: rgba(245, 158, 11, 0.14);
+        color: #B45309;
+        border: 1px solid rgba(245, 158, 11, 0.32);
     }
 
+    [data-theme="dark"] .vb-silent-tag { color: #FBBF24; }
+
     .vb-tip-box {
-        margin-top: 12px;
-        padding: 11px 13px;
-        border-radius: 12px;
-        background: rgba(139, 92, 246, 0.08);
-        border: 1px solid rgba(139, 92, 246, 0.25);
-        font-size: 0.85rem;
-        line-height: 1.45;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 14px;
+        padding: 13px 15px;
+        border-radius: 13px;
+        background: rgba(124, 58, 237, 0.06);
+        border: 1px solid rgba(124, 58, 237, 0.22);
+        font-size: 0.94rem;
+        line-height: 1.5;
     }
 
     .vb-prompt {
@@ -232,7 +269,10 @@
 
 {% if pro_locked %}
 <div class="cr-alert cr-alert-info" style="margin-bottom:16px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-    <span>🔒 {% trans "Время Subjonctif (B1) доступно в подписке Pro. Сейчас открыто Présent." %}</span>
+    <span style="display:inline-flex; align-items:center; gap:8px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        {% trans "Время Subjonctif (B1) доступно в подписке Pro. Сейчас открыто Présent." %}
+    </span>
     <a href="{% url 'core:pricing' %}" class="cr-btn cr-btn-primary cr-btn-sm">{% trans "Подписка" %}</a>
 </div>
 {% endif %}
@@ -241,7 +281,7 @@
     {% for tid, tlabel, tlevel, tpro in tenses %}
     <a href="?tense={{ tid }}" class="vb-pill {% if active_tense == tid %}active{% endif %}">
         {{ tlabel }}
-        <span style="font-size:0.72rem; opacity:0.75;">{{ tlevel }}{% if tpro and not is_pro %} 🔒{% endif %}</span>
+        <span style="font-size:0.75rem; opacity:0.78; display:inline-flex; align-items:center; gap:3px;">{{ tlevel }}{% if tpro and not is_pro %}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>{% endif %}</span>
     </a>
     {% endfor %}
 </div>
@@ -264,7 +304,7 @@
             <span class="vb-chip-end">{{ guide.formula_right }}</span>
         </div>
 
-        <p class="cr-subtitle" style="font-size:0.88rem; line-height:1.5; margin-bottom:14px;">{{ guide.summary }}</p>
+        <p class="cr-subtitle" style="font-size:0.95rem; line-height:1.55; margin-bottom:14px;">{{ guide.summary }}</p>
 
         <!-- Color-coded Endings Chart -->
         <div class="cr-table-wrap">
@@ -283,10 +323,10 @@
                         <td><strong>{{ pron }}</strong></td>
                         <td>
                             <span class="vb-end-pill">{{ c1 }}</span>
-                            {% if is_silent %}<span class="vb-silent-tag" title="{% trans 'Не читается' %}">🔇</span>{% endif %}
+                            {% if is_silent %}<span class="vb-silent-tag">{% trans "немой" %}</span>{% endif %}
                         </td>
-                        <td>{{ c2 }}</td>
-                        <td style="color:var(--cr-muted); font-size:0.83rem;">{{ c3 }}</td>
+                        <td style="font-weight:700;">{{ c2 }}</td>
+                        <td>{{ c3 }}</td>
                     </tr>
                     {% endfor %}
                 </tbody>
@@ -294,7 +334,8 @@
         </div>
 
         <div class="vb-tip-box">
-            <strong>💡 {% trans "Запомните:" %}</strong> {{ guide.tip }}
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cr-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <div><strong>{% trans "Запомните:" %}</strong> {{ guide.tip }}</div>
         </div>
     </div>
 
@@ -325,10 +366,13 @@
                         {% endfor %}
                     </div>
 
-                    <div id="vbHintLine" style="display:none; margin-top:10px; font-size:0.86rem; font-weight:700; color:var(--cr-primary);"></div>
+                    <div id="vbHintLine" style="display:none; margin-top:10px; font-size:0.95rem; font-weight:700; color:var(--cr-primary);"></div>
 
                     <div style="margin-top:14px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
-                        <button type="button" id="vbHintBtn" class="cr-btn cr-btn-secondary cr-btn-sm" onclick="showVerbHint()">💡 {% trans "Подсказка" %}</button>
+                        <button type="button" id="vbHintBtn" class="cr-btn cr-btn-secondary cr-btn-sm" onclick="showVerbHint()">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            {% trans "Подсказка" %}
+                        </button>
                         <button type="submit" id="vbSubmitBtn" class="cr-btn cr-btn-primary">{% trans "Проверить" %}</button>
                         <button type="button" id="vbNextBtn" class="cr-btn cr-btn-primary" style="display:none;" onclick="nextVerb()">{% trans "Дальше" %} →</button>
                     </div>

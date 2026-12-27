@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 22:00+0000\n"
+"POT-Creation-Date: 2026-12-27 22:09+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -12,244 +12,168 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: apps/classrooms/apps.py:8 apps/classrooms/templates/classrooms/hub.html:11
 msgid "Классы и обучение"
 msgstr "Classes et apprentissage"
 
-#: apps/classrooms/forms.py:14
 msgid "Напр., Сочинение: Мой день в Брюсселе"
 msgstr "Ex. : Rédaction : Ma journée à Bruxelles"
 
-#: apps/classrooms/forms.py:20
 msgid "Напишите теорию, упражнения или вопросы для учеников..."
 msgstr "Écrivez la leçon, des exercices ou des questions pour vos élèves..."
 
-#: apps/classrooms/forms.py:37
 msgid "Напишите ваш ответ на французском здесь..."
 msgstr "Écrivez votre réponse en français ici..."
 
-#: apps/classrooms/forms.py:49
-#: apps/classrooms/templates/classrooms/custom_lesson_detail.html:65
 msgid "Напр., 10/10 или Отлично"
 msgstr "Ex. : 10/10 ou Excellent"
 
-#: apps/classrooms/forms.py:54
-#: apps/classrooms/templates/classrooms/custom_lesson_detail.html:69
 msgid "Комментарий и разбор ошибок..."
 msgstr "Commentaire et correction des erreurs..."
 
-#: apps/classrooms/forms.py:71
 msgid "Напр., Группа A1 — Вторник/Четверг"
 msgstr "Ex. : Groupe A1 — Mardi/Jeudi"
 
-#: apps/classrooms/forms.py:77
 msgid "Расписание, цели курса или заметка для учеников (необязательно)"
 msgstr "Horaires, objectifs du cours ou note pour les élèves (facultatif)"
 
-#: apps/classrooms/forms.py:85
 msgid "Код класса"
 msgstr "Code de la classe"
 
-#: apps/classrooms/forms.py:107
 msgid "Напр., Выучить карточки и пройти тест на 4/4"
 msgstr "Ex. : Apprendre les cartes et réussir le quiz (4/4)"
 
-#: apps/classrooms/models.py:28
-#: apps/classrooms/templates/classrooms/join_confirm.html:11
-#: apps/classrooms/templates/classrooms/student_detail.html:15
-#: apps/core/templates/components/header.html:112 apps/users/models.py:30
-#: apps/users/templates/users/profile.html:528
 msgid "Учитель"
 msgstr "Professeur"
 
-#: apps/classrooms/models.py:32
 msgid "Название класса"
 msgstr "Nom de la classe"
 
-#: apps/classrooms/models.py:36
 msgid "Описание"
 msgstr "Description"
 
-#: apps/classrooms/models.py:42
 msgid "Уровень"
 msgstr "Niveau"
 
-#: apps/classrooms/models.py:49
 msgid "Код приглашения"
 msgstr "Code d'invitation"
 
-#: apps/classrooms/models.py:51
 msgid "Активен"
 msgstr "Actif"
 
-#: apps/classrooms/models.py:52
 msgid "Создан"
 msgstr "Créé"
 
-#: apps/classrooms/models.py:55 apps/classrooms/models.py:87
-#: apps/classrooms/models.py:114 apps/classrooms/models.py:151
 msgid "Класс"
 msgstr "Classe"
 
-#: apps/classrooms/models.py:56
-#: apps/classrooms/templates/classrooms/base_classroom.html:7
-#: apps/classrooms/templates/classrooms/hub.html:4
-#: apps/core/templates/components/header.html:131
-#: apps/core/templates/core/pricing.html:251
 msgid "Классы"
 msgstr "Classes"
 
-#: apps/classrooms/models.py:93 apps/classrooms/models.py:189
-#: apps/classrooms/templates/classrooms/teacher_detail.html:88
-#: apps/users/models.py:29 apps/users/templates/users/profile.html:530
 msgid "Ученик"
 msgstr "Élève"
 
-#: apps/classrooms/models.py:95
 msgid "Присоединился"
 msgstr "Rejoint le"
 
-#: apps/classrooms/models.py:98
 msgid "Участник класса"
 msgstr "Membre de la classe"
 
-#: apps/classrooms/models.py:99
 msgid "Участники классов"
 msgstr "Membres des classes"
 
-#: apps/classrooms/models.py:120
-#: apps/classrooms/templates/classrooms/student_report.html:108
-#: apps/classrooms/templates/classrooms/teacher_detail.html:215
-#: apps/core/templates/components/lesson_card.html:14 apps/lessons/models.py:90
-#: apps/quizzes/models.py:7 apps/users/models.py:122 apps/users/models.py:150
 msgid "Урок"
 msgstr "Leçon"
 
-#: apps/classrooms/models.py:125 apps/classrooms/models.py:192
-#: apps/classrooms/templates/classrooms/custom_lesson_detail.html:68
-#: apps/classrooms/templates/classrooms/custom_lesson_detail.html:109
 msgid "Комментарий учителя"
 msgstr "Commentaire du professeur"
 
-#: apps/classrooms/models.py:130 apps/classrooms/models.py:163
 msgid "Срок сдачи"
 msgstr "Date limite"
 
-#: apps/classrooms/models.py:132
 msgid "Назначено"
 msgstr "Assigné le"
 
-#: apps/classrooms/models.py:135
 msgid "Домашнее задание"
 msgstr "Devoir"
 
-#: apps/classrooms/models.py:136
 msgid "Домашние задания"
 msgstr "Devoirs"
 
-#: apps/classrooms/models.py:155
 msgid "Заголовок задания / урока"
 msgstr "Titre du devoir / de la leçon"
 
-#: apps/classrooms/models.py:158
 msgid "Текст материала или задания"
 msgstr "Contenu de la leçon ou du devoir"
 
-#: apps/classrooms/models.py:165
 msgid "Создано"
 msgstr "Créé le"
 
-#: apps/classrooms/models.py:168
 msgid "Авторский урок класса"
 msgstr "Leçon personnalisée"
 
-#: apps/classrooms/models.py:169
 msgid "Авторские уроки классов"
 msgstr "Leçons personnalisées"
 
-#: apps/classrooms/models.py:183
 msgid "Авторский урок"
 msgstr "Leçon personnalisée"
 
-#: apps/classrooms/models.py:191 apps/classrooms/models.py:198
 msgid "Ответ ученика"
 msgstr "Réponse de l'élève"
 
-#: apps/classrooms/models.py:193
-#: apps/classrooms/templates/classrooms/custom_lesson_detail.html:64
-#: apps/classrooms/templates/classrooms/custom_lesson_detail.html:100
 msgid "Оценка"
 msgstr "Note"
 
-#: apps/classrooms/models.py:194
-#: apps/classrooms/templates/classrooms/custom_lesson_detail.html:102
-#: apps/classrooms/templates/classrooms/student_detail.html:92
 msgid "Отправлено"
 msgstr "Envoyé"
 
-#: apps/classrooms/models.py:195
 msgid "Проверено"
 msgstr "Corrigé"
 
-#: apps/classrooms/models.py:199
-#: apps/classrooms/templates/classrooms/custom_lesson_detail.html:38
 msgid "Ответы учеников"
 msgstr "Réponses des élèves"
 
-#: apps/classrooms/notifications.py:54 apps/classrooms/notifications.py:95
-#: apps/classrooms/notifications.py:135
 msgid "Здравствуйте!"
 msgstr "Bonjour !"
 
-#: apps/classrooms/notifications.py:56
 #, python-format
 msgid "Учитель назначил новое домашнее задание в классе «%(classroom)s»:"
 msgstr ""
 "Votre professeur a assigné un nouveau devoir dans la classe "
 "« %(classroom)s » :"
 
-#: apps/classrooms/notifications.py:62 apps/classrooms/notifications.py:103
 #, python-format
 msgid "Срок сдачи: %(date)s"
 msgstr "Date limite : %(date)s"
 
-#: apps/classrooms/notifications.py:64 apps/classrooms/notifications.py:145
 #, python-format
 msgid "Комментарий учителя: %(note)s"
 msgstr "Note du professeur : %(note)s"
 
-#: apps/classrooms/notifications.py:68
 #, python-format
 msgid "Открыть урок: %(url)s"
 msgstr "Ouvrir la leçon : %(url)s"
 
-#: apps/classrooms/notifications.py:69
 #, python-format
 msgid "Перейти в класс: %(url)s"
 msgstr "Aller à la classe : %(url)s"
 
-#: apps/classrooms/notifications.py:74
 #, python-format
 msgid "[%(classroom)s] Новое домашнее задание: %(lesson)s"
 msgstr "[%(classroom)s] Nouveau devoir : %(lesson)s"
 
-#: apps/classrooms/notifications.py:97
 #, python-format
 msgid "В классе «%(classroom)s» опубликован новый авторский урок:"
 msgstr ""
 "Une nouvelle leçon personnalisée a été publiée dans « %(classroom)s » :"
 
-#: apps/classrooms/notifications.py:107
 #, python-format
 msgid "Открыть задание: %(url)s"
 msgstr "Ouvrir le devoir : %(url)s"
 
-#: apps/classrooms/notifications.py:112
 #, python-format
 msgid "[%(classroom)s] Новый авторский урок: %(title)s"
 msgstr "[%(classroom)s] Nouvelle leçon personnalisée : %(title)s"
 
-#: apps/classrooms/notifications.py:137
 #, python-format
 msgid ""
 "Учитель проверил вашу работу по уроку «%(title)s» в классе «%(classroom)s»."
@@ -257,109 +181,75 @@ msgstr ""
 "Votre professeur a corrigé votre devoir pour « %(title)s » dans "
 "« %(classroom)s »."
 
-#: apps/classrooms/notifications.py:143
 #, python-format
 msgid "Оценка: %(grade)s"
 msgstr "Note : %(grade)s"
 
-#: apps/classrooms/notifications.py:149
 #, python-format
 msgid "Посмотреть результат: %(url)s"
 msgstr "Voir le résultat : %(url)s"
 
-#: apps/classrooms/notifications.py:154
 #, python-format
 msgid "[%(classroom)s] Работа проверена: %(title)s"
 msgstr "[%(classroom)s] Devoir corrigé : %(title)s"
 
-#: apps/classrooms/templates/classrooms/base_classroom.html:514
 msgid "✓ Скопировано!"
 msgstr "✓ Copié !"
 
-#: apps/classrooms/templates/classrooms/custom_lesson_detail.html:13
-#: apps/classrooms/templates/classrooms/hub.html:167
-#: apps/classrooms/templates/classrooms/student_detail.html:59
-#: apps/classrooms/templates/classrooms/student_detail.html:101
-#: apps/classrooms/templates/classrooms/student_report.html:66
 msgid "Срок"
 msgstr "Échéance"
 
-#: apps/classrooms/templates/classrooms/custom_lesson_detail.html:18
 msgid "Удалить этот авторский урок?"
 msgstr "Supprimer cette leçon personnalisée ?"
 
-#: apps/classrooms/templates/classrooms/custom_lesson_detail.html:20
 msgid "Удалить"
 msgstr "Supprimer"
 
-#: apps/classrooms/templates/classrooms/custom_lesson_detail.html:28
 msgid "Материал и задание"
 msgstr "Contenu et consigne"
 
-#: apps/classrooms/templates/classrooms/custom_lesson_detail.html:54
 msgid "Ждёт проверки"
 msgstr "En attente de correction"
 
-#: apps/classrooms/templates/classrooms/custom_lesson_detail.html:72
 msgid "Сохранить проверку"
 msgstr "Enregistrer la correction"
 
-#: apps/classrooms/templates/classrooms/custom_lesson_detail.html:78
 msgid "Ученики ещё не отправили ответы на это задание."
 msgstr "Aucun élève n'a encore envoyé de réponse pour ce devoir."
 
-#: apps/classrooms/templates/classrooms/custom_lesson_detail.html:83
 msgid "Ещё не сдали"
 msgstr "Pas encore rendu"
 
-#: apps/classrooms/templates/classrooms/custom_lesson_detail.html:97
 msgid "Ваш ответ"
 msgstr "Votre réponse"
 
-#: apps/classrooms/templates/classrooms/custom_lesson_detail.html:116
-#: apps/quizzes/models.py:27
 msgid "Текст ответа"
 msgstr "Texte de la réponse"
 
-#: apps/classrooms/templates/classrooms/custom_lesson_detail.html:120
 msgid "Обновить ответ"
 msgstr "Mettre à jour la réponse"
 
-#: apps/classrooms/templates/classrooms/custom_lesson_detail.html:120
 msgid "Отправить учителю"
 msgstr "Envoyer au professeur"
 
-#: apps/classrooms/templates/classrooms/hub.html:15
 msgid ""
 "Управляйте своими классами, отслеживайте прогресс учеников и назначайте "
 "домашние задания."
 msgstr ""
 "Gérez vos classes, suivez les progrès des élèves et assignez des devoirs."
 
-#: apps/classrooms/templates/classrooms/hub.html:17
 msgid ""
 "Присоединяйтесь к классу по коду от учителя и выполняйте назначенные уроки."
 msgstr ""
 "Rejoignez une classe avec le code de votre professeur et faites les leçons "
 "assignées."
 
-#: apps/classrooms/templates/classrooms/hub.html:21
-#: apps/core/templates/core/delf_mock.html:55
-#: apps/core/templates/core/dialogue_trainer.html:113
-#: apps/core/templates/core/placement_test.html:15
-#: apps/core/templates/core/speech_trainer.html:212
-#: apps/core/templates/core/speech_trainer.html:329
-#: apps/core/templates/core/verbs_trainer.html:230
-#: apps/core/templates/core/verbs_trainer.html:347
-#: apps/users/templates/users/flashcards_srs.html:162
 msgid "К урокам"
 msgstr "Aux leçons"
 
-#: apps/classrooms/templates/classrooms/hub.html:27
 msgid "Вы преподаёте французский?"
 msgstr "Vous enseignez le français ?"
 
-#: apps/classrooms/templates/classrooms/hub.html:29
 msgid ""
 "Включите режим учителя, чтобы создавать классы, приглашать учеников по коду "
 "и видеть их прогресс."
@@ -367,132 +257,89 @@ msgstr ""
 "Activez le mode professeur pour créer des classes, inviter des élèves par "
 "code et suivre leurs progrès."
 
-#: apps/classrooms/templates/classrooms/hub.html:35
-#: apps/users/templates/users/profile.html:576
 msgid "Стать учителем"
 msgstr "Devenir professeur"
 
-#: apps/classrooms/templates/classrooms/hub.html:44
 msgid "Мои классы (Учитель)"
 msgstr "Mes classes (Professeur)"
 
-#: apps/classrooms/templates/classrooms/hub.html:63
 msgid "учеников"
 msgstr "élèves"
 
-#: apps/classrooms/templates/classrooms/hub.html:64
-#: apps/classrooms/templates/classrooms/teacher_detail.html:93
 msgid "ДЗ"
 msgstr "Devoirs"
 
-#: apps/classrooms/templates/classrooms/hub.html:71
 msgid "У вас пока нет созданных классов. Создайте свой первый класс ниже!"
 msgstr ""
 "Vous n'avez pas encore créé de classe. Créez votre première classe ci-"
 "dessous !"
 
-#: apps/classrooms/templates/classrooms/hub.html:77
 msgid "Создать новый класс"
 msgstr "Créer une nouvelle classe"
 
-#: apps/classrooms/templates/classrooms/hub.html:95
 msgid "Создать класс"
 msgstr "Créer la classe"
 
-#: apps/classrooms/templates/classrooms/hub.html:105
 msgid "Войти в класс по коду"
 msgstr "Rejoindre une classe par code"
 
-#: apps/classrooms/templates/classrooms/hub.html:108
 msgid "Введите код приглашения от вашего учителя (например, FR-7K2M):"
 msgstr "Entrez le code d'invitation de votre professeur (ex. : FR-7K2M) :"
 
-#: apps/classrooms/templates/classrooms/hub.html:113
-#: apps/core/templates/components/header.html:181
-#: apps/users/templates/users/base_auth.html:381
-#: apps/users/templates/users/signup.html:235
-#: templates/socialaccount/signup.html:31
 msgid "Войти"
 msgstr "Se connecter"
 
-#: apps/classrooms/templates/classrooms/hub.html:119
 msgid "Мои классы (Ученик)"
 msgstr "Mes classes (Élève)"
 
-#: apps/classrooms/templates/classrooms/hub.html:138
 msgid "Вы пока не состоите ни в одном классе."
 msgstr "Vous n'avez encore rejoint aucune classe."
 
-#: apps/classrooms/templates/classrooms/hub.html:148
 msgid "Мои домашние задания"
 msgstr "Mes devoirs"
 
-#: apps/classrooms/templates/classrooms/hub.html:159
-#: apps/classrooms/templates/classrooms/student_detail.html:51
 msgid "Выполнено"
 msgstr "Terminé"
 
-#: apps/classrooms/templates/classrooms/hub.html:161
-#: apps/classrooms/templates/classrooms/student_detail.html:53
-#: apps/classrooms/templates/classrooms/student_detail.html:95
-#: apps/classrooms/templates/classrooms/student_report.html:60
 msgid "Просрочено"
 msgstr "En retard"
 
-#: apps/classrooms/templates/classrooms/hub.html:163
-#: apps/classrooms/templates/classrooms/student_report.html:122
 msgid "В процессе"
 msgstr "En cours"
 
-#: apps/classrooms/templates/classrooms/hub.html:172
-#: apps/classrooms/templates/classrooms/student_detail.html:64
-#: apps/core/templates/core/placement_test.html:59
 msgid "Открыть урок"
 msgstr "Ouvrir la leçon"
 
-#: apps/classrooms/templates/classrooms/join_confirm.html:4
-#: apps/classrooms/templates/classrooms/join_confirm.html:9
 msgid "Приглашение в класс"
 msgstr "Invitation à la classe"
 
-#: apps/classrooms/templates/classrooms/join_confirm.html:11
 msgid "приглашает вас в класс:"
 msgstr "vous invite à rejoindre la classe :"
 
-#: apps/classrooms/templates/classrooms/join_confirm.html:26
 msgid "Присоединиться к классу"
 msgstr "Rejoindre la classe"
 
-#: apps/classrooms/templates/classrooms/join_confirm.html:27
 msgid "Отмена"
 msgstr "Annuler"
 
-#: apps/classrooms/templates/classrooms/student_detail.html:9
-#: apps/classrooms/templates/classrooms/teacher_detail.html:9
 msgid "Все классы"
 msgstr "Toutes les classes"
 
-#: apps/classrooms/templates/classrooms/student_detail.html:19
 msgid "Покинуть этот класс?"
 msgstr "Quitter cette classe ?"
 
-#: apps/classrooms/templates/classrooms/student_detail.html:21
 msgid "Покинуть класс"
 msgstr "Quitter la classe"
 
-#: apps/classrooms/templates/classrooms/student_detail.html:28
 msgid "Выполнение домашних заданий"
 msgstr "Avancement des devoirs"
 
-#: apps/classrooms/templates/classrooms/student_detail.html:39
 msgid "Задания от учителя"
 msgstr "Devoirs du professeur"
 
-#: apps/classrooms/templates/classrooms/student_detail.html:55
 msgid "Нужно пройти"
 msgstr "À faire"
 
-#: apps/classrooms/templates/classrooms/student_detail.html:71
 msgid ""
 "Учитель пока не назначил домашних заданий. Вы можете свободно проходить "
 "любые уроки курса!"
@@ -500,183 +347,132 @@ msgstr ""
 "Le professeur n'a pas encore assigné de devoirs. Vous pouvez étudier "
 "librement toutes les leçons !"
 
-#: apps/classrooms/templates/classrooms/student_detail.html:79
-#: apps/classrooms/templates/classrooms/teacher_detail.html:243
 msgid "Авторские уроки и письменные задания"
 msgstr "Leçons personnalisées et devoirs écrits"
 
-#: apps/classrooms/templates/classrooms/student_detail.html:97
 msgid "Нужно выполнить"
 msgstr "À faire"
 
-#: apps/classrooms/templates/classrooms/student_detail.html:106
-#: apps/classrooms/templates/classrooms/teacher_detail.html:194
 msgid "Открыть"
 msgstr "Ouvrir"
 
-#: apps/classrooms/templates/classrooms/student_detail.html:119
 msgid "Рейтинг активности класса"
 msgstr "Classement d’activité de la classe"
 
-#: apps/classrooms/templates/classrooms/student_detail.html:129
 msgid "вы"
 msgstr "vous"
 
-#: apps/classrooms/templates/classrooms/student_report.html:14
 msgid "в классе с"
 msgstr "dans la classe depuis le"
 
-#: apps/classrooms/templates/classrooms/student_report.html:30
-#: apps/users/templates/users/flashcards_srs.html:185
-#: apps/users/templates/users/profile.html:432
 msgid "Дней подряд"
 msgstr "Jours consécutifs"
 
-#: apps/classrooms/templates/classrooms/student_report.html:35
-#: apps/users/templates/users/profile.html:437
 msgid "Уроков"
 msgstr "Leçons"
 
-#: apps/classrooms/templates/classrooms/student_report.html:40
-#: apps/users/models.py:83
 msgid "Пройдено квизов"
 msgstr "Quiz réussis"
 
-#: apps/classrooms/templates/classrooms/student_report.html:48
 msgid "Домашние задания класса"
 msgstr "Devoirs de la classe"
 
-#: apps/classrooms/templates/classrooms/student_report.html:58
 msgid "Сдано"
 msgstr "Fait"
 
-#: apps/classrooms/templates/classrooms/student_report.html:62
 msgid "Не выполнено"
 msgstr "Non fait"
 
-#: apps/classrooms/templates/classrooms/student_report.html:72
 msgid "Для этого класса пока нет назначенных ДЗ."
 msgstr "Aucun devoir assigné pour cette classe pour le moment."
 
-#: apps/classrooms/templates/classrooms/student_report.html:79
 msgid "Прогресс по модулям"
 msgstr "Progrès par module"
 
-#: apps/classrooms/templates/classrooms/student_report.html:101
 msgid "Последние пройденные уроки и квизы"
 msgstr "Dernières leçons et quiz"
 
-#: apps/classrooms/templates/classrooms/student_report.html:109
 msgid "Статус"
 msgstr "Statut"
 
-#: apps/classrooms/templates/classrooms/student_report.html:110
 msgid "Лучший квиз"
 msgstr "Meilleur quiz"
 
-#: apps/classrooms/templates/classrooms/student_report.html:111
-#: apps/users/models.py:127
 msgid "Обновлено"
 msgstr "Mis à jour"
 
-#: apps/classrooms/templates/classrooms/student_report.html:120
-#: apps/users/models.py:124
 msgid "Завершён"
 msgstr "Terminé"
 
-#: apps/classrooms/templates/classrooms/student_report.html:139
 msgid "Ученик пока не завершил ни одного урока."
 msgstr "Cet élève n'a encore terminé aucune leçon."
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:18
 msgid "Удалить этот класс? Ученики потеряют доступ к его ДЗ."
 msgstr "Supprimer cette classe ? Les élèves perdront l'accès aux devoirs."
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:20
 msgid "Удалить класс"
 msgstr "Supprimer la classe"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:28
 msgid "Приглашение для учеников"
 msgstr "Invitation pour les élèves"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:37
 msgid "Скопировать ссылку"
 msgstr "Copier le lien"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:40
 msgid "Код"
 msgstr "Code"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:44
 msgid "Сгенерировать новый код"
 msgstr "Générer un nouveau code"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:54
 msgid "Учеников"
 msgstr "Élèves"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:59
 msgid "Активны за 7 дней"
 msgstr "Actifs (7 jours)"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:64
 msgid "Средний прогресс"
 msgstr "Progrès moyen"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:69
 msgid "Выполнение ДЗ"
 msgstr "Devoirs rendus"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:76
 msgid "Прогресс учеников"
 msgstr "Progrès des élèves"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:90
 msgid "Стрик"
 msgstr "Série"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:91
 msgid "Курс"
 msgstr "Cours"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:92
 msgid "Квизы"
 msgstr "Quiz"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:94
 msgid "Активность"
 msgstr "Activité"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:111
 msgid "дн."
 msgstr "j"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:145
 msgid "Подробнее"
 msgstr "Détails"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:147
 msgid "Удалить ученика из класса?"
 msgstr "Retirer cet élève de la classe ?"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:149
 msgid "Удалить из класса"
 msgstr "Retirer de la classe"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:160
 msgid "В классе пока нет учеников. Отправьте им код"
 msgstr "Aucun élève dans cette classe. Partagez le code"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:160
 msgid "или ссылку-приглашение выше!"
 msgstr "ou le lien d'invitation ci-dessus !"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:168
 msgid "Домашние задания (ДЗ)"
 msgstr "Devoirs assignés"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:206
 msgid ""
 "Домашние задания ещё не назначены. Выберите урок ниже, чтобы задать его "
 "классу."
@@ -684,31 +480,24 @@ msgstr ""
 "Aucun devoir assigné. Choisissez une leçon ci-dessous pour l'assigner à la "
 "classe."
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:212
 msgid "Назначить урок как ДЗ"
 msgstr "Assigner une leçon en devoir"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:217
 msgid "Выберите урок"
 msgstr "Choisir une leçon"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:228
 msgid "Срок сдачи (необязательно)"
 msgstr "Date limite (facultatif)"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:233
 msgid "Комментарий для учеников (необязательно)"
 msgstr "Note pour les élèves (facultatif)"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:236
 msgid "Назначить ДЗ"
 msgstr "Assigner le devoir"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:262
 msgid "Проверить ответы"
 msgstr "Corriger les réponses"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:269
 msgid ""
 "Создайте собственный урок, упражнение или письменное задание специально для "
 "этого класса."
@@ -716,15 +505,12 @@ msgstr ""
 "Créez votre propre leçon, exercice ou rédaction spécialement pour cette "
 "classe."
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:275
 msgid "Создать авторский урок / задание"
 msgstr "Créer une leçon / un devoir personnalisé"
 
-#: apps/classrooms/templates/classrooms/teacher_detail.html:293
 msgid "Опубликовать для класса"
 msgstr "Publier pour la classe"
 
-#: apps/classrooms/views.py:127
 msgid ""
 "На бесплатном плане доступен 1 класс. Подключите Teacher Pro для "
 "безлимитного числа классов."
@@ -732,33 +518,26 @@ msgstr ""
 "Le plan gratuit inclut 1 classe. Passez à Teacher Pro pour un nombre "
 "illimité de classes."
 
-#: apps/classrooms/views.py:138
 #, python-format
 msgid "Класс «%(name)s» создан! Код приглашения: %(code)s"
 msgstr "Classe « %(name)s » créée ! Code d'invitation : %(code)s"
 
-#: apps/classrooms/views.py:145
 msgid "Проверьте корректность названия класса."
 msgstr "Veuillez vérifier le nom de la classe."
 
-#: apps/classrooms/views.py:156
 msgid "Введите корректный код класса."
 msgstr "Veuillez entrer un code de classe valide."
 
-#: apps/classrooms/views.py:171
 msgid "Класс с таким кодом приглашения не найден."
 msgstr "Aucune classe trouvée avec ce code d'invitation."
 
-#: apps/classrooms/views.py:191
 #, python-format
 msgid "Класс с кодом «%(code)s» не найден."
 msgstr "Aucune classe trouvée avec le code « %(code)s »."
 
-#: apps/classrooms/views.py:195
 msgid "Вы уже являетесь учителем этого класса."
 msgstr "Vous êtes déjà le professeur de cette classe."
 
-#: apps/classrooms/views.py:203
 msgid ""
 "В этом классе достигнут лимит бесплатного плана (10 учеников). Учитель может "
 "расширить его с Teacher Pro."
@@ -766,79 +545,61 @@ msgstr ""
 "Cette classe a atteint la limite du plan gratuit (10 élèves). Le professeur "
 "peut la lever avec Teacher Pro."
 
-#: apps/classrooms/views.py:214
 #, python-format
 msgid "Вы присоединились к классу «%(name)s»!"
 msgstr "Vous avez rejoint la classe « %(name)s » !"
 
-#: apps/classrooms/views.py:217
 msgid "Вы уже состоите в этом классе."
 msgstr "Vous êtes déjà membre de cette classe."
 
-#: apps/classrooms/views.py:550
 msgid "Домашнее задание назначено!"
 msgstr "Devoir assigné !"
 
-#: apps/classrooms/views.py:552
 msgid "Домашнее задание обновлено."
 msgstr "Devoir mis à jour."
 
-#: apps/classrooms/views.py:554
 msgid "Выберите урок для домашнего задания."
 msgstr "Veuillez choisir une leçon pour le devoir."
 
-#: apps/classrooms/views.py:564
 msgid "Домашнее задание удалено."
 msgstr "Devoir supprimé."
 
-#: apps/classrooms/views.py:574
 msgid "Ученик удалён из класса."
 msgstr "Élève retiré de la classe."
 
-#: apps/classrooms/views.py:583
 msgid "Вы покинули класс."
 msgstr "Vous avez quitté la classe."
 
-#: apps/classrooms/views.py:595
 #, python-format
 msgid "Новый код приглашения: %(code)s"
 msgstr "Nouveau code d'invitation : %(code)s"
 
-#: apps/classrooms/views.py:607
 #, python-format
 msgid "Класс «%(name)s» удалён."
 msgstr "Classe « %(name)s » supprimée."
 
-#: apps/classrooms/views.py:623
 msgid "Авторский урок опубликован для класса!"
 msgstr "Leçon personnalisée publiée pour la classe !"
 
-#: apps/classrooms/views.py:625
 msgid "Заполните заголовок и текст материала."
 msgstr "Veuillez remplir le titre et le contenu."
 
-#: apps/classrooms/views.py:692
 msgid "Ваш ответ отправлен учителю!"
 msgstr "Votre réponse a été envoyée au professeur !"
 
-#: apps/classrooms/views.py:694
 msgid "Напишите текст ответа перед отправкой."
 msgstr "Veuillez écrire votre réponse avant d'envoyer."
 
-#: apps/classrooms/views.py:712
 msgid "Оценка и комментарий сохранены!"
 msgstr "Note et commentaire enregistrés !"
 
-#: apps/classrooms/views.py:722
 msgid "Авторский урок удалён."
 msgstr "Leçon personnalisée supprimée."
 
-#: apps/classrooms/views.py:735
 msgid "Экспорт отчётов класса в CSV доступен с подпиской Teacher Pro."
 msgstr ""
 "L’export des rapports de classe en CSV est disponible avec Teacher Pro."
 
-#: apps/core/billing_views.py:39
 msgid ""
 "Онлайн-оплата Stripe ещё не активирована администратором. Сейчас все функции "
 "открыты для тестирования!"
@@ -846,50 +607,40 @@ msgstr ""
 "Le paiement Stripe n'est pas encore activé par l'administrateur. Toutes les "
 "fonctionnalités sont ouvertes !"
 
-#: apps/core/billing_views.py:74
 #, python-format
 msgid "Не удалось создать сессию оплаты Stripe: %(err)s"
 msgstr "Impossible de créer la session Stripe : %(err)s"
 
-#: apps/core/billing_views.py:143
 msgid "У вас пока нет активной подписки Stripe для управления."
 msgstr "Vous n’avez pas encore d’abonnement Stripe actif à gérer."
 
-#: apps/core/billing_views.py:168
 #, python-format
 msgid "Не удалось открыть портал управления подпиской: %(err)s"
 msgstr "Impossible d’ouvrir le portail de gestion d’abonnement : %(err)s"
 
-#: apps/core/dialogue_views.py:112
 msgid ""
 "Возраст во французском выражается глаголом avoir: «J’ai ... ans», а не «Je "
 "suis»."
 msgstr ""
 "En français, on exprime l’âge avec avoir : « J’ai ... ans », pas « Je suis »."
 
-#: apps/core/dialogue_views.py:117
 msgid ""
 "С ощущениями (faim, soif, froid, chaud, mal) используется глагол avoir: "
 "«J’ai ...»."
 msgstr "Avec faim, soif, froid, chaud ou mal, on emploie avoir : « J’ai ... »."
 
-#: apps/core/dialogue_views.py:122
 msgid "Слитный артикль: «à + le» всегда сливается в «au»."
 msgstr "Article contracté : « à + le » devient toujours « au »."
 
-#: apps/core/dialogue_views.py:127
 msgid "Слитный артикль: «à + les» всегда сливается в «aux»."
 msgstr "Article contracté : « à + les » devient toujours « aux »."
 
-#: apps/core/dialogue_views.py:132
 msgid "Слитный артикль: «de + le» всегда сливается в «du»."
 msgstr "Article contracté : « de + le » devient toujours « du »."
 
-#: apps/core/dialogue_views.py:137
 msgid "Слитный артикль: «de + les» всегда сливается в «des»."
 msgstr "Article contracté : « de + les » devient toujours « des »."
 
-#: apps/core/dialogue_views.py:142
 msgid ""
 "Глаголы движения (aller, venir, arriver, partir, rester) в Passé Composé "
 "спрягаются с être."
@@ -897,11 +648,9 @@ msgstr ""
 "Les verbes de mouvement (aller, venir, arriver, partir, rester) se "
 "conjuguent avec être au passé composé."
 
-#: apps/core/dialogue_views.py:147
 msgid "Элизия: перед гласной или немой h местоимение «je» сокращается до «j’»."
 msgstr "Élision : devant une voyelle ou un h muet, « je » devient « j’ »."
 
-#: apps/core/dialogue_views.py:152
 msgid ""
 "В магазине, кафе или учреждении вежливее использовать Conditionnel: «Je "
 "voudrais...»."
@@ -909,27 +658,22 @@ msgstr ""
 "Dans un commerce ou un bureau, le conditionnel « Je voudrais... » est plus "
 "poli."
 
-#: apps/core/dialogue_views.py:157
 msgid ""
 "Перед странами женского рода (Belgique, France, Ukraine) используется "
 "предлог «en»."
 msgstr ""
 "Devant les pays féminins (Belgique, France, Ukraine), on utilise « en »."
 
-#: apps/core/dialogue_views.py:162
 msgid "Обратите внимание на апостроф и аксан: «s’il vous plaît»."
 msgstr ""
 "Attention à l’apostrophe et à l’accent circonflexe : « s’il vous plaît »."
 
-#: apps/core/seo_views.py:61
 msgid "Бельгийский французский · Гайд"
 msgstr "Français de Belgique · Guide"
 
-#: apps/core/seo_views.py:62
 msgid "Бельгийский французский: словарь, отличия и реальная речь"
 msgstr "Le français de Belgique : vocabulaire, différences et expressions"
 
-#: apps/core/seo_views.py:64
 msgid ""
 "Чем французский в Брюсселе и Валлонии отличается от парижского: числа "
 "septante и nonante, приёмы пищи, повседневные бельгицизмы и живые диалоги."
@@ -937,7 +681,6 @@ msgstr ""
 "Ce qui distingue le français de Bruxelles et de Wallonie : septante et "
 "nonante, repas, belgicismes du quotidien et dialogues."
 
-#: apps/core/seo_views.py:68
 msgid ""
 "Полный гид по бельгийскому французскому: septante, nonante, déjeuner/dîner/"
 "souper, GSM, kot, friterie и бесплатные интерактивные уроки A1–A2 на learn-"
@@ -946,11 +689,9 @@ msgstr ""
 "Guide complet du français belge : septante, nonante, déjeuner/dîner/souper, "
 "GSM, kot, friterie et leçons A1–A2 gratuites sur learn-french.be."
 
-#: apps/core/seo_views.py:73
 msgid "Числа: septante и nonante"
 msgstr "Nombres : septante et nonante"
 
-#: apps/core/seo_views.py:74
 msgid ""
 "В Бельгии вместо soixante-dix (70) и quatre-vingt-dix (90) говорят просто "
 "septante и nonante. В курсе есть отдельный урок и квизы на эту тему."
@@ -958,11 +699,9 @@ msgstr ""
 "En Belgique, septante (70) et nonante (90) remplacent soixante-dix et quatre-"
 "vingt-dix. Une leçon et des quiz dédiés sont inclus."
 
-#: apps/core/seo_views.py:77
 msgid "Завтрак, обед и ужин"
 msgstr "Déjeuner, dîner et souper"
 
-#: apps/core/seo_views.py:78
 msgid ""
 "В Бельгии déjeuner — это завтрак, dîner — обед в полдень, а souper — "
 "вечерний ужин. Плюс культовые слова: un GSM (телефон), un kot (студенческое "
@@ -971,11 +710,9 @@ msgstr ""
 "En Belgique, on déjeune le matin, on dîne à midi et on soupe le soir — sans "
 "oublier un GSM, un kot et un pistolet."
 
-#: apps/core/seo_views.py:81
 msgid "Вежливость и живые выражения"
 msgstr "Politesse et expressions vivantes"
 
-#: apps/core/seo_views.py:82
 msgid ""
 "Фразы «s’il vous plaît» при передаче предмета, «il drache» (льёт ливень), "
 "«avoir une brique dans le ventre» и тренажёр бельгийских диалогов."
@@ -983,19 +720,15 @@ msgstr ""
 "« S’il vous plaît » en tendant un objet, « il drache », « avoir une brique "
 "dans le ventre » et notre entraîneur de dialogues belges."
 
-#: apps/core/seo_views.py:85
 msgid "Открыть урок о бельгицизмах"
 msgstr "Ouvrir la leçon sur les belgicismes"
 
-#: apps/core/seo_views.py:87
 msgid "Тренажёр диалогов"
 msgstr "Entraîneur de dialogues"
 
-#: apps/core/seo_views.py:91
 msgid "Нужно ли отдельно учить бельгийский французский?"
 msgstr "Faut-il apprendre le français belge séparément ?"
 
-#: apps/core/seo_views.py:92
 msgid ""
 "Грамматика на 99% совпадает со стандартным французским, но знание "
 "бельгийских чисел, бытовых слов и административных терминов сильно облегчает "
@@ -1005,11 +738,9 @@ msgstr ""
 "et termes administratifs belges facilite grandement la vie à Bruxelles et en "
 "Wallonie."
 
-#: apps/core/seo_views.py:95
 msgid "Сколько стоит доступ к урокам A1–A2?"
 msgstr "Combien coûte l’accès aux leçons A1–A2 ?"
 
-#: apps/core/seo_views.py:96
 msgid ""
 "Все 90 уроков программы A1–A2, флеш-карточки, квизы и базовые тренажёры "
 "открыты бесплатно на 4 языках (украинский, русский, английский, французский)."
@@ -1017,15 +748,12 @@ msgstr ""
 "Les 90 leçons A1–A2, cartes mémoire, quiz et entraîneurs de base sont "
 "gratuits en 4 langues (ukrainien, russe, anglais, français)."
 
-#: apps/core/seo_views.py:105
 msgid "Экзамены CEFR · DELF A1 / A2"
 msgstr "Examens CECR · DELF A1 / A2"
 
-#: apps/core/seo_views.py:106
 msgid "Подготовка к DELF A1 и DELF A2 онлайн"
 msgstr "Préparation au DELF A1 et DELF A2 en ligne"
 
-#: apps/core/seo_views.py:108
 msgid ""
 "Пошаговая программа из 90 бесплатных уроков, таймерные пробники DELF A1/A2, "
 "тренажёр аудирования и произношения и именные сертификаты."
@@ -1033,7 +761,6 @@ msgstr ""
 "Programme progressif de 90 leçons gratuites, examens blancs DELF A1/A2 "
 "chronométrés, entraîneur oral et certificats nominatifs."
 
-#: apps/core/seo_views.py:112
 msgid ""
 "Подготовка к DELF A1 и A2 онлайн: 90 бесплатных уроков, 700+ вопросов "
 "квизов, пробные экзамены DELF с таймером и тренажёр произношения."
@@ -1041,11 +768,9 @@ msgstr ""
 "Préparez le DELF A1 et A2 en ligne : 90 leçons gratuites, plus de 700 "
 "questions de quiz, examens blancs DELF et entraînement oral."
 
-#: apps/core/seo_views.py:117
 msgid "100% покрытие программы A1–A2"
 msgstr "Couverture complète A1–A2"
 
-#: apps/core/seo_views.py:118
 msgid ""
 "Все времена (Présent, Passé Composé, Imparfait, Futur Proche, Futur Simple, "
 "Conditionnel), артикли, местоимения COD/COI/Y/EN и повседневная лексика."
@@ -1053,11 +778,9 @@ msgstr ""
 "Tous les temps clés (présent, passé composé, imparfait, futur proche, futur "
 "simple, conditionnel), articles, pronoms COD/COI/Y/EN et lexique quotidien."
 
-#: apps/core/seo_views.py:121
 msgid "Пробные экзамены и тест уровня"
 msgstr "Examens blancs et test de niveau"
 
-#: apps/core/seo_views.py:122
 msgid ""
 "Проверьте свой текущий уровень за 3 минуты и потренируйтесь в формате "
 "реального экзамена DELF A1 или A2 с ограничением по времени."
@@ -1065,11 +788,9 @@ msgstr ""
 "Évaluez votre niveau en 3 minutes et entraînez-vous en conditions réelles au "
 "DELF A1 ou A2 avec chronomètre."
 
-#: apps/core/seo_views.py:125
 msgid "Аудирование, произношение и карточки SRS"
 msgstr "Écoute, prononciation et cartes SRS"
 
-#: apps/core/seo_views.py:126
 msgid ""
 "Закрепляйте слова по алгоритму интервального повторения SM-2 и тренируйте "
 "понимание речи на слух и произношение прямо в браузере."
@@ -1077,19 +798,15 @@ msgstr ""
 "Mémorisez le vocabulaire avec la répétition espacée SM-2 et pratiquez "
 "l’écoute et la prononciation dans votre navigateur."
 
-#: apps/core/seo_views.py:129
 msgid "Пройти тест уровня"
 msgstr "Passer le test de niveau"
 
-#: apps/core/seo_views.py:131 apps/core/templates/core/placement_test.html:51
 msgid "Пробник DELF A1"
 msgstr "Examen blanc DELF A1"
 
-#: apps/core/seo_views.py:135
 msgid "Сколько баллов нужно для сдачи DELF A1 или A2?"
 msgstr "Combien de points faut-il pour réussir le DELF A1 ou A2 ?"
 
-#: apps/core/seo_views.py:136
 msgid ""
 "Для успешной сдачи необходимо набрать минимум 50 из 100 баллов (и не ниже 5 "
 "из 25 по каждому из 4 навыков)."
@@ -1097,11 +814,9 @@ msgstr ""
 "Il faut obtenir au moins 50 points sur 100 au total (et un minimum de 5/25 "
 "dans chacune des 4 compétences)."
 
-#: apps/core/seo_views.py:139
 msgid "Можно ли готовиться к DELF с преподавателем на платформе?"
 msgstr "Peut-on préparer le DELF avec un professeur sur la plateforme ?"
 
-#: apps/core/seo_views.py:140
 msgid ""
 "Да — учителя могут создать класс за 30 секунд, назначать уроки как домашние "
 "задания и проверять письменные работы студентов."
@@ -1109,15 +824,12 @@ msgstr ""
 "Oui — les professeurs peuvent créer une classe en 30 secondes, assigner des "
 "devoirs et corriger les productions écrites."
 
-#: apps/core/seo_views.py:149
 msgid "Жизнь и интеграция в Бельгии"
 msgstr "Vie et intégration en Belgique"
 
-#: apps/core/seo_views.py:150
 msgid "Французский для жизни, работы и документов в Бельгии"
 msgstr "Le français pour vivre, travailler et s’installer en Belgique"
 
-#: apps/core/seo_views.py:152
 msgid ""
 "Практический курс для переехавших в Бельгию: коммуна и domiciliation, "
 "договор аренды (bail), врач и Mutuelle, банк (Bancontact), транспорт (STIB/"
@@ -1127,7 +839,6 @@ msgstr ""
 "médecin et mutuelle, banque (Bancontact), transports (STIB/SNCB) et emploi "
 "(Actiris/Forem)."
 
-#: apps/core/seo_views.py:156
 msgid ""
 "Практический французский для жизни в Бельгии: коммуна, аренда жилья, "
 "Mutuelle, Bancontact, STIB, Actiris/Forem — бесплатные уроки и ролевые "
@@ -1136,11 +847,9 @@ msgstr ""
 "Français pratique pour la vie en Belgique : commune, bail, Mutuelle, "
 "Bancontact, STIB, Actiris/Forem — leçons gratuites et dialogues."
 
-#: apps/core/seo_views.py:161
 msgid "Администрация и жильё"
 msgstr "Administration et logement"
 
-#: apps/core/seo_views.py:162
 msgid ""
 "Готовые диалоги и словарь для записи в коммуну, проверки адреса "
 "(domiciliation), подписания договора аренды (bail), описи квартиры (état des "
@@ -1149,11 +858,9 @@ msgstr ""
 "Dialogues et vocabulaire pour la commune, la domiciliation, le bail locatif, "
 "l’état des lieux et la garantie locative."
 
-#: apps/core/seo_views.py:165
 msgid "Медицина, банк и транспорт"
 msgstr "Santé, banque et transports"
 
-#: apps/core/seo_views.py:166
 msgid ""
 "Как записаться к врачу-терапевту, оформить возмещение в Mutuelle, оплатить "
 "счёт по communication structurée и пользоваться картой MOBIB в STIB и SNCB."
@@ -1161,11 +868,9 @@ msgstr ""
 "Prendre rendez-vous chez le médecin généraliste, se faire rembourser par la "
 "mutuelle, payer avec communication structurée et utiliser la carte MOBIB."
 
-#: apps/core/seo_views.py:169
 msgid "Работа и собеседования"
 msgstr "Travail et entretiens"
 
-#: apps/core/seo_views.py:170
 msgid ""
 "Регистрация в Actiris и Forem, типы контрактов CDI/CDD, chèques-repas и "
 "практика ответов на собеседовании в тренажёре диалогов."
@@ -1173,19 +878,15 @@ msgstr ""
 "Inscription chez Actiris et le Forem, contrats CDI/CDD, chèques-repas et "
 "entraînement aux entretiens d’embauche."
 
-#: apps/core/seo_views.py:173
 msgid "Начать бельгийский модуль"
 msgstr "Commencer le module Belgique"
 
-#: apps/core/seo_views.py:175
 msgid "Потренировать произношение"
 msgstr "Pratiquer la prononciation"
 
-#: apps/core/seo_views.py:179
 msgid "Подойдёт ли курс, если я начинаю с нуля?"
 msgstr "Le cours convient-il aux vrais débutants ?"
 
-#: apps/core/seo_views.py:180
 msgid ""
 "Да, курс начинается с алфавита и базовых фраз A1 и плавно ведёт к уверенному "
 "общению в реальных бельгийских ситуациях уровня A2 и B1."
@@ -1193,11 +894,9 @@ msgstr ""
 "Oui, il commence par l’alphabet et les bases A1 pour vous mener "
 "progressivement vers les niveaux A2 et B1 en Belgique."
 
-#: apps/core/seo_views.py:183
 msgid "На каких языках доступны объяснения?"
 msgstr "En quelles langues les explications sont-elles disponibles ?"
 
-#: apps/core/seo_views.py:184
 msgid ""
 "Платформа полностью переведена на украинский, русский, английский и "
 "французский языки — язык интерфейса и уроков можно переключать в любой "
@@ -1206,103 +905,63 @@ msgstr ""
 "La plateforme est entièrement traduite en ukrainien, russe, anglais et "
 "français — vous pouvez changer de langue à tout moment."
 
-#: apps/core/templates/components/header.html:36
-#: apps/core/templates/components/sidebar.html:26
 msgid "Поиск..."
 msgstr "Rechercher..."
 
-#: apps/core/templates/components/header.html:42
 msgid "Ударный режим (дни подряд)"
 msgstr "Série quotidienne"
 
-#: apps/core/templates/components/header.html:56
 msgid "Настройки"
 msgstr "Paramètres"
 
-#: apps/core/templates/components/header.html:112
 msgid "Администратор"
 msgstr "Administrateur"
 
-#: apps/core/templates/components/header.html:112
 msgid "Студент"
 msgstr "Étudiant"
 
-#: apps/core/templates/components/header.html:123
-#: apps/core/templates/components/header.html:197 apps/lessons/models.py:91
 msgid "Уроки"
 msgstr "Leçons"
 
-#: apps/core/templates/components/header.html:127
-#: apps/core/templates/core/certificate.html:57
 msgid "Мой профиль"
 msgstr "Mon profil"
 
-#: apps/core/templates/components/header.html:135 apps/users/models.py:164
-#: apps/users/templates/users/profile.html:569
 msgid "Карточки SRS"
 msgstr "Cartes SRS"
 
-#: apps/core/templates/components/header.html:139
 msgid "Диалоги"
 msgstr "Dialogues"
 
-#: apps/core/templates/components/header.html:143
-#: apps/core/templates/components/header.html:213
-#: apps/core/templates/core/speech_trainer.html:229
 msgid "Произношение"
 msgstr "Prononciation"
 
-#: apps/core/templates/components/header.html:147
-#: apps/core/templates/components/header.html:217
 msgid "Глаголы"
 msgstr "Verbes"
 
-#: apps/core/templates/components/header.html:151
-#: apps/core/templates/components/header.html:209
 msgid "Тест уровня"
 msgstr "Test de niveau"
 
-#: apps/core/templates/components/header.html:155
-#: apps/users/templates/users/profile.html:570
 msgid "Пробник DELF"
 msgstr "Examen DELF blanc"
 
-#: apps/core/templates/components/header.html:160
-#: apps/core/templates/components/sidebar.html:93
 msgid "Для учителей"
 msgstr "Pour professeurs"
 
-#: apps/core/templates/components/header.html:165
-#: apps/core/templates/components/header.html:221
-#: apps/core/templates/components/sidebar.html:98
-#: apps/core/templates/core/for_teachers.html:21
-#: apps/core/templates/core/pricing.html:4
-#: apps/core/templates/core/pricing.html:213
-#: apps/core/templates/core/speech_trainer.html:218
-#: apps/core/templates/core/verbs_trainer.html:236
-#: apps/users/templates/users/profile.html:498
 msgid "Подписка"
 msgstr "Abonnements"
 
-#: apps/core/templates/components/header.html:171
 msgid "Выйти"
 msgstr "Se déconnecter"
 
-#: apps/core/templates/components/header.html:201
-#: apps/users/templates/users/login.html:4
 msgid "Вход"
 msgstr "Connexion"
 
-#: apps/core/templates/components/header.html:205
-#: apps/users/templates/users/signup.html:4
 msgid "Регистрация"
 msgstr "Inscription"
 
-#: apps/core/templates/components/lesson_card.html:31
 msgid "Уровень B1 доступен с подпиской Pro"
 msgstr "Le niveau B1 est disponible avec Pro"
 
-#: apps/core/templates/components/lesson_card.html:33
 msgid ""
 "Вся программа A1–A2 (90 уроков) открыта бесплатно навсегда. Подключите "
 "Student Pro или Teacher Pro, чтобы открыть уроки B1, интерактивные карточки "
@@ -1311,37 +970,27 @@ msgstr ""
 "Tout le programme A1–A2 (90 leçons) est gratuit à vie. Passez à Student Pro "
 "ou Teacher Pro pour débloquer les leçons B1, les cartes et les quiz."
 
-#: apps/core/templates/components/lesson_card.html:38
 msgid "Открыть доступ к B1"
 msgstr "Débloquer l'accès B1"
 
-#: apps/core/templates/components/lesson_card.html:43
 msgid "Уже есть Pro? Войти"
 msgstr "Déjà Pro ? Se connecter"
 
-#: apps/core/templates/components/sidebar.html:102
 msgid "Контакты"
 msgstr "Contacts"
 
-#: apps/core/templates/core/certificate.html:4
-#: apps/core/templates/core/certificate.html:96
-#: apps/users/templates/users/profile.html:571
 msgid "Сертификат"
 msgstr "Certificat"
 
-#: apps/core/templates/core/certificate.html:62
 msgid "Сохранить PDF / Печать"
 msgstr "Enregistrer PDF / Imprimer"
 
-#: apps/core/templates/core/certificate.html:74
 msgid "Сертификат о прохождении уровня"
 msgstr "Certificat de réussite"
 
-#: apps/core/templates/core/certificate.html:75
 msgid "Настоящим подтверждается, что"
 msgstr "Il est certifié que"
 
-#: apps/core/templates/core/certificate.html:80
 msgid ""
 "успешно осваивает программу французского языка (включая бельгийский вариант) "
 "уровня"
@@ -1349,19 +998,15 @@ msgstr ""
 "suit avec succès le programme de français (incluant le français de Belgique) "
 "de niveau"
 
-#: apps/core/templates/core/certificate.html:88
 msgid "Дата выдачи"
 msgstr "Date de délivrance"
 
-#: apps/core/templates/core/certificate.html:89
 msgid "Пройдено уроков"
 msgstr "Leçons terminées"
 
-#: apps/core/templates/core/certificate.html:96
 msgid "пока закрыт"
 msgstr "est encore verrouillé"
 
-#: apps/core/templates/core/certificate.html:98
 #, python-format
 msgid ""
 "Чтобы открыть именной сертификат, сдайте пробный экзамен DELF (от 50%%) или "
@@ -1370,24 +1015,18 @@ msgstr ""
 "Pour débloquer votre certificat nominatif, réussissez l'examen blanc DELF "
 "(50 %%+) ou terminez au moins 70 %% des leçons."
 
-#: apps/core/templates/core/certificate.html:103
 msgid "Ваш прогресс курса"
 msgstr "Votre progression"
 
-#: apps/core/templates/core/certificate.html:112
 msgid "Сдать пробник DELF"
 msgstr "Passer l'examen blanc DELF"
 
-#: apps/core/templates/core/certificate.html:113
 msgid "Продолжить уроки"
 msgstr "Continuer les leçons"
 
-#: apps/core/templates/core/delf_mock.html:4
-#: apps/core/templates/core/delf_mock.html:11
 msgid "Пробный экзамен"
 msgstr "Examen blanc"
 
-#: apps/core/templates/core/delf_mock.html:13
 #, python-format
 msgid ""
 "Официальный порог сдачи DELF — 50%%. За успешную сдачу вы получите +100 XP и "
@@ -1396,44 +1035,33 @@ msgstr ""
 "Le seuil officiel du DELF est de 50 %%. La réussite donne +100 XP et "
 "débloque votre certificat."
 
-#: apps/core/templates/core/delf_mock.html:44
 msgid "Разбор ошибок"
 msgstr "Correction des erreurs"
 
-#: apps/core/templates/core/delf_mock.html:50
 msgid "Получить сертификат"
 msgstr "Obtenir le certificat"
 
-#: apps/core/templates/core/delf_mock.html:52
 msgid "Зарегистрироваться и получить сертификат"
 msgstr "S'inscrire et obtenir le certificat"
 
-#: apps/core/templates/core/delf_mock.html:54
 msgid "Попробовать снова"
 msgstr "Réessayer"
 
-#: apps/core/templates/core/delf_mock.html:64
 msgid "Экзамен DELF успешно сдан!"
 msgstr "Examen blanc DELF réussi !"
 
-#: apps/core/templates/core/delf_mock.html:65
 msgid "Нужно ещё немного практики"
 msgstr "Encore un peu de pratique"
 
-#: apps/core/templates/core/delf_mock.html:66
 msgid "Повторить урок"
 msgstr "Revoir la leçon"
 
-#: apps/core/templates/core/delf_mock.html:67
 msgid "Правильный ответ"
 msgstr "Bonne réponse"
 
-#: apps/core/templates/core/dialogue_trainer.html:4
-#: apps/core/templates/core/dialogue_trainer.html:109
 msgid "Тренажёр живых диалогов"
 msgstr "Entraîneur de dialogues"
 
-#: apps/core/templates/core/dialogue_trainer.html:111
 msgid ""
 "Практикуйте реальные бельгийские ситуации (пекарня, коммуна, врач, "
 "собеседование) с озвучкой и подсказками."
@@ -1441,35 +1069,27 @@ msgstr ""
 "Pratiquez des situations réelles en Belgique (boulangerie, commune, médecin, "
 "entretien) avec audio et conseils."
 
-#: apps/core/templates/core/dialogue_trainer.html:134
 msgid "Напишите реплику по-французски..."
 msgstr "Écrivez votre réplique en français..."
 
-#: apps/core/templates/core/dialogue_trainer.html:135
 msgid "Отправить"
 msgstr "Envoyer"
 
-#: apps/core/templates/core/dialogue_trainer.html:144
 msgid "Лучше сказать:"
 msgstr "Mieux formulé :"
 
-#: apps/core/templates/core/dialogue_trainer.html:145
 msgid "Отлично, без ошибок!"
 msgstr "Parfait, sans erreur !"
 
-#: apps/core/templates/core/for_teachers.html:4
 msgid "Для учителей и школ"
 msgstr "Pour professeurs et écoles"
 
-#: apps/core/templates/core/for_teachers.html:8
 msgid "Для репетиторов, курсов и школ в Бельгии"
 msgstr "Pour tuteurs, cours et écoles en Belgique"
 
-#: apps/core/templates/core/for_teachers.html:10
 msgid "Готовая платформа для преподавания французского A1–A2"
 msgstr "Plateforme prête à l'emploi pour enseigner le français A1–A2"
 
-#: apps/core/templates/core/for_teachers.html:13
 msgid ""
 "Создайте свой класс за 30 секунд, пригласите учеников по коду, назначайте "
 "готовые уроки или собственные письменные задания и отслеживайте прогресс "
@@ -1478,20 +1098,15 @@ msgstr ""
 "Créez votre classe en 30 secondes, invitez vos élèves par code, assignez des "
 "leçons ou vos propres devoirs écrits et suivez les progrès en temps réel."
 
-#: apps/core/templates/core/for_teachers.html:17
-#: apps/core/templates/core/pricing.html:324
 msgid "Открыть кабинет учителя"
 msgstr "Ouvrir l'espace professeur"
 
-#: apps/core/templates/core/for_teachers.html:19
 msgid "Создать класс бесплатно"
 msgstr "Créer une classe gratuitement"
 
-#: apps/core/templates/core/for_teachers.html:28
 msgid "готовых уроков A1–A2"
 msgstr "leçons A1–A2 prêtes à l'emploi"
 
-#: apps/core/templates/core/for_teachers.html:30
 msgid ""
 "Полная грамматика, лексика, бельгийские реалии (STIB, Mutuelle, Bail, "
 "коммуна), флеш-карточки с озвучкой и квизы на 4 языках."
@@ -1499,11 +1114,9 @@ msgstr ""
 "Grammaire complète, vocabulaire, vie en Belgique (STIB, Mutuelle, Bail, "
 "commune), cartes audio et quiz en 4 langues."
 
-#: apps/core/templates/core/for_teachers.html:35
 msgid "Мониторинг и экспорт CSV"
 msgstr "Suivi et export CSV"
 
-#: apps/core/templates/core/for_teachers.html:37
 msgid ""
 "Видите прогресс каждого ученика: XP, регулярность, средний балл квизов, "
 "выполнение ДЗ и выгрузку отчёта в Excel в один клик."
@@ -1511,11 +1124,9 @@ msgstr ""
 "Suivez les XP, séries, scores aux quiz, devoirs rendus de chaque élève et "
 "exportez en CSV/Excel en un clic."
 
-#: apps/core/templates/core/for_teachers.html:42
 msgid "Авторские задания и оценки"
 msgstr "Devoirs personnalisés et notes"
 
-#: apps/core/templates/core/for_teachers.html:44
 msgid ""
 "Публикуйте свои упражнения и сочинения для класса, проверяйте письменные "
 "ответы учеников и оставляйте обратную связь."
@@ -1523,45 +1134,35 @@ msgstr ""
 "Publiez vos propres exercices et rédactions, corrigez les réponses écrites "
 "des élèves et donnez une note."
 
-#: apps/core/templates/core/for_teachers.html:50
 msgid "Как начать за 3 шага"
 msgstr "Comment démarrer en 3 étapes"
 
-#: apps/core/templates/core/for_teachers.html:54
 msgid "Создайте класс"
 msgstr "Créez une classe"
 
-#: apps/core/templates/core/for_teachers.html:55
 msgid ""
 "Укажите название группы и уровень — система выдаст короткий код FR-XXXX."
 msgstr ""
 "Indiquez le nom du groupe et le niveau — vous obtenez un code court FR-XXXX."
 
-#: apps/core/templates/core/for_teachers.html:59
 msgid "Пригласите учеников"
 msgstr "Invitez vos élèves"
 
-#: apps/core/templates/core/for_teachers.html:60
 msgid "Отправьте ссылку-приглашение в Telegram, WhatsApp или по email."
 msgstr "Partagez le lien d'invitation sur Telegram, WhatsApp ou par e-mail."
 
-#: apps/core/templates/core/for_teachers.html:64
 msgid "Назначайте ДЗ и следите за ростом"
 msgstr "Assignez des devoirs et suivez les progrès"
 
-#: apps/core/templates/core/for_teachers.html:65
 msgid ""
 "Выбирайте уроки из базы или добавляйте свои задания — всё в одном кабинете."
 msgstr ""
 "Choisissez des leçons de la base ou ajoutez vos propres devoirs dans un seul "
 "espace."
 
-#: apps/core/templates/core/placement_test.html:4
-#: apps/core/templates/core/placement_test.html:11
 msgid "Тест определения уровня (A1–A2)"
 msgstr "Test de niveau de français (A1–A2)"
 
-#: apps/core/templates/core/placement_test.html:13
 msgid ""
 "12 быстрых вопросов за 3 минуты — узнайте свой уровень и получите "
 "персональный список уроков."
@@ -1569,183 +1170,135 @@ msgstr ""
 "12 questions rapides en 3 minutes — découvrez votre niveau CECR et obtenez "
 "vos leçons recommandées."
 
-#: apps/core/templates/core/placement_test.html:41
 msgid "Рекомендуемые уроки для вас"
 msgstr "Leçons recommandées pour vous"
 
-#: apps/core/templates/core/placement_test.html:47
 msgid "Сохранить прогресс (Бесплатно)"
 msgstr "Sauvegarder mes progrès (Gratuit)"
 
-#: apps/core/templates/core/placement_test.html:49
-#: apps/users/templates/users/flashcards_srs.html:4
-#: apps/users/templates/users/flashcards_srs.html:158
 msgid "Тренажёр карточек (SRS)"
 msgstr "Entraîneur de cartes (SRS)"
 
-#: apps/core/templates/core/placement_test.html:52
 msgid "Пройти ещё раз"
 msgstr "Refaire le test"
 
-#: apps/core/templates/core/placement_test.html:60
 msgid "Правильных ответов"
 msgstr "Bonnes réponses"
 
-#: apps/core/templates/core/placement_test.html:61
 msgid "Начальный уровень (A0 — старт с нуля)"
 msgstr "Débutant complet (A0)"
 
-#: apps/core/templates/core/placement_test.html:62
 msgid "Базовый уровень (CEFR A1)"
 msgstr "Niveau découverte (CECR A1)"
 
-#: apps/core/templates/core/placement_test.html:63
 msgid "Элементарный уровень (CEFR A2 — уверенный старт!)"
 msgstr "Niveau intermédiaire / survie (CECR A2 — très bon début !)"
 
-#: apps/core/templates/core/pricing.html:225
 msgid "навсегда"
 msgstr "à vie"
 
-#: apps/core/templates/core/pricing.html:229
 msgid "Начать бесплатно"
 msgstr "Commencer gratuitement"
 
-#: apps/core/templates/core/pricing.html:234
 msgid "Базовый бесплатный доступ:"
 msgstr "Accès gratuit de base :"
 
-#: apps/core/templates/core/pricing.html:237
 msgid "уроков на 4 языках"
 msgstr "leçons en 4 langues"
 
-#: apps/core/templates/core/pricing.html:241
 msgid "Обучение"
 msgstr "Apprentissage"
 
-#: apps/core/templates/core/pricing.html:243
 msgid "уроков A1–A2 на 4 языках"
 msgstr "leçons A1–A2 en 4 langues"
 
-#: apps/core/templates/core/pricing.html:244
 msgid "Интерактивные карточки и квизы"
 msgstr "Cartes mémoire et quiz interactifs"
 
-#: apps/core/templates/core/pricing.html:245
 msgid "Тест определения уровня"
 msgstr "Test de niveau CECR"
 
-#: apps/core/templates/core/pricing.html:246
 msgid "Тренажёр диалогов и произношения (A1–A2)"
 msgstr "Entraîneur de dialogues et prononciation (A1–A2)"
 
-#: apps/core/templates/core/pricing.html:253
 msgid "Участие в классах учителей"
 msgstr "Rejoindre des classes"
 
-#: apps/core/templates/core/pricing.html:254
 msgid "1 класс для учителя (до 10 учеников)"
 msgstr "1 classe professeur (jusqu'à 10 élèves)"
 
-#: apps/core/templates/core/pricing.html:262
 msgid "Популярный"
 msgstr "Populaire"
 
-#: apps/core/templates/core/pricing.html:267
-#: apps/core/templates/core/pricing.html:314
 msgid "мес"
 msgstr "mois"
 
-#: apps/core/templates/core/pricing.html:273
-#: apps/core/templates/core/pricing.html:277
 msgid "Попробовать Student Pro"
 msgstr "Essayer Student Pro"
 
-#: apps/core/templates/core/pricing.html:283
 msgid "Всё из Free, плюс:"
 msgstr "Tout ce qui est dans Free, plus :"
 
-#: apps/core/templates/core/pricing.html:286
 msgid "Полный курс, экзамены и сертификаты"
 msgstr "Cours complet, examens blancs et certificats"
 
-#: apps/core/templates/core/pricing.html:290
 msgid "Курс B1 и тренажёры"
 msgstr "Cours B1 et entraîneurs"
 
-#: apps/core/templates/core/pricing.html:292
 msgid "Полный доступ к курсу B1 (уроки и квизы)"
 msgstr "Accès complet au cours B1 (leçons et quiz)"
 
-#: apps/core/templates/core/pricing.html:293
 msgid "Фразы уровня B1 в тренажёре произношения"
 msgstr "Phrases de niveau B1 dans l’entraîneur de prononciation"
 
-#: apps/core/templates/core/pricing.html:294
 msgid "Безлимитный SRS-тренажёр карточек"
 msgstr "Entraîneur SRS illimité"
 
-#: apps/core/templates/core/pricing.html:299
 msgid "Экзамены и дипломы"
 msgstr "Examens et certificats"
 
-#: apps/core/templates/core/pricing.html:301
 msgid "Пробные экзамены DELF A1 и A2"
 msgstr "Examens blancs DELF A1 et A2"
 
-#: apps/core/templates/core/pricing.html:302
 msgid "Именные PDF-сертификаты A1 / A2"
 msgstr "Certificats PDF nominatifs A1 / A2"
 
-#: apps/core/templates/core/pricing.html:320
 msgid "Подключить Teacher Pro"
 msgstr "Activer Teacher Pro"
 
-#: apps/core/templates/core/pricing.html:330
 msgid "Всё из Student Pro, плюс:"
 msgstr "Tout ce qui est dans Student Pro, plus :"
 
-#: apps/core/templates/core/pricing.html:332
 msgid "Безлимит"
 msgstr "Illimité"
 
-#: apps/core/templates/core/pricing.html:333
 msgid "Для репетиторов, курсов и школ"
 msgstr "Pour tuteurs, cours et écoles"
 
-#: apps/core/templates/core/pricing.html:337
 msgid "Классы и задания"
 msgstr "Classes et devoirs"
 
-#: apps/core/templates/core/pricing.html:339
 msgid "Безлимит классов и учеников"
 msgstr "Classes et élèves illimités"
 
-#: apps/core/templates/core/pricing.html:340
 msgid "Авторские уроки и проверка письменных ДЗ"
 msgstr "Leçons personnalisées et correction de devoirs"
 
-#: apps/core/templates/core/pricing.html:341
 msgid "Email-уведомления ученикам о ДЗ и оценках"
 msgstr "Notifications par e-mail aux élèves pour les devoirs et notes"
 
-#: apps/core/templates/core/pricing.html:346
 msgid "Аналитика и отчёты"
 msgstr "Analyses et rapports"
 
-#: apps/core/templates/core/pricing.html:348
 msgid "Детальная аналитика каждого студента"
 msgstr "Analyses détaillées par élève"
 
-#: apps/core/templates/core/pricing.html:349
 msgid "Экспорт отчётов класса в CSV / Excel"
 msgstr "Export des rapports en CSV / Excel"
 
-#: apps/core/templates/core/pricing.html:350
 msgid "Приоритетная поддержка для школ"
 msgstr "Support prioritaire pour écoles"
 
-#: apps/core/templates/core/pricing.html:358
 msgid ""
 "Отмена подписки в любой момент в один клик. Все 90 уроков A1–A2 всегда "
 "остаются бесплатными."
@@ -1753,16 +1306,12 @@ msgstr ""
 "Annulation à tout moment en un clic. Les 90 leçons A1–A2 restent toujours "
 "gratuites."
 
-#: apps/core/templates/core/seo_guide.html:46
 msgid "Частые вопросы"
 msgstr "Questions fréquentes"
 
-#: apps/core/templates/core/speech_trainer.html:4
-#: apps/core/templates/core/speech_trainer.html:208
 msgid "Аудирование и произношение"
 msgstr "Compréhension orale et prononciation"
 
-#: apps/core/templates/core/speech_trainer.html:210
 msgid ""
 "Тренируйте понимание французской речи на слух и проверяйте произношение "
 "через микрофон."
@@ -1770,50 +1319,35 @@ msgstr ""
 "Entraînez votre compréhension orale du français et vérifiez votre "
 "prononciation au micro."
 
-#: apps/core/templates/core/speech_trainer.html:217
 msgid "Фразы уровня B1 доступны в подписке Pro. Сейчас открыт уровень A2."
 msgstr ""
 "Les phrases de niveau B1 sont disponibles avec l’abonnement Pro. Niveau A2 "
 "affiché."
 
-#: apps/core/templates/core/speech_trainer.html:226
 msgid "Аудирование"
 msgstr "Écoute"
 
-#: apps/core/templates/core/speech_trainer.html:245
-#: apps/core/templates/core/speech_trainer.html:342
-#: apps/core/templates/core/verbs_trainer.html:306
-#: apps/core/templates/core/verbs_trainer.html:360
 msgid "Очки"
 msgstr "Score"
 
-#: apps/core/templates/core/speech_trainer.html:255
 msgid "Прослушайте фразу и выберите верный перевод"
 msgstr "Écoutez la phrase et choisissez la bonne traduction"
 
-#: apps/core/templates/core/speech_trainer.html:260
 msgid "Прослушать"
 msgstr "Écouter"
 
-#: apps/core/templates/core/speech_trainer.html:263
-#: apps/core/templates/core/speech_trainer.html:283
 msgid "Медленно"
 msgstr "Lentement"
 
-#: apps/core/templates/core/speech_trainer.html:280
 msgid "Образец"
 msgstr "Modèle"
 
-#: apps/core/templates/core/speech_trainer.html:288
 msgid "Нажмите и говорите"
 msgstr "Appuyez et parlez"
 
-#: apps/core/templates/core/speech_trainer.html:297
-#: apps/core/templates/core/speech_trainer.html:346
 msgid "Нажмите на микрофон и произнесите фразу по-французски"
 msgstr "Appuyez sur le micro et prononcez la phrase en français"
 
-#: apps/core/templates/core/speech_trainer.html:303
 msgid ""
 "Распознавание речи доступно в браузерах Chrome, Edge и Safari. В этом "
 "браузере вы можете тренироваться в режиме «Аудирование»."
@@ -1821,641 +1355,502 @@ msgstr ""
 "La reconnaissance vocale est disponible sur Chrome, Edge et Safari. Dans ce "
 "navigateur, utilisez le mode « Écoute »."
 
-#: apps/core/templates/core/speech_trainer.html:311
 msgid "Пропустить"
 msgstr "Passer"
 
-#: apps/core/templates/core/speech_trainer.html:314
 msgid "Следующая фраза"
 msgstr "Phrase suivante"
 
-#: apps/core/templates/core/speech_trainer.html:322
-#: apps/core/templates/core/verbs_trainer.html:342
 msgid "Тренировка завершена!"
 msgstr "Session terminée !"
 
-#: apps/core/templates/core/speech_trainer.html:327
 msgid "Ещё раунд"
 msgstr "Nouvelle série"
 
-#: apps/core/templates/core/speech_trainer.html:343
 msgid "Отлично! Верный ответ."
 msgstr "Excellent ! Bonne réponse."
 
-#: apps/core/templates/core/speech_trainer.html:344
 msgid "Не совсем. Правильный перевод:"
 msgstr "Pas tout à fait. Bonne traduction :"
 
-#: apps/core/templates/core/speech_trainer.html:345
 msgid "Слушаю... говорите по-французски"
 msgstr "J’écoute... parlez en français"
 
-#: apps/core/templates/core/speech_trainer.html:347
 msgid "Вы сказали:"
 msgstr "Vous avez dit :"
 
-#: apps/core/templates/core/speech_trainer.html:348
 msgid "Точность:"
 msgstr "Précision :"
 
-#: apps/core/templates/core/speech_trainer.html:349
 msgid "Отличное произношение!"
 msgstr "Excellente prononciation !"
 
-#: apps/core/templates/core/speech_trainer.html:350
 #, python-format
 msgid "Почти идеально! Попробуйте ещё раз для 80%%+."
 msgstr "Presque parfait ! Réessayez pour atteindre 80%%+."
 
-#: apps/core/templates/core/speech_trainer.html:351
 msgid "Послушайте образец и попробуйте произнести ещё раз."
 msgstr "Écoutez le modèle et réessayez de prononcer."
 
-#: apps/core/templates/core/speech_trainer.html:352
 msgid "Не удалось получить доступ к микрофону. Проверьте разрешения браузера."
 msgstr ""
 "Impossible d’accéder au micro. Vérifiez les autorisations du navigateur."
 
-#: apps/core/templates/core/speech_trainer.html:353
-#: apps/core/templates/core/verbs_trainer.html:363
 msgid "Ваш результат:"
 msgstr "Votre score :"
 
-#: apps/core/templates/core/speech_trainer.html:354
-#: apps/core/templates/core/verbs_trainer.html:364
 msgid "Начислено"
 msgstr "Gagné"
 
-#: apps/core/templates/core/verbs_trainer.html:4
-#: apps/core/templates/core/verbs_trainer.html:226
 msgid "Тренажёр глаголов"
 msgstr "Entraîneur de conjugaison"
 
-#: apps/core/templates/core/verbs_trainer.html:228
 msgid "Изучите схему окончаний слева и сразу закрепите спряжение на практике."
-msgstr "Étudiez le schéma des terminaisons à gauche puis entraînez-vous immédiatement."
+msgstr ""
+"Étudiez le schéma des terminaisons à gauche puis entraînez-vous "
+"immédiatement."
 
-#: apps/core/templates/core/verbs_trainer.html:235
 msgid "Время Subjonctif (B1) доступно в подписке Pro. Сейчас открыто Présent."
 msgstr "Le subjonctif (B1) est disponible avec Pro. Présent affiché."
 
-#: apps/core/templates/core/verbs_trainer.html:255
 msgid "Схема окончаний"
 msgstr "Schéma des terminaisons"
 
-#: apps/core/templates/core/verbs_trainer.html:274
 msgid "Лицо"
 msgstr "Personne"
 
-#: apps/core/templates/core/verbs_trainer.html:286
-msgid "Не читается"
-msgstr "Terminaison muette"
+msgid "немой"
+msgstr "muet"
 
-#: apps/core/templates/core/verbs_trainer.html:297
 msgid "Запомните:"
 msgstr "À retenir :"
 
-#: apps/core/templates/core/verbs_trainer.html:319
 msgid "Введите форму..."
 msgstr "Saisissez la forme..."
 
-#: apps/core/templates/core/verbs_trainer.html:331 apps/users/models.py:155
 msgid "Подсказка"
 msgstr "Indice"
 
-#: apps/core/templates/core/verbs_trainer.html:332
 msgid "Проверить"
 msgstr "Vérifier"
 
-#: apps/core/templates/core/verbs_trainer.html:333
 msgid "Дальше"
 msgstr "Suivant"
 
-#: apps/core/templates/core/verbs_trainer.html:346
 msgid "Ещё 10 глаголов"
 msgstr "10 autres verbes"
 
-#: apps/core/templates/core/verbs_trainer.html:361
 msgid "Верно!"
 msgstr "Exact !"
 
-#: apps/core/templates/core/verbs_trainer.html:362
 msgid "Правильная форма:"
 msgstr "Forme correcte :"
 
-#: apps/core/templates/core/verbs_trainer.html:365
 msgid "Подсказка:"
 msgstr "Indice :"
 
-#: apps/core/verbs_views.py:201
 msgid "Основа глагола"
 msgstr "Radical du verbe"
 
-#: apps/core/verbs_views.py:202
 msgid "Личное окончание"
 msgstr "Terminaison"
 
-#: apps/core/verbs_views.py:203
 msgid ""
 "Убираем окончание инфинитива (-er / -ir) и добавляем окончание лица. "
 "Окончания -e, -es, -ent не читаются!"
-msgstr "On retire la terminaison de l’infinitif (-er / -ir) et on ajoute la terminaison. Les terminaisons -e, -es, -ent sont muettes !"
+msgstr ""
+"On retire la terminaison de l’infinitif (-er / -ir) et on ajoute la "
+"terminaison. Les terminaisons -e, -es, -ent sont muettes !"
 
-#: apps/core/verbs_views.py:212
 msgid "1-я гр. (-ER)"
 msgstr "1er gr. (-ER)"
 
-#: apps/core/verbs_views.py:212
 msgid "2-я гр. (-IR)"
 msgstr "2e gr. (-IR)"
 
-#: apps/core/verbs_views.py:212
 msgid "3-я гр."
 msgstr "3e gr."
 
-#: apps/core/verbs_views.py:213
 msgid ""
 "Лайфхак: 4 формы из 6 у глаголов на -ER (je, tu, il/elle, ils/elles) звучат "
 "совершенно одинаково: [парль]!"
-msgstr "Astuce : 4 formes sur 6 des verbes en -ER (je, tu, il/elle, ils/elles) se prononcent de façon identique : [parl] !"
+msgstr ""
+"Astuce : 4 formes sur 6 des verbes en -ER (je, tu, il/elle, ils/elles) se "
+"prononcent de façon identique : [parl] !"
 
-#: apps/core/verbs_views.py:217
 msgid "avoir / être (в Présent)"
 msgstr "avoir / être (au présent)"
 
-#: apps/core/verbs_views.py:218
 msgid "Participe Passé (-é / -i / -u)"
 msgstr "Participe passé (-é / -i / -u)"
 
-#: apps/core/verbs_views.py:219
 msgid ""
 "Прошедшее завершённое действие состоит из 2 частей: вспомогательного глагола "
 "+ причастия."
-msgstr "Le passé composé se forme en 2 parties : auxiliaire (avoir ou être) + participe passé."
+msgstr ""
+"Le passé composé se forme en 2 parties : auxiliaire (avoir ou être) + "
+"participe passé."
 
-#: apps/core/verbs_views.py:228
 msgid "Пример"
 msgstr "Exemple"
 
-#: apps/core/verbs_views.py:229
 msgid ""
 "С глаголом être (aller, venir, partir, arriver, rester...) причастие "
 "согласуется в роде и числе (+e, +s)!"
-msgstr "Avec être (aller, venir, partir, arriver, rester...), le participe s’accorde en genre et en nombre (+e, +s) !"
+msgstr ""
+"Avec être (aller, venir, partir, arriver, rester...), le participe s’accorde "
+"en genre et en nombre (+e, +s) !"
 
-#: apps/core/verbs_views.py:233
 msgid "Основа NOUS (без -ons)"
 msgstr "Radical NOUS (sans -ons)"
 
-#: apps/core/verbs_views.py:235
 msgid ""
 "Самое регулярное время! Берём форму nous в Présent (parlons → parl-), "
 "убираем -ons и добавляем окончания."
-msgstr "Le temps le plus régulier ! On prend la forme de nous au présent (parlons → parl-) et on ajoute les terminaisons."
+msgstr ""
+"Le temps le plus régulier ! On prend la forme de nous au présent (parlons → "
+"parl-) et on ajoute les terminaisons."
 
-#: apps/core/verbs_views.py:244 apps/core/verbs_views.py:260
-#: apps/core/verbs_views.py:275
 msgid "Окончание"
 msgstr "Terminaison"
 
-#: apps/core/verbs_views.py:245
 msgid ""
 "Единственное исключение во всём языке — глагол être (основа ét-). Окончания "
 "-ais, -ait, -aient звучат одинаково [э]!"
-msgstr "Seule exception en français : être (radical ét-). Les terminaisons -ais, -ait, -aient se prononcent [ɛ] !"
+msgstr ""
+"Seule exception en français : être (radical ét-). Les terminaisons -ais, "
+"-ait, -aient se prononcent [ɛ] !"
 
-#: apps/core/verbs_views.py:249
 msgid "Инфинитив (или основа + r)"
 msgstr "Infinitif (ou radical + r)"
 
-#: apps/core/verbs_views.py:251
 msgid ""
 "Берём целый инфинитив (parler, finir) и приклеиваем окончания глагола avoir!"
-msgstr "On prend l’infinitif complet (parler, finir) et on ajoute les terminaisons du verbe avoir !"
+msgstr ""
+"On prend l’infinitif complet (parler, finir) et on ajoute les terminaisons "
+"du verbe avoir !"
 
-#: apps/core/verbs_views.py:260
 msgid "Неправильные"
 msgstr "Irréguliers"
 
-#: apps/core/verbs_views.py:261
 msgid ""
 "Запомните 4 главных основы: être → ser-, avoir → aur-, aller → ir-, faire → "
 "fer- (+ всегда есть буква R!)."
-msgstr "Retenez 4 radicaux clés : être → ser-, avoir → aur-, aller → ir-, faire → fer- (toujours avec R !)."
+msgstr ""
+"Retenez 4 radicaux clés : être → ser-, avoir → aur-, aller → ir-, faire → "
+"fer- (toujours avec R !)."
 
-#: apps/core/verbs_views.py:264
 msgid "Основа ILS (без -ent)"
 msgstr "Radical ILS (sans -ent)"
 
-#: apps/core/verbs_views.py:266
 msgid ""
 "Используется после «il faut que», эмоций и сомнений. Берём форму ils в "
 "Présent (parlent → parl-) и добавляем окончания."
-msgstr "Utilisé après « il faut que », les émotions et le doute. On prend le radical de ils au présent (parlent → parl-)."
+msgstr ""
+"Utilisé après « il faut que », les émotions et le doute. On prend le radical "
+"de ils au présent (parlent → parl-)."
 
-#: apps/core/verbs_views.py:275
 msgid "Исключения"
 msgstr "Exceptions"
 
-#: apps/core/verbs_views.py:276
 msgid ""
 "Для nous и vous формы совпадают с Imparfait (-ions / -iez). Главные "
 "исключения: être (sois), avoir (aie), faire (fasse), pouvoir (puisse)."
-msgstr "Pour nous et vous, les formes sont identiques à l’imparfait (-ions / -iez). Exceptions clés : être (sois), avoir (aie), faire (fasse), pouvoir (puisse)."
+msgstr ""
+"Pour nous et vous, les formes sont identiques à l’imparfait (-ions / -iez). "
+"Exceptions clés : être (sois), avoir (aie), faire (fasse), pouvoir (puisse)."
 
-#: apps/lessons/admin.py:14 apps/lessons/admin.py:44
 msgid "Основные настройки"
 msgstr "Paramètres généraux"
 
-#: apps/lessons/admin.py:17 apps/lessons/admin.py:47 apps/quizzes/admin.py:45
 msgid "Русский язык (RU)"
 msgstr "Russe (RU)"
 
-#: apps/lessons/admin.py:20 apps/lessons/admin.py:50 apps/quizzes/admin.py:46
 msgid "Українська мова (UK)"
 msgstr "Ukrainien (UK)"
 
-#: apps/lessons/admin.py:23 apps/lessons/admin.py:53 apps/quizzes/admin.py:47
 msgid "English (EN)"
 msgstr "Anglais (EN)"
 
-#: apps/lessons/admin.py:26 apps/lessons/admin.py:56 apps/quizzes/admin.py:48
 msgid "Français (FR)"
 msgstr "Français (FR)"
 
-#: apps/lessons/models.py:10
 msgid "Название темы"
 msgstr "Titre du module"
 
-#: apps/lessons/models.py:12
 msgid "Эмодзи / Иконка"
 msgstr "Émoji / Icône"
 
-#: apps/lessons/models.py:14 apps/lessons/models.py:84
 msgid "Порядок сортировки"
 msgstr "Ordre de tri"
 
-#: apps/lessons/models.py:17 apps/lessons/models.py:71
 msgid "Тема / Модуль"
 msgstr "Thème / Module"
 
-#: apps/lessons/models.py:18
 msgid "Темы / Модули"
 msgstr "Thèmes / Modules"
 
-#: apps/lessons/models.py:75
 msgid "Заголовок и эмодзи (напр., Урок 1: 🇫🇷 Фонетика)"
 msgstr "Titre et Emoji (ex. Leçon 1: 🇫🇷 Phonétique)"
 
-#: apps/lessons/models.py:78
 msgid "ID урока (lesson1, lesson2...)"
 msgstr "ID de la leçon (lesson1, lesson2...)"
 
-#: apps/lessons/models.py:81
 msgid "HTML-содержимое урока (с тегами H3, P, UL и т.д.)"
 msgstr "Contenu HTML (avec balises H3, P, UL, etc.)"
 
-#: apps/lessons/models.py:87
 msgid "Дата создания"
 msgstr "Date de création"
 
-#: apps/quizzes/admin.py:23
 msgid "Урок (RU)"
 msgstr "Leçon (RU)"
 
-#: apps/quizzes/admin.py:24
 msgid "Урок (UK)"
 msgstr "Leçon (UK)"
 
-#: apps/quizzes/admin.py:25
 msgid "Урок (EN)"
 msgstr "Leçon (EN)"
 
-#: apps/quizzes/admin.py:26
 msgid "Урок (FR)"
 msgstr "Leçon (FR)"
 
-#: apps/quizzes/admin.py:44
 msgid "Связь"
 msgstr "Connexion"
 
-#: apps/quizzes/models.py:9
 msgid "Текст вопроса"
 msgstr "Texte de la question"
 
-#: apps/quizzes/models.py:11
 msgid "Порядок"
 msgstr "Ordre"
 
-#: apps/quizzes/models.py:14
 msgid "Вопрос"
 msgstr "Question"
 
-#: apps/quizzes/models.py:15
 msgid "Вопросы"
 msgstr "Questions"
 
-#: apps/quizzes/models.py:29
 msgid "Это правильный ответ?"
 msgstr "Est-ce correct ?"
 
-#: apps/quizzes/models.py:32
 msgid "Вариант ответа"
 msgstr "Choix de réponse"
 
-#: apps/quizzes/models.py:33
 msgid "Варианты ответов"
 msgstr "Choix de réponses"
 
-#: apps/users/models.py:17
 msgid "username"
 msgstr "nom d'utilisateur"
 
-#: apps/users/models.py:20
 msgid "Не менее 4 символов (буквы, цифры и знаки !, _, -)."
 msgstr "Au moins 4 caractères (lettres, chiffres et !, _, -)."
 
-#: apps/users/models.py:23
 msgid "A user with that username already exists."
 msgstr "Un utilisateur avec ce nom existe déjà."
 
-#: apps/users/models.py:26
 msgid "email address"
 msgstr "adresse e-mail"
 
-#: apps/users/models.py:36 apps/users/templates/users/profile.html:525
 msgid "Роль"
 msgstr "Rôle"
 
-#: apps/users/models.py:40
 msgid "Бесплатный"
 msgstr "Gratuit"
 
-#: apps/users/models.py:48
 msgid "Тариф"
 msgstr "Forfait"
 
-#: apps/users/models.py:78 apps/users/models.py:116 apps/users/models.py:144
 msgid "Пользователь"
 msgstr "Utilisateur"
 
-#: apps/users/models.py:80
 msgid "Опыт (XP)"
 msgstr "Expérience (XP)"
 
-#: apps/users/models.py:81
 msgid "Ударный режим (дни)"
 msgstr "Série (jours)"
 
-#: apps/users/models.py:82
 msgid "Дата последней активности"
 msgstr "Dernière activité"
 
-#: apps/users/models.py:88 apps/users/models.py:89
 msgid "Статистика обучения"
 msgstr "Statistiques d'apprentissage"
 
-#: apps/users/models.py:125
 msgid "Лучший результат квиза"
 msgstr "Meilleur score au quiz"
 
-#: apps/users/models.py:126
 msgid "Всего вопросов"
 msgstr "Nombre de questions"
 
-#: apps/users/models.py:130
 msgid "Прогресс по уроку"
 msgstr "Progrès de la leçon"
 
-#: apps/users/models.py:131
 msgid "Прогресс по урокам"
 msgstr "Progression des leçons"
 
-#: apps/users/models.py:152
 msgid "Ключ карточки"
 msgstr "Clé de carte"
 
-#: apps/users/models.py:153
 msgid "Лицевая сторона"
 msgstr "Recto"
 
-#: apps/users/models.py:154
 msgid "Французский перевод"
 msgstr "Traduction française"
 
-#: apps/users/models.py:156
 msgid "Интервал (дни)"
 msgstr "Intervalle (jours)"
 
-#: apps/users/models.py:157
 msgid "Коэффициент лёгкости"
 msgstr "Facteur de facilité"
 
-#: apps/users/models.py:158
 msgid "Повторений подряд"
 msgstr "Révisions consécutives"
 
-#: apps/users/models.py:159
 msgid "Следующее повторение"
 msgstr "Prochaine révision"
 
-#: apps/users/models.py:160
 msgid "Последнее повторение"
 msgstr "Dernière révision"
 
-#: apps/users/models.py:163
 msgid "Карточка SRS"
 msgstr "Carte SRS"
 
-#: apps/users/templates/users/flashcards_srs.html:160
 msgid ""
 "Интервальное повторение слов и фраз из пройденных уроков (+5 XP за каждую "
 "карточку)."
 msgstr ""
 "Répétition espacée des mots et expressions de vos leçons (+5 XP par carte)."
 
-#: apps/users/templates/users/flashcards_srs.html:170
 msgid "В текущей сессии"
 msgstr "Dans cette session"
 
-#: apps/users/templates/users/flashcards_srs.html:175
 msgid "Освоено (7+ дн.)"
 msgstr "Maîtrisées (7+ j)"
 
-#: apps/users/templates/users/flashcards_srs.html:203
 msgid "Новое слово"
 msgstr "Nouveau mot"
 
-#: apps/users/templates/users/flashcards_srs.html:205
 msgid "Нажмите на карточку или пробел, чтобы перевернуть"
 msgstr "Cliquez sur la carte ou appuyez sur Espace pour retourner"
 
-#: apps/users/templates/users/flashcards_srs.html:210
 msgid "Озвучить по-французски"
 msgstr "Écouter en français"
 
-#: apps/users/templates/users/flashcards_srs.html:217
 msgid "Повторить"
 msgstr "À revoir"
 
-#: apps/users/templates/users/flashcards_srs.html:218
 msgid "завтра (1 дн.)"
 msgstr "demain (1 j)"
 
-#: apps/users/templates/users/flashcards_srs.html:221
 msgid "Хорошо"
 msgstr "Bien"
 
-#: apps/users/templates/users/flashcards_srs.html:222
 msgid "через 1–4 дн."
 msgstr "dans 1–4 j"
 
-#: apps/users/templates/users/flashcards_srs.html:225
 msgid "Легко"
 msgstr "Facile"
 
-#: apps/users/templates/users/flashcards_srs.html:226
 msgid "через 4–7+ дн."
 msgstr "dans 4–7+ j"
 
-#: apps/users/templates/users/flashcards_srs.html:233
 msgid "Отличная тренировка!"
 msgstr "Super entraînement !"
 
-#: apps/users/templates/users/flashcards_srs.html:235
 msgid "Вы повторили все карточки этой сессии и заработали"
 msgstr "Vous avez révisé toutes les cartes de cette session et gagné"
 
-#: apps/users/templates/users/flashcards_srs.html:238
 msgid "Ещё партию карточек"
 msgstr "Encore une série"
 
-#: apps/users/templates/users/flashcards_srs.html:239
-#: apps/users/templates/users/profile.html:579
 msgid "Вернуться к урокам"
 msgstr "Retour aux leçons"
 
-#: apps/users/templates/users/flashcards_srs.html:245
 msgid "На сегодня всё повторено!"
 msgstr "Tout est révisé pour aujourd'hui !"
 
-#: apps/users/templates/users/flashcards_srs.html:247
 msgid ""
 "Пройдите новые уроки, чтобы их карточки автоматически добавились в тренажёр."
 msgstr ""
 "Terminez de nouvelles leçons pour ajouter automatiquement leurs cartes."
 
-#: apps/users/templates/users/flashcards_srs.html:249
 msgid "Перейти к урокам"
 msgstr "Aller aux leçons"
 
-#: apps/users/templates/users/flashcards_srs.html:258
 msgid "Новая карточка"
 msgstr "Nouvelle carte"
 
-#: apps/users/templates/users/flashcards_srs.html:259
 msgid "Повторение"
 msgstr "Révision"
 
-#: apps/users/templates/users/login.html:5
 msgid "С возвращением!"
 msgstr "Bon retour !"
 
-#: apps/users/templates/users/login.html:84
 msgid "Войдите в свой аккаунт, чтобы продолжить обучение"
 msgstr "Connectez-vous à votre compte pour continuer à apprendre"
 
-#: apps/users/templates/users/login.html:87
 msgid "Забыли пароль?"
 msgstr "Mot de passe oublié ?"
 
-#: apps/users/templates/users/login.html:91
-#: apps/users/templates/users/password_reset_complete.html:13
 msgid "Войти в аккаунт"
 msgstr "Se connecter au compte"
 
-#: apps/users/templates/users/login.html:96
-#: apps/users/templates/users/signup.html:237
 msgid "или"
 msgstr "ou"
 
-#: apps/users/templates/users/login.html:105
 msgid "Войти через Google"
 msgstr "Se connecter avec Google"
 
-#: apps/users/templates/users/login.html:109
 msgid "Нет аккаунта?"
 msgstr "Vous n'avez pas de compte ?"
 
-#: apps/users/templates/users/login.html:109
-#: apps/users/templates/users/signup.html:232
 msgid "Зарегистрироваться"
 msgstr "S'inscrire"
 
-#: apps/users/templates/users/password_reset.html:4
-#: apps/users/templates/users/password_reset.html:5
 msgid "Восстановление пароля"
 msgstr "Réinitialisation du mot de passe"
 
-#: apps/users/templates/users/password_reset.html:8
 msgid "Введите ваш email, и мы отправим ссылку для сброса пароля."
 msgstr ""
 "Entrez votre e-mail et nous vous enverrons un lien pour réinitialiser votre "
 "mot de passe."
 
-#: apps/users/templates/users/password_reset.html:12
 msgid "Отправить ссылку"
 msgstr "Envoyer le lien"
 
-#: apps/users/templates/users/password_reset.html:15
-#: apps/users/templates/users/password_reset_done.html:13
 msgid "Вернуться ко входу"
 msgstr "Retour à la connexion"
 
-#: apps/users/templates/users/password_reset_complete.html:4
 msgid "Пароль обновлён"
 msgstr "Mot de passe mis à jour"
 
-#: apps/users/templates/users/password_reset_complete.html:5
 msgid "Пароль успешно изменён!"
 msgstr "Mot de passe modifié avec succès !"
 
-#: apps/users/templates/users/password_reset_complete.html:9
 msgid "Теперь вы можете войти в аккаунт с новым паролем."
 msgstr "Vous pouvez maintenant vous connecter avec votre nouveau mot de passe."
 
-#: apps/users/templates/users/password_reset_confirm.html:4
-#: apps/users/templates/users/password_reset_confirm.html:5
 msgid "Новый пароль"
 msgstr "Nouveau mot de passe"
 
-#: apps/users/templates/users/password_reset_confirm.html:9
 msgid "Придумайте новый надёжный пароль для вашего аккаунта."
 msgstr "Choisissez un nouveau mot de passe sécurisé pour votre compte."
 
-#: apps/users/templates/users/password_reset_confirm.html:13
 msgid "Ссылка для сброса пароля недействительна или устарела. Запросите новую."
 msgstr ""
 "Ce lien de réinitialisation est invalide ou expiré. Veuillez en demander un "
 "nouveau."
 
-#: apps/users/templates/users/password_reset_confirm.html:17
 msgid "Сохранить пароль"
 msgstr "Enregistrer le mot de passe"
 
-#: apps/users/templates/users/password_reset_confirm.html:20
 msgid "Запросить новую ссылку"
 msgstr "Demander un nouveau lien"
 
-#: apps/users/templates/users/password_reset_done.html:4
 msgid "Письмо отправлено"
 msgstr "E-mail envoyé"
 
-#: apps/users/templates/users/password_reset_done.html:5
 msgid "Проверьте почту"
 msgstr "Vérifiez votre boîte mail"
 
-#: apps/users/templates/users/password_reset_done.html:9
 msgid ""
 "Если аккаунт с таким email существует, мы отправили инструкцию по "
 "восстановлению пароля."
@@ -2463,113 +1858,82 @@ msgstr ""
 "Si un compte existe avec cet e-mail, nous avons envoyé les instructions de "
 "réinitialisation."
 
-#: apps/users/templates/users/profile.html:4
-#: apps/users/templates/users/profile.html:5
 msgid "Личный кабинет"
 msgstr "Mon compte"
 
-#: apps/users/templates/users/profile.html:392
-#: apps/users/templates/users/profile.html:448
 msgid "Прогресс курса"
 msgstr "Progression du cours"
 
-#: apps/users/templates/users/profile.html:442
 msgid "Квизов"
 msgstr "Quiz"
 
-#: apps/users/templates/users/profile.html:475
 msgid "Достижения"
 msgstr "Succès"
 
-#: apps/users/templates/users/profile.html:504
 msgid "Управлять"
 msgstr "Gérer"
 
-#: apps/users/templates/users/profile.html:512
 msgid "Имя пользователя"
 msgstr "Nom d'utilisateur"
 
-#: apps/users/templates/users/profile.html:520
 msgid "Имя"
 msgstr "Prénom"
 
-#: apps/users/templates/users/profile.html:535
 msgid "Дата регистрации"
 msgstr "Date d'inscription"
 
-#: apps/users/templates/users/profile.html:539
 msgid "Тип аккаунта"
 msgstr "Type de compte"
 
-#: apps/users/templates/users/profile.html:549
 msgid "Стандартный"
 msgstr "Standard"
 
-#: apps/users/templates/users/profile.html:557
-#: apps/users/templates/users/profile_edit.html:4
-#: apps/users/templates/users/profile_edit.html:5
 msgid "Редактировать профиль"
 msgstr "Modifier le profil"
 
-#: apps/users/templates/users/profile.html:568
 msgid "Мои классы"
 msgstr "Mes classes"
 
-#: apps/users/templates/users/profile.html:582
 msgid "Выйти из аккаунта"
 msgstr "Se déconnecter"
 
-#: apps/users/templates/users/profile_edit.html:56
 msgid "Обновите информацию о своем аккаунте"
 msgstr "Mettez à jour vos informations de compte"
 
-#: apps/users/templates/users/profile_edit.html:60
 msgid "Сохранить изменения"
 msgstr "Enregistrer les modifications"
 
-#: apps/users/templates/users/profile_edit.html:64
 msgid "Отменить"
 msgstr "Annuler"
 
-#: apps/users/templates/users/signup.html:5
 msgid "Создать аккаунт"
 msgstr "Créer un compte"
 
-#: apps/users/templates/users/signup.html:178
 msgid "Присоединяйтесь к нам и начните учить французский сегодня!"
 msgstr "Rejoignez-nous et commencez à apprendre le français dès aujourd'hui !"
 
-#: apps/users/templates/users/signup.html:235
-#: templates/socialaccount/signup.html:31
 msgid "Уже есть аккаунт?"
 msgstr "Vous avez déjà un compte ?"
 
-#: apps/users/templates/users/signup.html:245
 msgid "Регистрация через Google"
 msgstr "S'inscrire avec Google"
 
-#: apps/users/validators.py:9
 msgid "Разрешены только буквы, цифры и знаки !, _, -"
 msgstr "Seuls les lettres, chiffres et !, _, - sont autorisés"
 
-#: apps/users/validators.py:20
 msgid "Имя пользователя должно содержать не менее 4 символов."
 msgstr "Le nom d'utilisateur doit contenir au moins 4 caractères."
 
-#: apps/users/validators.py:25
 msgid "Имя пользователя может содержать только буквы, цифры и знаки !, _, -"
 msgstr ""
 "Le nom d'utilisateur ne peut contenir que des lettres, chiffres et !, _, -"
 
-#: apps/users/validators.py:39
 msgid "Пароль должен содержать не менее 4 символов."
 msgstr "Le mot de passe doit contenir au moins 4 caractères."
 
-#: apps/users/validators.py:44
 msgid "Пароль может содержать только буквы, цифры и знаки !, _, -"
 msgstr "Le mot de passe ne peut contenir que des lettres, chiffres et !, _, -"
 
-#: apps/users/validators.py:49
 msgid ""
 "Пароль должен содержать не менее 4 символов (разрешены буквы, цифры и "
 "знаки !, _, -)."
@@ -2577,79 +1941,60 @@ msgstr ""
 "Le mot de passe doit contenir au moins 4 caractères (lettres, chiffres et !, "
 "_, -)."
 
-#: apps/users/views.py:26
 msgid "Я регистрируюсь как"
 msgstr "Je m'inscris en tant que"
 
-#: apps/users/views.py:36
 msgid "От 4 символов"
 msgstr "Au moins 4 caractères"
 
-#: apps/users/views.py:40
 msgid "Минимум 8 символов."
 msgstr "Au moins 8 caractères."
 
-#: apps/users/views.py:126
 msgid "Первый шаг"
 msgstr "Premier pas"
 
-#: apps/users/views.py:127
 msgid "Пройдите первый урок"
 msgstr "Terminez votre première leçon"
 
-#: apps/users/views.py:132
 msgid "10 уроков"
 msgstr "10 leçons"
 
-#: apps/users/views.py:133
 msgid "Завершите 10 уроков курса"
 msgstr "Terminez 10 leçons du cours"
 
-#: apps/users/views.py:138
 msgid "7 дней подряд"
 msgstr "Série de 7 jours"
 
-#: apps/users/views.py:139
 msgid "Занимайтесь 7 дней без перерыва"
 msgstr "Étudiez 7 jours de suite"
 
-#: apps/users/views.py:144
 msgid "Мастер квизов"
 msgstr "Maître des quiz"
 
-#: apps/users/views.py:145
 msgid "Пройдите 10 квизов"
 msgstr "Terminez 10 quiz"
 
-#: apps/users/views.py:150
 msgid "500 XP"
 msgstr "500 XP"
 
-#: apps/users/views.py:151
 msgid "Наберите 500 очков опыта"
 msgstr "Gagnez 500 points d’expérience"
 
-#: apps/users/views.py:156
 msgid "DELF сдан"
 msgstr "DELF réussi"
 
-#: apps/users/views.py:157
 msgid "Пройдите пробный экзамен DELF"
 msgstr "Réussissez un examen blanc DELF"
 
-#: apps/users/views.py:209
 msgid "Режим учителя активирован! Теперь вы можете создавать классы."
 msgstr "Mode professeur activé ! Vous pouvez maintenant créer des classes."
 
-#: templates/socialaccount/signup.html:4
 msgid "Завершение регистрации"
 msgstr "Finaliser l'inscription"
 
-#: templates/socialaccount/signup.html:5
 msgid "Почти готово"
 msgstr "Presque terminé"
 
-#: templates/socialaccount/signup.html:9
 #, python-format
 msgid ""
 "Вы собираетесь использовать свой аккаунт %(provider_name)s для входа в "
@@ -2658,6 +2003,5 @@ msgstr ""
 "Vous allez utiliser votre compte %(provider_name)s pour vous connecter à "
 "%(site_name)s. Veuillez choisir un nom d'utilisateur ci-dessous."
 
-#: templates/socialaccount/signup.html:26
 msgid "Завершить регистрация"
 msgstr "Terminer l'inscription"
