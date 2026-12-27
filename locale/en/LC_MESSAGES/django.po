@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 23:15+0000\n"
+"POT-Creation-Date: 2026-12-27 23:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -958,6 +958,9 @@ msgstr "Verbs"
 msgid "Работа над ошибками"
 msgstr "Mistakes Review"
 
+msgid "Конструктор фраз"
+msgstr "Sentence Builder"
+
 msgid "Тест уровня"
 msgstr "Level Test"
 
@@ -1051,6 +1054,24 @@ msgid ""
 msgstr ""
 "The official DELF pass threshold is 50%%. Passing awards +100 XP and unlocks "
 "your certificate."
+
+msgid "Пробный экзамен DELF B1 доступен в подписке Pro"
+msgstr "DELF B1 Mock Exam is available with Pro"
+
+msgid "Откройте полный курс B1, пробник DELF B1 с аудированием и именной сертификат B1."
+msgstr "Unlock the full B1 course, DELF B1 Listening mock exam, and your named B1 certificate."
+
+msgid "Попробовать 7 дней бесплатно"
+msgstr "Try 7 Days Free"
+
+msgid "Прослушайте аудиозапись и выберите правильный ответ"
+msgstr "Listen to the audio and choose the correct answer"
+
+msgid "Слушать 1×"
+msgstr "Listen 1×"
+
+msgid "Медленно 0.75×"
+msgstr "Slow 0.75×"
 
 msgid "Разбор ошибок"
 msgstr "Review mistakes"
@@ -1541,6 +1562,48 @@ msgstr "Your answer:"
 msgid "Убрать"
 msgstr "Remove"
 
+msgid "Конструктор предложений"
+msgstr "Sentence Builder"
+
+msgid "Собирайте французские фразы по словам — тренируйте порядок слов, отрицания и местоимения."
+msgstr "Assemble French sentences word by word — practice word order, negation, and pronouns."
+
+msgid "Все уровни"
+msgstr "All levels"
+
+msgid "Уровень B1 доступен в подписке Pro"
+msgstr "Level B1 is available with Pro"
+
+msgid "Отрабатывайте Subjonctif, Gérondif и сложные фразы уровня B1 с 7-дневным бесплатным пробным периодом."
+msgstr "Practice Subjonctif, Gérondif, and B1 structures with a 7-day free trial."
+
+msgid "Очки"
+msgstr "Score"
+
+msgid "Проверить"
+msgstr "Check"
+
+msgid "Сбросить"
+msgstr "Reset"
+
+msgid "Дальше"
+msgstr "Next"
+
+msgid "Тренировка завершена!"
+msgstr "Session complete!"
+
+msgid "Ещё раунд"
+msgstr "Another round"
+
+msgid "Верно!"
+msgstr "Correct!"
+
+msgid "Правильная фраза:"
+msgstr "Correct sentence:"
+
+msgid "Ваш результат:"
+msgstr "Your score:"
+
 msgid "Частые вопросы"
 msgstr "Frequently Asked Questions"
 
@@ -1559,9 +1622,6 @@ msgstr "B1 phrases are available with a Pro plan. Showing A2 level for now."
 
 msgid "Аудирование"
 msgstr "Listening"
-
-msgid "Очки"
-msgstr "Score"
 
 msgid "Прослушайте фразу и выберите верный перевод"
 msgstr "Listen to the phrase and choose the right translation"
@@ -1591,12 +1651,6 @@ msgstr "Skip"
 msgid "Следующая фраза"
 msgstr "Next phrase"
 
-msgid "Тренировка завершена!"
-msgstr "Session complete!"
-
-msgid "Ещё раунд"
-msgstr "Another round"
-
 msgid "Отлично! Верный ответ."
 msgstr "Great! Correct answer."
 
@@ -1624,9 +1678,6 @@ msgstr "Listen to the sample and try pronouncing it again."
 
 msgid "Не удалось получить доступ к микрофону. Проверьте разрешения браузера."
 msgstr "Could not access the microphone. Check your browser permissions."
-
-msgid "Ваш результат:"
-msgstr "Your score:"
 
 msgid "Начислено"
 msgstr "Earned"
@@ -1657,12 +1708,6 @@ msgstr "Type the form..."
 msgid "Подсказка"
 msgstr "Hint"
 
-msgid "Проверить"
-msgstr "Check"
-
-msgid "Дальше"
-msgstr "Next"
-
 msgid "Ещё 10 глаголов"
 msgstr "10 More Verbs"
 
@@ -1678,9 +1723,6 @@ msgstr ""
 
 msgid "Поиск глагола..."
 msgstr "Search a verb..."
-
-msgid "Верно!"
-msgstr "Correct!"
 
 msgid "Правильная форма:"
 msgstr "Correct form:"
@@ -2116,8 +2158,12 @@ msgstr "Invite a friend — get 14 days of Pro each"
 msgid "Приглашено:"
 msgstr "Invited:"
 
-msgid "Поделитесь ссылкой: когда друг зарегистрируется, вы оба автоматически получите 14 дней Pro."
-msgstr "Share your link: when a friend signs up, both of you automatically receive 14 days of Pro."
+msgid ""
+"Поделитесь ссылкой: когда друг зарегистрируется, вы оба автоматически "
+"получите 14 дней Pro."
+msgstr ""
+"Share your link: when a friend signs up, both of you automatically receive "
+"14 days of Pro."
 
 msgid "Копировать"
 msgstr "Copy"

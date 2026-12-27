@@ -131,6 +131,7 @@ class UserLearningStats(models.Model):
     quizzes_completed = models.PositiveIntegerField(default=0, verbose_name=_('Пройдено квизов'))
     delf_a1_passed = models.BooleanField(default=False, verbose_name='DELF A1')
     delf_a2_passed = models.BooleanField(default=False, verbose_name='DELF A2')
+    delf_b1_passed = models.BooleanField(default=False, verbose_name='DELF B1')
 
     class Meta:
         verbose_name = _('Статистика обучения')

@@ -1,0 +1,323 @@
+{% extends "classrooms/base_classroom.html" %}
+{% load i18n %}
+
+{% block title %}{% trans "Конструктор предложений" %} — FrenchLessons{% endblock %}
+
+{% block content %}
+<style>
+    .sb-levels {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+    }
+
+    .sb-pill {
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--cr-border);
+        background: var(--cr-bg);
+        color: var(--cr-text);
+        font-size: 0.88rem;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .sb-pill.active, .sb-pill:hover {
+        border-color: var(--cr-primary);
+        color: var(--cr-primary);
+    }
+
+    .sb-pill.active {
+        background: rgba(0, 122, 255, 0.12);
+    }
+
+    .sb-prompt-box {
+        padding: 20px;
+        border-radius: 16px;
+        background: var(--cr-bg-soft);
+        border: 1px solid var(--cr-border);
+        margin-bottom: 16px;
+    }
+
+    .sb-prompt-txt {
+        font-size: 1.24rem;
+        font-weight: 800;
+        color: var(--cr-text);
+        margin: 6px 0 0;
+        line-height: 1.4;
+    }
+
+    .sb-answer-zone {
+        min-height: 66px;
+        padding: 12px;
+        border-radius: 14px;
+        border: 2px dashed var(--cr-border);
+        background: var(--cr-bg);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 16px;
+    }
+
+    .sb-bank {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 18px;
+    }
+
+    .sb-chip {
+        padding: 9px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--cr-border);
+        background: var(--cr-bg-soft);
+        color: var(--cr-text);
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.14s ease;
+    }
+
+    .sb-chip:hover {
+        border-color: var(--cr-primary);
+        transform: translateY(-1px);
+    }
+
+    .sb-chip.used {
+        opacity: 0.25;
+        pointer-events: none;
+    }
+
+    .sb-chip-selected {
+        background: rgba(37, 99, 235, 0.12);
+        border-color: rgba(37, 99, 235, 0.36);
+        color: var(--cr-primary);
+    }
+
+    .sb-feedback {
+        margin-top: 14px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        font-weight: 700;
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .sb-feedback.show { display: flex; }
+    .sb-feedback.ok { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); color: #047857; }
+    .sb-feedback.bad { background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.35); color: #B91C1C; }
+    [data-theme="dark"] .sb-feedback.ok { color: #6EE7B7; }
+    [data-theme="dark"] .sb-feedback.bad { color: #FCA5A5; }
+</style>
+
+<div class="cr-top-nav">
+    <div>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:6px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--cr-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="4" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="18" height="6" rx="1.5"></rect>
+            </svg>
+            <h1 class="cr-title" style="margin:0;">{% trans "Конструктор предложений" %}</h1>
+        </div>
+        <p class="cr-subtitle">{% trans "Собирайте французские фразы по словам — тренируйте порядок слов, отрицания и местоимения." %}</p>
+    </div>
+    <a href="{% url 'core:index' %}" class="cr-btn cr-btn-secondary">← {% trans "К урокам" %}</a>
+</div>
+
+<div class="sb-levels">
+    <a href="?level=all" class="sb-pill {% if active_level == 'all' %}active{% endif %}">{% trans "Все уровни" %}</a>
+    <a href="?level=a1" class="sb-pill {% if active_level == 'a1' %}active{% endif %}">A1</a>
+    <a href="?level=a2" class="sb-pill {% if active_level == 'a2' %}active{% endif %}">A2</a>
+    <a href="?level=b1" class="sb-pill {% if active_level == 'b1' %}active{% endif %}">B1{% if not is_pro %} (Pro){% endif %}</a>
+</div>
+
+{% if pro_locked %}
+<div class="cr-card" style="max-width:620px; margin:0 auto; text-align:center; padding:32px 24px;">
+    <h2 class="cr-title" style="margin:0 0 8px;">{% trans "Уровень B1 доступен в подписке Pro" %}</h2>
+    <p class="cr-subtitle" style="margin:0 auto 18px; max-width:440px;">{% trans "Отрабатывайте Subjonctif, Gérondif и сложные фразы уровня B1 с 7-дневным бесплатным пробным периодом." %}</p>
+    <a href="{% url 'core:pricing' %}" class="cr-btn cr-btn-primary">{% trans "Попробовать 7 дней бесплатно" %}</a>
+</div>
+{% else %}
+<div style="max-width:740px; margin:0 auto;">
+    <div class="cr-card" id="sbCard">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-size:0.9rem; font-weight:700; color:var(--cr-muted);">
+            <span id="sbCounter">1 / {{ drill|length }}</span>
+            <span id="sbScore" class="cr-badge cr-badge-green">{% trans "Очки" %}: 0</span>
+        </div>
+        <div class="cr-progress-track" style="margin-bottom:18px;">
+            <div class="cr-progress-fill" id="sbBar" style="width:0%;"></div>
+        </div>
+
+        <div class="sb-prompt-box">
+            <span class="cr-badge" id="sbRuleBadge"></span>
+            <div class="sb-prompt-txt" id="sbPrompt"></div>
+        </div>
+
+        <div class="sb-answer-zone" id="sbZone" aria-label="Selected words"></div>
+        <div class="sb-bank" id="sbBank" aria-label="Word bank"></div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <button type="button" id="sbCheckBtn" class="cr-btn cr-btn-primary" onclick="sbCheck()">{% trans "Проверить" %}</button>
+            <button type="button" id="sbClearBtn" class="cr-btn cr-btn-secondary" onclick="sbClear()">{% trans "Сбросить" %}</button>
+            <button type="button" id="sbNextBtn" class="cr-btn cr-btn-primary" style="display:none;" onclick="sbNext()">{% trans "Дальше" %} →</button>
+        </div>
+
+        <div class="sb-feedback" id="sbFeedback"></div>
+    </div>
+
+    <div class="cr-card" id="sbSummary" style="display:none; text-align:center; padding:32px 20px;">
+        <h2 style="margin:0 0 8px;">{% trans "Тренировка завершена!" %}</h2>
+        <p id="sbSummaryText" style="color:var(--cr-muted); margin:0 0 18px;"></p>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <a href="?level={{ active_level }}" class="cr-btn cr-btn-primary">↻ {% trans "Ещё раунд" %}</a>
+            <a href="{% url 'core:index' %}" class="cr-btn cr-btn-secondary">{% trans "К урокам" %}</a>
+        </div>
+    </div>
+</div>
+
+{{ drill|json_script:"sb-drill-data" }}
+<script>
+const SB_DRILL = JSON.parse(document.getElementById('sb-drill-data').textContent || '[]');
+const SB_COMPLETE_URL = "{% url 'core:api_sentence_complete' %}";
+const SB_CSRF = "{{ csrf_token }}";
+const SB_I18N = {
+    score: "{% trans 'Очки' %}",
+    ok: "{% trans 'Верно!' %}",
+    bad: "{% trans 'Правильная фраза:' %}",
+    summary: "{% trans 'Ваш результат:' %}",
+};
+
+let sbIdx = 0;
+let sbScore = 0;
+let sbSelected = [];
+let sbChecked = false;
+
+function sbSpeak(text) {
+    if (!('speechSynthesis' in window) || !text) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'fr-FR';
+    u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+}
+
+function sbRender() {
+    if (sbIdx >= SB_DRILL.length) {
+        sbFinish();
+        return;
+    }
+    sbChecked = false;
+    sbSelected = [];
+    const item = SB_DRILL[sbIdx];
+    document.getElementById('sbCounter').textContent = `${sbIdx + 1} / ${SB_DRILL.length}`;
+    document.getElementById('sbScore').textContent = `${SB_I18N.score}: ${sbScore}`;
+    document.getElementById('sbBar').style.width = `${Math.round((sbIdx / SB_DRILL.length) * 100)}%`;
+    document.getElementById('sbRuleBadge').textContent = `${item.level} · ${item.rule}`;
+    document.getElementById('sbPrompt').textContent = item.prompt;
+
+    document.getElementById('sbCheckBtn').style.display = 'inline-flex';
+    document.getElementById('sbClearBtn').style.display = 'inline-flex';
+    document.getElementById('sbNextBtn').style.display = 'none';
+    const fb = document.getElementById('sbFeedback');
+    fb.className = 'sb-feedback';
+    fb.innerHTML = '';
+
+    sbRenderChips();
+}
+
+function sbRenderChips() {
+    const item = SB_DRILL[sbIdx];
+    const zone = document.getElementById('sbZone');
+    const bank = document.getElementById('sbBank');
+    zone.innerHTML = '';
+    bank.innerHTML = '';
+
+    sbSelected.forEach((bankIdx, pos) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sb-chip sb-chip-selected';
+        b.textContent = item.chips[bankIdx];
+        b.onclick = () => {
+            if (sbChecked) return;
+            sbSelected.splice(pos, 1);
+            sbRenderChips();
+        };
+        zone.appendChild(b);
+    });
+
+    item.chips.forEach((word, bIdx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sb-chip' + (sbSelected.includes(bIdx) ? ' used' : '');
+        b.textContent = word;
+        b.onclick = () => {
+            if (sbChecked || sbSelected.includes(bIdx)) return;
+            sbSelected.push(bIdx);
+            sbRenderChips();
+        };
+        bank.appendChild(b);
+    });
+}
+
+function sbClear() {
+    if (sbChecked) return;
+    sbSelected = [];
+    sbRenderChips();
+}
+
+function sbCheck() {
+    if (sbChecked || !sbSelected.length) return;
+    sbChecked = true;
+    const item = SB_DRILL[sbIdx];
+    const userTokens = sbSelected.map(i => item.chips[i]);
+    const isOk = userTokens.join(' ').toLowerCase() === item.tokens.join(' ').toLowerCase();
+
+    document.getElementById('sbCheckBtn').style.display = 'none';
+    document.getElementById('sbClearBtn').style.display = 'none';
+    document.getElementById('sbNextBtn').style.display = 'inline-flex';
+
+    const fb = document.getElementById('sbFeedback');
+    if (isOk) {
+        sbScore += 1;
+        document.getElementById('sbScore').textContent = `${SB_I18N.score}: ${sbScore}`;
+        fb.className = 'sb-feedback show ok';
+        fb.innerHTML = `<span><strong>${SB_I18N.ok}</strong> ${item.target}</span>`;
+    } else {
+        fb.className = 'sb-feedback show bad';
+        fb.innerHTML = `<span>${SB_I18N.bad} <strong>${item.target}</strong></span>`;
+        try {
+            const saved = JSON.parse(localStorage.getItem('fl_review_mistakes') || '[]');
+            const filtered = saved.filter(m => !(m.question === item.prompt && m.correct === item.target));
+            filtered.unshift({ lessonId: 'sentence-builder', question: item.prompt, correct: item.target, user: userTokens.join(' '), ts: Date.now() });
+            localStorage.setItem('fl_review_mistakes', JSON.stringify(filtered.slice(0, 80)));
+        } catch (_e) {}
+    }
+    sbSpeak(item.target);
+}
+
+function sbNext() {
+    sbIdx += 1;
+    sbRender();
+}
+
+function sbFinish() {
+    document.getElementById('sbCard').style.display = 'none';
+    document.getElementById('sbSummary').style.display = 'block';
+    document.getElementById('sbSummaryText').textContent = `${SB_I18N.summary} ${sbScore} / ${SB_DRILL.length}`;
+    fetch(SB_COMPLETE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-CSRFToken': SB_CSRF },
+        body: JSON.stringify({ score: sbScore, total: SB_DRILL.length }),
+    }).catch(() => {});
+}
+
+sbRender();
+</script>
+{% endif %}
+{% endblock %}

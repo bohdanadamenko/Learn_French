@@ -58,6 +58,7 @@
     <div class="cert-print-actions" style="display:flex; gap:10px; flex-wrap:wrap;">
         <a href="{% url 'core:certificate' level='a1' %}" class="cr-btn {% if level == 'A1' %}cr-btn-primary{% else %}cr-btn-secondary{% endif %} cr-btn-sm">A1</a>
         <a href="{% url 'core:certificate' level='a2' %}" class="cr-btn {% if level == 'A2' %}cr-btn-primary{% else %}cr-btn-secondary{% endif %} cr-btn-sm">A2</a>
+        <a href="{% url 'core:certificate' level='b1' %}" class="cr-btn {% if level == 'B1' %}cr-btn-primary{% else %}cr-btn-secondary{% endif %} cr-btn-sm">B1</a>
         {% if is_eligible %}
         <button type="button" class="cr-btn cr-btn-primary cr-btn-sm" onclick="window.print()">🖨️ {% trans "Сохранить PDF / Печать" %}</button>
         {% endif %}

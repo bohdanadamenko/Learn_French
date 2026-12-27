@@ -151,24 +151,166 @@ def placement_test(request):
     })
 
 
+DELF_LISTENING_BANK = {
+    'a1': [
+        {
+            'audio_text': "Bonjour ! Je m'appelle Claire et j'habite à Bruxelles depuis deux ans.",
+            'lesson_id': 'lesson-self-presentation',
+            'prompt': {
+                'ru': 'Аудирование: Где живёт Клер?',
+                'uk': 'Аудіювання: Де живе Клер?',
+                'en': 'Listening: Where does Claire live?',
+                'fr': 'Compréhension orale : Où habite Claire ?',
+            },
+            'choices': ['À Bruxelles', 'À Paris', 'À Lyon', 'À Liège'],
+            'correct': 0,
+        },
+        {
+            'audio_text': "Excusez-moi, un café et deux croissants, s'il vous plaît. Ça fait septante-cinq centimes ? Non, six euros.",
+            'lesson_id': 'lesson-cafe',
+            'prompt': {
+                'ru': 'Аудирование: Что заказал клиент в кафе?',
+                'uk': 'Аудіювання: Що замовив клієнт у кафе?',
+                'en': 'Listening: What did the customer order?',
+                'fr': 'Compréhension orale : Que commande le client ?',
+            },
+            'choices': ['Un café et deux croissants', 'Deux cafés et un croissant', 'Un thé et une tarte', 'Un jus d’orange'],
+            'correct': 0,
+        },
+        {
+            'audio_text': "Le train pour Gand part à quatorze heures trente, voie quatre.",
+            'lesson_id': 'lesson-transport-be',
+            'prompt': {
+                'ru': 'Аудирование: Во сколько отправляется поезд в Гент?',
+                'uk': 'Аудіювання: О котрій відправляється поїзд до Гента?',
+                'en': 'Listening: What time does the train to Ghent depart?',
+                'fr': 'Compréhension orale : À quelle heure part le train pour Gand ?',
+            },
+            'choices': ['14h30', '14h04', '16h30', '13h45'],
+            'correct': 0,
+        },
+    ],
+    'a2': [
+        {
+            'audio_text': "Hier soir, nous sommes allés au cinéma à Namur, puis nous avons mangé des frites sur la grand-place.",
+            'lesson_id': 'lesson-passe-compose',
+            'prompt': {
+                'ru': 'Аудирование: Куда они пошли вчера вечером перед ужином?',
+                'uk': 'Аудіювання: Куди вони пішли вчора ввечері перед вечерею?',
+                'en': 'Listening: Where did they go last night before eating?',
+                'fr': 'Compréhension orale : Où sont-ils allés hier soir avant de manger ?',
+            },
+            'choices': ['Au cinéma', 'Au musée', 'À la gare', 'À la piscine'],
+            'correct': 0,
+        },
+        {
+            'audio_text': "J'ai rendez-vous à la commune jeudi matin à neuf heures pour renouveler ma carte de séjour.",
+            'lesson_id': 'lesson-commune',
+            'prompt': {
+                'ru': 'Аудирование: Зачем человек идёт в коммуну в четверг?',
+                'uk': 'Аудіювання: Навіщо людина йде до комуни в четвер?',
+                'en': 'Listening: Why is the speaker going to the commune on Thursday?',
+                'fr': 'Compréhension orale : Pourquoi va-t-il à la commune jeudi ?',
+            },
+            'choices': ['Pour renouveler sa carte de séjour', 'Pour payer une amende', 'Pour ouvrir un compte bancaire', 'Pour chercher un colis'],
+            'correct': 0,
+        },
+        {
+            'audio_text': "Quand j'étais enfant, j'allais toujours chez mes grands-parents pendant les vacances d'été.",
+            'lesson_id': 'lesson-imparfait',
+            'prompt': {
+                'ru': 'Аудирование: Куда рассказчик ездил летом в детстве?',
+                'uk': 'Аудіювання: Куди оповідач їздив улітку в дитинстві?',
+                'en': 'Listening: Where did the speaker go during summer holidays as a child?',
+                'fr': 'Compréhension orale : Où allait-il pendant les vacances d’été ?',
+            },
+            'choices': ['Chez ses grands-parents', 'À la montagne seul', 'À l’école d’été', 'À l’hôtel'],
+            'correct': 0,
+        },
+    ],
+    'b1': [
+        {
+            'audio_text': "Bien que le télétravail soit très apprécié en Belgique, beaucoup d'employés souhaitent garder deux jours au bureau pour la cohésion d'équipe.",
+            'lesson_id': 'lesson-b1-pro-belgium',
+            'prompt': {
+                'ru': 'Аудирование (B1): Почему многие сотрудники хотят оставаться в офисе 2 дня в неделю?',
+                'uk': 'Аудіювання (B1): Чому багато працівників хочуть бути в офісі 2 дні на тиждень?',
+                'en': 'Listening (B1): Why do many employees want to keep 2 days at the office?',
+                'fr': 'Compréhension orale (B1) : Pourquoi veulent-ils garder deux jours au bureau ?',
+            },
+            'choices': ["Pour la cohésion d'équipe", 'Parce que le télétravail est interdit', 'Pour éviter les transports', 'Pour gagner une prime'],
+            'correct': 0,
+        },
+        {
+            'audio_text': "Si j'avais su que la réunion était annulée, je ne serais pas venu aussi tôt ce matin.",
+            'lesson_id': 'lesson-b1-conditionnel-passe',
+            'prompt': {
+                'ru': 'Аудирование (B1): Что выражает эта фраза?',
+                'uk': 'Аудіювання (B1): Що виражає ця фраза?',
+                'en': 'Listening (B1): What does this sentence express?',
+                'fr': 'Compréhension orale (B1) : Qu’exprime cette phrase ?',
+            },
+            'choices': ['Un regret sur le passé', 'Un projet futur certain', 'Un ordre direct', 'Une habitude quotidienne'],
+            'correct': 0,
+        },
+        {
+            'audio_text': "Il faut que nous envoyions le dossier complet avant vendredi afin que votre demande soit traitée rapidement.",
+            'lesson_id': 'lesson-b1-subjonctif',
+            'prompt': {
+                'ru': 'Аудирование (B1): Что нужно сделать до пятницы?',
+                'uk': 'Аудіювання (B1): Що потрібно зробити до п’ятниці?',
+                'en': 'Listening (B1): What must be done before Friday?',
+                'fr': 'Compréhension orale (B1) : Que faut-il faire avant vendredi ?',
+            },
+            'choices': ['Envoyer le dossier complet', 'Annuler la demande', 'Appeler le directeur', 'Changer d’adresse'],
+            'correct': 0,
+        },
+    ],
+}
+
+
 def delf_mock_exam(request, level='a1'):
-    """Timed 15-question DELF A1 or DELF A2 mock exam drawn from verified DB quizzes."""
+    """Timed 15-question DELF A1 / A2 / B1 mock exam with Listening + DB quiz questions."""
     lvl = (level or 'a1').lower()
-    if lvl not in ('a1', 'a2'):
+    if lvl not in ('a1', 'a2', 'b1'):
         raise Http404("Unknown DELF level")
 
+    is_pro = bool(request.user.is_authenticated and getattr(request.user, 'is_pro', False))
+    pro_locked = lvl == 'b1' and not is_pro
+
+    active_lang = (getattr(request, 'LANGUAGE_CODE', None) or 'uk').split('-')[0]
+    if active_lang not in ('ru', 'uk', 'en', 'fr'):
+        active_lang = 'uk'
+
     qs = Question.objects.select_related('lesson').prefetch_related('choices')
-    if lvl == 'a2':
+    if lvl == 'b1':
+        qs = qs.filter(lesson__data_lesson_id__startswith='lesson-b1-')
+    elif lvl == 'a2':
         qs = qs.filter(lesson__data_lesson_id__in=A2_LESSON_SLUGS)
     else:
-        qs = qs.exclude(lesson__data_lesson_id__in=A2_LESSON_SLUGS)
+        qs = qs.exclude(lesson__data_lesson_id__in=A2_LESSON_SLUGS).exclude(lesson__data_lesson_id__startswith='lesson-b1-')
+
+    rng = random.Random()
+    exam_questions = []
+
+    # Prepend 3 Listening Comprehension (Compréhension orale) questions
+    for lq in DELF_LISTENING_BANK.get(lvl, []):
+        choices = list(enumerate(lq['choices']))
+        rng.shuffle(choices)
+        new_correct = next(i for i, (orig_i, _) in enumerate(choices) if orig_i == lq['correct'])
+        exam_questions.append({
+            'lesson_id': lq['lesson_id'],
+            'lesson_title': 'Compréhension orale · ' + lvl.upper(),
+            'audio_text': lq['audio_text'],
+            'text': lq['prompt'].get(active_lang, lq['prompt']['en']),
+            'choices': [txt for _, txt in choices],
+            'correct': new_correct,
+        })
 
     all_questions = list(qs)
-    rng = random.Random()
     rng.shuffle(all_questions)
-    selected = all_questions[:15]
+    selected = all_questions[:12]
 
-    exam_questions = []
     for q in selected:
         choices = list(q.choices.all())
         if len(choices) < 2:
@@ -186,9 +328,11 @@ def delf_mock_exam(request, level='a1'):
     return render(request, 'core/delf_mock.html', {
         'level': lvl.upper(),
         'level_slug': lvl,
+        'pro_locked': pro_locked,
+        'is_pro': is_pro,
         'questions_json': json.dumps(exam_questions, ensure_ascii=False),
         'total_questions': len(exam_questions),
-        'duration_minutes': 15 if lvl == 'a1' else 20,
+        'duration_minutes': 15 if lvl == 'a1' else (20 if lvl == 'a2' else 25),
     })
 
 
@@ -210,6 +354,8 @@ def delf_mock_complete(request):
         stats.delf_a1_passed = True
     elif passed and level == 'a2' and not stats.delf_a2_passed:
         stats.delf_a2_passed = True
+    elif passed and level == 'b1' and not stats.delf_b1_passed:
+        stats.delf_b1_passed = True
     stats.record_activity(xp_gain=xp_gain, quiz_completed=True)
     return JsonResponse({
         'ok': True,
@@ -237,9 +383,9 @@ def pricing_page(request):
 
 @login_required(login_url='users:login')
 def certificate_view(request, level='a1'):
-    """Printable / PDF-saveable named Certificate of Achievement (A1 / A2)."""
+    """Printable / PDF-saveable named Certificate of Achievement (A1 / A2 / B1)."""
     lvl = (level or 'a1').lower()
-    if lvl not in ('a1', 'a2'):
+    if lvl not in ('a1', 'a2', 'b1'):
         raise Http404("Unknown certificate level")
 
     user = request.user
@@ -248,7 +394,10 @@ def certificate_view(request, level='a1'):
     total_lessons = Lesson.objects.count()
     overall_pct = round((completed_count / total_lessons) * 100) if total_lessons else 0
     stats, _ = UserLearningStats.objects.get_or_create(user=user)
-    delf_passed = stats.delf_a1_passed if lvl == 'a1' else stats.delf_a2_passed
+    delf_passed = (
+        stats.delf_a1_passed if lvl == 'a1'
+        else (stats.delf_a2_passed if lvl == 'a2' else stats.delf_b1_passed)
+    )
     is_eligible = bool(delf_passed or overall_pct >= 70 or user.is_staff)
     cert_code = f"FL-BE-{lvl.upper()}-{user.id:05d}"
 
