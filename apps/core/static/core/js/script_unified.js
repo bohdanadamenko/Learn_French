@@ -1609,11 +1609,11 @@ function checkAnswer(btn) {
         if (oldFb) oldFb.remove();
         const uiLang = (document.documentElement.lang || 'uk').slice(0, 2).toLowerCase();
         const i18n = {
-            ru: { ok: 'Верно! Отличный ответ (+10 XP).', bad: 'Неверно. Правильный ответ:', next: 'Понял, дальше →' },
-            uk: { ok: 'Вірно! Чудова відповідь (+10 XP).', bad: 'Невірно. Правильна відповідь:', next: 'Зрозумів, далі →' },
-            en: { ok: 'Correct! Great answer (+10 XP).', bad: 'Not quite. Correct answer:', next: 'Got it, next →' },
-            fr: { ok: 'Correct ! Bonne réponse (+10 XP).', bad: 'Incorrect. Bonne réponse :', next: 'Compris, suivant →' },
-        }[uiLang] || { ok: 'Вірно! (+10 XP)', bad: 'Правильна відповідь:', next: 'Далі →' };
+            ru: { ok: 'Отлично! Всё верно (+10 XP).', bad: 'Почти! Правильный вариант:', next: 'Понял, дальше →' },
+            uk: { ok: 'Чудово! Усе вірно (+10 XP).', bad: 'Майже! Правильний варіант:', next: 'Зрозумів, далі →' },
+            en: { ok: 'Great! Spot on (+10 XP).', bad: 'Almost! The right answer is:', next: 'Got it, next →' },
+            fr: { ok: 'Bravo ! C’est exact (+10 XP).', bad: 'Presque ! La bonne réponse :', next: 'Compris, suivant →' },
+        }[uiLang] || { ok: 'Чудово! (+10 XP)', bad: 'Майже! Правильний варіант:', next: 'Далі →' };
 
         const fb = document.createElement('div');
         fb.className = `quiz-inline-feedback ${isCorrect ? 'ok' : 'bad'}`;
@@ -1861,11 +1861,11 @@ function showQuizResults() {
     if (victoryBadge) {
         const uiLang = (document.documentElement.lang || 'uk').slice(0, 2).toLowerCase();
         const msgs = {
-            ru: { p100: 'Идеально (100%) — урок пройден', p70: 'Отличный результат — урок засчитан', low: 'Хорошая попытка — повторите сложные моменты' },
-            uk: { p100: 'Ідеально (100%) — урок пройдено', p70: 'Чудовий результат — урок зараховано', low: 'Гарна спроба — повторіть складні моменти' },
-            en: { p100: 'Perfect (100%) — Lesson Completed', p70: 'Great job — Lesson Completed', low: 'Good effort — review the tricky points' },
-            fr: { p100: 'Impeccable (100%) — Leçon validée', p70: 'Très bien — Leçon validée', low: 'Bon travail — révisez les points clés' },
-        }[uiLang] || { p100: 'Ідеально (100%)', p70: 'Чудовий результат', low: 'Гарна спроба' };
+            ru: { p100: 'Блестяще (100%) — урок пройден!', p70: 'Отличный темп — урок засчитан!', low: 'Хороший шаг! Сложные вопросы сохранены для лёгкого повторения.' },
+            uk: { p100: 'Блискуче (100%) — урок пройдено!', p70: 'Чудовий темп — урок зараховано!', low: 'Гарний крок! Складні питання збережено для легкого повторення.' },
+            en: { p100: 'Brilliant (100%) — Lesson Completed!', p70: 'Great pace — Lesson Completed!', low: 'Nice step forward! Tricky items are saved for easy review.' },
+            fr: { p100: 'Brillant (100%) — Leçon validée !', p70: 'Super rythme — Leçon validée !', low: 'Beau progrès ! Les points délicats sont gardés pour réviser en douceur.' },
+        }[uiLang] || { p100: 'Блискуче (100%)', p70: 'Чудовий темп', low: 'Гарний крок!' };
 
         if (percent === 100) {
             victoryBadge.textContent = msgs.p100;

@@ -3266,14 +3266,14 @@ input:checked + .slider:before {
 }
 
 .quiz-inline-feedback.bad {
-    background: rgba(239, 68, 68, 0.1);
-    border-color: rgba(239, 68, 68, 0.34);
-    color: #B91C1C;
+    background: rgba(245, 158, 11, 0.11);
+    border-color: rgba(245, 158, 11, 0.36);
+    color: #92400E;
 }
 
 [data-theme="dark"] .quiz-inline-feedback.bad {
-    background: rgba(239, 68, 68, 0.16);
-    color: #FCA5A5;
+    background: rgba(245, 158, 11, 0.16);
+    color: #FDE68A;
 }
 
 .quiz-inline-feedback svg {
@@ -3290,7 +3290,7 @@ input:checked + .slider:before {
     padding: 8px 15px;
     border-radius: 10px;
     border: none;
-    background: #DC2626;
+    background: var(--accent-blue);
     color: #FFFFFF;
     font-size: 0.9rem;
     font-weight: 800;

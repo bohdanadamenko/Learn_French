@@ -82,21 +82,21 @@ def retention_cron_view(request):
             continue
         is_streak_risk = st.last_activity_date == yesterday
         subject = (
-            f'Не потеряйте серию {st.streak} дн. на learn-french.be!'
+            f'Привет, {u.username}! 5 минут французского в вашем темпе — learn-french.be'
             if is_streak_risk
-            else 'Мы скучаем! 5 минут французского сегодня — learn-french.be'
+            else 'Когда будет минутка — заглядывайте на learn-french.be'
         )
         body = (
             f'Bonjour {u.username}!\n\n'
             + (
-                f'Ваша серия обучения составляет {st.streak} дн. — пройдите 1 короткий квиз или 5 глаголов сегодня, чтобы сохранить прогресс!\n'
+                f'У вас уже отличная серия — {st.streak} дн. подряд! Если сегодня есть 5 свободных минут, можно легко продлить её одним коротким квизом.\n'
                 if is_streak_risk
-                else 'Вы не заходили 3 дня — самое время закрепить пройденное за 5 минут!\n'
+                else 'Никакой спешки — учиться можно в своём комфортном ритме. Когда появится настроение, вот быстрые ссылки:\n'
             )
             + '\n• Тренажёр глаголов: https://www.learn-french.be/verbs-trainer/\n'
             '• Работа над ошибками: https://www.learn-french.be/review/\n'
             '• Конструктор фраз: https://www.learn-french.be/sentence-builder/\n\n'
-            'À tout de suite !\nFrenchLessons'
+            'С теплом,\nКоманда FrenchLessons'
         )
         try:
             send_mail(
