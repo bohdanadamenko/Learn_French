@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'core/css/styles_unified.css' %}?v=50">
+    <link rel="stylesheet" href="{% static 'core/css/styles_unified.css' %}?v=51">
     <script>
         // Apply saved theme immediately to prevent flashing
         const savedTheme = localStorage.getItem('preferredTheme') || 'light';
@@ -55,17 +55,17 @@
                 {% for lesson in lessons %}
                     {% include "components/lesson_card.html" %}
                 {% endfor %}
-
-                <footer class="fl-legal-footer">
-                    <span>© 2026 FrenchLessons · learn-french.be</span>
-                    <div class="fl-legal-links">
-                        <a href="{% url 'core:pricing' %}">{% trans "Подписка" %}</a>
-                        <a href="{% url 'core:legal_privacy' %}">{% trans "Конфиденциальность (GDPR)" %}</a>
-                        <a href="{% url 'core:legal_terms' %}">{% trans "Условия использования" %}</a>
-                        <a href="{% url 'core:legal_refund' %}">{% trans "Возврат средств" %}</a>
-                    </div>
-                </footer>
             </div>
+
+            <footer class="fl-legal-footer">
+                <span>© 2026 FrenchLessons · learn-french.be</span>
+                <div class="fl-legal-links">
+                    <a href="{% url 'core:pricing' %}">{% trans "Подписка" %}</a>
+                    <a href="{% url 'core:legal_privacy' %}">{% trans "Конфиденциальность (GDPR)" %}</a>
+                    <a href="{% url 'core:legal_terms' %}">{% trans "Условия использования" %}</a>
+                    <a href="{% url 'core:legal_refund' %}">{% trans "Возврат средств" %}</a>
+                </div>
+            </footer>
         </main>
 
     </div>
