@@ -8,12 +8,15 @@
 import json
 import random
 from django.contrib.auth.decorators import login_required
+from django.db import DatabaseError
 from django.http import Http404, JsonResponse
 from django.shortcuts import render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
+from apps.lessons.fixture_fallback import get_fallback_lessons, get_fallback_questions
 from apps.lessons.models import Lesson
+from apps.lessons.selectors import get_lessons_count
 from apps.lessons.templatetags.lesson_filters import localized
 from apps.quizzes.models import Question
 from apps.users.models import UserLearningStats, UserLessonProgress
@@ -123,10 +126,17 @@ A2_LESSON_SLUGS = {
 def placement_test(request):
     """3-minute CEFR A0 / A1 / A2 diagnostic test with personalized lesson recommendations."""
     lesson_ids = [q['lesson_id'] for q in PLACEMENT_QUESTIONS]
-    lesson_map = {
-        l.data_lesson_id: localized(l, 'title')
-        for l in Lesson.objects.filter(data_lesson_id__in=lesson_ids)
-    }
+    try:
+        lesson_map = {
+            l.data_lesson_id: localized(l, 'title')
+            for l in Lesson.objects.filter(data_lesson_id__in=lesson_ids)
+        }
+    except DatabaseError:
+        lesson_map = {
+            l.data_lesson_id: localized(l, 'title')
+            for l in get_fallback_lessons()
+            if l.data_lesson_id in lesson_ids
+        }
 
     enriched = []
     for idx, q in enumerate(PLACEMENT_QUESTIONS):
@@ -282,13 +292,26 @@ def delf_mock_exam(request, level='a1'):
     if active_lang not in ('ru', 'uk', 'en', 'fr'):
         active_lang = 'uk'
 
-    qs = Question.objects.select_related('lesson').prefetch_related('choices')
-    if lvl == 'b1':
-        qs = qs.filter(lesson__data_lesson_id__startswith='lesson-b1-')
-    elif lvl == 'a2':
-        qs = qs.filter(lesson__data_lesson_id__in=A2_LESSON_SLUGS)
-    else:
-        qs = qs.exclude(lesson__data_lesson_id__in=A2_LESSON_SLUGS).exclude(lesson__data_lesson_id__startswith='lesson-b1-')
+    try:
+        qs = Question.objects.select_related('lesson').prefetch_related('choices')
+        if lvl == 'b1':
+            qs = qs.filter(lesson__data_lesson_id__startswith='lesson-b1-')
+        elif lvl == 'a2':
+            qs = qs.filter(lesson__data_lesson_id__in=A2_LESSON_SLUGS)
+        else:
+            qs = qs.exclude(lesson__data_lesson_id__in=A2_LESSON_SLUGS).exclude(lesson__data_lesson_id__startswith='lesson-b1-')
+        all_questions = list(qs)
+    except DatabaseError:
+        fb_qs = get_fallback_questions()
+        if lvl == 'b1':
+            all_questions = [q for q in fb_qs if q.lesson and q.lesson.data_lesson_id.startswith('lesson-b1-')]
+        elif lvl == 'a2':
+            all_questions = [q for q in fb_qs if q.lesson and q.lesson.data_lesson_id in A2_LESSON_SLUGS]
+        else:
+            all_questions = [
+                q for q in fb_qs
+                if q.lesson and q.lesson.data_lesson_id not in A2_LESSON_SLUGS and not q.lesson.data_lesson_id.startswith('lesson-b1-')
+            ]
 
     rng = random.Random()
     exam_questions = []
@@ -307,7 +330,6 @@ def delf_mock_exam(request, level='a1'):
             'correct': new_correct,
         })
 
-    all_questions = list(qs)
     rng.shuffle(all_questions)
     selected = all_questions[:12]
 
@@ -368,16 +390,15 @@ def delf_mock_complete(request):
 
 def for_teachers_landing(request):
     """B2B landing page for Belgian French teachers, tutors, and integration schools."""
-    total_lessons = Lesson.objects.count()
     return render(request, 'core/for_teachers.html', {
-        'total_lessons': total_lessons,
+        'total_lessons': get_lessons_count(),
     })
 
 
 def pricing_page(request):
     """Freemium / Student Pro / Teacher Pro pricing page."""
     return render(request, 'core/pricing.html', {
-        'total_lessons': Lesson.objects.count(),
+        'total_lessons': get_lessons_count(),
     })
 
 

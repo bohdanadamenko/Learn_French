@@ -172,7 +172,7 @@ MIDDLEWARE = [
     'apps.core.middleware.DefaultLanguageMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'apps.core.middleware.SafeAuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     
@@ -214,10 +214,11 @@ if DATABASE_URL:
     DATABASES = {
         'default': dj_database_url.config(
             default=DATABASE_URL,
-            conn_max_age=600,
+            conn_max_age=60,
             conn_health_checks=True,
         )
     }
+    DATABASES['default'].setdefault('OPTIONS', {})['connect_timeout'] = 3
 else:
     # On Vercel / serverless environments without an external DB, store SQLite in /tmp
     if os.environ.get('VERCEL') or os.environ.get('AWS_LAMBDA_FUNCTION_NAME'):
@@ -231,6 +232,9 @@ else:
             'NAME': db_path,
         }
     }
+
+# Use signed cookie sessions to eliminate DB session reads/writes on every request
+SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
 
 
 # Password validation

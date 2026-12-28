@@ -1,9 +1,26 @@
 import re
 from django.conf import settings
+from django.contrib.auth import middleware as auth_mw
+from django.contrib.auth.models import AnonymousUser
+from django.db import DatabaseError
 from django.utils import translation
+from django.utils.functional import SimpleLazyObject
 
 SUPPORTED_LANGS = {code for code, _ in getattr(settings, 'LANGUAGES', [('uk', 'Ukrainian')])}
 LANG_PREFIX_RE = re.compile(r'^/(uk|ru|en|fr)(?:/|$)')
+
+
+def _safe_get_user(request):
+    try:
+        return auth_mw.get_user(request)
+    except DatabaseError:
+        return AnonymousUser()
+
+
+class SafeAuthenticationMiddleware(auth_mw.AuthenticationMiddleware):
+    """Degrades gracefully to AnonymousUser if the database is temporarily unavailable."""
+    def process_request(self, request):
+        request.user = SimpleLazyObject(lambda: _safe_get_user(request))
 
 
 class DefaultLanguageMiddleware:

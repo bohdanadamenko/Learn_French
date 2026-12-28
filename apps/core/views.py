@@ -1,6 +1,7 @@
 import re
 from xml.sax.saxutils import escape
 from django.conf import settings
+from django.db import DatabaseError
 from django.db.models import Q
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import render
@@ -163,7 +164,10 @@ def index(request, lang_code=None, topic_slug=None, lesson_slug=None):
 
     user_stats = None
     if getattr(request, 'user', None) and request.user.is_authenticated:
-        user_stats, _ = UserLearningStats.objects.get_or_create(user=request.user)
+        try:
+            user_stats, _ = UserLearningStats.objects.get_or_create(user=request.user)
+        except DatabaseError:
+            user_stats = None
 
     is_active_lesson_locked = bool(active_lesson and not _user_can_access_lesson(getattr(request, 'user', None), active_lesson))
 
@@ -240,16 +244,32 @@ def search_lessons_api(request, lang_code=None):
 
     title_field = f'title_{active_lang}__icontains'
     body_field = f'content_html_{active_lang}__icontains'
-    matches = list(
-        Lesson.objects.filter(
-            Q(**{title_field: q})
-            | Q(**{body_field: q})
-            | Q(title_fr__icontains=q)
-            | Q(content_html_fr__icontains=q)
+    try:
+        matches = list(
+            Lesson.objects.filter(
+                Q(**{title_field: q})
+                | Q(**{body_field: q})
+                | Q(title_fr__icontains=q)
+                | Q(content_html_fr__icontains=q)
+            )
+            .values_list('data_lesson_id', flat=True)
+            .distinct()[:50]
         )
-        .values_list('data_lesson_id', flat=True)
-        .distinct()[:50]
-    )
+    except DatabaseError:
+        from apps.lessons.fixture_fallback import get_fallback_lessons
+        ql = q.lower()
+        matches = []
+        for l in get_fallback_lessons():
+            hay = " ".join([
+                getattr(l, f'title_{active_lang}', '') or '',
+                getattr(l, f'content_html_{active_lang}', '') or '',
+                l.title_fr or '',
+                l.content_html_fr or '',
+            ]).lower()
+            if ql in hay:
+                matches.append(l.data_lesson_id)
+                if len(matches) >= 50:
+                    break
     resp = JsonResponse({'query': q, 'matches': matches})
     resp['Cache-Control'] = 'public, max-age=60, s-maxage=300'
     return resp
