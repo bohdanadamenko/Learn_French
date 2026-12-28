@@ -59,6 +59,7 @@ if os.environ.get('VERCEL') or os.environ.get('AWS_LAMBDA_FUNCTION_NAME'):
             or 'data-lesson-card="v3"' not in (lesson2.content_html_ru or '')
             or lesson3 is None
             or lesson3.topic.order != 3
+            or 'data-verb-diagram="v4"' not in (lesson3.content_html_ru or '')
         )
         if force_reload or needs_curriculum_sync:
             try:
